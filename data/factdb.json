@@ -1,0 +1,831 @@
+{
+  "facts": [
+    {
+      "type": "insider_trade",
+      "tickers": [
+        "NDLER"
+      ],
+      "company": "HANDLER RICHARD B",
+      "cik": "0001211677",
+      "headline": "4 - HANDLER RICHARD B (0001211677) (Reporting)",
+      "date": "2026-11-27",
+      "source": "sec_edgar_form4",
+      "id": "2026-11-27_0",
+      "extracted_at": "2026-11-29T10:33:34Z"
+    },
+    {
+      "type": "insider_trade",
+      "tickers": [
+        "EDMAN"
+      ],
+      "company": "FRIEDMAN BRIAN P",
+      "cik": "0001275002",
+      "headline": "4 - FRIEDMAN BRIAN P (0001275002) (Reporting)",
+      "date": "2026-11-27",
+      "source": "sec_edgar_form4",
+      "id": "2026-11-27_1",
+      "extracted_at": "2026-11-29T10:33:34Z"
+    },
+    {
+      "type": "insider_trade",
+      "tickers": [
+        "OBERT"
+      ],
+      "company": "BEYER ROBERT D",
+      "cik": "0001188302",
+      "headline": "4 - BEYER ROBERT D (0001188302) (Reporting)",
+      "date": "2026-11-27",
+      "source": "sec_edgar_form4",
+      "id": "2026-11-27_2",
+      "extracted_at": "2026-11-29T10:33:34Z"
+    },
+    {
+      "type": "insider_trade",
+      "tickers": [
+        "CORP"
+      ],
+      "company": "Enovis CORP",
+      "cik": "0001420800",
+      "headline": "4 - Enovis CORP (0001420800) (Issuer)",
+      "date": "2026-11-27",
+      "source": "sec_edgar_form4",
+      "id": "2026-11-27_3",
+      "extracted_at": "2026-11-29T10:33:34Z"
+    },
+    {
+      "type": "insider_trade",
+      "tickers": [
+        "ICAHN"
+      ],
+      "company": "ICAHN ENTERPRISES L.P.",
+      "cik": "0000813762",
+      "headline": "4 - ICAHN ENTERPRISES L.P. (0000813762) (Issuer)",
+      "date": "2026-11-27",
+      "source": "sec_edgar_form4",
+      "id": "2026-11-27_4",
+      "extracted_at": "2026-11-29T10:33:34Z"
+    },
+    {
+      "type": "insider_trade",
+      "tickers": [
+        "JAMES"
+      ],
+      "company": "DAL POZZO JAMES",
+      "cik": "0001238875",
+      "headline": "4 - DAL POZZO JAMES (0001238875) (Reporting)",
+      "date": "2026-11-27",
+      "source": "sec_edgar_form4",
+      "id": "2026-11-27_5",
+      "extracted_at": "2026-11-29T10:33:34Z"
+    },
+    {
+      "type": "insider_trade",
+      "tickers": [
+        "INC"
+      ],
+      "company": "BJs RESTAURANTS INC",
+      "cik": "0001013488",
+      "headline": "4 - BJs RESTAURANTS INC (0001013488) (Issuer)",
+      "date": "2026-11-27",
+      "source": "sec_edgar_form4",
+      "id": "2026-11-27_6",
+      "extracted_at": "2026-11-29T10:33:34Z"
+    },
+    {
+      "type": "guidance",
+      "tickers": [
+        "NVDA"
+      ],
+      "headline": "Nvidia Forecast $130 Billion in Revenue and Added $150 Billion to Its Buyback. Should You Buy the Stock? - The Motley Fool",
+      "detail": "forecast $130 billion in revenue and added $150",
+      "date": "2026-11-27",
+      "source": "google_news",
+      "search_topic": "stock buyback billion 2026",
+      "id": "2026-11-27_7",
+      "extracted_at": "2026-11-29T10:33:40Z"
+    },
+    {
+      "type": "buyback",
+      "tickers": [
+        "IDR",
+        "CBDK"
+      ],
+      "headline": "Shares plunge 72%, CBDK to hold IDR 150 billion buyback next week - IDNFinancials",
+      "detail": "150 billion buyback",
+      "date": "2026-11-28",
+      "source": "google_news",
+      "search_topic": "stock buyback billion 2026",
+      "amount_raw": "150",
+      "id": "2026-11-28_8",
+      "extracted_at": "2026-11-29T10:33:40Z"
+    },
+    {
+      "type": "insider_trade",
+      "tickers": [
+        "IOT"
+      ],
+      "headline": "Insider Selling: Samsara (NYSE:IOT) CEO Sells 126,465 Shares of Stock - MarketBeat",
+      "detail": "ceo sells 126,465 shares",
+      "date": "2026-11-28",
+      "source": "google_news",
+      "search_topic": "insider buying shares CEO",
+      "action": "sell",
+      "id": "2026-11-28_9",
+      "extracted_at": "2026-11-29T10:33:40Z"
+    },
+    {
+      "type": "insider_trade",
+      "tickers": [
+        "CTSH"
+      ],
+      "headline": "Insider Selling: Cognizant Technology Solutions (NASDAQ:CTSH) CEO Sells $503,313.20 in Stock - MarketBeat",
+      "detail": "insider selling",
+      "date": "2026-11-27",
+      "source": "google_news",
+      "search_topic": "insider buying shares CEO",
+      "action": "sell",
+      "id": "2026-11-27_10",
+      "extracted_at": "2026-11-29T10:33:40Z"
+    },
+    {
+      "type": "earnings",
+      "tickers": [
+        "MSFT"
+      ],
+      "headline": "Microsoft's Azure Turbo: Beat on Revenue and Earnings, Raised Growth Guidance, Stock Jumped 15% - TradingKey",
+      "detail": "Microsoft's Azure Turbo: Beat on Revenue and Earnings, Raised Growth Guidance, Stock Jumped 15% - Tr",
+      "date": "2026-11-28",
+      "source": "google_news",
+      "search_topic": "earnings guidance raises forecast",
+      "id": "2026-11-28_11",
+      "extracted_at": "2026-11-29T10:33:40Z"
+    },
+    {
+      "type": "earnings",
+      "tickers": [
+        "CKD"
+      ],
+      "headline": "Learn Why The Bull Case For CKD Stock Could Change Following Earnings Guidance Raise - Yahoo Finance",
+      "detail": "Learn Why The Bull Case For CKD Stock Could Change Following Earnings Guidance Raise - Yahoo Finance",
+      "date": "2026-11-27",
+      "source": "google_news",
+      "search_topic": "earnings guidance raises forecast",
+      "id": "2026-11-27_12",
+      "extracted_at": "2026-11-29T10:33:40Z"
+    },
+    {
+      "type": "earnings",
+      "tickers": [
+        "DELL"
+      ],
+      "headline": "Dell Technologies raises fiscal 2027 guidance after record revenue - Crypto Briefing",
+      "detail": "Dell Technologies raises fiscal 2027 guidance after record revenue - Crypto Briefing",
+      "date": "2026-11-27",
+      "source": "google_news",
+      "search_topic": "earnings guidance raises forecast",
+      "id": "2026-11-27_13",
+      "extracted_at": "2026-11-29T10:33:40Z"
+    },
+    {
+      "type": "analyst_revision",
+      "tickers": [
+        "GDS"
+      ],
+      "headline": "GDS Holdings downgraded by Macquarie with a new price target - Quantisnow",
+      "detail": "downgrade",
+      "date": "2026-11-27",
+      "source": "google_news",
+      "search_topic": "analyst upgrade downgrade price target",
+      "id": "2026-11-27_14",
+      "extracted_at": "2026-11-29T10:33:40Z"
+    },
+    {
+      "type": "analyst_revision",
+      "tickers": [
+        "AST"
+      ],
+      "headline": "AST SpaceMobile downgraded by Berenberg with a new price target - Quantisnow",
+      "detail": "downgrade",
+      "date": "2026-11-27",
+      "source": "google_news",
+      "search_topic": "analyst upgrade downgrade price target",
+      "id": "2026-11-27_15",
+      "extracted_at": "2026-11-29T10:33:40Z"
+    },
+    {
+      "type": "analyst_revision",
+      "tickers": [
+        "HP",
+        "HSBC"
+      ],
+      "headline": "HP Inc. downgraded by HSBC Securities with a new price target - Quantisnow",
+      "detail": "downgrade",
+      "date": "2026-11-27",
+      "source": "google_news",
+      "search_topic": "analyst upgrade downgrade price target",
+      "id": "2026-11-27_16",
+      "extracted_at": "2026-11-29T10:33:40Z"
+    },
+    {
+      "type": "analyst_revision",
+      "tickers": [
+        "VNET"
+      ],
+      "headline": "VNET Group downgraded by Macquarie with a new price target - Quantisnow",
+      "detail": "downgrade",
+      "date": "2026-11-27",
+      "source": "google_news",
+      "search_topic": "analyst upgrade downgrade price target",
+      "id": "2026-11-27_17",
+      "extracted_at": "2026-11-29T10:33:40Z"
+    },
+    {
+      "type": "deal",
+      "tickers": [
+        "EQT"
+      ],
+      "headline": "RRC: EQT agrees to buy Range Resources in $13 billion all-stock deal - Quantisnow",
+      "detail": "buy range resources in $13 billion",
+      "date": "2026-11-27",
+      "source": "google_news",
+      "search_topic": "merger acquisition deal billion",
+      "id": "2026-11-27_18",
+      "extracted_at": "2026-11-29T10:33:40Z"
+    },
+    {
+      "type": "deal",
+      "tickers": [
+        "JPT",
+        "NEO",
+        "UK"
+      ],
+      "headline": "EnQuest Exiting UK Upstream in $960 Million Deal With NEO NEXT+ - JPT Homepage",
+      "detail": "deal with neo",
+      "date": "2026-11-28",
+      "source": "google_news",
+      "search_topic": "merger acquisition deal billion",
+      "id": "2026-11-28_19",
+      "extracted_at": "2026-11-29T10:33:40Z"
+    },
+    {
+      "type": "earnings",
+      "tickers": [
+        "NVDA"
+      ],
+      "headline": "- Nvidia Squeeze, Vol Spike and Short Losses - S3 Partners",
+      "detail": "- Nvidia Squeeze, Vol Spike and Short Losses - S3 Partners",
+      "date": "2026-11-28",
+      "source": "google_news",
+      "search_topic": "short squeeze short interest",
+      "id": "2026-11-28_20",
+      "extracted_at": "2026-11-29T10:33:40Z"
+    },
+    {
+      "type": "earnings",
+      "tickers": [
+        "LME"
+      ],
+      "headline": "LME Steps in After Historic Aluminum Short Squeeze - Briefs Finance",
+      "detail": "LME Steps in After Historic Aluminum Short Squeeze - Briefs Finance",
+      "date": "2026-11-27",
+      "source": "google_news",
+      "search_topic": "short squeeze short interest",
+      "id": "2026-11-27_21",
+      "extracted_at": "2026-11-29T10:33:40Z"
+    },
+    {
+      "type": "analyst_consensus",
+      "tickers": [
+        "NVDA"
+      ],
+      "target_mean": 242.43,
+      "current_price": 150.49,
+      "upside_pct": 61.1,
+      "recommendation": "buy",
+      "num_analysts": 59,
+      "date": "2026-11-29",
+      "source": "yahoo_finance",
+      "headline": "NVDA analyst target $242 vs current $150 (+61.1%)",
+      "id": "2026-11-29_22",
+      "extracted_at": "2026-11-29T10:33:53Z"
+    },
+    {
+      "type": "analyst_consensus",
+      "tickers": [
+        "AMD"
+      ],
+      "target_mean": 649.89,
+      "current_price": 424.54,
+      "upside_pct": 53.1,
+      "recommendation": "strong_buy",
+      "num_analysts": 49,
+      "date": "2026-11-29",
+      "source": "yahoo_finance",
+      "headline": "AMD analyst target $650 vs current $425 (+53.1%)",
+      "id": "2026-11-29_23",
+      "extracted_at": "2026-11-29T10:33:53Z"
+    },
+    {
+      "type": "analyst_consensus",
+      "tickers": [
+        "AVGO"
+      ],
+      "target_mean": 523.28,
+      "current_price": 312.34,
+      "upside_pct": 67.5,
+      "recommendation": "strong_buy",
+      "num_analysts": 47,
+      "date": "2026-11-29",
+      "source": "yahoo_finance",
+      "headline": "AVGO analyst target $523 vs current $312 (+67.5%)",
+      "id": "2026-11-29_24",
+      "extracted_at": "2026-11-29T10:33:53Z"
+    },
+    {
+      "type": "analyst_consensus",
+      "tickers": [
+        "MRVL"
+      ],
+      "target_mean": 292.58,
+      "current_price": 140.54,
+      "upside_pct": 108.2,
+      "recommendation": "strong_buy",
+      "num_analysts": 39,
+      "date": "2026-11-29",
+      "source": "yahoo_finance",
+      "headline": "MRVL analyst target $293 vs current $141 (+108.2%)",
+      "id": "2026-11-29_25",
+      "extracted_at": "2026-11-29T10:33:53Z"
+    },
+    {
+      "type": "analyst_consensus",
+      "tickers": [
+        "TSM"
+      ],
+      "target_mean": 586.69,
+      "current_price": 353.34,
+      "upside_pct": 66.0,
+      "recommendation": "strong_buy",
+      "num_analysts": 20,
+      "date": "2026-11-29",
+      "source": "yahoo_finance",
+      "headline": "TSM analyst target $587 vs current $353 (+66.0%)",
+      "id": "2026-11-29_26",
+      "extracted_at": "2026-11-29T10:33:53Z"
+    },
+    {
+      "type": "short_interest",
+      "tickers": [
+        "SMCI"
+      ],
+      "short_pct_float": 14.1,
+      "short_ratio_days": 1.8,
+      "shares_short": 83395149,
+      "severity": "medium",
+      "date": "2026-11-29",
+      "source": "yahoo_finance",
+      "headline": "SMCI short interest 14.1% of float, 1.8 days to cover",
+      "id": "2026-11-29_27",
+      "extracted_at": "2026-11-29T10:33:53Z"
+    },
+    {
+      "type": "analyst_consensus",
+      "tickers": [
+        "SMCI"
+      ],
+      "target_mean": 43.6,
+      "current_price": 23.76,
+      "upside_pct": 83.5,
+      "recommendation": "hold",
+      "num_analysts": 15,
+      "date": "2026-11-29",
+      "source": "yahoo_finance",
+      "headline": "SMCI analyst target $44 vs current $24 (+83.5%)",
+      "id": "2026-11-29_28",
+      "extracted_at": "2026-11-29T10:33:53Z"
+    },
+    {
+      "type": "analyst_consensus",
+      "tickers": [
+        "VRT"
+      ],
+      "target_mean": 326.89,
+      "current_price": 178.71,
+      "upside_pct": 82.9,
+      "recommendation": "strong_buy",
+      "num_analysts": 30,
+      "date": "2026-11-29",
+      "source": "yahoo_finance",
+      "headline": "VRT analyst target $327 vs current $179 (+82.9%)",
+      "id": "2026-11-29_29",
+      "extracted_at": "2026-11-29T10:33:53Z"
+    },
+    {
+      "type": "analyst_consensus",
+      "tickers": [
+        "META"
+      ],
+      "target_mean": 842.54,
+      "current_price": 628.96,
+      "upside_pct": 34.0,
+      "recommendation": "strong_buy",
+      "num_analysts": 58,
+      "date": "2026-11-29",
+      "source": "yahoo_finance",
+      "headline": "META analyst target $843 vs current $629 (+34.0%)",
+      "id": "2026-11-29_30",
+      "extracted_at": "2026-11-29T10:33:53Z"
+    },
+    {
+      "type": "analyst_consensus",
+      "tickers": [
+        "MSFT"
+      ],
+      "target_mean": 637.36,
+      "current_price": 492.85,
+      "upside_pct": 29.3,
+      "recommendation": "strong_buy",
+      "num_analysts": 54,
+      "date": "2026-11-29",
+      "source": "yahoo_finance",
+      "headline": "MSFT analyst target $637 vs current $493 (+29.3%)",
+      "id": "2026-11-29_31",
+      "extracted_at": "2026-11-29T10:33:53Z"
+    },
+    {
+      "type": "analyst_consensus",
+      "tickers": [
+        "GOOG"
+      ],
+      "target_mean": 389.0,
+      "current_price": 272.44,
+      "upside_pct": 42.8,
+      "recommendation": "strong_buy",
+      "num_analysts": 15,
+      "date": "2026-11-29",
+      "source": "yahoo_finance",
+      "headline": "GOOG analyst target $389 vs current $272 (+42.8%)",
+      "id": "2026-11-29_32",
+      "extracted_at": "2026-11-29T10:33:53Z"
+    },
+    {
+      "type": "analyst_consensus",
+      "tickers": [
+        "AMZN"
+      ],
+      "target_mean": 326.34,
+      "current_price": 254.12,
+      "upside_pct": 28.4,
+      "recommendation": "strong_buy",
+      "num_analysts": 60,
+      "date": "2026-11-29",
+      "source": "yahoo_finance",
+      "headline": "AMZN analyst target $326 vs current $254 (+28.4%)",
+      "id": "2026-11-29_33",
+      "extracted_at": "2026-11-29T10:33:53Z"
+    },
+    {
+      "type": "short_interest",
+      "tickers": [
+        "CRWV"
+      ],
+      "short_pct_float": 27.5,
+      "short_ratio_days": 1.1,
+      "shares_short": 87470233,
+      "severity": "high",
+      "date": "2026-11-29",
+      "source": "yahoo_finance",
+      "headline": "CRWV short interest 27.5% of float, 1.1 days to cover",
+      "id": "2026-11-29_34",
+      "extracted_at": "2026-11-29T10:33:53Z"
+    },
+    {
+      "type": "analyst_consensus",
+      "tickers": [
+        "CRWV"
+      ],
+      "target_mean": 114.45,
+      "current_price": 44.15,
+      "upside_pct": 159.2,
+      "recommendation": "buy",
+      "num_analysts": 38,
+      "date": "2026-11-29",
+      "source": "yahoo_finance",
+      "headline": "CRWV analyst target $114 vs current $44 (+159.2%)",
+      "id": "2026-11-29_35",
+      "extracted_at": "2026-11-29T10:33:53Z"
+    },
+    {
+      "type": "analyst_consensus",
+      "tickers": [
+        "DELL"
+      ],
+      "target_mean": 493.96,
+      "current_price": 316.96,
+      "upside_pct": 55.8,
+      "recommendation": "buy",
+      "num_analysts": 25,
+      "date": "2026-11-29",
+      "source": "yahoo_finance",
+      "headline": "DELL analyst target $494 vs current $317 (+55.8%)",
+      "id": "2026-11-29_36",
+      "extracted_at": "2026-11-29T10:33:53Z"
+    },
+    {
+      "type": "analyst_consensus",
+      "tickers": [
+        "HPE"
+      ],
+      "target_mean": 65.82,
+      "current_price": 42.76,
+      "upside_pct": 53.9,
+      "recommendation": "buy",
+      "num_analysts": 21,
+      "date": "2026-11-29",
+      "source": "yahoo_finance",
+      "headline": "HPE analyst target $66 vs current $43 (+53.9%)",
+      "id": "2026-11-29_37",
+      "extracted_at": "2026-11-29T10:33:53Z"
+    },
+    {
+      "type": "analyst_consensus",
+      "tickers": [
+        "PLTR"
+      ],
+      "target_mean": 221.93,
+      "current_price": 172.17,
+      "upside_pct": 28.9,
+      "recommendation": "buy",
+      "num_analysts": 29,
+      "date": "2026-11-29",
+      "source": "yahoo_finance",
+      "headline": "PLTR analyst target $222 vs current $172 (+28.9%)",
+      "id": "2026-11-29_38",
+      "extracted_at": "2026-11-29T10:33:53Z"
+    },
+    {
+      "type": "short_interest",
+      "tickers": [
+        "ARM"
+      ],
+      "short_pct_float": 11.5,
+      "short_ratio_days": 2.9,
+      "shares_short": 16865282,
+      "severity": "medium",
+      "date": "2026-11-29",
+      "source": "yahoo_finance",
+      "headline": "ARM short interest 11.5% of float, 2.9 days to cover",
+      "id": "2026-11-29_39",
+      "extracted_at": "2026-11-29T10:33:53Z"
+    },
+    {
+      "type": "analyst_consensus",
+      "tickers": [
+        "ARM"
+      ],
+      "target_mean": 268.15,
+      "current_price": 171.57,
+      "upside_pct": 56.3,
+      "recommendation": "buy",
+      "num_analysts": 41,
+      "date": "2026-11-29",
+      "source": "yahoo_finance",
+      "headline": "ARM analyst target $268 vs current $172 (+56.3%)",
+      "id": "2026-11-29_40",
+      "extracted_at": "2026-11-29T10:33:53Z"
+    },
+    {
+      "type": "analyst_consensus",
+      "tickers": [
+        "CEG"
+      ],
+      "target_mean": 339.68,
+      "current_price": 238.1,
+      "upside_pct": 42.7,
+      "recommendation": "buy",
+      "num_analysts": 23,
+      "date": "2026-11-29",
+      "source": "yahoo_finance",
+      "headline": "CEG analyst target $340 vs current $238 (+42.7%)",
+      "id": "2026-11-29_41",
+      "extracted_at": "2026-11-29T10:33:53Z"
+    },
+    {
+      "type": "analyst_consensus",
+      "tickers": [
+        "VST"
+      ],
+      "target_mean": 197.05,
+      "current_price": 122.65,
+      "upside_pct": 60.7,
+      "recommendation": "strong_buy",
+      "num_analysts": 23,
+      "date": "2026-11-29",
+      "source": "yahoo_finance",
+      "headline": "VST analyst target $197 vs current $123 (+60.7%)",
+      "id": "2026-11-29_42",
+      "extracted_at": "2026-11-29T10:33:53Z"
+    },
+    {
+      "type": "short_interest",
+      "tickers": [
+        "OKLO"
+      ],
+      "short_pct_float": 23.4,
+      "short_ratio_days": 3.9,
+      "shares_short": 40467978,
+      "severity": "high",
+      "date": "2026-11-29",
+      "source": "yahoo_finance",
+      "headline": "OKLO short interest 23.4% of float, 3.9 days to cover",
+      "id": "2026-11-29_43",
+      "extracted_at": "2026-11-29T10:33:53Z"
+    },
+    {
+      "type": "analyst_consensus",
+      "tickers": [
+        "OKLO"
+      ],
+      "target_mean": 55.43,
+      "current_price": 20.85,
+      "upside_pct": 165.8,
+      "recommendation": "buy",
+      "num_analysts": 21,
+      "date": "2026-11-29",
+      "source": "yahoo_finance",
+      "headline": "OKLO analyst target $55 vs current $21 (+165.8%)",
+      "id": "2026-11-29_44",
+      "extracted_at": "2026-11-29T10:33:53Z"
+    },
+    {
+      "type": "short_interest",
+      "tickers": [
+        "SMR"
+      ],
+      "short_pct_float": 25.6,
+      "short_ratio_days": 3.1,
+      "shares_short": 94577074,
+      "severity": "high",
+      "date": "2026-11-29",
+      "source": "yahoo_finance",
+      "headline": "SMR short interest 25.6% of float, 3.1 days to cover",
+      "id": "2026-11-29_45",
+      "extracted_at": "2026-11-29T10:33:53Z"
+    },
+    {
+      "type": "analyst_consensus",
+      "tickers": [
+        "SMR"
+      ],
+      "target_mean": 8.59,
+      "current_price": 3.48,
+      "upside_pct": 146.9,
+      "recommendation": "hold",
+      "num_analysts": 16,
+      "date": "2026-11-29",
+      "source": "yahoo_finance",
+      "headline": "SMR analyst target $9 vs current $3 (+146.9%)",
+      "id": "2026-11-29_46",
+      "extracted_at": "2026-11-29T10:33:53Z"
+    },
+    {
+      "type": "analyst_consensus",
+      "tickers": [
+        "MU"
+      ],
+      "target_mean": 1529.69,
+      "current_price": 646.95,
+      "upside_pct": 136.4,
+      "recommendation": "strong_buy",
+      "num_analysts": 45,
+      "date": "2026-11-29",
+      "source": "yahoo_finance",
+      "headline": "MU analyst target $1530 vs current $647 (+136.4%)",
+      "id": "2026-11-29_47",
+      "extracted_at": "2026-11-29T10:33:53Z"
+    },
+    {
+      "type": "analyst_consensus",
+      "tickers": [
+        "WDC"
+      ],
+      "target_mean": 591.08,
+      "current_price": 292.11,
+      "upside_pct": 102.3,
+      "recommendation": "strong_buy",
+      "num_analysts": 24,
+      "date": "2026-11-29",
+      "source": "yahoo_finance",
+      "headline": "WDC analyst target $591 vs current $292 (+102.3%)",
+      "id": "2026-11-29_48",
+      "extracted_at": "2026-11-29T10:33:53Z"
+    },
+    {
+      "type": "analyst_consensus",
+      "tickers": [
+        "ASML"
+      ],
+      "target_mean": 2128.93,
+      "current_price": 1325.82,
+      "upside_pct": 60.6,
+      "recommendation": "strong_buy",
+      "num_analysts": 16,
+      "date": "2026-11-29",
+      "source": "yahoo_finance",
+      "headline": "ASML analyst target $2129 vs current $1326 (+60.6%)",
+      "id": "2026-11-29_49",
+      "extracted_at": "2026-11-29T10:33:53Z"
+    },
+    {
+      "type": "analyst_consensus",
+      "tickers": [
+        "AMAT"
+      ],
+      "target_mean": 557.37,
+      "current_price": 322.04,
+      "upside_pct": 73.1,
+      "recommendation": "strong_buy",
+      "num_analysts": 35,
+      "date": "2026-11-29",
+      "source": "yahoo_finance",
+      "headline": "AMAT analyst target $557 vs current $322 (+73.1%)",
+      "id": "2026-11-29_50",
+      "extracted_at": "2026-11-29T10:33:53Z"
+    },
+    {
+      "type": "analyst_consensus",
+      "tickers": [
+        "LRCX"
+      ],
+      "target_mean": 360.43,
+      "current_price": 192.69,
+      "upside_pct": 87.1,
+      "recommendation": "strong_buy",
+      "num_analysts": 30,
+      "date": "2026-11-29",
+      "source": "yahoo_finance",
+      "headline": "LRCX analyst target $360 vs current $193 (+87.1%)",
+      "id": "2026-11-29_51",
+      "extracted_at": "2026-11-29T10:33:53Z"
+    }
+  ],
+  "last_updated": "2026-11-29T10:33:53Z",
+  "stats": {
+    "total_facts": 52,
+    "by_type": {
+      "insider_trade": 9,
+      "guidance": 1,
+      "buyback": 1,
+      "earnings": 5,
+      "analyst_revision": 4,
+      "deal": 2,
+      "analyst_consensus": 25,
+      "short_interest": 5
+    },
+    "top_tickers": {
+      "NVDA": 3,
+      "MSFT": 2,
+      "DELL": 2,
+      "SMCI": 2,
+      "CRWV": 2,
+      "ARM": 2,
+      "OKLO": 2,
+      "SMR": 2,
+      "NDLER": 1,
+      "EDMAN": 1,
+      "OBERT": 1,
+      "CORP": 1,
+      "ICAHN": 1,
+      "JAMES": 1,
+      "INC": 1,
+      "IDR": 1,
+      "CBDK": 1,
+      "IOT": 1,
+      "CTSH": 1,
+      "CKD": 1
+    }
+  },
+  "patterns": [
+    {
+      "pattern": "guidance_plus_undervalued",
+      "ticker": "NVDA",
+      "severity": "medium",
+      "description_zh": "NVDA 公司上修指引 + 分析師目標價高出 61%",
+      "facts": [
+        "2026-11-27_7",
+        "2026-11-29_22"
+      ]
+    },
+    {
+      "pattern": "multi_signal_convergence",
+      "ticker": "NVDA",
+      "severity": "medium",
+      "description_zh": "NVDA 多重訊號匯聚（guidance, analyst_consensus, earnings）— 有事在發酵",
+      "facts": [
+        "2026-11-27_7",
+        "2026-11-28_20",
+        "2026-11-29_22"
+      ]
+    }
+  ]
+}
