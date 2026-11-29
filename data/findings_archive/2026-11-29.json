@@ -1,0 +1,174 @@
+{
+  "generated_at": "2026-11-29T08:26:26Z",
+  "reporters": 8,
+  "total_findings": 2,
+  "high_severity": 1,
+  "medium_severity": 1,
+  "reporter_summaries": [
+    {
+      "reporter": "semiconductor",
+      "reporter_zh": "🔬 半導體線",
+      "findings": 0,
+      "high": 0,
+      "medium": 0
+    },
+    {
+      "reporter": "ai_infra",
+      "reporter_zh": "🤖 AI基建線",
+      "findings": 0,
+      "high": 0,
+      "medium": 0
+    },
+    {
+      "reporter": "energy",
+      "reporter_zh": "⚡ 能源線",
+      "findings": 0,
+      "high": 0,
+      "medium": 0
+    },
+    {
+      "reporter": "sentiment",
+      "reporter_zh": "😱 情緒線",
+      "findings": 0,
+      "high": 0,
+      "medium": 0
+    },
+    {
+      "reporter": "options_flow",
+      "reporter_zh": "📊 選擇權線",
+      "findings": 2,
+      "high": 1,
+      "medium": 1
+    },
+    {
+      "reporter": "taiwan",
+      "reporter_zh": "🇹🇼 台股線",
+      "findings": 0,
+      "high": 0,
+      "medium": 0
+    },
+    {
+      "reporter": "tw_institutional",
+      "reporter_zh": "🏦 法人籌碼線",
+      "findings": 0,
+      "high": 0,
+      "medium": 0
+    },
+    {
+      "reporter": "tw_supply_chain",
+      "reporter_zh": "🏭 台灣供應鏈線",
+      "findings": 0,
+      "high": 0,
+      "medium": 0
+    }
+  ],
+  "findings": [
+    {
+      "reporter": "options_flow",
+      "reporter_zh": "📊 選擇權線",
+      "severity": "high",
+      "title_zh": "8 支股票 IV 同步倒掛 — 市場定價短期風暴",
+      "detail_zh": "8 支股票的近期 IV 同時高於遠期，代表市場在定價短期重大事件：\n  • AMZN：近期 84% vs 遠期 42%（比值 2.01）\n  • NVDA：近期 148% vs 遠期 92%（比值 1.61）\n  • MSFT：近期 58% vs 遠期 37%（比值 1.6）\n  • AMD：近期 136% vs 遠期 90%（比值 1.52）\n  • GOOG：近期 73% vs 遠期 49%（比值 1.49）\n  • META：近期 70% vs 遠期 49%（比值 1.42）\n  • TSM：近期 79% vs 遠期 56%（比值 1.4）\n  • CRWV：近期 144% vs 遠期 109%（比值 1.32）\n多支同步倒掛比單支更值得警惕 — 可能是系統性事件（聯準會、地緣政治）而非個別公司問題。事件過後 IV 通常急劇回落（IV crush）。",
+      "category": "iv_inversion",
+      "tickers": [
+        "AMZN",
+        "NVDA",
+        "MSFT",
+        "AMD",
+        "GOOG",
+        "META",
+        "TSM",
+        "CRWV"
+      ],
+      "keywords": [
+        "IV",
+        "隱含波動率",
+        "倒掛",
+        "事件風險",
+        "系統性"
+      ],
+      "data": {
+        "inversions": [
+          {
+            "ticker": "AMZN",
+            "near_iv": 84,
+            "far_iv": 42,
+            "ratio": 2.01
+          },
+          {
+            "ticker": "NVDA",
+            "near_iv": 148,
+            "far_iv": 92,
+            "ratio": 1.61
+          },
+          {
+            "ticker": "MSFT",
+            "near_iv": 58,
+            "far_iv": 37,
+            "ratio": 1.6
+          },
+          {
+            "ticker": "AMD",
+            "near_iv": 136,
+            "far_iv": 90,
+            "ratio": 1.52
+          },
+          {
+            "ticker": "GOOG",
+            "near_iv": 73,
+            "far_iv": 49,
+            "ratio": 1.49
+          },
+          {
+            "ticker": "META",
+            "near_iv": 70,
+            "far_iv": 49,
+            "ratio": 1.42
+          },
+          {
+            "ticker": "TSM",
+            "near_iv": 79,
+            "far_iv": 56,
+            "ratio": 1.4
+          },
+          {
+            "ticker": "CRWV",
+            "near_iv": 144,
+            "far_iv": 109,
+            "ratio": 1.32
+          }
+        ]
+      },
+      "timestamp": "2026-11-29T08:26:06Z"
+    },
+    {
+      "reporter": "options_flow",
+      "reporter_zh": "📊 選擇權線",
+      "severity": "medium",
+      "title_zh": "SMCI Call 爆量（P/C 0.14）— 散戶 FOMO",
+      "detail_zh": "SMCI Call 量 70,073，P/C 僅 0.14。極低 P/C + 高 Call 量 = FOMO 追高。反向指標：散戶 all-in call 通常是短期頂部附近。",
+      "category": "low_put_call",
+      "tickers": [
+        "SMCI"
+      ],
+      "keywords": [
+        "Call",
+        "選擇權",
+        "FOMO"
+      ],
+      "data": {
+        "details": [
+          {
+            "ticker": "SMCI",
+            "pc": 0.13657186077376451,
+            "call_vol": 70073,
+            "put_vol": 9570,
+            "expiry": "2026-12-04"
+          }
+        ]
+      },
+      "timestamp": "2026-11-29T08:26:06Z"
+    }
+  ],
+  "cross_analysis": []
+}
