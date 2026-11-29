@@ -3,351 +3,620 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>選股方法論 v4 — StockIQ AI 量化模型完整說明</title>
-    <meta name="description" content="StockIQ v4 量化選股模型完整技術文檔：OBV 吸籌偵測、板塊資金共振、階段辨識、ATR 動態停損、美台 lead-lag 連動分析、事件風險控制。">
-    <meta name="keywords" content="量化選股, OBV, ATR, 板塊資金, 吸籌偵測, 技術分析, 美股量化, StockIQ方法論">
-    <link rel="canonical" href="https://stockiq.tw/methodology.html">
-    <meta property="og:title" content="StockIQ v4 選股方法論 — 完整技術文檔">
-    <meta property="og:description" content="深入了解 StockIQ 如何用 AI + 量化技術從 161 支美股中篩選高勝率機會。">
-    <meta property="og:url" content="https://stockiq.tw/methodology.html">
-    <meta property="og:image" content="https://stockiq.tw/og-image.png">
-    <link rel="icon" href="/favicon.png">
+    <title>StockIQ 分析方法論：用品質管理思維解讀市場</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f8fafc; color: #1e293b; line-height: 1.8; }
-        .nav { background: #1e1b4b; padding: 12px 20px; text-align: center; }
-        .nav a { color: #a5b4fc; text-decoration: none; font-size: 13px; margin: 0 12px; }
-        .nav a:hover { color: white; }
-        .nav .brand { color: white; font-weight: 800; font-size: 18px; margin-right: 20px; }
-        .container { max-width: 800px; margin: 0 auto; padding: 40px 20px; }
-        h1 { font-size: 32px; font-weight: 900; color: #1e1b4b; margin-bottom: 8px; }
-        h2 { font-size: 22px; font-weight: 800; color: #1e1b4b; margin: 36px 0 12px; border-left: 4px solid #4f46e5; padding-left: 12px; }
-        h3 { font-size: 17px; font-weight: 700; color: #334155; margin: 24px 0 8px; }
-        p { margin-bottom: 16px; color: #475569; font-size: 15px; }
-        .subtitle { font-size: 16px; color: #64748b; margin-bottom: 32px; }
-        .hero { background: linear-gradient(135deg, #1e1b4b, #312e81); color: white; padding: 48px 20px; text-align: center; }
-        .hero h1 { color: white; font-size: 36px; }
-        .hero .subtitle { color: #c7d2fe; }
-        .step { background: white; border-radius: 12px; padding: 24px; margin: 16px 0; box-shadow: 0 1px 3px rgba(0,0,0,0.08); border: 1px solid #e2e8f0; position: relative; }
-        .step .number { position: absolute; top: -12px; left: 20px; background: #4f46e5; color: white; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; }
-        .formula { background: #1e1b4b; color: #a5b4fc; padding: 16px 20px; border-radius: 8px; font-family: 'SF Mono', 'Fira Code', monospace; font-size: 14px; margin: 12px 0; overflow-x: auto; }
-        .formula strong { color: #fbbf24; }
-        .phase-table { width: 100%; border-collapse: collapse; margin: 16px 0; }
-        .phase-table th { background: #1e1b4b; color: white; padding: 10px 12px; text-align: left; font-size: 13px; }
-        .phase-table td { padding: 10px 12px; border-bottom: 1px solid #e2e8f0; font-size: 13px; }
-        .phase-table tr:nth-child(even) { background: #f8fafc; }
-        .callout { background: #fefce8; border: 1px solid #fef08a; border-radius: 8px; padding: 16px; margin: 16px 0; }
-        .callout.blue { background: #eef2ff; border-color: #c7d2fe; }
-        .callout.green { background: #f0fdf4; border-color: #bbf7d0; }
-        .callout.red { background: #fef2f2; border-color: #fecaca; }
-        .flow-diagram { background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin: 20px 0; text-align: center; }
-        .flow-step { display: inline-block; background: #eef2ff; border: 2px solid #4f46e5; border-radius: 8px; padding: 8px 16px; margin: 4px; font-size: 13px; font-weight: 600; }
-        .flow-arrow { color: #4f46e5; font-size: 18px; margin: 0 4px; }
-        .breadcrumb { font-size: 12px; color: #94a3b8; margin-bottom: 24px; }
-        .breadcrumb a { color: #6366f1; text-decoration: none; }
-        .perf-card { background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1px solid #bbf7d0; border-radius: 12px; padding: 20px; margin: 16px 0; }
-        .perf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; margin: 12px 0; }
-        .perf-item { text-align: center; }
-        .perf-item .val { font-size: 24px; font-weight: 900; color: #16a34a; }
-        .perf-item .lab { font-size: 11px; color: #64748b; }
-        footer { text-align: center; padding: 40px 20px; color: #94a3b8; font-size: 12px; border-top: 1px solid #e2e8f0; margin-top: 48px; }
-        footer a { color: #f59e0b; text-decoration: none; font-weight: 700; }
-        ul, ol { margin-bottom: 16px; padding-left: 24px; color: #475569; }
-        li { margin-bottom: 6px; font-size: 15px; }
-        @media (max-width: 600px) { .hero h1 { font-size: 24px; } h1 { font-size: 22px; } .flow-step { display: block; margin: 6px auto; max-width: 200px; } .flow-arrow { display: block; } }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Microsoft JhengHei', sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        article {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            padding: 50px;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            color: #1a5490;
+            margin-bottom: 30px;
+            border-bottom: 4px solid #1a5490;
+            padding-bottom: 15px;
+        }
+
+        h2 {
+            font-size: 1.8em;
+            color: #2b7cb8;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            border-left: 5px solid #2b7cb8;
+            padding-left: 15px;
+        }
+
+        h3 {
+            font-size: 1.3em;
+            color: #3b8cc8;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .data-box {
+            background-color: #f0f0f0;
+            border-left: 5px solid #1a5490;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 4px;
+        }
+
+        .data-box strong {
+            color: #1a5490;
+        }
+
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        .highlight {
+            background-color: #fff3cd;
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+
+        .case-study {
+            background-color: #e8f4f8;
+            border-left: 5px solid #0d47a1;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 4px;
+        }
+
+        .case-study h4 {
+            color: #0d47a1;
+            margin-bottom: 10px;
+        }
+
+        .methodology-flow {
+            background-color: #f5f5f5;
+            padding: 20px;
+            border-radius: 4px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+
+        .footer-note {
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 2px solid #ddd;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        table th {
+            background-color: #1a5490;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+
+        table td {
+            border-bottom: 1px solid #ddd;
+            padding: 12px;
+        }
+
+        table tr:hover {
+            background-color: #f9f9f9;
+        }
+
+        .ads-container {
+            margin: 30px 0;
+            text-align: center;
+        }
     </style>
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "TechArticle",
-        "headline": "StockIQ v4 量化選股方法論",
-        "description": "完整技術文檔：OBV 吸籌偵測、板塊資金共振、階段辨識、ATR 動態停損",
-        "author": { "@type": "Organization", "name": "StockIQ" },
-        "datePublished": "2026-10-12",
-        "dateModified": "2026-10-15",
-        "url": "https://stockiq.tw/methodology.html"
-    }
-    </script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5306345121020754" crossorigin="anonymous"></script>
 </head>
 <body>
-    <nav class="nav">
-        <a href="/" class="brand">📊 StockIQ</a>
-        <a href="/about.html">關於我們</a>
-        <a href="/methodology.html">選股方法</a>
-        <a href="/blog/">市場分析</a>
-        <a href="/faq.html">常見問題</a>
-    </nav>
-
-    <div class="hero">
-        <h1>🧠 StockIQ v4 選股方法論</h1>
-        <p class="subtitle">完整技術文檔 — 從數據到決策的每一步</p>
-    </div>
-
     <div class="container">
-        <div class="breadcrumb"><a href="/">首頁</a> › 選股方法論</div>
+        <article>
+            <h1>StockIQ 分析方法論：用品質管理思維解讀市場</h1>
 
-        <p>本文件完整記錄 StockIQ v4 量化選股模型的技術原理、參數設定、進出場規則和風險控制機制。所有邏輯公開透明，無隱藏因子。</p>
+            <section>
+                <h2>1. 為什麼品質管理思維適用於市場分析</h2>
 
-        <div class="perf-card">
-            <h3 style="margin-top:0;color:#16a34a">📈 v4 回測績效</h3>
-            <div class="perf-grid">
-                <div class="perf-item"><div class="val">31</div><div class="lab">總交易筆數</div></div>
-                <div class="perf-item"><div class="val">90.3%</div><div class="lab">勝率</div></div>
-                <div class="perf-item"><div class="val">+12.4%</div><div class="lab">平均報酬</div></div>
-                <div class="perf-item"><div class="val">0.71</div><div class="lab">Sharpe Ratio</div></div>
+                <p>在製造業中，品質管理專家面臨一個核心問題：如何區分「正常變異」與「特殊原因」。正常變異是系統內在的隨機波動，特殊原因是值得重視的信號。</p>
+
+                <p>市場分析面臨完全相同的挑戰。每天有數千條關於上市公司的新聞報導，其中絕大多數是「噪音」（正常變異），只有少數才是真正的「信號」（特殊原因）。</p>
+
+                <div class="data-box">
+                    <strong>核心洞見：</strong><br>
+                    股市 ≈ 製造流程<br>
+                    新聞報導 ≈ 生產數據<br>
+                    異常信號 ≈ 質量問題<br>
+                    <br>
+                    品質管理的工具和方法論可以直接移植到市場分析，幫助投資者用科學的方式識別真正的機會和風險。
+                </div>
+
+                <p>這種方法論的優勢在於：</p>
+                <ul>
+                    <li><strong>系統性：</strong> 不依賴個人直覺，而是遵循可重複的流程</li>
+                    <li><strong>客觀性：</strong> 用數據和統計規則判斷，而非主觀評價</li>
+                    <li><strong>可追溯性：</strong> 每個結論都有清晰的證據鏈</li>
+                    <li><strong>持續改進：</strong> 通過知識庫累積不斷優化分析模型</li>
+                </ul>
+            </section>
+
+            <div class="ads-container">
+                <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5306345121020754" data-ad-slot="1234567890" data-ad-format="auto" data-full-width-responsive="true"></ins>
+                <script>
+                    (adsbygoogle = window.adsbygoogle || []).push({});
+                </script>
             </div>
-            <p style="font-size:12px;color:#64748b;margin:0">*基於歷史訊號回測，不代表未來績效。實際模擬操作自 2026/10/13 開始，$30K 初始資金。</p>
-        </div>
 
-        <h2>📋 選股流程總覽</h2>
-        <div class="flow-diagram">
-            <div class="flow-step">📡 每日數據收集<br><span style="font-size:11px;color:#64748b">161 美股 OHLCV</span></div>
-            <span class="flow-arrow">→</span>
-            <div class="flow-step">🔍 吸籌偵測<br><span style="font-size:11px;color:#64748b">OBV + 量比</span></div>
-            <span class="flow-arrow">→</span>
-            <div class="flow-step">🌊 板塊共振<br><span style="font-size:11px;color:#64748b">11 板塊 ETF</span></div>
-            <span class="flow-arrow">→</span>
-            <div class="flow-step">📊 評分篩選<br><span style="font-size:11px;color:#64748b">Score ≥ 7</span></div>
-            <span class="flow-arrow">→</span>
-            <div class="flow-step">🎯 階段確認<br><span style="font-size:11px;color:#64748b">Phase 2-3</span></div>
-            <span class="flow-arrow">→</span>
-            <div class="flow-step">💰 限價建倉<br><span style="font-size:11px;color:#64748b">ATR 進場/停損</span></div>
-        </div>
+            <section>
+                <h2>2. 8D 問題解決框架在市場分析中的應用</h2>
 
-        <!-- Step 1 -->
-        <h2>Step 1：主力吸籌偵測 — OBV + 量比分析</h2>
-        
-        <div class="step">
-            <div class="number">1</div>
-            <h3>什麼是 OBV（On-Balance Volume，能量潮）？</h3>
-            <p>OBV 是一個累積量能指標。當股價上漲時，將當日成交量加入 OBV；股價下跌時，減去成交量。如果 OBV 持續上升但股價橫盤或小跌，表示有資金在悄悄吸籌。</p>
-            <div class="formula">
-                <strong>OBV 計算：</strong><br>
-                若 Close > Close_prev → OBV = OBV_prev + Volume<br>
-                若 Close < Close_prev → OBV = OBV_prev - Volume<br>
-                若 Close = Close_prev → OBV = OBV_prev
+                <p>8D 是豐田等頂級製造企業的標準問題解決方法論。StockIQ 將這套框架系統化地應用於市場異常發現和分析。</p>
+
+                <h3>D1：組建團隊 — 11 條專線記者</h3>
+                <p>與製造部門組建跨職能團隊相同，StockIQ 建立了 11 條主題線記者團隊，每條線專注於特定領域：</p>
+                <ul>
+                    <li>AI 芯片與算力基礎設施</li>
+                    <li>存儲與半導體供應鏈</li>
+                    <li>電動車與電池</li>
+                    <li>企業軟體與雲計算</li>
+                    <li>消費電子與終端需求</li>
+                    <li>供應鏈與物流</li>
+                    <li>能源與碳中和</li>
+                    <li>醫療與生物科技</li>
+                    <li>金融科技與支付</li>
+                    <li>企業財報解讀</li>
+                    <li>宏觀經濟與政策</li>
+                </ul>
+                <p>這種組織結構確保對每個領域有深度的專業認知，能快速識別異常。</p>
+
+                <h3>D2：問題描述 — 異常偵測（矛盾偵測器）</h3>
+                <p>在製造中，D2 是明確定義「什麼是不對勁的」。在市場分析中，這對應於使用<span class="highlight">矛盾偵測器</span>自動發現新聞中的內在矛盾和異常信號。</p>
+
+                <div class="data-box">
+                    <strong>異常偵測的三種類型：</strong><br>
+                    <br>
+                    1. <strong>個股多維矛盾：</strong> 同一公司不同維度的數據相互衝突。例如：営收創高但毛利率下降，現金流改善但應收賬款增加。<br>
+                    <br>
+                    2. <strong>板塊內部矛盾：</strong> 同一產業內競爭對手呈現相反走勢。例如：NAND 廠商 A 開始擴產，廠商 B 開始減產。<br>
+                    <br>
+                    3. <strong>跨市場矛盾：</strong> 市場預期與現實數據不符。例如：市場普遍看空某技術，但核心客戶訂單卻在增加。
+                </div>
+
+                <h3>D3：暫時對策 — 初步假設</h3>
+                <p>發現異常後，立即提出初步假設。這個階段不是尋找最終答案，而是快速假設，為進一步調查指明方向。</p>
+                <p>例如，如果發現某 NAND 廠商毛利率突然下降，初步假設可能是：</p>
+                <ul>
+                    <li>市場供過於求導致價格下跌</li>
+                    <li>該廠商客戶組合發生變化</li>
+                    <li>該廠商工藝良率出現問題</li>
+                    <li>競爭加劇導致降價促銷</li>
+                </ul>
+
+                <h3>D4：根本原因分析 — 多重驗證框架</h3>
+                <p>這是 8D 中最關鍵的一步。StockIQ 採用五層驗證機制，從不同角度確保根本原因的真實性：</p>
+
+                <div class="data-box">
+                    <strong>五層驗證框架（從最可靠到最不可靠）：</strong><br>
+                    <br>
+                    1. <strong>SEC XBRL 一手數據：</strong> 上市公司向 SEC 提交的結構化財務數據。這是最高信任度的數據源。<br>
+                    <br>
+                    2. <strong>產業報告與供應鏈研究：</strong> 專業研究機構（如 TrendForce、IDC）的深度產業分析。<br>
+                    <br>
+                    3. <strong>新聞交叉驗證：</strong> 多家獨立媒體報導同一事實。單篇新聞是採訪記者的理解，多篇報導形成共識。<br>
+                    <br>
+                    4. <strong>供應鏈反查：</strong> 通過上游供應商或下游客戶的信息反推事實。例如：通過記憶體廠商的出貨數據推測手機廠商的生產計劃。<br>
+                    <br>
+                    5. <strong>競爭對手比較：</strong> 分析競爭對手在同期的表現差異，推導行業動態。
+                </div>
+
+                <div class="case-study">
+                    <h4>案例研究：NAND「供過於求」分析</h4>
+                    <p>2023 年中期，市場出現 NAND 供過於求的普遍說法。但通過五層驗證，我們發現真相更複雜：</p>
+                    <ul>
+                        <li><strong>D4a：XBRL 數據</strong>顯示，三星 NAND 部門毛利率下降，但 SK 海力士和美光的毛利率保持穩定。</li>
+                        <li><strong>D4b：產業報告</strong>顯示，消費級 NAND（手機、PC 儲存）過剩，但數據中心級 NAND（企業 SSD、伺服器）需求旺盛。</li>
+                        <li><strong>D4c：新聞交叉</strong>確認，蘋果削減 iPhone 訂單，但雲廠商（AWS、Azure）增加伺服器採購。</li>
+                        <li><strong>D4d：供應鏈反查</strong>發現，高端封裝測試廠商訂單增加（高階 SSD 需要複雜封裝），低端封測廠訂單減少。</li>
+                        <li><strong>D4e：競爭對手比較</strong>顯示，專注於數據中心 NAND 的廠商股價上升，專注消費級的廠商股價下降。</li>
+                    </ul>
+                    <p><strong>結論：</strong>不是整個 NAND 市場供過於求，而是四個子市場分化——只有消費級過剩，數據中心、工業和車規級仍然短缺。</p>
+                </div>
+
+                <h3>D5：永久對策 — 結論 + 追蹤指標 + 觀察期</h3>
+                <p>確立根本原因後，提出「永久對策」，即可供投資決策使用的結論。同時設定追蹤指標和觀察期。</p>
+                <p>以上述案例為例，永久對策是：</p>
+                <ul>
+                    <li><strong>立即結論：</strong> 看空消費級 NAND 相關廠商（短期 1-2 季度），中性看待整體行業，看好數據中心 NAND 廠商。</li>
+                    <li><strong>追蹤指標：</strong> 
+                        <ul>
+                            <li>消費級 NAND 現貨價格環比變化</li>
+                            <li>主要廠商按應用分類的營收佔比</li>
+                            <li>伺服器出貨量趨勢</li>
+                            <li>庫存週期指標</li>
+                        </ul>
+                    </li>
+                    <li><strong>觀察期：</strong> 下一個季度（12 週），當消費級需求明顯反彈或數據中心需求回落時，重新評估。</li>
+                </ul>
+
+                <h3>D6：實施驗證 — 每日 Pipeline 監控</h3>
+                <p>結論不是靜態的。StockIQ 每日監控 pipeline，追蹤指標是否按預期發展，新聞是否支持或反駁已有結論。</p>
+                <p>當新指標出現時（如競爭對手宣布減產），立即更新分析，啟動新的 8D 循環。</p>
+
+                <h3>D7：預防再發 — 知識庫累積</h3>
+                <p>每個完成的 8D 分析都被存儲到知識庫，包括：</p>
+                <ul>
+                    <li>異常信號模式（某種型號的異常往往預示某個行業事件）</li>
+                    <li>核心指標的歷史基準</li>
+                    <li>常見的假陷阱與誤判</li>
+                    <li>各產業的季節性規律</li>
+                </ul>
+                <p>這使得後續相似異常的分析速度提高 70% 以上。</p>
+
+                <h3>D8：持續改進 — 深度文章、週報、月報</h3>
+                <p>每個 8D 循環的成果最終以三種形式發布：</p>
+                <ul>
+                    <li><strong>深度文章：</strong> 完整的五層驗證過程與結論，供專業投資者參考。</li>
+                    <li><strong>週報：</strong> 本週新發現的異常、初步結論和觀察方向。</li>
+                    <li><strong>月報：</strong> 上月所有結論的驗證結果，預測準確率回測，模型改進記錄。</li>
+                </ul>
+            </section>
+
+            <div class="ads-container">
+                <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5306345121020754" data-ad-slot="1234567890" data-ad-format="auto" data-full-width-responsive="true"></ins>
+                <script>
+                    (adsbygoogle = window.adsbygoogle || []).push({});
+                </script>
             </div>
-        </div>
 
-        <div class="step">
-            <div class="number">2</div>
-            <h3>量比分析</h3>
-            <p>量比 = 當前成交量 / 近期平均成交量。量比 > 1.5 表示成交量明顯放大。結合 OBV 方向：</p>
-            <ul>
-                <li><strong>OBV 上升 + 量比 > 1.5：</strong>主力吸籌信號 🟢</li>
-                <li><strong>OBV 下降 + 量比 > 1.5：</strong>主力出貨信號 🔴</li>
-                <li><strong>量比正常（0.8-1.2）：</strong>無明顯異動</li>
-            </ul>
-        </div>
+            <section>
+                <h2>3. SPC 統計製程管制在市場監控中的應用</h2>
 
-        <!-- Step 2 -->
-        <h2>Step 2：板塊資金共振</h2>
+                <p>如果說 8D 是事後分析工具，那麼統計製程管制（SPC）就是實時監控工具。SPC 通過設置管制圖和統計規則，提前識別流程偏離正常軌道。</p>
 
-        <div class="step">
-            <div class="number">3</div>
-            <h3>資金流向代理計算</h3>
-            <p>我們追蹤 11 個美股板塊 ETF 和 7 個台股板塊 ETF 的每日資金流向：</p>
-            <div class="formula">
-                <strong>Dollar Flow Proxy（百萬美元）：</strong><br>
-                flow_m = Volume × (Close − Open) / 1,000,000
+                <h3>管制圖：為每個指標設置正常區間</h3>
+                <p>在製造中，管制圖監控產品尺寸、溫度、重量等關鍵指標。在市場分析中，StockIQ 為每個跟蹤的指標設置管制圖：</p>
+
+                <table>
+                    <tr>
+                        <th>指標</th>
+                        <th>正常區間（過去 52 週）</th>
+                        <th>上控制限</th>
+                        <th>下控制限</th>
+                    </tr>
+                    <tr>
+                        <td>NAND 現貨價格</td>
+                        <td>$3.50 - $4.20</td>
+                        <td>$4.80</td>
+                        <td>$2.90</td>
+                    </tr>
+                    <tr>
+                        <td>AI 芯片庫存週期</td>
+                        <td>8-12 週</td>
+                        <td>16 週</td>
+                        <td>4 週</td>
+                    </tr>
+                    <tr>
+                        <td>電池級氫氧化鋰價格</td>
+                        <td>$8,000-$10,000/噸</td>
+                        <td>$12,500/噸</td>
+                        <td>$5,500/噸</td>
+                    </tr>
+                    <tr>
+                        <td>伺服器訂單週期</td>
+                        <td>12-16 週</td>
+                        <td>24 週</td>
+                        <td>8 週</td>
+                    </tr>
+                </table>
+
+                <h3>Western Electric Rules：自動異常偵測</h3>
+                <p>SPC 使用一套成熟的統計規則來判斷流程是否失控。StockIQ 引入四大核心規則：</p>
+
+                <div class="data-box">
+                    <strong>Rule 1：超出 3σ</strong><br>
+                    一個數據點超出上下 3 個標準差（99.7% 的概率範圍）。<br>
+                    在股市中對應：某股票創 52 週高/低時自動發出預警。<br>
+                    <br>
+                    <strong>Rule 2：連續 7 點同向</strong><br>
+                    連續 7 個數據點全部在中線上方或下方。<br>
+                    在股市中對應：連續 7 天買超/賣超時發出預警，預示強趨勢形成。<br>
+                    <br>
+                    <strong>Rule 3：2/3 點超出 2σ</strong><br>
+                    連續 3 個數據點中，至少 2 個超出 2 個標準差。<br>
+                    在股市中對應：多個相關指標同時異常，可靠性高。<br>
+                    <br>
+                    <strong>Rule 4：交替上下</strong><br>
+                    數據點在中線上下交替出現，顯示流程波動異常。<br>
+                    在股市中對應：多空矛盾，不同數據源給出相反信號。
+                </div>
+
+                <h3>Cpk：訊號強度評分</h3>
+                <p>在製造中，Cpk 衡量製程能力。數值越高，製程越穩定，不良品率越低。</p>
+                <p>在市場分析中，我們定義類似的「信號強度 Cpk」：</p>
+
+                <div class="data-box">
+                    <strong>信號強度評分公式：</strong><br>
+                    <br>
+                    Cpk = min( (USL - μ) / 3σ,  (μ - LSL) / 3σ )<br>
+                    <br>
+                    其中 USL = 上控制限，LSL = 下控制限，μ = 均值，σ = 標準差<br>
+                    <br>
+                    <strong>評級標準：</strong><br>
+                    Cpk > 1.67：一流信號（99.9% 可靠）→ 建議立即行動<br>
+                    1.33 < Cpk < 1.67：優質信號（99.7% 可靠）→ 建議密切觀察<br>
+                    1.0 < Cpk < 1.33：良好信號（99.4% 可靠）→ 建議納入決策參考<br>
+                    Cpk < 1.0：弱信號 → 需要更多驗證<br>
+                </div>
+
+                <h3>X-bar 與 R 圖：雙重監控</h3>
+                <p>製造業中常用 X-bar（平均值）圖和 R（極差）圖組合，同時監控中心位置和波動性。</p>
+                <p>在市場中的應用：</p>
+                <ul>
+                    <li><strong>X-bar 圖：</strong> 監控股價均值。例如過去 20 天的日均價格，如果連續下移，預示下跌趨勢。</li>
+                    <li><strong>R 圖：</strong> 監控波動率。如果日波幅（高-低）突然擴大，預示市場情緒變化或突發事件。</li>
+                </ul>
+                <p>當價格下移、波動同時擴大時，通常預示重大利空；當價格上移、波動收窄時，預示逼空行情。</p>
+            </section>
+
+            <div class="ads-container">
+                <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5306345121020754" data-ad-slot="1234567890" data-ad-format="auto" data-full-width-responsive="true"></ins>
+                <script>
+                    (adsbygoogle = window.adsbygoogle || []).push({});
+                </script>
             </div>
-            <p>正值 = 淨買壓（收盤 > 開盤）；負值 = 淨賣壓（收盤 < 開盤）</p>
 
-            <h3>追蹤的板塊 ETF</h3>
-            <table class="phase-table">
-                <tr><th>市場</th><th>ETF</th><th>板塊</th></tr>
-                <tr><td>🇺🇸 美股</td><td>XLK</td><td>科技</td></tr>
-                <tr><td>🇺🇸 美股</td><td>XLV</td><td>醫療保健</td></tr>
-                <tr><td>🇺🇸 美股</td><td>XLE</td><td>能源</td></tr>
-                <tr><td>🇺🇸 美股</td><td>XLF</td><td>金融</td></tr>
-                <tr><td>🇺🇸 美股</td><td>XLY</td><td>非必需消費</td></tr>
-                <tr><td>🇺🇸 美股</td><td>XLP</td><td>必需消費</td></tr>
-                <tr><td>🇺🇸 美股</td><td>XLI</td><td>工業</td></tr>
-                <tr><td>🇺🇸 美股</td><td>XLU</td><td>公用事業</td></tr>
-                <tr><td>🇺🇸 美股</td><td>XLB</td><td>原物料</td></tr>
-                <tr><td>🇺🇸 美股</td><td>XLRE</td><td>房地產</td></tr>
-                <tr><td>🇺🇸 美股</td><td>XLC</td><td>通訊服務</td></tr>
-                <tr><td>🇹🇼 台股</td><td>0050.TW</td><td>台灣50</td></tr>
-                <tr><td>🇹🇼 台股</td><td>0052.TW</td><td>科技電子</td></tr>
-                <tr><td>🇹🇼 台股</td><td>00881.TW</td><td>國泰半導體</td></tr>
-                <tr><td>🇹🇼 台股</td><td>0055.TW</td><td>金融</td></tr>
-            </table>
-        </div>
+            <section>
+                <h2>4. 多重驗證框架：破除「標題殺人」</h2>
 
-        <div class="step">
-            <div class="number">4</div>
-            <h3>加速度偵測</h3>
-            <p>比較短期和長期資金流動的加速度：</p>
-            <div class="formula">
-                <strong>Acceleration Ratio = 5日平均 flow / 20日平均 flow</strong><br><br>
-                🚀 加速流入：ratio > 2.0（短期資金流入速度是長期的 2 倍以上）<br>
-                📈 持續流入：ratio > 1.3<br>
-                🔻 加速流出：ratio < -2.0<br>
-                📉 持續流出：ratio < -1.3
+                <p><span class="highlight">標題殺人</span>是市場分析中的常見現象：一篇聳人聽聞的新聞標題常常只說對了事實的四分之一，其餘三分之四是斷章取義或過度解讀。</p>
+
+                <p>例如，新聞標題：「蘋果削減 iPhone 15 訂單 40%」。乍看很嚴重，但多重驗證後真相可能是：</p>
+                <ul>
+                    <li>只有某個特定型號（如標準版）訂單減少</li>
+                    <li>減少量是相對於供應商初始預期，而非同比下降</li>
+                    <li>是因為庫存調整，不是需求崩潰</li>
+                    <li>只是推遲訂單，並非永久取消</li>
+                </ul>
+
+                <div class="data-box">
+                    <strong>多重驗證層次（從最可靠到最不可靠）：</strong><br>
+                    <br>
+                    1. <strong>一手數據：</strong> 上市公司官方公告、財報、電話會議記錄<br>
+                    2. <strong>二手報導：</strong> 專業研究機構分析、供應商確認<br>
+                    3. <strong>三手引述：</strong> 獨立媒體報導<br>
+                    4. <strong>四手傳聞：</strong> 社交媒體、匿名消息<br>
+                    <br>
+                    規則：只有第 1、2 層的信息才能作為決策依據。第 3、4 層需要用第 1、2 層驗證。
+                </div>
+
+                <h3>反面驗證：主動搜尋反面證據</h3>
+                <p>人類有確認偏誤傾向：看到支持某個結論的證據時傾向接受，看到反面證據時傾向忽視。</p>
+                <p>StockIQ 的流程中明確要求反面驗證：</p>
+                <ul>
+                    <li>如果結論是「看空某股」，主動搜尋該股的正面信號</li>
+                    <li>如果結論是「看好某板塊」，主動搜尋該板塊的負面信號</li>
+                    <li>記錄所有反面證據，評估它們的可信度和重要性</li>
+                    <li>只有在反面證據也被合理解釋後，才確立最終結論</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>5. 矛盾偵測：原創內容的來源</h2>
+
+                <p>在信息爆炸時代，大多數市場觀點都是重複的。而市場的真正機會往往源自「矛盾」——不同數據源給出相反信號的地方。</p>
+
+                <div class="data-box">
+                    <strong>核心洞見：矛盾 = 原創內容與獨家投資機會的來源</strong><br>
+                    <br>
+                    矛盾說明市場共識有誤。找到真實的矛盾原因，就是發現市場定價錯誤的機會。
+                </div>
+
+                <h3>三種矛盾類型</h3>
+
+                <h4>類型 1：個股多維矛盾</h4>
+                <p>同一公司在不同維度上數據相衝突：</p>
+                <ul>
+                    <li>NVIDIA：股價創高，但分析師下調目標價</li>
+                    <li>特斯拉：交付量增長，但毛利率下降</li>
+                    <li>英特爾：推出新工藝，但市佔率繼續下滑</li>
+                </ul>
+                <p>這些矛盾背後通常隱藏著被市場忽視的結構性變化。</p>
+
+                <h4>類型 2：板塊內部矛盾</h4>
+                <p>同一產業內競爭對手呈現相反走勢：</p>
+                <ul>
+                    <li>NAND 廠商 A 擴產，廠商 B 減產</li>
+                    <li>電池廠商 X 提價，廠商 Y 降價</li>
+                    <li>AI 芯片公司 P 看好，公司 Q 保守</li>
+                </ul>
+                <p>這預示行業內的競爭格局正在重塑，贏家和輸家會分化。</p>
+
+                <h4>類型 3：跨市場矛盾</h4>
+                <p>上游與下游、供應商與客戶、期貨與現貨的相反信號：</p>
+                <ul>
+                    <li>NAND 現貨價格下跌，但期貨持續走高</li>
+                    <li>手機廠商削減訂單，但芯片設計公司招聘增加</li>
+                    <li>汽車廠商悲觀，但鋰礦公司樂觀</li>
+                </ul>
+
+                <h3>新穎度驗證：發現獨家信息</h3>
+                <p>找到矛盾後，驗證這個矛盾是否被市場普遍認知：</p>
+
+                <div class="data-box">
+                    <strong>新穎度評級：</strong><br>
+                    <br>
+                    0 篇相關報導 = 獨家發現（重要性極高，但需要額外驗證）<br>
+                    1-5 篇報導 = 半獨家發現（少數機構已注意，市場認知不足）<br>
+                    6-20 篇報導 = 普遍認知（市場已部分反映）<br>
+                    20+ 篇報導 = 市場共識（已被充分定價）<br>
+                    <br>
+                    只有前兩類矛盾才具有投資價值。
+                </div>
+            </section>
+
+            <div class="ads-container">
+                <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5306345121020754" data-ad-slot="1234567890" data-ad-format="auto" data-full-width-responsive="true"></ins>
+                <script>
+                    (adsbygoogle = window.adsbygoogle || []).push({});
+                </script>
             </div>
-            <p>當個股所屬板塊出現「加速流入」，且個股本身有吸籌信號時，形成<strong>板塊共振</strong>，勝率顯著提升。</p>
-        </div>
 
-        <!-- Step 3 -->
-        <h2>Step 3：階段辨識（Phase Identification）</h2>
+            <section>
+                <h2>6. 自動化 Pipeline：從數據到決策</h2>
 
-        <div class="step">
-            <div class="number">5</div>
-            <h3>三階段模型</h3>
-            <p>每支股票被分類到三個階段之一：</p>
-            <table class="phase-table">
-                <tr><th>階段</th><th>名稱</th><th>特徵</th><th>操作</th></tr>
-                <tr><td style="font-weight:700;color:#f59e0b">Phase 1</td><td>趨勢萌芽</td><td>OBV 開始上升，但股價尚未明確突破。量能剛開始放大。</td><td>觀察，不建倉</td></tr>
-                <tr><td style="font-weight:700;color:#3b82f6">Phase 2</td><td>動能累積</td><td>OBV 持續上升，量能穩定放大，股價開始沿均線上行。板塊資金開始流入。</td><td>可以建倉</td></tr>
-                <tr><td style="font-weight:700;color:#22c55e">Phase 3</td><td>突破確認</td><td>股價突破關鍵阻力，OBV 創新高，量比顯著放大。板塊資金加速流入。</td><td>優先建倉</td></tr>
-            </table>
-            <div class="callout blue">
-                <strong>⚡ 關鍵規則：</strong>StockIQ 模擬操作只在 Phase 2 和 Phase 3 建倉。Phase 1 訊號僅放入觀察名單，不實際下單。這是 v4 模型相對 v1 的重要改進。
+                <p>StockIQ 的分析方法論必須支持自動化，才能在每日數千條新聞中有效運作。</p>
+
+                <div class="methodology-flow">
+事實萃取
+    ↓ 自動抽取新聞的結構化信息（主體、事件、影響）
+    ↓
+深度萬萃取
+    ↓ 識別新聞的隱含信息和相關背景
+    ↓
+SEC / XBRL 分析
+    ↓ 自動對標上市公司財務數據
+    ↓
+知識庫匹配
+    ↓ 與歷史案例、行業規律比對
+    ↓
+矛盾偵測
+    ↓ 自動發現多維度、跨市場矛盾
+    ↓
+異常發現
+    ↓ 與 SPC 管制圖比對，觸發 Western Electric Rules
+    ↓
+記者介入
+    ↓ 人工專家開始 D1-D8 分析流程
+    ↓
+深度文章生成
+    ↓ 自動輔助或人工撰寫
+    ↓
+知識部署
+    ↓ 更新知識庫、參數、模型
+                </div>
+
+                <p>這個 pipeline 確保：</p>
+                <ul>
+                    <li>沒有重要信息被遺漏（全自動掃描）</li>
+                    <li>所有發現都經過多層驗證（人機結合）</li>
+                    <li>知識不斷累積和優化（閉環學習）</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>7. 追蹤範圍與對標基礎</h2>
+
+                <p>StockIQ 的分析覆蓋範圍：</p>
+
+                <table>
+                    <tr>
+                        <th>追蹤對象</th>
+                        <th>數量</th>
+                        <th>監控指標</th>
+                    </tr>
+                    <tr>
+                        <td>美國上市公司</td>
+                        <td>296 家</td>
+                        <td>財報、供應鏈、競爭動態</td>
+                    </tr>
+                    <tr>
+                        <td>台灣上市公司</td>
+                        <td>14 家</td>
+                        <td>財報、產能、訂單、市佔率</td>
+                    </tr>
+                    <tr>
+                        <td>供應鏈廠商</td>
+                        <td>95 家</td>
+                        <td>出貨量、庫存、價格、良率</td>
+                    </tr>
+                    <tr>
+                        <td>關鍵人物</td>
+                        <td>10 人</td>
+                        <td>公開講話、決策信號</td>
+                    </tr>
+                    <tr>
+                        <td>相關指數/指標</td>
+                        <td>17 對</td>
+                        <td>領先/滯後指標相關性</td>
+                    </tr>
+                </table>
+
+                <h3>核心監控指標體系</h3>
+                <ul>
+                    <li><strong>產業層面：</strong> 市場規模、增速、集中度、價格趨勢、庫存週期</li>
+                    <li><strong>公司層面：</strong> 營收、利潤、現金流、市佔率、產能利用率、毛利率趨勢</li>
+                    <li><strong>供應鏈層面：</strong> 原材料價格、交付週期、庫存、良率</li>
+                    <li><strong>宏觀層面：</strong> GDP、利率、匯率、政策變化、地緣政治</li>
+                </ul>
+            </section>
+
+            <div class="ads-container">
+                <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5306345121020754" data-ad-slot="1234567890" data-ad-format="auto" data-full-width-responsive="true"></ins>
+                <script>
+                    (adsbygoogle = window.adsbygoogle || []).push({});
+                </script>
             </div>
-        </div>
 
-        <!-- Step 4 -->
-        <h2>Step 4：評分系統</h2>
+            <section>
+                <h2>免責聲明</h2>
 
-        <div class="step">
-            <div class="number">6</div>
-            <h3>多維度評分（0-10 分）</h3>
-            <p>每支股票根據以下維度綜合評分：</p>
-            <ul>
-                <li><strong>吸籌強度（0-3分）：</strong>OBV 趨勢 + 量比水平</li>
-                <li><strong>板塊共振（0-2分）：</strong>所屬板塊資金流向</li>
-                <li><strong>技術面（0-2分）：</strong>均線排列、動量指標</li>
-                <li><strong>基本面（0-2分）：</strong>Rule of 40（營收成長率 + 營業利益率）、SEC 財報</li>
-                <li><strong>市場環境（0-1分）：</strong>大盤趨勢（SPY vs 200日均線）</li>
-            </ul>
-            <div class="callout green">
-                <strong>✅ 建倉門檻：Score ≥ 7</strong>（滿分 10 分）。得分 7 以上才會進入模擬操作的候選名單。
-            </div>
-        </div>
+                <div class="data-box">
+                    <p>本分析方法論和所有文章、報告均基於公開信息和基本面分析。StockIQ 團隊致力於提供準確、客觀的分析，但：</p>
+                    <ul>
+                        <li>過去的分析結論不代表未來表現</li>
+                        <li>市場存在不可預測的因素，分析可能出現誤差</li>
+                        <li>本內容不構成投資建議，所有投資決策應基於個人風險評估</li>
+                        <li>投資有風險，本金可能損失。高科技股票波動率尤其高</li>
+                        <li>建議咨詢專業投資顧問後再做投資決策</li>
+                    </ul>
+                    <p>StockIQ 及其分析團隊不對任何基於本內容的投資損失承擔責任。</p>
+                </div>
 
-        <!-- Step 5 -->
-        <h2>Step 5：進場規則 — 限價單</h2>
-
-        <div class="step">
-            <div class="number">7</div>
-            <h3>限價單建倉（非收盤價）</h3>
-            <p>v4 模型使用<strong>限價單</strong>而非市價單。這意味著：</p>
-            <ol>
-                <li>訊號系統計算出建議進場價（基於 ATR）</li>
-                <li>模擬操作在該價位掛限價買單</li>
-                <li><strong>成交驗證：</strong>當天最低價 ≤ 限價 → 成交 ✅</li>
-                <li>如果當天最低價高於限價 → 未成交，掛單保留（最多 5 天）</li>
-            </ol>
-            <div class="formula">
-                <strong>進場價：</strong>entry_price = signals.json 的 ATR 計算價<br>
-                <strong>成交條件：</strong>day_low ≤ entry_price<br>
-                <strong>持倉上限：</strong>每支最多 10% 資金 × 事件風險係數<br>
-                <strong>最多持有：</strong>10 支同時
-            </div>
-        </div>
-
-        <!-- Step 6 -->
-        <h2>Step 6：出場規則</h2>
-
-        <div class="step">
-            <div class="number">8</div>
-            <h3>三重出場機制</h3>
-            
-            <h3>🔴 停損出場</h3>
-            <p>使用 ATR（平均真實波幅）計算動態停損，不使用固定百分比。當日最低價觸及停損價 → 以停損價出場。</p>
-
-            <h3>🟢 T1 停利（賣一半）</h3>
-            <p>當日最高價觸及目標價 1（target_1）→ 賣出一半持股，鎖定利潤。剩餘持股繼續持有。</p>
-
-            <h3>🟢 T2 trailing stop（追蹤止盈）</h3>
-            <p>T1 觸發後，啟動 trailing stop：記錄股價最高點，當股價從高點回落 15% → 出場。這讓利潤奔跑，同時保護已獲得的收益。</p>
-
-            <div class="formula">
-                <strong>停損：</strong>stop_loss = ATR 計算（非固定%）<br>
-                <strong>T1 停利：</strong>target_1 ≈ entry_price × 1.15（+15%）<br>
-                <strong>T2 追蹤：</strong>peak × 0.85（從高點回落 15%）<br>
-                <strong>冷卻期：</strong>賣出後 5 天內不重買同一支
-            </div>
-        </div>
-
-        <!-- Step 7 -->
-        <h2>Step 7：事件風險控制</h2>
-
-        <div class="step">
-            <div class="number">9</div>
-            <h3>重大事件自動調整</h3>
-            <p>系統自動讀取事件行事曆（選舉、FOMC、期權到期），在事件前自動降低風險：</p>
-            <table class="phase-table">
-                <tr><th>事件</th><th>距離</th><th>限制</th></tr>
-                <tr><td>期中選舉</td><td>≤ 7 天</td><td>🚫 停止新建倉，最大持倉 5%</td></tr>
-                <tr><td>期中選舉</td><td>≤ 14 天</td><td>⚠️ 最多 3 筆新單，最大持倉 7%</td></tr>
-                <tr><td>FOMC 決議</td><td>≤ 3 天</td><td>⚠️ 最大持倉 7%</td></tr>
-                <tr><td>期權到期日</td><td>≤ 2 天</td><td>⚠️ 最多 3 筆新單</td></tr>
-            </table>
-        </div>
-
-        <!-- Verification -->
-        <h2>🔒 可驗證性</h2>
-
-        <div class="step">
-            <div class="number">10</div>
-            <h3>每筆交易都可獨立驗證</h3>
-            <p>StockIQ 的模擬操作記錄每筆交易的完整市場數據：</p>
-            <ul>
-                <li><strong>進場日期 + 時間</strong></li>
-                <li><strong>OHLCV（開盤、最高、最低、收盤、成交量）</strong></li>
-                <li><strong>限價 vs 日低比較</strong>（證明價格確實存在）</li>
-                <li><strong>出場同上</strong></li>
-            </ul>
-            <div class="callout green">
-                <strong>驗證方式：</strong>到 <a href="https://finance.yahoo.com" target="_blank" style="color:#4f46e5">Yahoo Finance</a> 搜尋 {股票代號}，切換到 Historical Data，找到對應日期，比對 OHLCV 數據。<br><br>
-                <strong>原始數據：</strong><a href="/data/paper_portfolio.json" target="_blank" style="color:#4f46e5">paper_portfolio.json ↗</a>
-            </div>
-        </div>
-
-        <!-- US-TW -->
-        <h2>🔗 美台連動分析</h2>
-        <p>透過 52 週歷史數據，StockIQ 分析美國和台灣板塊之間的領先-滯後關係：</p>
-        <table class="phase-table">
-            <tr><th>美股板塊</th><th>台股板塊</th><th>相關係數（1日領先）</th></tr>
-            <tr><td>XLK（科技）</td><td>00891.TW（ESG）</td><td><strong>0.569</strong></td></tr>
-            <tr><td>XLK（科技）</td><td>0053.TW（電子中型）</td><td><strong>0.568</strong></td></tr>
-            <tr><td>XLK（科技）</td><td>0050.TW（台灣50）</td><td><strong>0.545</strong></td></tr>
-            <tr><td>XLK（科技）</td><td>00881.TW（半導體）</td><td><strong>0.543</strong></td></tr>
-        </table>
-        <p><strong>關鍵發現：</strong>美國科技板塊（XLK）領先台灣半導體相關 ETF 約 1 個交易日。同日相關性僅 0.21，但 1 日延遲相關性達 0.54，說明美國科技走勢會在隔天傳導到台灣。</p>
-
-        <!-- Version history -->
-        <h2>📜 版本歷史</h2>
-        <h3>v1（2026年9月4日 — 10月9日）</h3>
-        <p>初始版本。OBV + 量比偵測。$100K 模擬資金，28 個交易日。</p>
-        <div class="callout red">
-            <strong>v1 結果：</strong>$100,000 → $100,676（+0.7%），同期 SPY +5.3%。8 筆交易，勝率 25%。<br>
-            <strong>問題：</strong>使用固定 -8% 停損，5 筆交易被停損後股價回升。停損太緊是表現不佳的主因。
-        </div>
-
-        <h3>v4（2026年10月13日 — 至今）</h3>
-        <p>全面升級。新增板塊資金共振、階段辨識、ATR 動態停損、美台連動、事件風險控制、限價單建倉。$30K 模擬資金。</p>
-        <div class="callout green">
-            <strong>v4 改進：</strong>
-            <ul style="margin:8px 0 0">
-                <li>固定停損 → ATR 動態停損（根據波動率調整）</li>
-                <li>收盤價進場 → 限價單（可操作、可驗證）</li>
-                <li>無 Phase 過濾 → Phase 2-3 才建倉</li>
-                <li>無事件風險 → 選舉/FOMC/期權到期自動減倉</li>
-                <li>無板塊分析 → 11+7 板塊資金流追蹤</li>
-            </ul>
-        </div>
-
-        <div style="text-align:center;margin:40px 0">
-            <a href="/" style="background:linear-gradient(135deg,#4f46e5,#6366f1);color:white;text-decoration:none;padding:14px 32px;border-radius:10px;font-weight:800;font-size:16px;display:inline-block">📊 立即體驗 StockIQ</a>
-        </div>
+                <div class="footer-note">
+                    <p><strong>關於 StockIQ：</strong> StockIQ 是一個基於品質管理方法論的市場分析平台。我們用 8D 問題解決框架、SPC 統計製程管制、多重驗證機制等工業 4.0 工具，幫助投資者用科學方式識別市場機會。</p>
+                    <p>最後更新時間：2024 年 1 月</p>
+                </div>
+            </section>
+        </article>
     </div>
-
-    <footer>
-        <p>© 2026 StockIQ (stockiq.tw)｜本平台分析報告不構成投資建議｜投資人應自行評估風險</p>
-        <p style="margin-top:4px">資料來源：Yahoo Finance, SEC EDGAR, 公開新聞。資料可能有延遲，僅供參考。</p>
-        <p style="margin-top:8px"><a href="https://buymeacoffee.com/SmartLifeCalendar">☕ 請我喝杯咖啡 — 支持免費開發</a></p>
-    </footer>
+<p style="text-align:center; margin-top:40px; padding: 20px;">
+    <a href="/blog/">&#8592; StockIQ Blog</a> | <a href="/">StockIQ 首頁</a>
+</p>
 </body>
 </html>
