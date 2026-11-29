@@ -1,0 +1,172 @@
+{
+  "date": "2026-11-29",
+  "heat": {
+    "AI": {
+      "topic_zh": "AI/人工智慧",
+      "articles": 200,
+      "sources": 95,
+      "bullish": 12,
+      "bearish": 7,
+      "consensus": "mixed",
+      "tickers": [
+        "NVDA",
+        "AMD",
+        "MSFT",
+        "GOOG",
+        "META",
+        "AMZN",
+        "CRWV",
+        "SMCI",
+        "VRT"
+      ],
+      "sample_headlines": [
+        "Artificial Intelligence and Human Rights: Protecting Human Dignity in the Age of AI - UNESCO",
+        "Tears and defiance: mathematicians grapple to find meaning after flurry of AI solutions - The Guardian",
+        "503B FDA Inspection Surge Driven by Artificial Intelligence - Pharmacy Practice News"
+      ]
+    },
+    "robotics": {
+      "topic_zh": "機器人",
+      "articles": 200,
+      "sources": 130,
+      "bullish": 11,
+      "bearish": 9,
+      "consensus": "mixed",
+      "tickers": [
+        "TSLA",
+        "NVDA",
+        "ISRG",
+        "ROK",
+        "ABB",
+        "FANUY"
+      ],
+      "sample_headlines": [
+        "5 Robot Vacuum Picks With Self-Emptying Docks and Mop Washing Stations - The Gadgeteer",
+        "Samsung to Unveil Humanoid Robot at CES as Tesla and Boston Dynamics Face New Rival - SAMSUNG ELECT LTD b - Benzinga",
+        "Best Black Friday robot vacuum deals 2026: Shop Dreame and Roborock - Mashable"
+      ]
+    },
+    "semiconductor": {
+      "topic_zh": "半導體",
+      "articles": 156,
+      "sources": 92,
+      "bullish": 35,
+      "bearish": 16,
+      "consensus": "bullish",
+      "tickers": [
+        "TSM",
+        "INTC",
+        "NVDA",
+        "AMD",
+        "ASML",
+        "AMAT",
+        "LRCX",
+        "KLAC"
+      ],
+      "sample_headlines": [
+        "Semiconductor Profits: 77% to Financial Assets, 1% to Consumption - 조선일보",
+        "South Korea’s semiconductor boom is not a guarantee of long-term prosperity - Tomorrow's Affairs",
+        "Global Top 10 Semiconductor Players: Intense Q3 2024 Market Rivalry Kicks Off - eu.36kr.com"
+      ]
+    },
+    "japan_ai": {
+      "topic_zh": "日本AI/半導體",
+      "articles": 87,
+      "sources": 66,
+      "bullish": 12,
+      "bearish": 7,
+      "consensus": "mixed",
+      "tickers": [
+        "SFTBY",
+        "9984.T",
+        "TSM",
+        "NVDA",
+        "8035.T",
+        "6857.T"
+      ],
+      "sample_headlines": [
+        "Sakana AI’s CEO says its homegrown models are about more than Japan’s national security - TechCrunch",
+        "Terra Drone Delivers Japan’s First Locally Built AI Interceptor Drones - The Defense Post",
+        "China’s aging villages play host to AI talent hubs - The Japan Times"
+      ]
+    },
+    "tariff": {
+      "topic_zh": "關稅/貿易戰",
+      "articles": 148,
+      "sources": 108,
+      "bullish": 10,
+      "bearish": 8,
+      "consensus": "mixed",
+      "tickers": [
+        "SPY",
+        "QQQ",
+        "EEM",
+        "FXI"
+      ],
+      "sample_headlines": [
+        "Fresh US tariff for Bangladesh, 13 other countries - The Daily Star",
+        "Trump’s tariffs have become America’s new normal - Al Jazeera",
+        "Trump's New \"Excess Capacity\" Tariffs May be His Most Egregious Yet - Reason Magazine"
+      ]
+    },
+    "rate_cut": {
+      "topic_zh": "降息/聯準會",
+      "articles": 159,
+      "sources": 115,
+      "bullish": 10,
+      "bearish": 70,
+      "consensus": "bearish",
+      "tickers": [
+        "TLT",
+        "IEF",
+        "SPY",
+        "QQQ",
+        "XLF"
+      ],
+      "sample_headlines": [
+        "Zimbabwe Cuts Rate to 25%, Keeps World’s Highest Real Yield - Bloomberg",
+        "Alabama Power files for $160M rate cut starting in January - The Cullman Tribune",
+        "SNB surprises with an interest rate cut - Convera"
+      ]
+    },
+    "crypto": {
+      "topic_zh": "加密貨幣",
+      "articles": 183,
+      "sources": 60,
+      "bullish": 14,
+      "bearish": 29,
+      "consensus": "bearish",
+      "tickers": [
+        "COIN",
+        "MSTR",
+        "BITX"
+      ],
+      "sample_headlines": [
+        "Bitcoin BTC (BTC-CAD) Live Price, News, Chart & Price History - Yahoo! Finance Canada",
+        "Bitcoin Price Prediction: BTC Risks Dropping to $50K as Whales Capitulate - FXEmpire",
+        "What Is the P Versus NP Problem? AI Claims and Bitcoin Risk - Bitcoin Foundation"
+      ]
+    },
+    "nuclear": {
+      "topic_zh": "核能",
+      "articles": 130,
+      "sources": 102,
+      "bullish": 1,
+      "bearish": 14,
+      "consensus": "bearish",
+      "tickers": [
+        "CEG",
+        "VST",
+        "CCJ",
+        "URA",
+        "SMR",
+        "NNE"
+      ],
+      "sample_headlines": [
+        "Taiwan votes to end 'nuclear-free homeland' policy and reopen door to nuclear power use - ABC News - Breaking News, Latest News and Videos",
+        "NASA Seeks Partners for First Lunar Nuclear Reactor by 2030 - Neutron Bytes",
+        "Iran Reportedly Used Starlink Against US Forces, Builds Suspected Underground Nuclear Facility - The Media Line"
+      ]
+    }
+  }
+}

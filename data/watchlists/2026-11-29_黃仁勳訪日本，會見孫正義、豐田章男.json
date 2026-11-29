@@ -1,0 +1,328 @@
+{
+  "created": "2026-11-29",
+  "event": "黃仁勳訪日本，會見孫正義、豐田章男",
+  "themes": [
+    "japan_ai",
+    "robotics",
+    "gpu_demand"
+  ],
+  "themes_zh": [
+    "日本AI基建",
+    "機器人",
+    "GPU需求"
+  ],
+  "hypothesis": "SoftBank 大額 GPU 訂單 → NVDA 短期利多；機器人概念股連動上漲；台灣 ODM 受惠",
+  "verify_by": "2026-12-04",
+  "lead_time_days": 5,
+  "status": "active",
+  "tickers": {
+    "2308.TW": {
+      "reasons": [
+        "日本AI基建/散熱/電源"
+      ],
+      "baseline_price": null,
+      "baseline_date": "2026-11-29"
+    },
+    "2317.TW": {
+      "reasons": [
+        "日本AI基建/伺服器ODM"
+      ],
+      "baseline_price": null,
+      "baseline_date": "2026-11-29"
+    },
+    "2382.TW": {
+      "reasons": [
+        "日本AI基建/伺服器ODM"
+      ],
+      "baseline_price": null,
+      "baseline_date": "2026-11-29"
+    },
+    "3037.TW": {
+      "reasons": [
+        "日本AI基建/封裝/基板"
+      ],
+      "baseline_price": null,
+      "baseline_date": "2026-11-29"
+    },
+    "6669.TW": {
+      "reasons": [
+        "日本AI基建/伺服器ODM"
+      ],
+      "baseline_price": null,
+      "baseline_date": "2026-11-29"
+    },
+    "6857.T": {
+      "reasons": [
+        "日本AI基建供應鏈"
+      ],
+      "baseline_price": null,
+      "baseline_date": "2026-11-29"
+    },
+    "8035.T": {
+      "reasons": [
+        "日本AI基建供應鏈"
+      ],
+      "baseline_price": null,
+      "baseline_date": "2026-11-29"
+    },
+    "ABB": {
+      "reasons": [
+        "機器人/馬達/驅動"
+      ],
+      "baseline_price": null,
+      "baseline_date": "2026-11-29"
+    },
+    "ALB": {
+      "reasons": [
+        "機器人/電池/充電"
+      ],
+      "baseline_price": null,
+      "baseline_date": "2026-11-29"
+    },
+    "AMAT": {
+      "reasons": [
+        "日本AI基建供應鏈"
+      ],
+      "baseline_price": null,
+      "baseline_date": "2026-11-29"
+    },
+    "AMD": {
+      "reasons": [
+        "機器人/GPU/AI晶片",
+        "GPU需求主角"
+      ],
+      "baseline_price": null,
+      "baseline_date": "2026-11-29"
+    },
+    "ASML": {
+      "reasons": [
+        "日本AI基建供應鏈"
+      ],
+      "baseline_price": null,
+      "baseline_date": "2026-11-29"
+    },
+    "ASX": {
+      "reasons": [
+        "日本AI基建/封裝/基板"
+      ],
+      "baseline_price": null,
+      "baseline_date": "2026-11-29"
+    },
+    "AVGO": {
+      "reasons": [
+        "GPU需求供應鏈"
+      ],
+      "baseline_price": null,
+      "baseline_date": "2026-11-29"
+    },
+    "BRKS": {
+      "reasons": [
+        "機器人供應鏈"
+      ],
+      "baseline_price": null,
+      "baseline_date": "2026-11-29"
+    },
+    "CGNX": {
+      "reasons": [
+        "機器人供應鏈"
+      ],
+      "baseline_price": null,
+      "baseline_date": "2026-11-29"
+    },
+    "ENPH": {
+      "reasons": [
+        "機器人/電池/充電"
+      ],
+      "baseline_price": null,
+      "baseline_date": "2026-11-29"
+    },
+    "ETN": {
+      "reasons": [
+        "日本AI基建/散熱/電源"
+      ],
+      "baseline_price": null,
+      "baseline_date": "2026-11-29"
+    },
+    "FANUY": {
+      "reasons": [
+        "機器人/馬達/驅動"
+      ],
+      "baseline_price": null,
+      "baseline_date": "2026-11-29"
+    },
+    "INVZ": {
+      "reasons": [
+        "機器人/光學/LiDAR"
+      ],
+      "baseline_price": null,
+      "baseline_date": "2026-11-29"
+    },
+    "ISRG": {
+      "reasons": [
+        "機器人供應鏈"
+      ],
+      "baseline_price": null,
+      "baseline_date": "2026-11-29"
+    },
+    "LAZR": {
+      "reasons": [
+        "機器人/光學/LiDAR"
+      ],
+      "baseline_price": null,
+      "baseline_date": "2026-11-29"
+    },
+    "MRVL": {
+      "reasons": [
+        "GPU需求供應鏈"
+      ],
+      "baseline_price": null,
+      "baseline_date": "2026-11-29"
+    },
+    "MU": {
+      "reasons": [
+        "日本AI基建/記憶體",
+        "機器人/Flash儲存"
+      ],
+      "baseline_price": null,
+      "baseline_date": "2026-11-29"
+    },
+    "NVDA": {
+      "reasons": [
+        "日本AI基建主角",
+        "機器人主角",
+        "機器人/GPU/AI晶片",
+        "GPU需求主角"
+      ],
+      "baseline_price": null,
+      "baseline_date": "2026-11-29"
+    },
+    "ON": {
+      "reasons": [
+        "機器人/CMOS感測器"
+      ],
+      "baseline_price": null,
+      "baseline_date": "2026-11-29"
+    },
+    "OUST": {
+      "reasons": [
+        "機器人/光學/LiDAR"
+      ],
+      "baseline_price": null,
+      "baseline_date": "2026-11-29"
+    },
+    "PLUG": {
+      "reasons": [
+        "機器人/電池/充電"
+      ],
+      "baseline_price": null,
+      "baseline_date": "2026-11-29"
+    },
+    "QCOM": {
+      "reasons": [
+        "機器人/GPU/AI晶片"
+      ],
+      "baseline_price": null,
+      "baseline_date": "2026-11-29"
+    },
+    "ROK": {
+      "reasons": [
+        "機器人供應鏈",
+        "機器人/馬達/驅動"
+      ],
+      "baseline_price": null,
+      "baseline_date": "2026-11-29"
+    },
+    "SFTBY": {
+      "reasons": [
+        "日本AI基建主角"
+      ],
+      "baseline_price": null,
+      "baseline_date": "2026-11-29"
+    },
+    "SK Hynix": {
+      "reasons": [
+        "日本AI基建/記憶體"
+      ],
+      "baseline_price": null,
+      "baseline_date": "2026-11-29"
+    },
+    "SMCI": {
+      "reasons": [
+        "GPU需求供應鏈"
+      ],
+      "baseline_price": null,
+      "baseline_date": "2026-11-29"
+    },
+    "SONY": {
+      "reasons": [
+        "機器人/CMOS感測器"
+      ],
+      "baseline_price": null,
+      "baseline_date": "2026-11-29"
+    },
+    "STM": {
+      "reasons": [
+        "機器人/CMOS感測器"
+      ],
+      "baseline_price": null,
+      "baseline_date": "2026-11-29"
+    },
+    "STX": {
+      "reasons": [
+        "機器人/Flash儲存"
+      ],
+      "baseline_price": null,
+      "baseline_date": "2026-11-29"
+    },
+    "TER": {
+      "reasons": [
+        "機器人供應鏈"
+      ],
+      "baseline_price": null,
+      "baseline_date": "2026-11-29"
+    },
+    "TSLA": {
+      "reasons": [
+        "機器人主角",
+        "機器人/電池/充電"
+      ],
+      "baseline_price": null,
+      "baseline_date": "2026-11-29"
+    },
+    "TSM": {
+      "reasons": [
+        "日本AI基建供應鏈",
+        "GPU需求供應鏈"
+      ],
+      "baseline_price": null,
+      "baseline_date": "2026-11-29"
+    },
+    "VRT": {
+      "reasons": [
+        "日本AI基建/散熱/電源",
+        "GPU需求供應鏈"
+      ],
+      "baseline_price": null,
+      "baseline_date": "2026-11-29"
+    },
+    "WDC": {
+      "reasons": [
+        "機器人/Flash儲存"
+      ],
+      "baseline_price": null,
+      "baseline_date": "2026-11-29"
+    }
+  },
+  "metrics_to_watch": [
+    "institutional_flow",
+    "news_heat",
+    "options_iv",
+    "price_5d",
+    "volume_ratio"
+  ],
+  "verification": {
+    "created": "2026-11-29",
+    "checks": [],
+    "conclusion": null
+  }
+}
