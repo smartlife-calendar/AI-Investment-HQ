@@ -94,7 +94,8 @@ var TABS=[
   {id:'search',label:'🔍 搜尋'},
   {id:'guide',label:'📖 學習'},
   {id:'paper',label:'📈 模擬操作'},
-  {id:'reports',label:'🔬 報告'}
+  {id:'reports',label:'🔬 報告'},
+  {id:'blog',label:'📝 Blog',href:'/blog/'}
 ];
 
 function openReports(){window.location.href='/tw/reports/';}
@@ -113,6 +114,7 @@ function initTabs(){
 
 function switchTab(id){
   if(id==='reports'){openReports();return;}
+  if(id==='blog'){window.location.href='/blog/';return;}
   CT=id;
   TABS.forEach(function(t){
     var b=document.getElementById('tab-'+t.id);
