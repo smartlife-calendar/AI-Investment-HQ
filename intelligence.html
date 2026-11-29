@@ -176,21 +176,26 @@ var macro={};
 async function loadData(){
 try{
 var t=Date.now();
-var [bRes,gRes]=await Promise.all([
-fetch('/data/baselines.json?t='+t),
-fetch('/data/supply_chain_graph.json?t='+t).catch(function(){return null})
-]);
-baselines=(await bRes.json());
-if(gRes&&gRes.ok)graph=await gRes.json();
-
-try{var sRes=await fetch('/data/story_seeds.json?t='+t);if(sRes.ok)stories=await sRes.json();}catch(e){}
-try{var mRes=await fetch('/data/macro_indicators.json?t='+t);if(mRes.ok)macro=await mRes.json();}catch(e){}
-
+var bRes=await fetch('/data/baselines.json?t='+t);
+if(bRes.ok)baselines=await bRes.json();
+else console.error('baselines fetch failed:',bRes.status);
+}catch(e){console.error('baselines error:',e)}
+try{
+var t=Date.now();
+var gRes=await fetch('/data/supply_chain_graph.json?t='+t);
+if(gRes.ok)graph=await gRes.json();
+}catch(e){console.error('graph error:',e)}
+try{
+var t=Date.now();
+var sRes=await fetch('/data/story_seeds.json?t='+t);
+if(sRes.ok)stories=await sRes.json();
+}catch(e){}
+try{
+var t=Date.now();
+var mRes=await fetch('/data/macro_indicators.json?t='+t);
+if(mRes.ok)macro=await mRes.json();
+}catch(e){console.error('macro error:',e)}
 renderAll();
-}catch(e){
-console.error('Load error:',e);
-document.getElementById('baselineGrid').innerHTML='<div class="empty-state">資料載入失敗</div>';
-}
 }
 
 function renderAll(){
