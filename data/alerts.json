@@ -1,0 +1,29 @@
+{
+  "alerts": [
+    {
+      "level": "🔴",
+      "type": "convergence_bearish",
+      "ticker": "CRWV",
+      "summary": "🔴 CRWV 多維度利空匯聚：機構動向, 財務健康, 資金動態, 信用市場",
+      "action": "⚠️ CRWV 高度警戒。4 個獨立維度同時示警，非單一事件。",
+      "generated_at": "2026-11-29T10:54:49Z"
+    },
+    {
+      "level": "🔴",
+      "type": "contagion_risk",
+      "ticker": "NVDA",
+      "summary": "🔥 傳染風險：ai_credit_repricing 已擴散到 3 支標的 (NVDA, META, 9984.T)",
+      "action": "不是個股問題，是系統性風險。考慮減持整個板塊曝險。",
+      "generated_at": "2026-11-29T10:54:49Z"
+    },
+    {
+      "level": "🟡",
+      "type": "narrative_escalation",
+      "ticker": "NVDA",
+      "summary": "📖 敘事升級：crwv_credit_crisis — 3 個危機訊號在 13 筆事實中",
+      "action": "整個 crwv_credit_crisis 敘事線正在惡化。影響標的：NVDA, META, CRWV",
+      "generated_at": "2026-11-29T10:54:49Z"
+    }
+  ],
+  "generated_at": "2026-11-29T10:54:49Z"
+}

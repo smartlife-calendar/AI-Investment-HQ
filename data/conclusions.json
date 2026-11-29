@@ -1,0 +1,109 @@
+{
+  "generated_at": "2026-11-29T10:54:49Z",
+  "facts_count": 70,
+  "taxonomy_distribution": {
+    "credit_market": 4,
+    "financial_health": 9,
+    "funding": 10,
+    "supply_chain": 1,
+    "institutional": 45,
+    "macro": 1
+  },
+  "tickers_tracked": 49,
+  "narratives_active": 3,
+  "conclusions": [
+    {
+      "type": "convergence_bearish",
+      "ticker": "CRWV",
+      "severity": "critical",
+      "categories": [
+        "institutional",
+        "financial_health",
+        "funding",
+        "credit_market"
+      ],
+      "signal_count": 7,
+      "avg_relevance": 0.692,
+      "summary_zh": "🔴 CRWV 多維度利空匯聚：機構動向, 財務健康, 資金動態, 信用市場",
+      "detail_zh": [
+        "CRWV 5年期CDS升至1,314 bps歷史天價，困境區間",
+        "CRWV無擔保債殖利率飆至18%，擔保貸款7-7.5%",
+        "CRWV有形資產槓桿34倍，與2008雷曼倒閉前水準相當",
+        "CRWV流動比率0.44x，每季還本付息29億，可用現金僅41億",
+        "CRWV財報後隔天增發42億可轉債+3500萬股ATM計畫",
+        "禿鷹基金大舉進場：CDS+可轉債+放空正股套利，賭明年出事"
+      ],
+      "action_zh": "⚠️ CRWV 高度警戒。4 個獨立維度同時示警，非單一事件。"
+    },
+    {
+      "type": "countdown",
+      "ticker": "CRWV",
+      "severity": "medium",
+      "trigger_date": "2027-02-15",
+      "days_until": 77,
+      "summary_zh": "⏰ CRWV — CRWV 5年期CDS升至1,314 bps歷史天價，困境區間（剩 77 天）",
+      "action_zh": "距離關鍵日期 2027-02-15 還有 77 天。需要提前布局。"
+    },
+    {
+      "type": "countdown",
+      "ticker": "CRWV",
+      "severity": "medium",
+      "trigger_date": "2027-02-15",
+      "days_until": 77,
+      "summary_zh": "⏰ CRWV — 2027 Q1生死關：90億預付款能否到帳，OpenAI自身難保（剩 77 天）",
+      "action_zh": "距離關鍵日期 2027-02-15 還有 77 天。需要提前布局。"
+    },
+    {
+      "type": "narrative_escalation",
+      "narrative": "crwv_credit_crisis",
+      "severity": "high",
+      "fact_count": 13,
+      "distress_signals": 3,
+      "tickers": [
+        "NVDA",
+        "META",
+        "CRWV"
+      ],
+      "summary_zh": "📖 敘事升級：crwv_credit_crisis — 3 個危機訊號在 13 筆事實中",
+      "action_zh": "整個 crwv_credit_crisis 敘事線正在惡化。影響標的：NVDA, META, CRWV"
+    },
+    {
+      "type": "contagion_risk",
+      "narrative": "ai_credit_repricing",
+      "severity": "critical",
+      "tickers": [
+        "NVDA",
+        "META",
+        "9984.T"
+      ],
+      "summary_zh": "🔥 傳染風險：ai_credit_repricing 已擴散到 3 支標的 (NVDA, META, 9984.T)",
+      "action_zh": "不是個股問題，是系統性風險。考慮減持整個板塊曝險。"
+    }
+  ],
+  "alerts": [
+    {
+      "level": "🔴",
+      "type": "convergence_bearish",
+      "ticker": "CRWV",
+      "summary": "🔴 CRWV 多維度利空匯聚：機構動向, 財務健康, 資金動態, 信用市場",
+      "action": "⚠️ CRWV 高度警戒。4 個獨立維度同時示警，非單一事件。",
+      "generated_at": "2026-11-29T10:54:49Z"
+    },
+    {
+      "level": "🔴",
+      "type": "contagion_risk",
+      "ticker": "NVDA",
+      "summary": "🔥 傳染風險：ai_credit_repricing 已擴散到 3 支標的 (NVDA, META, 9984.T)",
+      "action": "不是個股問題，是系統性風險。考慮減持整個板塊曝險。",
+      "generated_at": "2026-11-29T10:54:49Z"
+    },
+    {
+      "level": "🟡",
+      "type": "narrative_escalation",
+      "ticker": "NVDA",
+      "summary": "📖 敘事升級：crwv_credit_crisis — 3 個危機訊號在 13 筆事實中",
+      "action": "整個 crwv_credit_crisis 敘事線正在惡化。影響標的：NVDA, META, CRWV",
+      "generated_at": "2026-11-29T10:54:49Z"
+    }
+  ]
+}

@@ -1,0 +1,609 @@
+{
+  "generated_at": "2026-11-29T11:15:08Z",
+  "total_contradictions": 21,
+  "originals": 17,
+  "analyses": [
+    {
+      "type": "intra_stock",
+      "ticker": "CRWV",
+      "intensity": 4.91,
+      "bearish_dims": 8,
+      "bullish_dims": 1,
+      "total_dims": 6,
+      "bearish": [
+        {
+          "dim": "信用市場(CDS)",
+          "value": "CDS 1314 bps — 困境區間",
+          "source": "S&P/Reuters",
+          "weight": 0.876
+        },
+        {
+          "dim": "財務槓桿",
+          "value": "34x leverage",
+          "source": "SEC 10-Q XBRL",
+          "weight": 0.85
+        },
+        {
+          "dim": "信用市場(CDS)",
+          "value": "CDS 30000000000 bps — 困境區間",
+          "source": "S&P/Reuters",
+          "weight": 1.0
+        },
+        {
+          "dim": "信用市場(CDS)",
+          "value": "CDS 35500000000 bps — 困境區間",
+          "source": "S&P/Reuters",
+          "weight": 1.0
+        },
+        {
+          "dim": "資金動態",
+          "value": "ING 5億資料中心貸款拍賣流標 — 信貸市場信號",
+          "source": "",
+          "weight": 0.6
+        },
+        {
+          "dim": "資金動態",
+          "value": "CRWV財報後隔天增發42億可轉債+3500萬股ATM計畫",
+          "source": "",
+          "weight": 0.6
+        },
+        {
+          "dim": "機構動向",
+          "value": "禿鷹基金大舉進場：CDS+可轉債+放空正股套利，賭明年出事",
+          "source": "buy_side",
+          "weight": 0.7
+        },
+        {
+          "dim": "做空",
+          "value": "27.5% float shorted",
+          "source": "Yahoo Finance",
+          "weight": 0.9166666666666666
+        }
+      ],
+      "bullish": [
+        {
+          "dim": "分析師目標價",
+          "value": "+159% upside, buy",
+          "source": "Yahoo Finance (analyst consensus)",
+          "weight": 1.0
+        }
+      ],
+      "dimensions": [
+        "short_interest",
+        "analyst_target",
+        "funding",
+        "institutional",
+        "leverage",
+        "credit"
+      ],
+      "novelty_count": 0,
+      "novelty_zh": "🟢 獨家（0 篇相關報導）",
+      "is_original": true,
+      "publishable": true
+    },
+    {
+      "type": "intra_stock",
+      "ticker": "NVDA",
+      "intensity": 1.82,
+      "bearish_dims": 1,
+      "bullish_dims": 2,
+      "total_dims": 3,
+      "bearish": [
+        {
+          "dim": "機構動向",
+          "value": "對沖基金10月砍7.8%曝險（2016最大），5天清光AI部位",
+          "source": "buy_side",
+          "weight": 0.7
+        }
+      ],
+      "bullish": [
+        {
+          "dim": "公司指引",
+          "value": "Guidance raised",
+          "source": "Earnings call",
+          "weight": 0.6
+        },
+        {
+          "dim": "分析師目標價",
+          "value": "+61% upside, buy",
+          "source": "Yahoo Finance (analyst consensus)",
+          "weight": 0.611
+        }
+      ],
+      "dimensions": [
+        "guidance",
+        "analyst_target",
+        "institutional"
+      ],
+      "novelty_count": 0,
+      "novelty_zh": "🟢 獨家（0 篇相關報導）",
+      "is_original": true,
+      "publishable": true
+    },
+    {
+      "type": "intra_stock",
+      "ticker": "SMR",
+      "intensity": 1.71,
+      "bearish_dims": 1,
+      "bullish_dims": 1,
+      "total_dims": 2,
+      "bearish": [
+        {
+          "dim": "做空",
+          "value": "25.6% float shorted",
+          "source": "Yahoo Finance",
+          "weight": 0.8533333333333334
+        }
+      ],
+      "bullish": [
+        {
+          "dim": "分析師目標價",
+          "value": "+147% upside, hold",
+          "source": "Yahoo Finance (analyst consensus)",
+          "weight": 1.0
+        }
+      ],
+      "dimensions": [
+        "short_interest",
+        "analyst_target"
+      ],
+      "novelty_count": 0,
+      "novelty_zh": "🟢 獨家（0 篇相關報導）",
+      "is_original": true,
+      "publishable": true
+    },
+    {
+      "type": "intra_stock",
+      "ticker": "OKLO",
+      "intensity": 1.56,
+      "bearish_dims": 1,
+      "bullish_dims": 1,
+      "total_dims": 2,
+      "bearish": [
+        {
+          "dim": "做空",
+          "value": "23.4% float shorted",
+          "source": "Yahoo Finance",
+          "weight": 0.7799999999999999
+        }
+      ],
+      "bullish": [
+        {
+          "dim": "分析師目標價",
+          "value": "+166% upside, buy",
+          "source": "Yahoo Finance (analyst consensus)",
+          "weight": 1.0
+        }
+      ],
+      "dimensions": [
+        "short_interest",
+        "analyst_target"
+      ],
+      "novelty_count": 0,
+      "novelty_zh": "🟢 獨家（0 篇相關報導）",
+      "is_original": true,
+      "publishable": true
+    },
+    {
+      "type": "intra_stock",
+      "ticker": "AVGO",
+      "intensity": 1.35,
+      "bearish_dims": 1,
+      "bullish_dims": 1,
+      "total_dims": 2,
+      "bearish": [
+        {
+          "dim": "機構動向",
+          "value": "對沖基金10月砍7.8%曝險（2016最大），5天清光AI部位",
+          "source": "buy_side",
+          "weight": 0.7
+        }
+      ],
+      "bullish": [
+        {
+          "dim": "分析師目標價",
+          "value": "+68% upside, strong_buy",
+          "source": "Yahoo Finance (analyst consensus)",
+          "weight": 0.675
+        }
+      ],
+      "dimensions": [
+        "analyst_target",
+        "institutional"
+      ],
+      "novelty_count": 0,
+      "novelty_zh": "🟢 獨家（0 篇相關報導）",
+      "is_original": true,
+      "publishable": true
+    },
+    {
+      "type": "intra_stock",
+      "ticker": "TSM",
+      "intensity": 1.32,
+      "bearish_dims": 1,
+      "bullish_dims": 1,
+      "total_dims": 2,
+      "bearish": [
+        {
+          "dim": "機構動向",
+          "value": "對沖基金10月砍7.8%曝險（2016最大），5天清光AI部位",
+          "source": "buy_side",
+          "weight": 0.7
+        }
+      ],
+      "bullish": [
+        {
+          "dim": "分析師目標價",
+          "value": "+66% upside, strong_buy",
+          "source": "Yahoo Finance (analyst consensus)",
+          "weight": 0.66
+        }
+      ],
+      "dimensions": [
+        "analyst_target",
+        "institutional"
+      ],
+      "novelty_count": 0,
+      "novelty_zh": "🟢 獨家（0 篇相關報導）",
+      "is_original": true,
+      "publishable": true
+    },
+    {
+      "type": "intra_stock",
+      "ticker": "AMD",
+      "intensity": 1.06,
+      "bearish_dims": 1,
+      "bullish_dims": 1,
+      "total_dims": 2,
+      "bearish": [
+        {
+          "dim": "機構動向",
+          "value": "對沖基金10月砍7.8%曝險（2016最大），5天清光AI部位",
+          "source": "buy_side",
+          "weight": 0.7
+        }
+      ],
+      "bullish": [
+        {
+          "dim": "分析師目標價",
+          "value": "+53% upside, strong_buy",
+          "source": "Yahoo Finance (analyst consensus)",
+          "weight": 0.531
+        }
+      ],
+      "dimensions": [
+        "analyst_target",
+        "institutional"
+      ],
+      "novelty_count": 0,
+      "novelty_zh": "🟢 獨家（0 篇相關報導）",
+      "is_original": true,
+      "publishable": true
+    },
+    {
+      "type": "intra_sector",
+      "sector": "AI基建/伺服器",
+      "sector_key": "ai_infra",
+      "metric": "short_interest",
+      "outlier": "CRWV",
+      "outlier_value": 27.5,
+      "baseline": "DELL",
+      "baseline_value": 0,
+      "spread": 27.5,
+      "all_values": {
+        "CRWV": 27.5,
+        "SMCI": 14.1,
+        "DELL": 0,
+        "HPE": 0,
+        "VRT": 0
+      },
+      "question_zh": "為什麼同是AI基建/伺服器，CRWV 被做空 27.5% 而 DELL 只有 0%？",
+      "novelty_count": 0,
+      "novelty_zh": "🟢 獨家（0 篇相關報導）",
+      "is_original": true,
+      "publishable": true
+    },
+    {
+      "type": "intra_sector",
+      "sector": "AI基建/伺服器",
+      "sector_key": "ai_infra",
+      "metric": "analyst_upside",
+      "outlier": "CRWV",
+      "outlier_value": 159.2,
+      "baseline": "HPE",
+      "baseline_value": 53.9,
+      "spread": 105.29999999999998,
+      "all_values": {
+        "CRWV": 159.2,
+        "SMCI": 83.5,
+        "DELL": 55.8,
+        "HPE": 53.9,
+        "VRT": 82.9
+      },
+      "question_zh": "AI基建/伺服器板塊：分析師最看好 CRWV(+159%)，最不看好 HPE(+54%) — 分歧 105%",
+      "novelty_count": 0,
+      "novelty_zh": "🟢 獨家（0 篇相關報導）",
+      "is_original": true,
+      "publishable": true
+    },
+    {
+      "type": "intra_sector",
+      "sector": "核能",
+      "sector_key": "nuclear",
+      "metric": "short_interest",
+      "outlier": "SMR",
+      "outlier_value": 25.6,
+      "baseline": "CEG",
+      "baseline_value": 0,
+      "spread": 25.6,
+      "all_values": {
+        "OKLO": 23.4,
+        "SMR": 25.6,
+        "CEG": 0,
+        "VST": 0
+      },
+      "question_zh": "為什麼同是核能，SMR 被做空 25.6% 而 CEG 只有 0%？",
+      "novelty_count": 0,
+      "novelty_zh": "🟢 獨家（0 篇相關報導）",
+      "is_original": true,
+      "publishable": true
+    },
+    {
+      "type": "intra_sector",
+      "sector": "核能",
+      "sector_key": "nuclear",
+      "metric": "analyst_upside",
+      "outlier": "OKLO",
+      "outlier_value": 165.8,
+      "baseline": "CEG",
+      "baseline_value": 42.7,
+      "spread": 123.10000000000001,
+      "all_values": {
+        "OKLO": 165.8,
+        "SMR": 146.9,
+        "CEG": 42.7,
+        "VST": 60.7
+      },
+      "question_zh": "核能板塊：分析師最看好 OKLO(+166%)，最不看好 CEG(+43%) — 分歧 123%",
+      "novelty_count": 0,
+      "novelty_zh": "🟢 獨家（0 篇相關報導）",
+      "is_original": true,
+      "publishable": true
+    },
+    {
+      "type": "cross_market",
+      "ticker": "ARM",
+      "bullish": [
+        {
+          "market": "股票市場(分析師)",
+          "value": "+56%",
+          "source": "analyst consensus"
+        }
+      ],
+      "bearish": [
+        {
+          "market": "籌碼面(做空/機構)",
+          "value": "11.5% shorted",
+          "source": "short interest data"
+        }
+      ],
+      "question_zh": "ARM：股票市場(分析師) 看多 vs 籌碼面(做空/機構) 看空 — 誰會先投降？",
+      "novelty_count": 0,
+      "novelty_zh": "🟢 獨家（0 篇相關報導）",
+      "is_original": true,
+      "publishable": true
+    },
+    {
+      "type": "cross_market",
+      "ticker": "OKLO",
+      "bullish": [
+        {
+          "market": "股票市場(分析師)",
+          "value": "+166%",
+          "source": "analyst consensus"
+        }
+      ],
+      "bearish": [
+        {
+          "market": "籌碼面(做空/機構)",
+          "value": "23.4% shorted",
+          "source": "short interest data"
+        }
+      ],
+      "question_zh": "OKLO：股票市場(分析師) 看多 vs 籌碼面(做空/機構) 看空 — 誰會先投降？",
+      "novelty_count": 0,
+      "novelty_zh": "🟢 獨家（0 篇相關報導）",
+      "is_original": true,
+      "publishable": true
+    },
+    {
+      "type": "cross_market",
+      "ticker": "TSM",
+      "bullish": [
+        {
+          "market": "股票市場(分析師)",
+          "value": "+66%",
+          "source": "analyst consensus"
+        }
+      ],
+      "bearish": [
+        {
+          "market": "籌碼面(做空/機構)",
+          "value": "對沖基金10月砍7.8%曝險（2016最大），5天清光AI部位",
+          "source": "institutional flow"
+        }
+      ],
+      "question_zh": "TSM：股票市場(分析師) 看多 vs 籌碼面(做空/機構) 看空 — 誰會先投降？",
+      "novelty_count": 0,
+      "novelty_zh": "🟢 獨家（0 篇相關報導）",
+      "is_original": true,
+      "publishable": true
+    },
+    {
+      "type": "cross_market",
+      "ticker": "SMR",
+      "bullish": [
+        {
+          "market": "股票市場(分析師)",
+          "value": "+147%",
+          "source": "analyst consensus"
+        }
+      ],
+      "bearish": [
+        {
+          "market": "籌碼面(做空/機構)",
+          "value": "25.6% shorted",
+          "source": "short interest data"
+        }
+      ],
+      "question_zh": "SMR：股票市場(分析師) 看多 vs 籌碼面(做空/機構) 看空 — 誰會先投降？",
+      "novelty_count": 0,
+      "novelty_zh": "🟢 獨家（0 篇相關報導）",
+      "is_original": true,
+      "publishable": true
+    },
+    {
+      "type": "cross_market",
+      "ticker": "SMCI",
+      "bullish": [
+        {
+          "market": "股票市場(分析師)",
+          "value": "+84%",
+          "source": "analyst consensus"
+        }
+      ],
+      "bearish": [
+        {
+          "market": "籌碼面(做空/機構)",
+          "value": "14.1% shorted",
+          "source": "short interest data"
+        }
+      ],
+      "question_zh": "SMCI：股票市場(分析師) 看多 vs 籌碼面(做空/機構) 看空 — 誰會先投降？",
+      "novelty_count": 0,
+      "novelty_zh": "🟢 獨家（0 篇相關報導）",
+      "is_original": true,
+      "publishable": true
+    },
+    {
+      "type": "cross_market",
+      "ticker": "AVGO",
+      "bullish": [
+        {
+          "market": "股票市場(分析師)",
+          "value": "+68%",
+          "source": "analyst consensus"
+        }
+      ],
+      "bearish": [
+        {
+          "market": "籌碼面(做空/機構)",
+          "value": "對沖基金10月砍7.8%曝險（2016最大），5天清光AI部位",
+          "source": "institutional flow"
+        }
+      ],
+      "question_zh": "AVGO：股票市場(分析師) 看多 vs 籌碼面(做空/機構) 看空 — 誰會先投降？",
+      "novelty_count": 0,
+      "novelty_zh": "🟢 獨家（0 篇相關報導）",
+      "is_original": true,
+      "publishable": true
+    },
+    {
+      "type": "intra_sector",
+      "sector": "AI/GPU",
+      "sector_key": "ai_gpu",
+      "metric": "analyst_upside",
+      "outlier": "MRVL",
+      "outlier_value": 108.2,
+      "baseline": "AMD",
+      "baseline_value": 53.1,
+      "spread": 55.1,
+      "all_values": {
+        "NVDA": 61.1,
+        "AMD": 53.1,
+        "AVGO": 67.5,
+        "MRVL": 108.2,
+        "TSM": 66.0
+      },
+      "question_zh": "AI/GPU板塊：分析師最看好 MRVL(+108%)，最不看好 AMD(+53%) — 分歧 55%",
+      "novelty_count": 7,
+      "novelty_zh": "🟠 已有報導（7 篇）",
+      "is_original": false,
+      "publishable": false
+    },
+    {
+      "type": "cross_market",
+      "ticker": "NVDA",
+      "bullish": [
+        {
+          "market": "股票市場(分析師)",
+          "value": "+61%",
+          "source": "analyst consensus"
+        }
+      ],
+      "bearish": [
+        {
+          "market": "籌碼面(做空/機構)",
+          "value": "對沖基金10月砍7.8%曝險（2016最大），5天清光AI部位",
+          "source": "institutional flow"
+        }
+      ],
+      "question_zh": "NVDA：股票市場(分析師) 看多 vs 籌碼面(做空/機構) 看空 — 誰會先投降？",
+      "novelty_count": -1,
+      "novelty_zh": "🟡 少量（-1 篇）",
+      "is_original": false,
+      "publishable": true
+    },
+    {
+      "type": "cross_market",
+      "ticker": "AMD",
+      "bullish": [
+        {
+          "market": "股票市場(分析師)",
+          "value": "+53%",
+          "source": "analyst consensus"
+        }
+      ],
+      "bearish": [
+        {
+          "market": "籌碼面(做空/機構)",
+          "value": "對沖基金10月砍7.8%曝險（2016最大），5天清光AI部位",
+          "source": "institutional flow"
+        }
+      ],
+      "question_zh": "AMD：股票市場(分析師) 看多 vs 籌碼面(做空/機構) 看空 — 誰會先投降？",
+      "novelty_count": 3,
+      "novelty_zh": "🟡 少量（3 篇）",
+      "is_original": false,
+      "publishable": true
+    },
+    {
+      "type": "cross_market",
+      "ticker": "CRWV",
+      "bullish": [
+        {
+          "market": "股票市場(分析師)",
+          "value": "+159%",
+          "source": "analyst consensus"
+        }
+      ],
+      "bearish": [
+        {
+          "market": "信用市場(CDS/債券)",
+          "value": "yield 18%",
+          "source": "bond market"
+        },
+        {
+          "market": "籌碼面(做空/機構)",
+          "value": "27.5% shorted",
+          "source": "short interest data"
+        }
+      ],
+      "question_zh": "CRWV：股票市場(分析師) 看多 vs 信用市場(CDS/債券) + 籌碼面(做空/機構) 看空 — 誰會先投降？",
+      "novelty_count": -1,
+      "novelty_zh": "🟡 少量（-1 篇）",
+      "is_original": false,
+      "publishable": true
+    }
+  ]
+}

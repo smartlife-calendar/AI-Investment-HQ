@@ -1,0 +1,93 @@
+{
+  "CRWV": {
+    "metrics": {
+      "date": "2026-09-30",
+      "assets": 91481000000,
+      "liabilities": 87456000000,
+      "equity": 4025000000,
+      "tangible_equity": 2691000000,
+      "cash": 4122000000,
+      "restricted_cash": 0,
+      "free_cash": 4122000000,
+      "leverage": 33.99516908212561,
+      "liquidity_ratio": 0.4430685964984214,
+      "revenue": 3661000000,
+      "net_income": -709000000,
+      "interest_expense": 0,
+      "fcf": -17920000000,
+      "goodwill": 1101000000,
+      "intangibles": 233000000
+    },
+    "flags": [
+      [
+        "🔴",
+        "極高槓桿 34x（危險區）"
+      ],
+      [
+        "🔴",
+        "流動性危機：流動比率 0.44x（<0.5x）"
+      ],
+      [
+        "🔴",
+        "現金燒盡風險：FCF $-17.9B vs Cash $4.1B"
+      ]
+    ],
+    "analyzed_at": "2026-11-29T10:50:10Z"
+  },
+  "ORCL": {
+    "metrics": {
+      "date": "2026-08-31",
+      "assets": 303259000000,
+      "liabilities": 0,
+      "equity": 66772000000,
+      "tangible_equity": -586000000,
+      "cash": 36369000000,
+      "restricted_cash": 0,
+      "free_cash": 36369000000,
+      "leverage": 4.541709099622596,
+      "liquidity_ratio": 1.1708128130656228,
+      "revenue": 19345000000,
+      "net_income": 4760000000,
+      "interest_expense": 1428000000,
+      "interest_coverage": 4.711484593837535,
+      "fcf": -5396000000,
+      "goodwill": 62267000000,
+      "intangibles": 5091000000
+    },
+    "flags": [
+      [
+        "🟡",
+        "現金流為負：每季燒 $5.4B，現金撐 6.7 季"
+      ]
+    ],
+    "analyzed_at": "2026-11-29T10:50:10Z"
+  },
+  "SMCI": {
+    "metrics": {
+      "date": "2026-09-30",
+      "assets": 35727127000,
+      "liabilities": 19658333000,
+      "equity": 16068632000,
+      "tangible_equity": 16068632000,
+      "cash": 6897497000,
+      "restricted_cash": 400000,
+      "free_cash": 6897097000,
+      "leverage": 2.223408128333513,
+      "liquidity_ratio": 3.023810027984011,
+      "revenue": 19945832000,
+      "net_income": 1594205000,
+      "interest_expense": 6246000,
+      "interest_coverage": 330.5304194684598,
+      "fcf": -475609000,
+      "goodwill": 0,
+      "intangibles": 0
+    },
+    "flags": [
+      [
+        "🟡",
+        "現金流為負：每季燒 $0.5B，現金撐 14.5 季"
+      ]
+    ],
+    "analyzed_at": "2026-11-29T10:50:10Z"
+  }
+}
