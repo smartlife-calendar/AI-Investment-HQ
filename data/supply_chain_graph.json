@@ -1,0 +1,870 @@
+{
+  "meta": {
+    "version": "1.0",
+    "updated": "2026-11-29",
+    "coverage": "AI/Semiconductor/Energy/Infrastructure",
+    "total_companies": 95
+  },
+  "companies": {
+    "NVDA": {
+      "name": "NVIDIA", "name_zh": "輝達", "sector": "Semiconductors", "subsector": "GPU Design",
+      "cap_tier": "mega", "roles": ["chip_designer", "ai_platform", "ai_financier"],
+      "suppliers": [{"t": "TSM", "rel": "foundry", "critical": true}, {"t": "ASML", "rel": "equipment_indirect"}, {"t": "MU", "rel": "hbm_memory"}, {"t": "SKHYY", "rel": "hbm_memory", "critical": true}],
+      "customers": [{"t": "CRWV", "rel": "gpu_buyer"}, {"t": "META", "rel": "gpu_buyer"}, {"t": "MSFT", "rel": "gpu_buyer"}, {"t": "GOOG", "rel": "gpu_buyer"}, {"t": "AMZN", "rel": "gpu_buyer"}, {"t": "ORCL", "rel": "gpu_buyer"}],
+      "competitors": [{"t": "AMD", "rel": "gpu"}, {"t": "INTC", "rel": "accelerator"}],
+      "investees": [{"t": "CRWV", "rel": "strategic"}],
+      "keywords": ["GPU", "AI加速器", "CUDA", "H100", "B200", "Blackwell", "GB200", "NVLink", "data center", "AI training", "inference", "黃仁勳"],
+      "risk_factors": ["China export controls", "customer capex cycle", "CRWV credit risk contagion", "valuation"]
+    },
+    "AMD": {
+      "name": "AMD", "name_zh": "超微", "sector": "Semiconductors", "subsector": "GPU/CPU Design",
+      "cap_tier": "mega", "roles": ["chip_designer"],
+      "suppliers": [{"t": "TSM", "rel": "foundry", "critical": true}],
+      "customers": [{"t": "MSFT", "rel": "gpu_buyer"}, {"t": "META", "rel": "gpu_buyer"}, {"t": "DELL", "rel": "server_cpu"}],
+      "competitors": [{"t": "NVDA", "rel": "gpu"}, {"t": "INTC", "rel": "cpu"}],
+      "keywords": ["MI300", "MI400", "EPYC", "Instinct", "ROCm", "AI GPU", "蘇姿丰"],
+      "risk_factors": ["NVDA dominance", "ROCm ecosystem gap", "China restrictions"]
+    },
+    "INTC": {
+      "name": "Intel", "name_zh": "英特爾", "sector": "Semiconductors", "subsector": "IDM",
+      "cap_tier": "large", "roles": ["chip_designer", "foundry"],
+      "suppliers": [{"t": "ASML", "rel": "equipment", "critical": true}],
+      "customers": [{"t": "DELL", "rel": "cpu"}, {"t": "HPE", "rel": "cpu"}, {"t": "SMCI", "rel": "cpu"}],
+      "competitors": [{"t": "AMD", "rel": "cpu"}, {"t": "TSM", "rel": "foundry"}, {"t": "NVDA", "rel": "accelerator"}],
+      "keywords": ["Gaudi", "18A", "Intel Foundry", "Pat Gelsinger", "turnaround", "IDM 2.0"],
+      "risk_factors": ["foundry execution", "market share loss", "capex burden", "management turnover"]
+    },
+    "AVGO": {
+      "name": "Broadcom", "name_zh": "博通", "sector": "Semiconductors", "subsector": "Custom ASIC/Networking",
+      "cap_tier": "mega", "roles": ["chip_designer", "networking"],
+      "suppliers": [{"t": "TSM", "rel": "foundry"}],
+      "customers": [{"t": "GOOG", "rel": "custom_tpu"}, {"t": "META", "rel": "custom_asic"}, {"t": "MSFT", "rel": "networking"}],
+      "competitors": [{"t": "NVDA", "rel": "ai_chip"}, {"t": "MRVL", "rel": "custom_asic"}],
+      "keywords": ["TPU", "custom ASIC", "VMware", "Tomahawk", "networking", "Jericho"],
+      "risk_factors": ["custom ASIC design wins concentration", "VMware integration"]
+    },
+    "MRVL": {
+      "name": "Marvell", "name_zh": "邁威爾", "sector": "Semiconductors", "subsector": "Custom ASIC/DPU",
+      "cap_tier": "large", "roles": ["chip_designer"],
+      "suppliers": [{"t": "TSM", "rel": "foundry"}],
+      "customers": [{"t": "AMZN", "rel": "custom_chip"}, {"t": "MSFT", "rel": "dpu"}],
+      "competitors": [{"t": "AVGO", "rel": "custom_asic"}, {"t": "NVDA", "rel": "dpu"}],
+      "keywords": ["DPU", "custom silicon", "5nm", "electro-optics", "data center"],
+      "risk_factors": ["design win timing", "customer concentration"]
+    },
+    "QCOM": {
+      "name": "Qualcomm", "name_zh": "高通", "sector": "Semiconductors", "subsector": "Mobile/Edge AI",
+      "cap_tier": "large", "roles": ["chip_designer"],
+      "suppliers": [{"t": "TSM", "rel": "foundry"}, {"t": "SSNLF", "rel": "foundry"}],
+      "customers": [],
+      "competitors": [{"t": "ARM", "rel": "mobile_ip"}, {"t": "AAPL", "rel": "modem"}],
+      "keywords": ["Snapdragon", "edge AI", "on-device AI", "automotive", "XR"],
+      "risk_factors": ["Apple modem in-house", "China smartphone weakness", "ARM lawsuit"]
+    },
+    "ARM": {
+      "name": "Arm Holdings", "name_zh": "安謀", "sector": "Semiconductors", "subsector": "IP/Architecture",
+      "cap_tier": "large", "roles": ["ip_licensor"],
+      "suppliers": [],
+      "customers": [{"t": "AAPL", "rel": "architecture"}, {"t": "QCOM", "rel": "architecture"}, {"t": "NVDA", "rel": "architecture"}],
+      "competitors": [{"t": "RISCV", "rel": "open_arch"}],
+      "keywords": ["ARM architecture", "royalty", "v9", "Neoverse", "AI edge"],
+      "risk_factors": ["valuation", "RISC-V competition", "China licensing"]
+    },
+    "TSM": {
+      "name": "TSMC", "name_zh": "台積電", "sector": "Semiconductors", "subsector": "Foundry",
+      "cap_tier": "mega", "roles": ["foundry"],
+      "tw_ticker": "2330.TW",
+      "suppliers": [{"t": "ASML", "rel": "euv_equipment", "critical": true}, {"t": "AMAT", "rel": "equipment"}, {"t": "LRCX", "rel": "equipment"}, {"t": "KLAC", "rel": "inspection"}],
+      "customers": [{"t": "NVDA", "rel": "foundry", "critical": true}, {"t": "AMD", "rel": "foundry"}, {"t": "AAPL", "rel": "foundry"}, {"t": "AVGO", "rel": "foundry"}, {"t": "QCOM", "rel": "foundry"}],
+      "competitors": [{"t": "SSNLF", "rel": "foundry"}, {"t": "INTC", "rel": "foundry"}],
+      "keywords": ["N3", "N2", "CoWoS", "advanced packaging", "晶圓代工", "先進封裝", "台積電", "魏哲家", "Arizona fab"],
+      "risk_factors": ["geopolitical/Taiwan Strait", "CoWoS capacity", "customer concentration", "power supply"]
+    },
+    "ASML": {
+      "name": "ASML", "name_zh": "艾司摩爾", "sector": "Semiconductors", "subsector": "Equipment",
+      "cap_tier": "mega", "roles": ["equipment_maker"],
+      "suppliers": [{"t": "ZEISS", "rel": "optics", "note": "private"}],
+      "customers": [{"t": "TSM", "rel": "euv"}, {"t": "SSNLF", "rel": "euv"}, {"t": "INTC", "rel": "euv"}],
+      "competitors": [],
+      "keywords": ["EUV", "High-NA EUV", "光刻機", "曝光機", "semiconductor equipment", "China ban"],
+      "risk_factors": ["China export restrictions", "order book volatility", "High-NA adoption pace"]
+    },
+    "AMAT": {
+      "name": "Applied Materials", "name_zh": "應用材料", "sector": "Semiconductors", "subsector": "Equipment",
+      "cap_tier": "large", "roles": ["equipment_maker"],
+      "suppliers": [],
+      "customers": [{"t": "TSM", "rel": "equipment"}, {"t": "SSNLF", "rel": "equipment"}, {"t": "INTC", "rel": "equipment"}],
+      "competitors": [{"t": "LRCX", "rel": "etch"}, {"t": "KLAC", "rel": "inspection"}],
+      "keywords": ["deposition", "etch", "CMP", "semiconductor equipment", "ICAPS"],
+      "risk_factors": ["China revenue exposure", "cyclicality"]
+    },
+    "LRCX": {
+      "name": "Lam Research", "name_zh": "科林研發", "sector": "Semiconductors", "subsector": "Equipment",
+      "cap_tier": "large", "roles": ["equipment_maker"],
+      "suppliers": [],
+      "customers": [{"t": "TSM", "rel": "equipment"}, {"t": "MU", "rel": "equipment"}, {"t": "SSNLF", "rel": "equipment"}],
+      "competitors": [{"t": "AMAT", "rel": "etch"}],
+      "keywords": ["etch", "deposition", "DRAM", "NAND", "3D NAND"],
+      "risk_factors": ["memory capex cycle", "China restrictions"]
+    },
+    "KLAC": {
+      "name": "KLA Corp", "name_zh": "科磊", "sector": "Semiconductors", "subsector": "Equipment",
+      "cap_tier": "large", "roles": ["equipment_maker"],
+      "suppliers": [],
+      "customers": [{"t": "TSM", "rel": "inspection"}, {"t": "SSNLF", "rel": "inspection"}],
+      "competitors": [],
+      "keywords": ["inspection", "metrology", "process control", "defect detection", "yield"],
+      "risk_factors": ["China restrictions", "cyclicality"]
+    },
+    "TER": {
+      "name": "Teradyne", "name_zh": "泰瑞達", "sector": "Semiconductors", "subsector": "Equipment",
+      "cap_tier": "mid", "roles": ["test_equipment"],
+      "suppliers": [],
+      "customers": [{"t": "TSM", "rel": "test"}, {"t": "ASX", "rel": "test"}],
+      "competitors": [],
+      "keywords": ["ATE", "semiconductor test", "robotics"],
+      "risk_factors": ["test spending cycle"]
+    },
+    "SNPS": {
+      "name": "Synopsys", "name_zh": "新思科技", "sector": "Semiconductors", "subsector": "EDA",
+      "cap_tier": "large", "roles": ["eda_tools"],
+      "suppliers": [],
+      "customers": [{"t": "NVDA", "rel": "eda"}, {"t": "AMD", "rel": "eda"}, {"t": "AVGO", "rel": "eda"}],
+      "competitors": [{"t": "CDNS", "rel": "eda"}],
+      "keywords": ["EDA", "chip design", "IP cores", "Ansys acquisition"],
+      "risk_factors": ["Ansys regulatory approval", "China restrictions"]
+    },
+    "CDNS": {
+      "name": "Cadence", "name_zh": "益華電腦", "sector": "Semiconductors", "subsector": "EDA",
+      "cap_tier": "large", "roles": ["eda_tools"],
+      "suppliers": [],
+      "customers": [{"t": "TSM", "rel": "eda"}, {"t": "NVDA", "rel": "eda"}],
+      "competitors": [{"t": "SNPS", "rel": "eda"}],
+      "keywords": ["EDA", "simulation", "emulation", "Palladium", "system design"],
+      "risk_factors": ["valuation", "China restrictions"]
+    },
+    "MU": {
+      "name": "Micron", "name_zh": "美光", "sector": "Semiconductors", "subsector": "Memory",
+      "cap_tier": "large", "roles": ["memory_maker"],
+      "suppliers": [{"t": "AMAT", "rel": "equipment"}, {"t": "LRCX", "rel": "equipment"}],
+      "customers": [{"t": "NVDA", "rel": "hbm"}, {"t": "DELL", "rel": "dram"}, {"t": "AAPL", "rel": "nand"}],
+      "competitors": [{"t": "SKHYY", "rel": "hbm"}, {"t": "SSNLF", "rel": "memory"}],
+      "keywords": ["HBM", "HBM3E", "DRAM", "NAND", "高頻寬記憶體", "memory pricing"],
+      "risk_factors": ["memory price cycle", "HBM capacity ramp", "China ban"]
+    },
+    "SKHYY": {
+      "name": "SK Hynix", "name_zh": "SK海力士", "sector": "Semiconductors", "subsector": "Memory",
+      "cap_tier": "large", "roles": ["memory_maker"],
+      "suppliers": [{"t": "ASML", "rel": "equipment"}],
+      "customers": [{"t": "NVDA", "rel": "hbm", "critical": true}],
+      "competitors": [{"t": "MU", "rel": "hbm"}, {"t": "SSNLF", "rel": "memory"}],
+      "keywords": ["HBM", "HBM3E", "HBM4", "DRAM", "AI memory"],
+      "risk_factors": ["NVDA customer concentration", "Korea geopolitics"]
+    },
+    "SSNLF": {
+      "name": "Samsung Electronics", "name_zh": "三星電子", "sector": "Semiconductors", "subsector": "IDM/Memory",
+      "cap_tier": "mega", "roles": ["memory_maker", "foundry"],
+      "suppliers": [{"t": "ASML", "rel": "equipment"}],
+      "customers": [{"t": "NVDA", "rel": "hbm"}, {"t": "QCOM", "rel": "foundry"}],
+      "competitors": [{"t": "TSM", "rel": "foundry"}, {"t": "MU", "rel": "memory"}, {"t": "SKHYY", "rel": "hbm"}],
+      "keywords": ["HBM", "GAA", "foundry", "memory", "Samsung"],
+      "risk_factors": ["foundry yield issues", "HBM qualification delays", "competition"]
+    },
+    "ASX": {
+      "name": "ASE Technology", "name_zh": "日月光", "sector": "Semiconductors", "subsector": "OSAT",
+      "cap_tier": "mid", "roles": ["packaging_test"],
+      "tw_ticker": "3711.TW",
+      "suppliers": [],
+      "customers": [{"t": "NVDA", "rel": "packaging"}, {"t": "AMD", "rel": "packaging"}],
+      "competitors": [],
+      "keywords": ["advanced packaging", "CoWoS alternative", "封測", "2.5D packaging"],
+      "risk_factors": ["CoWoS competition from TSMC", "pricing pressure"]
+    },
+    "GFS": {
+      "name": "GlobalFoundries", "name_zh": "格羅方德", "sector": "Semiconductors", "subsector": "Foundry",
+      "cap_tier": "mid", "roles": ["foundry"],
+      "suppliers": [],
+      "customers": [{"t": "AMD", "rel": "legacy_foundry"}, {"t": "QCOM", "rel": "foundry"}],
+      "competitors": [{"t": "TSM", "rel": "foundry"}, {"t": "UMC", "rel": "foundry"}],
+      "keywords": ["specialty foundry", "automotive", "IoT", "mature node"],
+      "risk_factors": ["no leading edge", "automotive slowdown"]
+    },
+    "UMC": {
+      "name": "UMC", "name_zh": "聯電", "sector": "Semiconductors", "subsector": "Foundry",
+      "cap_tier": "mid", "roles": ["foundry"],
+      "tw_ticker": "2303.TW",
+      "suppliers": [],
+      "customers": [],
+      "competitors": [{"t": "TSM", "rel": "foundry"}, {"t": "GFS", "rel": "foundry"}],
+      "keywords": ["mature node", "specialty", "28nm", "聯電"],
+      "risk_factors": ["mature node pricing pressure", "limited growth"]
+    },
+    "CRWV": {
+      "name": "CoreWeave", "name_zh": "CoreWeave", "sector": "Cloud/Infrastructure", "subsector": "GPU Cloud",
+      "cap_tier": "mid", "roles": ["gpu_cloud", "ai_infrastructure"],
+      "suppliers": [{"t": "NVDA", "rel": "gpu_supplier", "critical": true}, {"t": "DELL", "rel": "servers"}, {"t": "SMCI", "rel": "servers"}],
+      "customers": [{"t": "MSFT", "rel": "cloud_capacity"}, {"t": "META", "rel": "cloud_capacity"}],
+      "competitors": [{"t": "AMZN", "rel": "cloud"}, {"t": "MSFT", "rel": "cloud"}, {"t": "GOOG", "rel": "cloud"}, {"t": "ORCL", "rel": "cloud"}],
+      "keywords": ["GPU cloud", "CDS", "credit default swap", "leverage", "槓桿", "AI infrastructure", "data center", "CoreWeave", "IPO", "信用風險", "Chapter 11", "bankruptcy"],
+      "risk_factors": ["34x leverage", "2027 refinancing wall", "NVDA dependency", "CDS >1300bps", "cash burn"]
+    },
+    "ORCL": {
+      "name": "Oracle", "name_zh": "甲骨文", "sector": "Cloud/Infrastructure", "subsector": "Cloud/Database",
+      "cap_tier": "mega", "roles": ["cloud_provider", "ai_infrastructure"],
+      "suppliers": [{"t": "NVDA", "rel": "gpu"}, {"t": "AMD", "rel": "cpu"}],
+      "customers": [],
+      "competitors": [{"t": "AMZN", "rel": "cloud"}, {"t": "MSFT", "rel": "cloud"}, {"t": "GOOG", "rel": "cloud"}],
+      "keywords": ["OCI", "Oracle Cloud", "Stargate", "capex", "CDS", "Larry Ellison", "甲骨文"],
+      "risk_factors": ["massive capex commitment", "CDS rising to 356bps", "cloud market share"]
+    },
+    "META": {
+      "name": "Meta Platforms", "name_zh": "Meta", "sector": "Technology", "subsector": "Social/AI",
+      "cap_tier": "mega", "roles": ["ai_demand", "gpu_buyer"],
+      "suppliers": [{"t": "NVDA", "rel": "gpu"}, {"t": "AVGO", "rel": "custom_asic"}, {"t": "CRWV", "rel": "cloud_capacity"}],
+      "customers": [],
+      "competitors": [{"t": "GOOG", "rel": "ads"}, {"t": "SNAP", "rel": "social"}],
+      "keywords": ["Llama", "AI capex", "metaverse", "Reality Labs", "open source AI", "Zuckerberg"],
+      "risk_factors": ["AI capex ROI uncertainty", "regulatory", "Reality Labs losses"]
+    },
+    "MSFT": {
+      "name": "Microsoft", "name_zh": "微軟", "sector": "Technology", "subsector": "Cloud/AI",
+      "cap_tier": "mega", "roles": ["cloud_provider", "ai_demand"],
+      "suppliers": [{"t": "NVDA", "rel": "gpu"}, {"t": "AMD", "rel": "cpu_gpu"}, {"t": "CRWV", "rel": "cloud_capacity"}],
+      "customers": [],
+      "competitors": [{"t": "AMZN", "rel": "cloud"}, {"t": "GOOG", "rel": "cloud_ai"}],
+      "keywords": ["Azure", "Copilot", "OpenAI", "AI capex", "cloud growth"],
+      "risk_factors": ["OpenAI dependency", "AI monetization pace", "capex sustainability"]
+    },
+    "GOOG": {
+      "name": "Alphabet", "name_zh": "Alphabet", "sector": "Technology", "subsector": "Cloud/AI/Search",
+      "cap_tier": "mega", "roles": ["cloud_provider", "ai_demand"],
+      "suppliers": [{"t": "NVDA", "rel": "gpu"}, {"t": "AVGO", "rel": "tpu_custom"}, {"t": "TSM", "rel": "foundry"}],
+      "customers": [],
+      "competitors": [{"t": "MSFT", "rel": "cloud_ai"}, {"t": "AMZN", "rel": "cloud"}],
+      "keywords": ["TPU", "Gemini", "Google Cloud", "Waymo", "AI capex", "antitrust", "search monopoly"],
+      "risk_factors": ["antitrust ruling", "AI search disruption", "capex ROI"]
+    },
+    "AMZN": {
+      "name": "Amazon", "name_zh": "亞馬遜", "sector": "Technology", "subsector": "Cloud/E-commerce",
+      "cap_tier": "mega", "roles": ["cloud_provider", "ai_demand"],
+      "suppliers": [{"t": "NVDA", "rel": "gpu"}, {"t": "MRVL", "rel": "custom_chip"}, {"t": "TSM", "rel": "trainium_foundry"}],
+      "customers": [],
+      "competitors": [{"t": "MSFT", "rel": "cloud"}, {"t": "GOOG", "rel": "cloud"}],
+      "keywords": ["AWS", "Trainium", "Inferentia", "Anthropic", "AI capex", "cloud market share"],
+      "risk_factors": ["capex acceleration", "Anthropic investment", "regulatory"]
+    },
+    "AAPL": {
+      "name": "Apple", "name_zh": "蘋果", "sector": "Technology", "subsector": "Consumer Electronics",
+      "cap_tier": "mega", "roles": ["consumer_tech"],
+      "suppliers": [{"t": "TSM", "rel": "foundry", "critical": true}, {"t": "MU", "rel": "nand"}, {"t": "QCOM", "rel": "modem"}],
+      "customers": [],
+      "competitors": [{"t": "SSNLF", "rel": "smartphones"}],
+      "keywords": ["iPhone", "Apple Intelligence", "Apple Silicon", "M4", "Vision Pro"],
+      "risk_factors": ["China sales", "AI feature adoption", "innovation cycle"]
+    },
+    "DELL": {
+      "name": "Dell Technologies", "name_zh": "戴爾", "sector": "Hardware", "subsector": "Servers/PC",
+      "cap_tier": "large", "roles": ["server_assembly", "pc_maker"],
+      "suppliers": [{"t": "NVDA", "rel": "gpu"}, {"t": "INTC", "rel": "cpu"}, {"t": "AMD", "rel": "cpu"}],
+      "customers": [{"t": "CRWV", "rel": "servers"}, {"t": "META", "rel": "servers"}],
+      "competitors": [{"t": "SMCI", "rel": "ai_servers"}, {"t": "HPE", "rel": "servers"}],
+      "keywords": ["AI server", "PowerEdge", "伺服器", "rack", "server assembly"],
+      "risk_factors": ["low margin server business", "SMCI competition", "PC cycle"]
+    },
+    "SMCI": {
+      "name": "Super Micro Computer", "name_zh": "美超微", "sector": "Hardware", "subsector": "AI Servers",
+      "cap_tier": "mid", "roles": ["server_assembly"],
+      "suppliers": [{"t": "NVDA", "rel": "gpu", "critical": true}, {"t": "INTC", "rel": "cpu"}],
+      "customers": [{"t": "CRWV", "rel": "servers"}, {"t": "META", "rel": "servers"}],
+      "competitors": [{"t": "DELL", "rel": "servers"}],
+      "keywords": ["AI server", "liquid cooling", "DLC", "accounting issues", "Hindenburg", "delisting risk", "美超微"],
+      "risk_factors": ["accounting restatement", "delisting risk", "auditor resignation", "governance"]
+    },
+    "HPE": {
+      "name": "Hewlett Packard Enterprise", "name_zh": "慧與", "sector": "Hardware", "subsector": "Servers",
+      "cap_tier": "mid", "roles": ["server_assembly"],
+      "suppliers": [{"t": "NVDA", "rel": "gpu"}, {"t": "AMD", "rel": "cpu"}],
+      "customers": [],
+      "competitors": [{"t": "DELL", "rel": "servers"}, {"t": "SMCI", "rel": "servers"}],
+      "keywords": ["ProLiant", "GreenLake", "AI server"],
+      "risk_factors": ["market share loss", "Juniper acquisition"]
+    },
+    "VRT": {
+      "name": "Vertiv Holdings", "name_zh": "維諦", "sector": "Infrastructure", "subsector": "Cooling/Power",
+      "cap_tier": "large", "roles": ["cooling", "power_management"],
+      "suppliers": [],
+      "customers": [{"t": "CRWV", "rel": "cooling"}, {"t": "AMZN", "rel": "cooling"}, {"t": "MSFT", "rel": "cooling"}],
+      "competitors": [{"t": "ETN", "rel": "power_infra"}, {"t": "SBGSF", "rel": "cooling"}],
+      "keywords": ["liquid cooling", "data center cooling", "散熱", "CDU", "thermal management", "UPS", "power distribution"],
+      "risk_factors": ["valuation stretched", "AI capex slowdown impact", "competition"]
+    },
+    "ETN": {
+      "name": "Eaton Corp", "name_zh": "伊頓", "sector": "Infrastructure", "subsector": "Power Management",
+      "cap_tier": "large", "roles": ["power_management"],
+      "suppliers": [],
+      "customers": [{"t": "AMZN", "rel": "power"}, {"t": "MSFT", "rel": "power"}, {"t": "GOOG", "rel": "power"}],
+      "competitors": [{"t": "VRT", "rel": "power"}, {"t": "SBGSF", "rel": "power"}],
+      "keywords": ["electrical infrastructure", "power distribution", "data center power", "grid", "transformer", "變壓器"],
+      "risk_factors": ["valuation", "capex cycle dependency"]
+    },
+    "SBGSF": {
+      "name": "Schneider Electric", "name_zh": "施耐德電機", "sector": "Infrastructure", "subsector": "Power/Cooling",
+      "cap_tier": "large", "roles": ["power_management", "cooling"],
+      "suppliers": [],
+      "customers": [],
+      "competitors": [{"t": "ETN", "rel": "power"}, {"t": "VRT", "rel": "cooling"}],
+      "keywords": ["APC", "data center infrastructure", "electrical distribution"],
+      "risk_factors": ["European economic exposure"]
+    },
+    "CEG": {
+      "name": "Constellation Energy", "name_zh": "星座能源", "sector": "Energy", "subsector": "Nuclear",
+      "cap_tier": "large", "roles": ["nuclear_power"],
+      "suppliers": [{"t": "CCJ", "rel": "uranium"}],
+      "customers": [{"t": "MSFT", "rel": "ppa_nuclear"}, {"t": "AMZN", "rel": "ppa"}],
+      "competitors": [{"t": "VST", "rel": "power"}, {"t": "SO", "rel": "utility"}],
+      "keywords": ["nuclear", "Three Mile Island", "核能", "SMR", "data center power", "PPA", "clean energy"],
+      "risk_factors": ["regulatory approval", "nuclear restart costs", "PPA pricing"]
+    },
+    "VST": {
+      "name": "Vistra Corp", "name_zh": "Vistra", "sector": "Energy", "subsector": "Power Generation",
+      "cap_tier": "large", "roles": ["power_generation"],
+      "suppliers": [],
+      "customers": [],
+      "competitors": [{"t": "CEG", "rel": "power"}],
+      "keywords": ["natural gas power", "nuclear", "Comanche Peak", "data center power", "ERCOT"],
+      "risk_factors": ["natural gas price volatility", "regulatory"]
+    },
+    "CCJ": {
+      "name": "Cameco", "name_zh": "卡梅科", "sector": "Energy", "subsector": "Uranium",
+      "cap_tier": "mid", "roles": ["uranium_mining"],
+      "suppliers": [],
+      "customers": [{"t": "CEG", "rel": "uranium"}],
+      "competitors": [],
+      "keywords": ["uranium", "鈾", "nuclear fuel", "Kazatomprom", "yellowcake", "U3O8"],
+      "risk_factors": ["uranium price volatility", "Kazakh supply"]
+    },
+    "SMR": {
+      "name": "NuScale Power", "name_zh": "NuScale", "sector": "Energy", "subsector": "SMR Nuclear",
+      "cap_tier": "small", "roles": ["smr_developer"],
+      "suppliers": [],
+      "customers": [],
+      "competitors": [],
+      "keywords": ["SMR", "small modular reactor", "小型模組化反應爐", "nuclear", "VOYGR"],
+      "risk_factors": ["pre-revenue", "regulatory timeline", "cost overruns", "UAMPS cancellation"]
+    },
+    "LEU": {
+      "name": "Centrus Energy", "name_zh": "Centrus", "sector": "Energy", "subsector": "Uranium Enrichment",
+      "cap_tier": "small", "roles": ["uranium_enrichment"],
+      "suppliers": [],
+      "customers": [],
+      "competitors": [],
+      "keywords": ["HALEU", "uranium enrichment", "nuclear fuel", "centrifuge"],
+      "risk_factors": ["government contract dependency", "enrichment scale-up"]
+    },
+    "LNG": {
+      "name": "Cheniere Energy", "name_zh": "Cheniere", "sector": "Energy", "subsector": "LNG",
+      "cap_tier": "large", "roles": ["lng_export"],
+      "suppliers": [],
+      "customers": [],
+      "competitors": [],
+      "keywords": ["LNG", "天然氣", "Sabine Pass", "Corpus Christi", "natural gas export"],
+      "risk_factors": ["natural gas price", "geopolitical"]
+    },
+    "SO": {
+      "name": "Southern Company", "name_zh": "南方電力", "sector": "Energy", "subsector": "Utility",
+      "cap_tier": "large", "roles": ["utility"],
+      "suppliers": [],
+      "customers": [],
+      "competitors": [{"t": "NEE", "rel": "utility"}, {"t": "DUK", "rel": "utility"}],
+      "keywords": ["Vogtle", "nuclear", "utility", "data center", "Georgia"],
+      "risk_factors": ["Vogtle cost overruns", "regulated returns"]
+    },
+    "NEE": {
+      "name": "NextEra Energy", "name_zh": "NextEra", "sector": "Energy", "subsector": "Renewables/Utility",
+      "cap_tier": "large", "roles": ["utility", "renewable"],
+      "suppliers": [],
+      "customers": [],
+      "competitors": [{"t": "SO", "rel": "utility"}],
+      "keywords": ["renewable", "solar", "wind", "FPL", "再生能源"],
+      "risk_factors": ["interest rate sensitivity", "renewable policy changes"]
+    },
+    "GE": {
+      "name": "GE Vernova", "name_zh": "GE Vernova", "sector": "Infrastructure", "subsector": "Power Equipment",
+      "cap_tier": "large", "roles": ["power_equipment"],
+      "suppliers": [],
+      "customers": [],
+      "competitors": [{"t": "ETN", "rel": "grid"}],
+      "keywords": ["gas turbine", "grid", "transformer", "electrification", "power generation"],
+      "risk_factors": ["supply chain", "transformer lead times"]
+    },
+    "ANET": {
+      "name": "Arista Networks", "name_zh": "Arista", "sector": "Networking", "subsector": "Data Center Networking",
+      "cap_tier": "large", "roles": ["networking"],
+      "suppliers": [{"t": "AVGO", "rel": "switching_asic"}, {"t": "TSM", "rel": "foundry"}],
+      "customers": [{"t": "META", "rel": "networking"}, {"t": "MSFT", "rel": "networking"}, {"t": "CRWV", "rel": "networking"}],
+      "competitors": [{"t": "CSCO", "rel": "networking"}],
+      "keywords": ["switch", "400G", "800G", "data center networking", "spine-leaf", "交換機"],
+      "risk_factors": ["customer concentration (Meta/MSFT)", "AI backend networking shift"]
+    },
+    "CSCO": {
+      "name": "Cisco Systems", "name_zh": "思科", "sector": "Networking", "subsector": "Enterprise Networking",
+      "cap_tier": "large", "roles": ["networking"],
+      "suppliers": [],
+      "customers": [],
+      "competitors": [{"t": "ANET", "rel": "dc_networking"}],
+      "keywords": ["Splunk", "enterprise networking", "security", "Webex"],
+      "risk_factors": ["data center market share loss to Arista", "enterprise spending cycle"]
+    },
+    "ENTG": {
+      "name": "Entegris", "name_zh": "Entegris", "sector": "Semiconductors", "subsector": "Materials",
+      "cap_tier": "mid", "roles": ["materials"],
+      "suppliers": [],
+      "customers": [{"t": "TSM", "rel": "materials"}, {"t": "SSNLF", "rel": "materials"}],
+      "competitors": [],
+      "keywords": ["semiconductor materials", "filters", "CMP slurry", "specialty chemicals"],
+      "risk_factors": ["cyclicality", "customer concentration"]
+    },
+    "MKSI": {
+      "name": "MKS Instruments", "name_zh": "MKS", "sector": "Semiconductors", "subsector": "Materials/Instruments",
+      "cap_tier": "mid", "roles": ["instruments"],
+      "suppliers": [],
+      "customers": [],
+      "competitors": [],
+      "keywords": ["lasers", "photonics", "vacuum", "semiconductor instruments"],
+      "risk_factors": ["debt from Atotech acquisition", "cyclicality"]
+    },
+    "WOLF": {
+      "name": "Wolfspeed", "name_zh": "Wolfspeed", "sector": "Semiconductors", "subsector": "SiC/Power",
+      "cap_tier": "small", "roles": ["sic_maker"],
+      "suppliers": [],
+      "customers": [],
+      "competitors": [{"t": "ON", "rel": "sic"}],
+      "keywords": ["SiC", "silicon carbide", "碳化矽", "EV", "power semiconductor", "Mohawk Valley"],
+      "risk_factors": ["cash burn", "fab ramp delays", "competition from ON Semi"]
+    },
+    "ON": {
+      "name": "ON Semiconductor", "name_zh": "安森美", "sector": "Semiconductors", "subsector": "Power/Automotive",
+      "cap_tier": "large", "roles": ["power_semi"],
+      "suppliers": [],
+      "customers": [],
+      "competitors": [{"t": "WOLF", "rel": "sic"}],
+      "keywords": ["SiC", "IGBT", "automotive", "EV", "image sensor"],
+      "risk_factors": ["automotive slowdown", "EV adoption pace"]
+    },
+    "SNAP": {
+      "name": "Snap Inc", "name_zh": "Snap", "sector": "Technology", "subsector": "Social Media",
+      "cap_tier": "mid", "roles": ["social_media"],
+      "suppliers": [],
+      "customers": [],
+      "competitors": [{"t": "META", "rel": "social"}],
+      "keywords": ["Snapchat", "AR", "augmented reality", "digital ads"],
+      "risk_factors": ["competition", "ad revenue", "user growth"]
+    },
+    "CRM": {
+      "name": "Salesforce", "name_zh": "Salesforce", "sector": "Software", "subsector": "Enterprise SaaS",
+      "cap_tier": "mega", "roles": ["enterprise_software"],
+      "suppliers": [],
+      "customers": [],
+      "competitors": [{"t": "MSFT", "rel": "enterprise"}, {"t": "NOW", "rel": "platform"}],
+      "keywords": ["Agentforce", "AI agents", "CRM", "enterprise AI", "Data Cloud"],
+      "risk_factors": ["AI monetization", "competition", "growth deceleration"]
+    },
+    "NOW": {
+      "name": "ServiceNow", "name_zh": "ServiceNow", "sector": "Software", "subsector": "Enterprise Platform",
+      "cap_tier": "large", "roles": ["enterprise_software"],
+      "suppliers": [],
+      "customers": [],
+      "competitors": [{"t": "CRM", "rel": "enterprise"}],
+      "keywords": ["workflow", "IT automation", "AI agents", "enterprise AI"],
+      "risk_factors": ["valuation", "enterprise spending"]
+    },
+    "PLTR": {
+      "name": "Palantir", "name_zh": "Palantir", "sector": "Software", "subsector": "AI/Analytics",
+      "cap_tier": "large", "roles": ["ai_analytics"],
+      "suppliers": [],
+      "customers": [],
+      "competitors": [],
+      "keywords": ["AIP", "Gotham", "government AI", "defense", "AI platform"],
+      "risk_factors": ["valuation extreme", "government contract dependency", "insider selling"]
+    },
+    "SNOW": {
+      "name": "Snowflake", "name_zh": "Snowflake", "sector": "Software", "subsector": "Data Cloud",
+      "cap_tier": "large", "roles": ["data_platform"],
+      "suppliers": [],
+      "customers": [],
+      "competitors": [{"t": "DDOG", "rel": "data"}, {"t": "CRM", "rel": "data_cloud"}],
+      "keywords": ["data warehouse", "data lake", "Cortex", "AI analytics"],
+      "risk_factors": ["consumption model volatility", "competition", "profitability"]
+    },
+    "DDOG": {
+      "name": "Datadog", "name_zh": "Datadog", "sector": "Software", "subsector": "Observability",
+      "cap_tier": "large", "roles": ["observability"],
+      "suppliers": [],
+      "customers": [],
+      "competitors": [{"t": "SNOW", "rel": "data"}],
+      "keywords": ["observability", "monitoring", "cloud", "AI ops", "LLM monitoring"],
+      "risk_factors": ["cloud optimization headwinds", "competition"]
+    },
+    "PANW": {
+      "name": "Palo Alto Networks", "name_zh": "Palo Alto", "sector": "Software", "subsector": "Cybersecurity",
+      "cap_tier": "large", "roles": ["cybersecurity"],
+      "suppliers": [],
+      "customers": [],
+      "competitors": [{"t": "CRWD", "rel": "security"}, {"t": "FTNT", "rel": "firewall"}],
+      "keywords": ["cybersecurity", "firewall", "SASE", "platformization", "AI security"],
+      "risk_factors": ["platformization transition", "billings growth"]
+    },
+    "CRWD": {
+      "name": "CrowdStrike", "name_zh": "CrowdStrike", "sector": "Software", "subsector": "Cybersecurity",
+      "cap_tier": "large", "roles": ["cybersecurity"],
+      "suppliers": [],
+      "customers": [],
+      "competitors": [{"t": "PANW", "rel": "security"}, {"t": "S", "rel": "endpoint"}],
+      "keywords": ["endpoint", "Falcon", "XDR", "July 2024 outage", "cybersecurity"],
+      "risk_factors": ["outage reputation damage", "competition"]
+    },
+    "COIN": {
+      "name": "Coinbase", "name_zh": "Coinbase", "sector": "Fintech", "subsector": "Crypto Exchange",
+      "cap_tier": "mid", "roles": ["crypto_exchange"],
+      "suppliers": [],
+      "customers": [],
+      "competitors": [],
+      "keywords": ["Bitcoin", "crypto", "加密貨幣", "比特幣", "BASE", "stablecoin"],
+      "risk_factors": ["crypto price dependency", "regulatory", "SEC"]
+    },
+    "MSTR": {
+      "name": "MicroStrategy", "name_zh": "MicroStrategy", "sector": "Fintech", "subsector": "Bitcoin Treasury",
+      "cap_tier": "mid", "roles": ["bitcoin_holder"],
+      "suppliers": [],
+      "customers": [],
+      "competitors": [],
+      "keywords": ["Bitcoin", "BTC", "比特幣", "treasury strategy", "convertible bonds", "Michael Saylor"],
+      "risk_factors": ["bitcoin price leverage", "convertible debt structure"]
+    },
+    "RXRX": {
+      "name": "Recursion Pharmaceuticals", "name_zh": "Recursion", "sector": "Biotech", "subsector": "AI Drug Discovery",
+      "cap_tier": "small", "roles": ["ai_biotech"],
+      "suppliers": [{"t": "NVDA", "rel": "compute"}],
+      "customers": [],
+      "competitors": [],
+      "keywords": ["AI drug discovery", "clinical trials", "REC-994", "Tempest"],
+      "risk_factors": ["pre-revenue", "clinical trial risk", "cash burn"]
+    },
+    "LLY": {
+      "name": "Eli Lilly", "name_zh": "禮來", "sector": "Healthcare", "subsector": "Pharma",
+      "cap_tier": "mega", "roles": ["pharma"],
+      "suppliers": [],
+      "customers": [],
+      "competitors": [{"t": "NVO", "rel": "glp1"}],
+      "keywords": ["GLP-1", "Mounjaro", "Zepbound", "obesity", "tirzepatide", "減重藥"],
+      "risk_factors": ["GLP-1 competition", "pricing pressure", "supply constraints"]
+    },
+    "NVO": {
+      "name": "Novo Nordisk", "name_zh": "諾和諾德", "sector": "Healthcare", "subsector": "Pharma",
+      "cap_tier": "mega", "roles": ["pharma"],
+      "suppliers": [],
+      "customers": [],
+      "competitors": [{"t": "LLY", "rel": "glp1"}],
+      "keywords": ["Ozempic", "Wegovy", "semaglutide", "obesity", "GLP-1", "減重藥"],
+      "risk_factors": ["GLP-1 competition from Lilly", "oral formulation delay", "pricing"]
+    },
+    "V": {
+      "name": "Visa", "name_zh": "Visa", "sector": "Fintech", "subsector": "Payments",
+      "cap_tier": "mega", "roles": ["payments"],
+      "suppliers": [],
+      "customers": [],
+      "competitors": [{"t": "MA", "rel": "payments"}],
+      "keywords": ["payments", "cross-border", "fintech", "digital payments"],
+      "risk_factors": ["regulatory", "debit routing", "fintech disruption"]
+    },
+    "MA": {
+      "name": "Mastercard", "name_zh": "萬事達", "sector": "Fintech", "subsector": "Payments",
+      "cap_tier": "mega", "roles": ["payments"],
+      "suppliers": [],
+      "customers": [],
+      "competitors": [{"t": "V", "rel": "payments"}],
+      "keywords": ["payments", "cross-border", "fintech"],
+      "risk_factors": ["regulatory", "fintech disruption"]
+    },
+    "JPM": {
+      "name": "JPMorgan Chase", "name_zh": "摩根大通", "sector": "Financials", "subsector": "Banking",
+      "cap_tier": "mega", "roles": ["bank", "investment_bank"],
+      "suppliers": [],
+      "customers": [],
+      "competitors": [{"t": "GS", "rel": "ib"}, {"t": "MS", "rel": "ib"}],
+      "keywords": ["banking", "credit", "lending", "Jamie Dimon", "investment banking"],
+      "risk_factors": ["credit cycle", "commercial real estate", "regulatory"]
+    },
+    "GS": {
+      "name": "Goldman Sachs", "name_zh": "高盛", "sector": "Financials", "subsector": "Investment Banking",
+      "cap_tier": "large", "roles": ["investment_bank"],
+      "suppliers": [],
+      "customers": [],
+      "competitors": [{"t": "JPM", "rel": "ib"}, {"t": "MS", "rel": "ib"}],
+      "keywords": ["prime brokerage", "hedge fund", "對沖基金", "PB data", "AI positioning"],
+      "risk_factors": ["trading revenue volatility", "regulatory"]
+    },
+    "MS": {
+      "name": "Morgan Stanley", "name_zh": "摩根士丹利", "sector": "Financials", "subsector": "Wealth/IB",
+      "cap_tier": "large", "roles": ["investment_bank", "wealth_mgmt"],
+      "suppliers": [],
+      "customers": [],
+      "competitors": [{"t": "GS", "rel": "ib"}, {"t": "JPM", "rel": "ib"}],
+      "keywords": ["wealth management", "investment banking", "prime brokerage"],
+      "risk_factors": ["market volatility impact on wealth AUM"]
+    },
+    "COST": {
+      "name": "Costco", "name_zh": "好市多", "sector": "Consumer", "subsector": "Retail",
+      "cap_tier": "mega", "roles": ["retailer"],
+      "suppliers": [],
+      "customers": [],
+      "competitors": [{"t": "WMT", "rel": "retail"}],
+      "keywords": ["membership", "consumer spending", "消費", "好市多", "gold bars"],
+      "risk_factors": ["valuation", "membership fee increase timing"]
+    },
+    "WMT": {
+      "name": "Walmart", "name_zh": "沃爾瑪", "sector": "Consumer", "subsector": "Retail",
+      "cap_tier": "mega", "roles": ["retailer"],
+      "suppliers": [],
+      "customers": [],
+      "competitors": [{"t": "COST", "rel": "retail"}, {"t": "AMZN", "rel": "ecommerce"}],
+      "keywords": ["consumer", "grocery", "ecommerce", "消費力"],
+      "risk_factors": ["margin pressure", "competition"]
+    },
+    "DHR": {
+      "name": "Danaher", "name_zh": "丹納赫", "sector": "Healthcare", "subsector": "Life Sciences",
+      "cap_tier": "large", "roles": ["life_sciences"],
+      "suppliers": [],
+      "customers": [],
+      "competitors": [{"t": "TMO", "rel": "life_sci"}],
+      "keywords": ["bioprocessing", "diagnostics", "life sciences", "M&A"],
+      "risk_factors": ["bioprocessing demand normalization", "China exposure"]
+    },
+    "FAST": {
+      "name": "Fastenal", "name_zh": "Fastenal", "sector": "Industrials", "subsector": "Distribution",
+      "cap_tier": "large", "roles": ["industrial_distribution"],
+      "suppliers": [],
+      "customers": [],
+      "competitors": [],
+      "keywords": ["industrial", "fastener", "manufacturing PMI", "onsite vending"],
+      "risk_factors": ["manufacturing cycle", "pricing"]
+    },
+    "SNDK": {
+      "name": "Western Digital / SanDisk", "name_zh": "威騰/SanDisk", "sector": "Semiconductors", "subsector": "Storage",
+      "cap_tier": "mid", "roles": ["storage"],
+      "suppliers": [],
+      "customers": [],
+      "competitors": [{"t": "MU", "rel": "nand"}],
+      "keywords": ["NAND", "SSD", "flash memory", "storage", "spin-off"],
+      "risk_factors": ["NAND pricing cycle", "spin-off execution"]
+    },
+    "SOXL": {
+      "name": "Direxion Semi Bull 3X", "name_zh": "三倍做多半導體ETF", "sector": "ETF", "subsector": "Leveraged",
+      "cap_tier": "etf", "roles": ["leveraged_etf"],
+      "suppliers": [],
+      "customers": [],
+      "competitors": [],
+      "keywords": ["半導體", "3x", "槓桿ETF", "SOX index", "費城半導體"],
+      "risk_factors": ["3x leverage decay", "semiconductor cycle"]
+    },
+    "2317.TW": {
+      "name": "Hon Hai / Foxconn", "name_zh": "鴻海", "sector": "Hardware", "subsector": "EMS",
+      "cap_tier": "mega", "roles": ["ems", "server_assembly"],
+      "suppliers": [{"t": "NVDA", "rel": "gpu"}, {"t": "INTC", "rel": "cpu"}],
+      "customers": [{"t": "AAPL", "rel": "assembly"}, {"t": "NVDA", "rel": "gb200_assembly"}],
+      "competitors": [],
+      "keywords": ["鴻海", "Foxconn", "GB200", "NVL72", "AI server", "EMS", "郭台銘", "劉揚偉"],
+      "risk_factors": ["Apple dependency", "GB200 ramp timing", "geopolitical"]
+    },
+    "2454.TW": {
+      "name": "MediaTek", "name_zh": "聯發科", "sector": "Semiconductors", "subsector": "IC Design",
+      "cap_tier": "large", "roles": ["chip_designer"],
+      "suppliers": [{"t": "TSM", "rel": "foundry"}],
+      "customers": [],
+      "competitors": [{"t": "QCOM", "rel": "mobile"}],
+      "keywords": ["Dimensity", "聯發科", "mobile SoC", "WiFi 7", "AI手機"],
+      "risk_factors": ["China smartphone market", "competition with Qualcomm"]
+    },
+    "3661.TW": {
+      "name": "Alchip Technologies", "name_zh": "世芯-KY", "sector": "Semiconductors", "subsector": "ASIC Design",
+      "cap_tier": "mid", "roles": ["asic_design"],
+      "suppliers": [{"t": "TSM", "rel": "foundry"}],
+      "customers": [{"t": "AMZN", "rel": "trainium"}, {"t": "GOOG", "rel": "tpu"}],
+      "competitors": [],
+      "keywords": ["ASIC", "世芯", "custom chip", "AI ASIC", "Trainium", "TPU"],
+      "risk_factors": ["customer concentration", "export controls"]
+    },
+    "2379.TW": {
+      "name": "Realtek", "name_zh": "瑞昱", "sector": "Semiconductors", "subsector": "IC Design",
+      "cap_tier": "mid", "roles": ["chip_designer"],
+      "suppliers": [{"t": "TSM", "rel": "foundry"}],
+      "customers": [],
+      "competitors": [],
+      "keywords": ["瑞昱", "ethernet", "WiFi", "audio codec", "networking IC"],
+      "risk_factors": ["PC cycle", "competition"]
+    },
+    "6669.TW": {
+      "name": "Wiwynn", "name_zh": "緯穎", "sector": "Hardware", "subsector": "Cloud Server",
+      "cap_tier": "mid", "roles": ["server_assembly"],
+      "suppliers": [{"t": "NVDA", "rel": "gpu"}, {"t": "AMD", "rel": "cpu"}],
+      "customers": [{"t": "META", "rel": "servers"}, {"t": "MSFT", "rel": "servers"}],
+      "competitors": [{"t": "2317.TW", "rel": "server"}],
+      "keywords": ["緯穎", "cloud server", "AI server", "ODM", "液冷"],
+      "risk_factors": ["customer concentration", "component shortage"]
+    },
+    "2382.TW": {
+      "name": "Quanta Computer", "name_zh": "廣達", "sector": "Hardware", "subsector": "Server/Notebook",
+      "cap_tier": "large", "roles": ["server_assembly", "notebook_odm"],
+      "suppliers": [{"t": "NVDA", "rel": "gpu"}],
+      "customers": [{"t": "NVDA", "rel": "gb200_assembly"}],
+      "competitors": [{"t": "2317.TW", "rel": "server"}, {"t": "6669.TW", "rel": "server"}],
+      "keywords": ["廣達", "AI server", "GB200", "NVL rack", "notebook ODM", "林百里"],
+      "risk_factors": ["GB200 margin pressure", "capex for liquid cooling"]
+    },
+    "3443.TW": {
+      "name": "Innolux", "name_zh": "創意電子", "sector": "Semiconductors", "subsector": "ASIC Design",
+      "cap_tier": "mid", "roles": ["asic_design"],
+      "note": "Actually 創意電子 is 3443.TW, TSMC subsidiary for ASIC design",
+      "suppliers": [{"t": "TSM", "rel": "foundry"}],
+      "customers": [],
+      "competitors": [{"t": "3661.TW", "rel": "asic"}],
+      "keywords": ["創意電子", "ASIC", "IP", "台積電子公司"],
+      "risk_factors": ["TSMC relationship dependency"]
+    },
+    "2308.TW": {
+      "name": "Delta Electronics", "name_zh": "台達電", "sector": "Infrastructure", "subsector": "Power/Cooling",
+      "cap_tier": "large", "roles": ["power_management", "cooling"],
+      "suppliers": [],
+      "customers": [{"t": "NVDA", "rel": "power_supply"}, {"t": "AMZN", "rel": "data_center_power"}],
+      "competitors": [{"t": "VRT", "rel": "power"}, {"t": "ETN", "rel": "power"}],
+      "keywords": ["台達電", "power supply", "液冷", "data center cooling", "EV charging", "電源供應器"],
+      "risk_factors": ["AI server power demand timing", "competition"]
+    },
+    "2345.TW": {
+      "name": "Auras Technology", "name_zh": "智邦", "sector": "Networking", "subsector": "Network Equipment",
+      "cap_tier": "mid", "roles": ["networking"],
+      "note": "Actually 智邦 is 2345.TW, makes network switches",
+      "suppliers": [{"t": "AVGO", "rel": "switch_asic"}],
+      "customers": [],
+      "competitors": [{"t": "ANET", "rel": "switching"}],
+      "keywords": ["智邦", "switch", "交換器", "白牌交換機", "data center networking"],
+      "risk_factors": ["competition", "customer concentration"]
+    },
+    "3037.TW": {
+      "name": "Unimicron", "name_zh": "欣興", "sector": "Semiconductors", "subsector": "PCB/Substrate",
+      "cap_tier": "mid", "roles": ["substrate_maker"],
+      "suppliers": [],
+      "customers": [{"t": "NVDA", "rel": "abf_substrate"}, {"t": "AMD", "rel": "substrate"}],
+      "competitors": [],
+      "keywords": ["欣興", "ABF substrate", "載板", "PCB", "IC substrate", "BT substrate"],
+      "risk_factors": ["ABF capacity oversupply", "demand cycle"]
+    },
+    "6415.TW": {
+      "name": "Silergy", "name_zh": "矽力傑", "sector": "Semiconductors", "subsector": "Power IC",
+      "cap_tier": "mid", "roles": ["power_ic"],
+      "suppliers": [{"t": "TSM", "rel": "foundry"}],
+      "customers": [],
+      "competitors": [],
+      "keywords": ["矽力傑", "PMIC", "power management", "analog"],
+      "risk_factors": ["China competition", "inventory cycle"]
+    },
+    "2412.TW": {
+      "name": "Chunghwa Telecom", "name_zh": "中華電信", "sector": "Telecom", "subsector": "Telecom",
+      "cap_tier": "large", "roles": ["telecom"],
+      "suppliers": [],
+      "customers": [],
+      "competitors": [],
+      "keywords": ["中華電信", "5G", "data center", "IDC", "台灣電信"],
+      "risk_factors": ["regulated pricing", "low growth"]
+    },
+    "2881.TW": {
+      "name": "Fubon Financial", "name_zh": "富邦金", "sector": "Financials", "subsector": "Financial Holding",
+      "cap_tier": "large", "roles": ["financial_holding"],
+      "suppliers": [],
+      "customers": [],
+      "competitors": [],
+      "keywords": ["富邦金", "金控", "壽險", "銀行", "台灣金融"],
+      "risk_factors": ["bond portfolio losses", "insurance regulation"]
+    },
+    "2330.TW": {
+      "name": "TSMC (TW listed)", "name_zh": "台積電", "sector": "Semiconductors", "subsector": "Foundry",
+      "cap_tier": "mega", "roles": ["foundry"],
+      "note": "Same company as TSM (US ADR)",
+      "us_ticker": "TSM",
+      "keywords": ["台積電", "晶圓代工", "CoWoS", "先進封裝"],
+      "risk_factors": ["see TSM entry"]
+    },
+    "0050.TW": {
+      "name": "Yuanta/P-shares Taiwan Top 50 ETF", "name_zh": "元大台灣50", "sector": "ETF", "subsector": "Index",
+      "cap_tier": "etf", "roles": ["tw_index_etf"],
+      "keywords": ["0050", "台灣50", "ETF", "台股大盤"],
+      "risk_factors": ["TSMC concentration >50%"]
+    },
+    "SPY": {
+      "name": "SPDR S&P 500 ETF", "name_zh": "標普500 ETF", "sector": "ETF", "subsector": "Index",
+      "cap_tier": "etf", "roles": ["us_index_etf"],
+      "keywords": ["S&P 500", "標普500", "大盤", "美股指數"],
+      "risk_factors": ["market risk"]
+    },
+    "QQQ": {
+      "name": "Invesco QQQ Trust", "name_zh": "納斯達克100 ETF", "sector": "ETF", "subsector": "Index",
+      "cap_tier": "etf", "roles": ["us_index_etf"],
+      "keywords": ["Nasdaq 100", "納指", "科技股", "QQQ"],
+      "risk_factors": ["tech concentration"]
+    }
+  },
+  "chains": {
+    "ai_infrastructure": {
+      "name": "AI Infrastructure",
+      "name_zh": "AI基建產業鏈",
+      "narrative": "AI需求端燒錢 → 基建商借錢蓋 → 晶片商賣鏟子 → 上游設備材料",
+      "layers": [
+        {"name": "demand", "label_zh": "需求端（燒錢的人）", "tickers": ["META", "GOOG", "MSFT", "AMZN", "ORCL"], "role": "AI模型開發和部署，決定整條鏈的資金來源"},
+        {"name": "builders", "label_zh": "基建商（借錢蓋的人）", "tickers": ["CRWV", "ORCL"], "role": "租GPU賣算力，高槓桿經營，資金鏈最脆弱的一環"},
+        {"name": "chip_design", "label_zh": "晶片設計", "tickers": ["NVDA", "AMD", "AVGO", "MRVL", "INTC"], "role": "賣鏟子的人，訂單跟著capex走"},
+        {"name": "foundry", "label_zh": "晶圓代工", "tickers": ["TSM", "SSNLF", "GFS", "UMC"], "role": "生產晶片，產能利用率是關鍵指標"},
+        {"name": "memory", "label_zh": "記憶體/HBM", "tickers": ["MU", "SKHYY", "SSNLF"], "role": "HBM是AI的瓶頸，供需決定價格"},
+        {"name": "equipment", "label_zh": "半導體設備", "tickers": ["ASML", "AMAT", "LRCX", "KLAC", "TER"], "role": "最上游，最後感受到衝擊但也最慢復甦"},
+        {"name": "networking", "label_zh": "網路設備", "tickers": ["ANET", "AVGO", "CSCO"], "role": "AI叢集需要800G互聯"},
+        {"name": "cooling_power", "label_zh": "散熱/電源", "tickers": ["VRT", "ETN", "SBGSF", "2308.TW"], "role": "GPU功耗暴增，液冷是新趨勢"},
+        {"name": "server_assembly", "label_zh": "伺服器組裝", "tickers": ["DELL", "SMCI", "HPE", "2317.TW", "2382.TW", "6669.TW"], "role": "組裝AI伺服器，毛利低但量大"},
+        {"name": "power_infra", "label_zh": "電力基建", "tickers": ["CEG", "VST", "SO", "NEE", "CCJ", "SMR"], "role": "真正的瓶頸，蓋機房需要電"}
+      ]
+    },
+    "semiconductor": {
+      "name": "Semiconductor Supply Chain",
+      "name_zh": "半導體產業鏈",
+      "narrative": "EDA設計 → IC設計 → 代工製造 → 封測 → 終端應用",
+      "layers": [
+        {"name": "eda_ip", "label_zh": "EDA/IP", "tickers": ["SNPS", "CDNS", "ARM"]},
+        {"name": "design", "label_zh": "IC設計", "tickers": ["NVDA", "AMD", "QCOM", "AVGO", "MRVL", "2454.TW", "3661.TW"]},
+        {"name": "foundry", "label_zh": "代工", "tickers": ["TSM", "SSNLF", "UMC", "GFS", "INTC"]},
+        {"name": "equipment", "label_zh": "設備", "tickers": ["ASML", "AMAT", "LRCX", "KLAC", "TER"]},
+        {"name": "materials", "label_zh": "材料", "tickers": ["ENTG", "MKSI", "3037.TW"]},
+        {"name": "packaging", "label_zh": "封測", "tickers": ["ASX"]},
+        {"name": "memory", "label_zh": "記憶體", "tickers": ["MU", "SKHYY", "SSNLF"]}
+      ]
+    },
+    "energy_ai": {
+      "name": "AI Energy Demand Chain",
+      "name_zh": "AI能源需求鏈",
+      "narrative": "AI算力暴增 → 電力需求暴增 → 核能復興 + 天然氣需求",
+      "layers": [
+        {"name": "nuclear", "label_zh": "核能", "tickers": ["CEG", "VST", "CCJ", "SMR", "LEU"]},
+        {"name": "natural_gas", "label_zh": "天然氣", "tickers": ["LNG"]},
+        {"name": "utilities", "label_zh": "公用事業", "tickers": ["SO", "NEE"]},
+        {"name": "grid_equipment", "label_zh": "電網設備", "tickers": ["ETN", "GE"]},
+        {"name": "dc_power", "label_zh": "機房電力", "tickers": ["VRT", "ETN", "2308.TW"]}
+      ]
+    }
+  },
+  "keywords_global": {
+    "macro": ["Fed", "FOMC", "利率", "降息", "升息", "QE", "QT", "recession", "衰退", "CPI", "PCE", "非農", "失業率", "yield curve", "殖利率", "倒掛", "通膨", "inflation", "GDP", "PMI", "ISM"],
+    "ai_risk": ["AI bubble", "AI泡沫", "capex", "資本支出", "overinvestment", "過度投資", "產能過剩", "overcapacity", "AI winter", "scaling law plateau"],
+    "credit_risk": ["CDS", "credit spread", "信用利差", "default", "違約", "bankruptcy", "破產", "Chapter 11", "Chapter 7", "covenant", "leverage", "槓桿", "refinancing", "再融資", "junk bond", "high yield", "distressed"],
+    "geopolitical": ["export controls", "出口管制", "台海", "Taiwan Strait", "sanctions", "制裁", "關稅", "tariff", "chip ban", "entity list", "CHIPS Act"],
+    "supply_chain": ["shortage", "缺貨", "長料", "短料", "lead time", "交期", "產能利用率", "utilization", "inventory", "庫存", "destock", "去庫存", "restock", "回補庫存", "bottleneck", "瓶頸"],
+    "market_sentiment": ["crash", "崩盤", "correction", "修正", "melt-up", "FOMO", "fear", "恐慌", "greed", "貪婪", "bubble", "泡沫", "capitulation", "投降", "short squeeze", "軋空"],
+    "earnings": ["beat", "miss", "guidance", "展望", "downgrade", "降評", "upgrade", "升評", "revenue miss", "EPS miss", "毛利率", "gross margin"]
+  }
+}

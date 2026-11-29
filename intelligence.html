@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StockIQ 市場情報雷達 | Market Intelligence</title>
+<meta name="description" content="AI驅動的市場情報系統：異常偵測、產業鏈分析、多層情緒指標">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh}
+.header{background:linear-gradient(135deg,#1e293b,#0f172a);border-bottom:1px solid #334155;padding:16px 20px}
+.header h1{font-size:20px;font-weight:800;background:linear-gradient(135deg,#60a5fa,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.header p{font-size:12px;color:#94a3b8;margin-top:4px}
+.nav{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.nav a{text-decoration:none;padding:6px 14px;border-radius:8px;font-size:12px;font-weight:600;background:#1e293b;color:#94a3b8;border:1px solid #334155}
+.nav a.active{background:#3b82f6;color:white;border-color:#3b82f6}
+.container{max-width:1200px;margin:0 auto;padding:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(350px,1fr));gap:12px;margin-top:12px}
+.card{background:#1e293b;border-radius:12px;border:1px solid #334155;padding:16px;transition:border-color .2s}
+.card:hover{border-color:#3b82f6}
+.card-title{font-size:14px;font-weight:700;color:#f1f5f9;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.card-title .badge{font-size:10px;padding:2px 8px;border-radius:10px;font-weight:600}
+.badge-high{background:#dc2626;color:white}
+.badge-medium{background:#f59e0b;color:#1e293b}
+.badge-low{background:#334155;color:#94a3b8}
+.metric{display:flex;justify-content:space-between;padding:4px 0;font-size:13px;border-bottom:1px solid #1e293b}
+.metric:last-child{border-bottom:none}
+.metric-label{color:#94a3b8}
+.metric-value{font-weight:600;font-family:'SF Mono',monospace}
+.positive{color:#22c55e}
+.negative{color:#ef4444}
+.neutral{color:#94a3b8}
+.section-title{font-size:16px;font-weight:700;color:#f1f5f9;margin:20px 0 8px;padding-bottom:8px;border-bottom:1px solid #334155;display:flex;align-items:center;gap:8px}
+.chain-view{display:flex;flex-direction:column;gap:4px}
+.chain-layer{background:#0f172a;border-radius:8px;padding:10px 14px;display:flex;align-items:center;gap:12px}
+.chain-layer .layer-name{font-size:11px;font-weight:700;color:#60a5fa;min-width:100px}
+.chain-layer .tickers{display:flex;flex-wrap:wrap;gap:4px}
+.ticker-chip{font-size:11px;padding:3px 8px;border-radius:6px;font-weight:600;background:#1e293b;border:1px solid #334155;cursor:pointer;transition:all .2s}
+.ticker-chip:hover{border-color:#60a5fa;background:#1e3a5f}
+.ticker-chip.up{border-color:#22c55e;color:#22c55e}
+.ticker-chip.down{border-color:#ef4444;color:#ef4444}
+.ticker-chip.alert{border-color:#f59e0b;color:#f59e0b;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+.macro-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}
+.macro-item{background:#0f172a;border-radius:8px;padding:12px;text-align:center;border:1px solid #334155}
+.macro-item .label{font-size:11px;color:#94a3b8;margin-bottom:4px}
+.macro-item .value{font-size:18px;font-weight:700}
+.macro-item .change{font-size:11px;margin-top:2px}
+.story-card{background:#1e293b;border-radius:12px;border:1px solid #334155;padding:16px;margin-top:8px}
+.story-card .story-title{font-size:14px;font-weight:700;color:#f1f5f9}
+.story-card .story-meta{font-size:11px;color:#94a3b8;margin-top:4px}
+.story-card .story-body{font-size:13px;color:#cbd5e1;margin-top:8px;line-height:1.6}
+.story-card .story-related{margin-top:8px;display:flex;gap:4px;flex-wrap:wrap}
+.loading{text-align:center;padding:40px;color:#64748b}
+.timestamp{font-size:11px;color:#64748b;margin-top:12px;text-align:right}
+.empty-state{text-align:center;padding:40px;color:#64748b;font-size:14px}
+.tab-content{display:none}
+.tab-content.active{display:block}
+.heatmap{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:4px;margin-top:8px}
+.heat-cell{text-align:center;padding:8px 4px;border-radius:6px;font-size:11px;font-weight:600}
+#searchInput{width:100%;padding:10px 14px;border-radius:8px;border:1px solid #334155;background:#0f172a;color:#e2e8f0;font-size:14px;margin-top:12px;outline:none}
+#searchInput:focus{border-color:#3b82f6}
+#searchInput::placeholder{color:#64748b}
+.footer{text-align:center;padding:20px;font-size:11px;color:#475569;border-top:1px solid #1e293b;margin-top:40px}
+</style>
+</head>
+<body>
+<div class="header">
+<h1>📡 StockIQ 市場情報雷達</h1>
+<p>AI 驅動的市場情報系統 — 異常偵測 · 產業鏈分析 · 敘事追蹤</p>
+<div class="nav">
+<a href="#" class="active" onclick="showTab('overview')">🔭 總覽</a>
+<a href="#" onclick="showTab('chains')">🏭 產業鏈</a>
+<a href="#" onclick="showTab('stories')">📰 故事追蹤</a>
+<a href="#" onclick="showTab('heatmap')">🌡️ 熱力圖</a>
+<a href="#" onclick="showTab('search')">🔍 搜尋</a>
+</div>
+</div>
+
+<div class="container">
+<!-- Overview Tab -->
+<div id="tab-overview" class="tab-content active">
+<div class="section-title">📊 宏觀指標</div>
+<div class="macro-row" id="macroIndicators">
+<div class="loading">載入中...</div>
+</div>
+
+<div class="section-title">🚨 今日異常偵測</div>
+<div id="alertList">
+<div class="loading">等待市場開盤後首次掃描...</div>
+</div>
+
+<div class="section-title">📈 基線監控（88 支）</div>
+<div class="grid" id="baselineGrid">
+<div class="loading">載入中...</div>
+</div>
+</div>
+
+<!-- Supply Chain Tab -->
+<div id="tab-chains" class="tab-content">
+<div class="section-title">🏭 AI 基建產業鏈</div>
+<div class="chain-view" id="chainAI"></div>
+<div class="section-title" style="margin-top:24px">💾 半導體產業鏈</div>
+<div class="chain-view" id="chainSemi"></div>
+<div class="section-title" style="margin-top:24px">⚡ AI 能源需求鏈</div>
+<div class="chain-view" id="chainEnergy"></div>
+</div>
+
+<!-- Stories Tab -->
+<div id="tab-stories" class="tab-content">
+<div class="section-title">📰 活躍敘事</div>
+<div id="storyList">
+<div class="empty-state">尚無活躍敘事。系統偵測到異常時會自動建立故事追蹤。</div>
+</div>
+</div>
+
+<!-- Heatmap Tab -->
+<div id="tab-heatmap" class="tab-content">
+<div class="section-title">🌡️ 市場熱力圖（5日報酬率）</div>
+<div class="heatmap" id="heatmapGrid"></div>
+</div>
+
+<!-- Search Tab -->
+<div id="tab-search" class="tab-content">
+<div class="section-title">🔍 關鍵字搜尋</div>
+<input type="text" id="searchInput" placeholder="搜尋公司、關鍵字、產業鏈... (例: GPU, CRWV, 散熱, HBM)">
+<div id="searchResults" style="margin-top:12px"></div>
+</div>
+
+<div class="timestamp" id="lastUpdate"></div>
+</div>
+
+<div class="footer">
+<a href="/" style="color:#60a5fa;text-decoration:none">← 返回 StockIQ 主站</a> · 
+資料每日更新（UTC 22:00 / 台灣 06:00）· 
+免責聲明：本系統僅供研究參考，不構成投資建議
+</div>
+
+<script>
+var baselines={},graph={},stories={};
+
+function showTab(id){
+document.querySelectorAll('.tab-content').forEach(function(t){t.classList.remove('active')});
+document.getElementById('tab-'+id).classList.add('active');
+document.querySelectorAll('.nav a').forEach(function(a){a.classList.remove('active')});
+event.target.classList.add('active');
+}
+
+function fmt(n,d){return n==null?'—':typeof n==='number'?n.toFixed(d||2):''+n}
+function fmtPct(n){return n==null?'—':(n*100).toFixed(2)+'%'}
+function fmtVol(n){return n==null?'—':n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?(n/1e3).toFixed(0)+'K':''+n}
+function cls(n){return n==null?'neutral':n>0?'positive':'negative'}
+
+async function loadData(){
+try{
+var t=Date.now();
+var [bRes,gRes]=await Promise.all([
+fetch('/data/baselines.json?t='+t),
+fetch('/data/supply_chain_graph.json?t='+t).catch(function(){return null})
+]);
+baselines=(await bRes.json());
+if(gRes&&gRes.ok)graph=await gRes.json();
+
+// Try loading story seeds
+try{
+var sRes=await fetch('/data/story_seeds.json?t='+t);
+if(sRes.ok)stories=await sRes.json();
+}catch(e){}
+
+renderAll();
+}catch(e){
+console.error('Load error:',e);
+document.getElementById('baselineGrid').innerHTML='<div class="empty-state">資料載入失敗</div>';
+}
+}
+
+function renderAll(){
+renderMacro();
+renderBaselines();
+renderChains();
+renderHeatmap();
+renderAlerts();
+renderStories();
+if(baselines.generated_at){
+document.getElementById('lastUpdate').textContent='最後更新：'+new Date(baselines.generated_at).toLocaleString('zh-TW');
+}
+}
+
+function renderMacro(){
+var el=document.getElementById('macroIndicators');
+var b=baselines.baselines||{};
+var items=[
+{label:'S&P 500',ticker:'SPY',key:'last_close',prefix:'$'},
+{label:'Nasdaq 100',ticker:'QQQ',key:'last_close',prefix:'$'},
+{label:'NVDA',ticker:'NVDA',key:'last_close',prefix:'$'},
+{label:'TSM',ticker:'TSM',key:'last_close',prefix:'$'},
+{label:'CRWV',ticker:'CRWV',key:'last_close',prefix:'$'},
+{label:'VIX',ticker:'^VIX',key:'last_close',prefix:''}
+];
+var html='';
+items.forEach(function(it){
+var d=b[it.ticker]||{};
+var val=d[it.key];
+var ret5=d.return_5d;
+html+='<div class="macro-item"><div class="label">'+it.label+'</div>';
+html+='<div class="value">'+it.prefix+fmt(val)+'</div>';
+html+='<div class="change '+cls(ret5)+'">5D: '+fmtPct(ret5)+'</div></div>';
+});
+el.innerHTML=html;
+}
+
+function renderBaselines(){
+var el=document.getElementById('baselineGrid');
+var b=baselines.baselines||{};
+var tickers=Object.keys(b).sort(function(a,c){
+var av=Math.abs(b[a].return_5d||0),bv=Math.abs(b[c].return_5d||0);
+return bv-av;
+});
+var html='';
+tickers.slice(0,24).forEach(function(t){
+var d=b[t];
+var name=t;
+if(graph.companies&&graph.companies[t])name=graph.companies[t].name_zh||graph.companies[t].name||t;
+html+='<div class="card"><div class="card-title">'+t+' <span style="font-weight:400;font-size:12px;color:#94a3b8">'+name+'</span></div>';
+html+='<div class="metric"><span class="metric-label">收盤價</span><span class="metric-value">$'+fmt(d.last_close)+'</span></div>';
+html+='<div class="metric"><span class="metric-label">5日報酬</span><span class="metric-value '+cls(d.return_5d)+'">'+fmtPct(d.return_5d)+'</span></div>';
+html+='<div class="metric"><span class="metric-label">20日報酬</span><span class="metric-value '+cls(d.return_20d)+'">'+fmtPct(d.return_20d)+'</span></div>';
+html+='<div class="metric"><span class="metric-label">波動率(20d)</span><span class="metric-value">'+(d.volatility_20d*100).toFixed(1)+'%</span></div>';
+html+='<div class="metric"><span class="metric-label">RSI(14)</span><span class="metric-value '+(d.rsi_14>70?'negative':d.rsi_14<30?'positive':'neutral')+'">'+fmt(d.rsi_14,1)+'</span></div>';
+html+='<div class="metric"><span class="metric-label">成交量(20d avg)</span><span class="metric-value">'+fmtVol(d.avg_volume_20d)+'</span></div>';
+html+='<div class="metric"><span class="metric-label">距52週高</span><span class="metric-value '+cls(d.pct_from_high)+'">'+fmtPct(d.pct_from_high)+'</span></div>';
+if(d.beta_spy_60d!=null)html+='<div class="metric"><span class="metric-label">Beta(SPY)</span><span class="metric-value">'+fmt(d.beta_spy_60d)+'</span></div>';
+html+='</div>';
+});
+el.innerHTML=html||'<div class="empty-state">無基線資料</div>';
+}
+
+function renderChains(){
+if(!graph.chains)return;
+var b=baselines.baselines||{};
+var chainMap={'ai_infrastructure':'chainAI','semiconductor':'chainSemi','energy_ai':'chainEnergy'};
+Object.keys(chainMap).forEach(function(cid){
+var chain=graph.chains[cid];
+var el=document.getElementById(chainMap[cid]);
+if(!chain||!el)return;
+var html='';
+(chain.layers||[]).forEach(function(layer){
+html+='<div class="chain-layer"><span class="layer-name">'+layer.label_zh+'</span><div class="tickers">';
+(layer.tickers||[]).forEach(function(t){
+var d=b[t]||{};
+var ret=d.return_5d;
+var c=ret==null?'':'class="ticker-chip '+(ret>0.02?'up':ret<-0.02?'down':'')+'"';
+var tip=d.last_close?'$'+fmt(d.last_close)+' ('+fmtPct(ret)+')':'';
+html+='<span '+c+' title="'+tip+'">'+t+(ret!=null?' '+(ret>0?'+':'')+fmtPct(ret):'')+'</span>';
+});
+html+='</div></div>';
+});
+el.innerHTML=html;
+});
+}
+
+function renderHeatmap(){
+var el=document.getElementById('heatmapGrid');
+var b=baselines.baselines||{};
+var items=Object.keys(b).map(function(t){return{ticker:t,ret:b[t].return_5d||0}}).sort(function(a,c){return c.ret-a.ret});
+var html='';
+items.forEach(function(it){
+var r=it.ret;
+var bg,fg;
+if(r>0.05){bg='#166534';fg='#bbf7d0'}
+else if(r>0.02){bg='#14532d';fg='#86efac'}
+else if(r>0){bg='#1a2e1a';fg='#4ade80'}
+else if(r>-0.02){bg='#2a1a1a';fg='#f87171'}
+else if(r>-0.05){bg='#450a0a';fg='#fca5a5'}
+else{bg='#7f1d1d';fg='#fecaca'}
+html+='<div class="heat-cell" style="background:'+bg+';color:'+fg+'" title="'+it.ticker+': '+(r*100).toFixed(2)+'%">'+it.ticker+'<br>'+(r>0?'+':'')+(r*100).toFixed(1)+'%</div>';
+});
+el.innerHTML=html;
+}
+
+function renderAlerts(){
+var el=document.getElementById('alertList');
+if(!stories.seeds||stories.seeds.length===0){
+el.innerHTML='<div class="empty-state">📡 系統已上線，等待市場開盤後首次掃描（每日台灣 06:00）<br>異常偵測會自動識別價格/成交量/動能/RSI 異常並追蹤產業鏈連動</div>';
+return;
+}
+var html='';
+stories.seeds.forEach(function(s){
+var bc=s.severity==='high'?'badge-high':'badge-medium';
+html+='<div class="story-card"><div class="story-title"><span class="badge '+bc+'">'+s.severity.toUpperCase()+'</span> '+s.trigger_zh+'</div>';
+html+='<div class="story-meta">'+s.timestamp+'</div>';
+if(s.chains&&s.chains.length>0)html+='<div class="story-meta">產業鏈：'+s.chains[0].chain_name+' → '+s.chains[0].layer_name+'</div>';
+if(s.suggested_analysis)html+='<div class="story-body">建議：'+s.suggested_analysis.join(' · ')+'</div>';
+if(s.related_tickers)html+='<div class="story-related">'+s.related_tickers.map(function(t){return'<span class="ticker-chip">'+t+'</span>'}).join('')+'</div>';
+html+='</div>';
+});
+el.innerHTML=html;
+}
+
+function renderStories(){
+var el=document.getElementById('storyList');
+// For now, story seeds are the narratives
+if(stories.seeds&&stories.seeds.length>0){
+el.innerHTML='<div class="empty-state">敘事系統建置中。偵測到的異常請見「總覽」頁面。</div>';
+}
+}
+
+// Search functionality
+document.addEventListener('DOMContentLoaded',function(){
+var input=document.getElementById('searchInput');
+if(input)input.addEventListener('input',function(){
+var q=this.value.toLowerCase().trim();
+var el=document.getElementById('searchResults');
+if(!q){el.innerHTML='';return}
+var results=[];
+var b=baselines.baselines||{};
+var companies=graph.companies||{};
+// Search companies
+Object.keys(companies).forEach(function(t){
+var c=companies[t];
+var searchable=(t+' '+c.name+' '+(c.name_zh||'')+' '+(c.keywords||[]).join(' ')+' '+(c.risk_factors||[]).join(' ')).toLowerCase();
+if(searchable.indexOf(q)>=0){
+results.push({ticker:t,name:c.name_zh||c.name,sector:c.sector,data:b[t]});
+}
+});
+// Search global keywords
+var gk=graph.keywords_global||{};
+var kwMatches=[];
+Object.keys(gk).forEach(function(cat){
+gk[cat].forEach(function(kw){
+if(kw.toLowerCase().indexOf(q)>=0)kwMatches.push({category:cat,keyword:kw});
+});
+});
+var html='';
+if(results.length>0){
+html+='<div style="color:#94a3b8;font-size:12px;margin-bottom:8px">找到 '+results.length+' 家公司</div>';
+results.forEach(function(r){
+var d=r.data||{};
+html+='<div class="card" style="margin-bottom:8px"><div class="card-title">'+r.ticker+' <span style="font-weight:400;font-size:12px;color:#94a3b8">'+r.name+' · '+r.sector+'</span></div>';
+if(d.last_close)html+='<div class="metric"><span class="metric-label">收盤</span><span class="metric-value">$'+fmt(d.last_close)+'</span></div><div class="metric"><span class="metric-label">5日</span><span class="metric-value '+cls(d.return_5d)+'">'+fmtPct(d.return_5d)+'</span></div>';
+html+='</div>';
+});
+}
+if(kwMatches.length>0){
+html+='<div style="color:#94a3b8;font-size:12px;margin:12px 0 8px">關鍵字匹配（'+kwMatches.length+'）</div>';
+kwMatches.slice(0,10).forEach(function(m){
+html+='<span class="ticker-chip" style="margin:2px">'+m.category+': '+m.keyword+'</span>';
+});
+}
+if(!html)html='<div class="empty-state">找不到「'+q+'」相關結果</div>';
+el.innerHTML=html;
+});
+});
+
+loadData();
+</script>
+</body>
+</html>
