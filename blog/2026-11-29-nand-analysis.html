@@ -504,6 +504,110 @@
   這種內部資源競爭是結構性的，不會因為市場情緒轉空而自動逆轉。
 </p>
 
+<!-- ===================== SECTION 6.5: NAND壽命與替換需求 ===================== -->
+<h2 style="color:#2c3e50;margin-top:36px;">被忽略的變數：NAND 壽命、損耗與替換需求</h2>
+
+<p>
+  市場分析師在估算 NAND 供需時，幾乎只看「新增需求」：新建了多少資料中心、賣了多少手機、出貨了多少筆電。
+  但他們漏掉了一個關鍵變數 ——<strong>替換需求</strong>。
+</p>
+
+<h3>壽命不是由 P/E 循環決定，而是由 OP + DWPD + 保固共同決定</h3>
+
+<div class="data-box">
+  <strong>📊 SSD 壽命三要素</strong><br><br>
+
+  <table style="border-collapse:collapse;width:100%;margin:8px 0;">
+    <thead>
+      <tr style="background:#e2e8f0;color:#1e293b;font-weight:700;">
+        <th style="border:1px solid #ddd;padding:8px;">類型</th>
+        <th style="border:1px solid #ddd;padding:8px;">OP 比率</th>
+        <th style="border:1px solid #ddd;padding:8px;">DWPD 額定</th>
+        <th style="border:1px solid #ddd;padding:8px;">保固年限</th>
+        <th style="border:1px solid #ddd;padding:8px;">實際替換週期</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td style="border:1px solid #ddd;padding:8px;">消費級 SSD</td><td style="border:1px solid #ddd;padding:8px;">7-28%</td><td style="border:1px solid #ddd;padding:8px;">0.3-1</td><td style="border:1px solid #ddd;padding:8px;">3 年</td><td style="border:1px solid #ddd;padding:8px;">3-5 年</td></tr>
+      <tr><td style="border:1px solid #ddd;padding:8px;">企業級 SSD</td><td style="border:1px solid #ddd;padding:8px;">28-50%</td><td style="border:1px solid #ddd;padding:8px;">1-3</td><td style="border:1px solid #ddd;padding:8px;">5 年</td><td style="border:1px solid #ddd;padding:8px;">5-7 年</td></tr>
+      <tr style="background:#fff3cd;"><td style="border:1px solid #ddd;padding:8px;"><strong>AI 高寫入 SSD</strong></td><td style="border:1px solid #ddd;padding:8px;"><strong>50-100%</strong></td><td style="border:1px solid #ddd;padding:8px;"><strong>3-10+</strong></td><td style="border:1px solid #ddd;padding:8px;">5 年</td><td style="border:1px solid #ddd;padding:8px;"><strong>3-4 年</strong></td></tr>
+    </tbody>
+  </table>
+
+  <small style="color:#999">OP = Over-Provisioning（過量配置），DWPD = Drive Writes Per Day（每日全碟寫入次數）</small>
+</div>
+
+<p>
+  OP 是廠商「偷偷藏起來」的額外容量。一顆標示 1TB 的企業級 SSD，實際晶片容量可能是 1.3-1.5TB，
+  多出來的部分用於替換損壞的 cell、均衡磨損。<strong>OP 比率越高，SSD 壽命越長 —— 但有效容量越低。</strong>
+</p>
+
+<p>
+  AI 工作負載的寫入密度遠高於傳統企業應用。AI 訓練的 checkpoint 存儲、推理的 KV cache 寫入、
+  資料前處理的 shuffle 操作 —— 這些都是持續的高密度隨機寫入。
+  為了在保固期內不損壞，AI 專用 SSD 必須配置 50-100% 的 OP，
+  也就是說 <strong>一顆 2TB 的 AI SSD，實際可用容量可能只有 1-1.3TB</strong>。
+</p>
+
+<h3>替換需求的時間炸彈</h3>
+
+<div class="contradiction">
+  <strong>⚠️ 供需分析的盲點：存量設備的替換週期</strong><br><br>
+
+  目前的 NAND 供需模型只計算「今年新增多少 EB 需求」，
+  但完全忽略了「過去幾年部署的設備何時到達壽命終點」：<br><br>
+
+  <strong>時間線推算：</strong><br>
+  • 2024-2025：AI 資料中心大規模部署（消費級邊緣設備也開始部署）<br>
+  • 2027-2028：消費級/邊緣 AI 設備首波替換（3 年保固到期）<br>
+  • 2029-2030：企業級 AI 存儲首波替換（5 年保固到期）<br><br>
+
+  <strong>每一波替換都是「額外需求」疊加在新增需求之上。</strong><br>
+  如果年產能剛好匹配年度新增需求（TrendForce 預測 2027 年 supply ≈ demand），
+  那麼替換需求一旦啟動，就會立即造成結構性缺口。
+</div>
+
+<h3>邊緣 AI 存儲：被低估的增量</h3>
+
+<p>
+  SNDK 在法說會預測 AI 存儲需求達 1.2ZB（1,200 EB），並表示「No Downside Risk」。
+  這個數字不只是雲端資料中心 —— 邊緣 AI 正在創造大量「分散式」的存儲需求：
+</p>
+
+<div class="insight">
+  <strong>🟢 邊緣 AI 的「持續消耗」模式</strong><br><br>
+  
+  與雲端不同，邊緣設備的存儲是<strong>持續消耗</strong>而非一次購買：<br><br>
+
+  • <strong>自駕車</strong>：每輛車配備 1-4TB SSD，高寫入密度（感測器數據），3 年替換<br>
+  • <strong>邊緣推理節點</strong>：每個節點需要本地 SSD（模型快取 + 推理結果），規模數百萬台<br>
+  • <strong>工業 IoT</strong>：預測性維護、品質檢測需要本地存儲 + 定期回傳<br>
+  • <strong>AI PC/手機</strong>：本地模型存儲需求，每台設備 256GB-1TB<br><br>
+
+  這些設備的總量遠超雲端伺服器，且替換週期更短（消費級 3 年）。<br>
+  當 2027-2028 年首波邊緣設備開始替換，NAND 需求將出現第二波上升。
+</div>
+
+<h3>供需動態模型：從快照到趨勢</h3>
+
+<div class="data-box">
+  <strong>📊 年度 NAND 供需 = 新增需求 + 替換需求 − 年度新增產能</strong><br><br>
+
+  TrendForce 預測 2027 年 NAND supply growth ≈ demand growth（位元計）。<br>
+  但這個預測<strong>只算了新增需求</strong>。<br><br>
+
+  加入替換需求後：<br>
+  • 2027: supply ≈ new demand → 剛好平衡 ← TrendForce 預測<br>
+  • 2027: supply &lt; new demand + replacement demand → <strong>實際短缺</strong><br>
+  • 2028+: 替換需求持續增加 → <strong>缺口擴大</strong><br><br>
+
+  再加入 OP 因素：<br>
+  AI 佔比↑ → 平均 OP↑ → 有效產能↓ → 缺口進一步擴大<br><br>
+
+  <strong>結論：即使名義產能匹配需求，「替換週期」+「OP 壓縮」+「邊緣增量」三重因素
+  將在 2027-2028 年創造結構性缺口。</strong>
+</div>
+
 <!-- ===================== SECTION 7 ===================== -->
 <h2 style="color:#2c3e50;margin-top:36px;">七、追蹤指標：五個免費的早期預警信號</h2>
 
