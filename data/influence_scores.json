@@ -1,0 +1,184 @@
+{
+  "generated_at": "2026-11-29T09:46:13Z",
+  "review_frequency": {
+    "frequency": "biweekly",
+    "interval_days": 14,
+    "reason": "中等事件密度（日均 111 則新聞，0 個重大發現）",
+    "model": "claude-sonnet-4-20250514"
+  },
+  "ranked_figures": [
+    {
+      "key": "kevin_warsh",
+      "name": "Kevin Warsh",
+      "zh": "凱文·華許",
+      "roles": [
+        "聯準會主席"
+      ],
+      "score": {
+        "total": 97.6,
+        "news_volume": 30,
+        "market_reaction": 27.6,
+        "breadth": 20,
+        "role_weight": 20,
+        "raw_news_volume": 50,
+        "raw_market_reaction": 1.839
+      }
+    },
+    {
+      "key": "howard_lutnick",
+      "name": "Howard Lutnick",
+      "zh": "霍華德·盧特尼克",
+      "roles": [
+        "商務部長"
+      ],
+      "score": {
+        "total": 95,
+        "news_volume": 30,
+        "market_reaction": 30,
+        "breadth": 20,
+        "role_weight": 15,
+        "raw_news_volume": 100,
+        "raw_market_reaction": 7.879
+      }
+    },
+    {
+      "key": "trump",
+      "name": "Donald Trump",
+      "zh": "川普",
+      "roles": [
+        "美國總統"
+      ],
+      "score": {
+        "total": 94.6,
+        "news_volume": 30,
+        "market_reaction": 26.6,
+        "breadth": 18,
+        "role_weight": 20,
+        "raw_news_volume": 100,
+        "raw_market_reaction": 1.776
+      }
+    },
+    {
+      "key": "jensen_huang",
+      "name": "Jensen Huang",
+      "zh": "黃仁勳",
+      "roles": [
+        "NVIDIA CEO & Founder"
+      ],
+      "score": {
+        "total": 90,
+        "news_volume": 30,
+        "market_reaction": 30,
+        "breadth": 20,
+        "role_weight": 10,
+        "raw_news_volume": 100,
+        "raw_market_reaction": 10.513
+      }
+    },
+    {
+      "key": "scott_bessent",
+      "name": "Scott Bessent",
+      "zh": "斯科特·貝森特",
+      "roles": [
+        "財政部長"
+      ],
+      "score": {
+        "total": 88.2,
+        "news_volume": 30,
+        "market_reaction": 20.2,
+        "breadth": 20,
+        "role_weight": 18,
+        "raw_news_volume": 100,
+        "raw_market_reaction": 1.349
+      }
+    },
+    {
+      "key": "elon_musk",
+      "name": "Elon Musk",
+      "zh": "馬斯克",
+      "roles": [
+        "Tesla CEO",
+        "SpaceX CEO",
+        "xAI CEO",
+        "X (Twitter) 老闆"
+      ],
+      "score": {
+        "total": 87,
+        "news_volume": 30,
+        "market_reaction": 30,
+        "breadth": 17,
+        "role_weight": 10,
+        "raw_news_volume": 100,
+        "raw_market_reaction": 4.517
+      }
+    },
+    {
+      "key": "masayoshi_son",
+      "name": "Masayoshi Son",
+      "zh": "孫正義",
+      "roles": [
+        "SoftBank Group CEO"
+      ],
+      "score": {
+        "total": 73.6,
+        "news_volume": 15.6,
+        "market_reaction": 30,
+        "breadth": 18,
+        "role_weight": 10,
+        "raw_news_volume": 26,
+        "raw_market_reaction": 9.143
+      }
+    },
+    {
+      "key": "sam_altman",
+      "name": "Sam Altman",
+      "zh": "奧特曼",
+      "roles": [
+        "OpenAI CEO"
+      ],
+      "score": {
+        "total": 66.9,
+        "news_volume": 30,
+        "market_reaction": 15.9,
+        "breadth": 11,
+        "role_weight": 10,
+        "raw_news_volume": 100,
+        "raw_market_reaction": 1.057
+      }
+    },
+    {
+      "key": "michael_burry",
+      "name": "Michael Burry",
+      "zh": "乖離博士 Michael Burry",
+      "roles": [
+        "Scion Asset Management 基金經理"
+      ],
+      "score": {
+        "total": 38,
+        "news_volume": 30,
+        "market_reaction": 0,
+        "breadth": 0,
+        "role_weight": 8,
+        "raw_news_volume": 100,
+        "raw_market_reaction": 0
+      }
+    }
+  ],
+  "recommendations": {
+    "top_tier": [
+      "kevin_warsh",
+      "howard_lutnick",
+      "trump",
+      "jensen_huang",
+      "scott_bessent",
+      "elon_musk",
+      "masayoshi_son",
+      "sam_altman"
+    ],
+    "mid_tier": [
+      "michael_burry"
+    ],
+    "low_tier": [],
+    "consider_deactivate": []
+  }
+}

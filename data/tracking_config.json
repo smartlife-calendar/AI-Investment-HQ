@@ -1,0 +1,368 @@
+{
+  "_meta": {
+    "description": "StockIQ 追蹤目標設定 — 可隨時更新",
+    "last_reviewed": "2026-11-29",
+    "next_review": "2026-12-13",
+    "review_interval_days": 7,
+    "instructions": "每週檢查一次：人物角色是否改變？政策是否更新？主題是否過時？",
+    "recommended_review": {
+      "frequency": "biweekly",
+      "interval_days": 14,
+      "reason": "中等事件密度（日均 111 則新聞，0 個重大發現）",
+      "model": "claude-sonnet-4-20250514"
+    }
+  },
+  "key_figures": {
+    "elon_musk": {
+      "name": "Elon Musk",
+      "zh": "馬斯克",
+      "current_roles": [
+        "Tesla CEO",
+        "SpaceX CEO",
+        "xAI CEO",
+        "X (Twitter) 老闆"
+      ],
+      "former_roles": [
+        "DOGE 效率部門（已離開）"
+      ],
+      "search_terms": [
+        "Elon Musk",
+        "Musk"
+      ],
+      "primary_tickers": [
+        "TSLA"
+      ],
+      "secondary_tickers": [
+        "COIN",
+        "MSTR"
+      ],
+      "themes": [
+        "ev_battery",
+        "robotics",
+        "crypto"
+      ],
+      "influence_level": "extreme",
+      "why_matters": "全球最有影響力的CEO。一條貼文可以移動數十億市值。",
+      "last_verified": "2026-11-29",
+      "status": "active"
+    },
+    "jensen_huang": {
+      "name": "Jensen Huang",
+      "zh": "黃仁勳",
+      "current_roles": [
+        "NVIDIA CEO & Founder"
+      ],
+      "search_terms": [
+        "Jensen Huang",
+        "Nvidia CEO"
+      ],
+      "primary_tickers": [
+        "NVDA"
+      ],
+      "secondary_tickers": [
+        "AMD",
+        "TSM",
+        "SMCI",
+        "VRT",
+        "AVGO"
+      ],
+      "themes": [
+        "gpu_demand",
+        "robotics",
+        "japan_ai"
+      ],
+      "influence_level": "extreme",
+      "why_matters": "GPU 壟斷者。行程 = 大額訂單方向。每次 keynote = 行情催化劑。",
+      "last_verified": "2026-11-29",
+      "status": "active"
+    },
+    "trump": {
+      "name": "Donald Trump",
+      "zh": "川普",
+      "current_roles": [
+        "美國總統"
+      ],
+      "search_terms": [
+        "Trump",
+        "President Trump"
+      ],
+      "primary_tickers": [
+        "SPY",
+        "DXY"
+      ],
+      "secondary_tickers": [
+        "GLD",
+        "TLT"
+      ],
+      "themes": [
+        "tariff_trade",
+        "china_trade"
+      ],
+      "influence_level": "extreme",
+      "why_matters": "關稅/貿易政策主導者。一條 Truth Social 可以讓市場瞬間波動。",
+      "last_verified": "2026-11-29",
+      "status": "active"
+    },
+    "kevin_warsh": {
+      "name": "Kevin Warsh",
+      "zh": "凱文·華許",
+      "current_roles": [
+        "聯準會主席"
+      ],
+      "search_terms": [
+        "Kevin Warsh",
+        "Fed Chair Warsh"
+      ],
+      "primary_tickers": [
+        "TLT",
+        "SPY",
+        "QQQ"
+      ],
+      "secondary_tickers": [
+        "XLF",
+        "IEF",
+        "DXY"
+      ],
+      "themes": [
+        "rate_policy",
+        "fed_rate"
+      ],
+      "influence_level": "extreme",
+      "why_matters": "聯準會主席。利率政策制定者，任何暗示都直接影響所有資產定價。",
+      "last_verified": "2026-11-29",
+      "status": "active"
+    },
+    "howard_lutnick": {
+      "name": "Howard Lutnick",
+      "zh": "霍華德·盧特尼克",
+      "current_roles": [
+        "商務部長"
+      ],
+      "search_terms": [
+        "Howard Lutnick",
+        "Commerce Secretary Lutnick"
+      ],
+      "primary_tickers": [
+        "NVDA",
+        "AMD",
+        "INTC"
+      ],
+      "secondary_tickers": [
+        "ASML",
+        "LRCX",
+        "AMAT",
+        "TSM"
+      ],
+      "themes": [
+        "semiconductor",
+        "china_trade",
+        "tariff_trade"
+      ],
+      "influence_level": "high",
+      "why_matters": "商務部長。晶片出口管制+關稅政策執行者。Cantor Fitzgerald 創辦人。",
+      "last_verified": "2026-11-29",
+      "status": "active"
+    },
+    "michael_burry": {
+      "name": "Michael Burry",
+      "zh": "乖離博士 Michael Burry",
+      "current_roles": [
+        "Scion Asset Management 基金經理"
+      ],
+      "search_terms": [
+        "Michael Burry",
+        "Scion Asset"
+      ],
+      "primary_tickers": [],
+      "secondary_tickers": [],
+      "themes": [],
+      "influence_level": "high",
+      "why_matters": "大空頭本人。13F揭露的持倉變化是重要反向/確認指標。最近從做空轉做多，值得追蹤轉向是否持續。",
+      "track_method": "13F_filing",
+      "last_known_stance": "近期轉多",
+      "last_verified": "2026-11-29",
+      "status": "active"
+    },
+    "sam_altman": {
+      "name": "Sam Altman",
+      "zh": "奧特曼",
+      "current_roles": [
+        "OpenAI CEO"
+      ],
+      "search_terms": [
+        "Sam Altman",
+        "OpenAI"
+      ],
+      "primary_tickers": [
+        "MSFT"
+      ],
+      "secondary_tickers": [
+        "NVDA",
+        "GOOG"
+      ],
+      "themes": [
+        "gpu_demand"
+      ],
+      "influence_level": "high",
+      "why_matters": "AI 敘事核心推動者。融資/產品發布直接影響 AI 股。",
+      "last_verified": "2026-11-29",
+      "status": "active"
+    },
+    "masayoshi_son": {
+      "name": "Masayoshi Son",
+      "zh": "孫正義",
+      "current_roles": [
+        "SoftBank Group CEO"
+      ],
+      "search_terms": [
+        "Masayoshi Son",
+        "SoftBank"
+      ],
+      "primary_tickers": [
+        "SFTBY",
+        "9984.T"
+      ],
+      "secondary_tickers": [
+        "ARM",
+        "NVDA"
+      ],
+      "themes": [
+        "japan_ai",
+        "gpu_demand"
+      ],
+      "influence_level": "high",
+      "why_matters": "日本最大科技投資者。ARM 大股東。AI 基建大額買家。",
+      "current_focus": "AI 基建投資，ARM 生態系",
+      "last_verified": "2026-11-29",
+      "status": "active",
+      "needs_update": "確認 SoftBank 最新投資方向"
+    },
+    "scott_bessent": {
+      "name": "Scott Bessent",
+      "zh": "斯科特·貝森特",
+      "current_roles": [
+        "財政部長"
+      ],
+      "search_terms": [
+        "Scott Bessent",
+        "Treasury Secretary Bessent"
+      ],
+      "primary_tickers": [
+        "TLT",
+        "DXY",
+        "GLD"
+      ],
+      "secondary_tickers": [
+        "SPY",
+        "IEF",
+        "XLF"
+      ],
+      "themes": [
+        "rate_policy",
+        "fed_rate"
+      ],
+      "influence_level": "extreme",
+      "why_matters": "財政部長。公債發行策略直接影響殖利率和美元。對沖基金出身，市場敏感度高。",
+      "last_verified": "2026-11-29",
+      "status": "active"
+    }
+  },
+  "policy_themes": {
+    "tariff_china": {
+      "zh": "中國關稅",
+      "status": "active",
+      "current_situation": "川普政府持續加碼關稅",
+      "keywords": [
+        "China tariff",
+        "trade war",
+        "decoupling"
+      ],
+      "at_risk": [
+        "AAPL",
+        "TSLA",
+        "NKE",
+        "QCOM"
+      ],
+      "last_verified": "2026-11-29"
+    },
+    "chip_export_control": {
+      "zh": "晶片出口管制",
+      "status": "active",
+      "current_situation": "對中國 AI 晶片持續限制",
+      "keywords": [
+        "chip ban",
+        "export control",
+        "AI chip"
+      ],
+      "affected": [
+        "NVDA",
+        "AMD",
+        "ASML",
+        "LRCX"
+      ],
+      "last_verified": "2026-11-29"
+    },
+    "datacenter_expansion": {
+      "zh": "資料中心擴張",
+      "status": "active",
+      "current_situation": "德州/維吉尼亞大規模建設中",
+      "keywords": [
+        "data center",
+        "hyperscaler",
+        "power grid"
+      ],
+      "beneficiaries": [
+        "VRT",
+        "ETN",
+        "CEG",
+        "VST",
+        "PWR"
+      ],
+      "last_verified": "2026-11-29"
+    },
+    "ai_regulation": {
+      "zh": "AI 監管",
+      "status": "active",
+      "current_situation": "美國尚未有全面 AI 法規",
+      "keywords": [
+        "AI regulation",
+        "AI safety",
+        "AI executive order"
+      ],
+      "at_risk": [
+        "NVDA",
+        "MSFT",
+        "GOOG",
+        "META"
+      ],
+      "last_verified": "2026-11-29"
+    },
+    "fed_rate_policy": {
+      "zh": "聯準會利率政策",
+      "status": "active",
+      "current_situation": "需更新：當前利率水平和展望",
+      "keywords": [
+        "Fed rate",
+        "FOMC",
+        "interest rate"
+      ],
+      "rate_sensitive": [
+        "TLT",
+        "XLF",
+        "XLRE",
+        "QQQ"
+      ],
+      "last_verified": "2026-11-29",
+      "needs_update": "確認最新利率決議和市場預期"
+    }
+  },
+  "review_checklist": [
+    "所有人物的 current_roles 是否正確？",
+    "有沒有新的重要人物需要加入？（新官上任、新CEO）",
+    "政策主題的 current_situation 是否過時？",
+    "有沒有新的政策主題？（新法案、新爭議）",
+    "主題知識圖的 tickers 是否需要更新？（公司併購、下市、IPO）",
+    "inactive 的人物是否需要重新啟用？",
+    "needs_update 的項目是否已處理？"
+  ]
+}
