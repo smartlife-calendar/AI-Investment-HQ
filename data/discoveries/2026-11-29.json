@@ -1,0 +1,211 @@
+{
+  "generated_at": "2026-11-29T09:57:05Z",
+  "total_discoveries": 7,
+  "by_novelty": {
+    "very_high": 4,
+    "high": 1,
+    "medium": 1,
+    "low": 1
+  },
+  "discoveries": [
+    {
+      "type": "correlation_break",
+      "pair": [
+        "NVDA",
+        "VRT"
+      ],
+      "label": "GPU vs 散熱",
+      "correlation": 0.667,
+      "divergence_pct": 6.4,
+      "leader": "NVDA",
+      "leader_ret": 3.1,
+      "lagger": "VRT",
+      "lagger_ret": -3.3,
+      "hypothesis": "VRT 落後 NVDA — 要嘛追上（買 VRT），要嘛 NVDA 回來（賣 NVDA）",
+      "novelty": {
+        "articles": 0,
+        "novelty": "very_high",
+        "novelty_zh": "🟢 極高（市場未察覺）",
+        "alpha_potential": "high",
+        "action": "可以布局，但需要設定明確的驗證條件和停損"
+      },
+      "position": {
+        "discovery_type": "correlation_break",
+        "novelty": "very_high",
+        "strategy_zh": "配對交易：買 VRT（落後者）/ 觀望 NVDA（領先者）",
+        "entry": "等 VRT 出現止跌訊號（如日線收紅、量增）",
+        "exit": "相關性回到正常（差距縮小到 2% 以內）或 6.4 天後未收斂",
+        "watch_days": 6.4,
+        "risk": "如果分歧是因為基本面改變（如 VRT 失去訂單），追上不會發生"
+      }
+    },
+    {
+      "type": "correlation_break",
+      "pair": [
+        "AVGO",
+        "MRVL"
+      ],
+      "label": "ASIC 雙雄",
+      "correlation": 0.747,
+      "divergence_pct": 11.4,
+      "leader": "MRVL",
+      "leader_ret": 1.5,
+      "lagger": "AVGO",
+      "lagger_ret": -9.9,
+      "hypothesis": "AVGO 落後 MRVL — 要嘛追上（買 AVGO），要嘛 MRVL 回來（賣 MRVL）",
+      "novelty": {
+        "articles": 0,
+        "novelty": "very_high",
+        "novelty_zh": "🟢 極高（市場未察覺）",
+        "alpha_potential": "high",
+        "action": "可以布局，但需要設定明確的驗證條件和停損"
+      },
+      "position": {
+        "discovery_type": "correlation_break",
+        "novelty": "very_high",
+        "strategy_zh": "配對交易：買 AVGO（落後者）/ 觀望 MRVL（領先者）",
+        "entry": "等 AVGO 出現止跌訊號（如日線收紅、量增）",
+        "exit": "相關性回到正常（差距縮小到 2% 以內）或 11.4 天後未收斂",
+        "watch_days": 10,
+        "risk": "如果分歧是因為基本面改變（如 AVGO 失去訂單），追上不會發生"
+      }
+    },
+    {
+      "type": "correlation_break",
+      "pair": [
+        "2382.TW",
+        "6669.TW"
+      ],
+      "label": "廣達 vs 緯穎",
+      "correlation": 0.798,
+      "divergence_pct": 15.7,
+      "leader": "6669.TW",
+      "leader_ret": 26.0,
+      "lagger": "2382.TW",
+      "lagger_ret": 10.3,
+      "hypothesis": "2382.TW 落後 6669.TW — 要嘛追上（買 2382.TW），要嘛 6669.TW 回來（賣 6669.TW）",
+      "novelty": {
+        "articles": 0,
+        "novelty": "very_high",
+        "novelty_zh": "🟢 極高（市場未察覺）",
+        "alpha_potential": "high",
+        "action": "可以布局，但需要設定明確的驗證條件和停損"
+      },
+      "position": {
+        "discovery_type": "correlation_break",
+        "novelty": "very_high",
+        "strategy_zh": "配對交易：買 2382.TW（落後者）/ 觀望 6669.TW（領先者）",
+        "entry": "等 2382.TW 出現止跌訊號（如日線收紅、量增）",
+        "exit": "相關性回到正常（差距縮小到 2% 以內）或 15.7 天後未收斂",
+        "watch_days": 10,
+        "risk": "如果分歧是因為基本面改變（如 2382.TW 失去訂單），追上不會發生"
+      }
+    },
+    {
+      "type": "tariff_impact",
+      "country": "英國",
+      "etf": "EWU",
+      "exposure": "金融/製造業關稅",
+      "ret_5d": 3.0,
+      "ret_20d": -1.0,
+      "novelty": {
+        "articles": 0,
+        "novelty": "very_high",
+        "novelty_zh": "🟢 極高（市場未察覺）",
+        "alpha_potential": "high",
+        "action": "可以布局，但需要設定明確的驗證條件和停損"
+      },
+      "position": {
+        "discovery_type": "tariff_impact",
+        "novelty": "very_high",
+        "strategy_zh": "英國相關標的可能被低估影響",
+        "entry": "相關個股尚未反映國家ETF跌幅時",
+        "exit": "消息明朗化或價格追上",
+        "watch_days": 7,
+        "risk": "關稅政策可能隨時改變（川普一條推文就可能反轉）"
+      }
+    },
+    {
+      "type": "correlation_break",
+      "pair": [
+        "DELL",
+        "HPE"
+      ],
+      "label": "企業伺服器",
+      "correlation": 0.944,
+      "divergence_pct": 7.4,
+      "leader": "DELL",
+      "leader_ret": 1.4,
+      "lagger": "HPE",
+      "lagger_ret": -6.0,
+      "hypothesis": "HPE 落後 DELL — 要嘛追上（買 HPE），要嘛 DELL 回來（賣 DELL）",
+      "novelty": {
+        "articles": 1,
+        "novelty": "high",
+        "novelty_zh": "🟡 高（少數人注意到）",
+        "alpha_potential": "medium",
+        "action": "仍有先行者優勢，但要快"
+      },
+      "position": {
+        "discovery_type": "correlation_break",
+        "novelty": "high",
+        "strategy_zh": "配對交易：買 HPE（落後者）/ 觀望 DELL（領先者）",
+        "entry": "等 HPE 出現止跌訊號（如日線收紅、量增）",
+        "exit": "相關性回到正常（差距縮小到 2% 以內）或 7.4 天後未收斂",
+        "watch_days": 7.4,
+        "risk": "如果分歧是因為基本面改變（如 HPE 失去訂單），追上不會發生"
+      }
+    },
+    {
+      "type": "correlation_break",
+      "pair": [
+        "NVDA",
+        "AMD"
+      ],
+      "label": "GPU 雙雄",
+      "correlation": 0.473,
+      "divergence_pct": 16.3,
+      "leader": "NVDA",
+      "leader_ret": 3.1,
+      "lagger": "AMD",
+      "lagger_ret": -13.2,
+      "hypothesis": "AMD 落後 NVDA — 要嘛追上（買 AMD），要嘛 NVDA 回來（賣 NVDA）",
+      "novelty": {
+        "articles": 7,
+        "novelty": "medium",
+        "novelty_zh": "🟠 中等（正在擴散中）",
+        "alpha_potential": "low",
+        "action": "敘事正在形成中，可以跟但不要追高"
+      },
+      "position": {
+        "discovery_type": "correlation_break",
+        "novelty": "medium",
+        "strategy_zh": "已被市場察覺，不建議追。等回調或找其他機會。",
+        "entry": "不建議",
+        "watch_days": 0
+      }
+    },
+    {
+      "type": "tariff_impact",
+      "country": "台灣",
+      "etf": "EWT",
+      "exposure": "半導體/電子關稅",
+      "ret_5d": 3.3,
+      "ret_20d": -20.4,
+      "novelty": {
+        "articles": 26,
+        "novelty": "low",
+        "novelty_zh": "🔴 低（已被廣泛報導）",
+        "alpha_potential": "very_low",
+        "action": "已 price in，不建議追。反向思考可能更有價值"
+      },
+      "position": {
+        "discovery_type": "tariff_impact",
+        "novelty": "low",
+        "strategy_zh": "已被市場察覺，不建議追。等回調或找其他機會。",
+        "entry": "不建議",
+        "watch_days": 0
+      }
+    }
+  ]
+}
