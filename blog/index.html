@@ -4,11 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>市場分析 Blog — StockIQ AI 量化選股觀點</title>
-    <meta name="description" content="StockIQ 每週市場分析：美股趨勢、板塊資金流向、AI 選股觀點、量化策略解析。免費閱讀。">
-    <meta name="keywords" content="美股分析, 市場分析, AI選股, 量化投資, 板塊資金流, StockIQ blog">
+    <meta name="description" content="StockIQ 投資教學與市場分析：動能投資、OBV 指標、ATR 停損、板塊輪動、量化投資入門、美股台股比較、ETF 指南，以及即時市場展望。">
+    <meta name="keywords" content="美股分析, 市場分析, AI選股, 量化投資, 板塊資金流, 投資教學, StockIQ blog">
     <link rel="canonical" href="https://stockiq.tw/blog/">
     <meta property="og:title" content="StockIQ 市場分析 Blog">
-    <meta property="og:description" content="每週美股市場分析、板塊資金流向解讀、AI 選股策略觀點。">
+    <meta property="og:description" content="投資教學與市場分析：動能投資、技術指標、板塊輪動、量化策略、美股台股觀點。">
     <meta property="og:url" content="https://stockiq.tw/blog/">
     <link rel="icon" href="/favicon.png">
     <style>
@@ -25,6 +25,7 @@
         .hero .subtitle { color: #c7d2fe; font-size: 16px; }
         .breadcrumb { font-size: 12px; color: #94a3b8; margin-bottom: 24px; }
         .breadcrumb a { color: #6366f1; text-decoration: none; }
+        .section-title { font-size: 18px; font-weight: 800; color: #1e1b4b; margin: 32px 0 16px; padding-bottom: 8px; border-bottom: 2px solid #e2e8f0; }
         .post-card { background: white; border-radius: 12px; padding: 24px; margin: 16px 0; box-shadow: 0 1px 3px rgba(0,0,0,0.08); border: 1px solid #e2e8f0; transition: box-shadow 0.2s; }
         .post-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
         .post-card a { text-decoration: none; }
@@ -50,11 +51,56 @@
 
     <div class="hero">
         <h1>📝 市場分析 Blog</h1>
-        <p class="subtitle">每週市場觀點 · 板塊資金解讀 · AI 選股策略</p>
+        <p class="subtitle">投資教學 · 市場觀點 · 板塊資金解讀 · AI 選股策略</p>
     </div>
 
     <div class="container">
         <div class="breadcrumb"><a href="/">首頁</a> › 市場分析</div>
+
+        <!-- 時事分析 -->
+        <div class="section-title">📰 時事分析</div>
+
+        <div class="post-card">
+            <a href="/blog/2026-11-25-paper-trading-performance.html">
+                <div class="date">2026年11月25日</div>
+                <h2>StockIQ 模擬交易績效報告：透明可驗證的投資信號</h2>
+                <p class="excerpt">StockIQ v4 模型模擬交易完整績效：18 筆交易、61.1% 勝率、+6.8% 報酬（同期 SPY +3.2%）。所有進出場紀錄公開透明，附帶關鍵交易案例分析。</p>
+                <div class="tags">
+                    <span class="tag">模擬交易</span>
+                    <span class="tag">績效報告</span>
+                    <span class="tag">v4模型</span>
+                </div>
+                <div class="read-more" style="margin-top:8px">閱讀全文 →</div>
+            </a>
+        </div>
+
+        <div class="post-card">
+            <a href="/blog/2026-11-23-tw-stock-year-end-analysis.html">
+                <div class="date">2026年11月23日</div>
+                <h2>台股年底行情分析：法人動向與板塊輪動機會</h2>
+                <p class="excerpt">2026 年台股年底行情深度分析：外資回補時機、投信作帳行情標的篩選、AI 伺服器供應鏈展望，以及散戶的年底操作計劃。</p>
+                <div class="tags">
+                    <span class="tag">台股</span>
+                    <span class="tag">年底行情</span>
+                    <span class="tag">法人動向</span>
+                </div>
+                <div class="read-more" style="margin-top:8px">閱讀全文 →</div>
+            </a>
+        </div>
+
+        <div class="post-card">
+            <a href="/blog/2026-11-21-us-stock-q4-outlook.html">
+                <div class="date">2026年11月21日</div>
+                <h2>2026 Q4 美股展望：AI 信用風險與聯準會升息的雙重考驗</h2>
+                <p class="excerpt">AI 資本支出回報率質疑、聯準會升息風險、CDS 信用利差擴大。分析 Q4 板塊輪動方向和 StockIQ 模型的當前定位策略。</p>
+                <div class="tags">
+                    <span class="tag">美股展望</span>
+                    <span class="tag">AI風險</span>
+                    <span class="tag">聯準會</span>
+                </div>
+                <div class="read-more" style="margin-top:8px">閱讀全文 →</div>
+            </a>
+        </div>
 
         <div class="post-card">
             <a href="/blog/2026-10-15-cpi-impact.html">
@@ -75,11 +121,10 @@
             <a href="/blog/2026-10-12-paper-trading-launch.html">
                 <div class="date">2026年10月12日</div>
                 <h2>StockIQ 模擬操作正式上線：從 v1 到 v4 的進化之路</h2>
-                <p class="excerpt">StockIQ 模擬操作（Paper Trading）正式啟動，初始資金 $30,000。回顧 v1 模型為什麼表現不佳（+0.7% vs SPY +5.3%），v4 做了哪些關鍵改進，以及為什麼「限價單」比「收盤價」更有意義。</p>
+                <p class="excerpt">StockIQ 模擬操作（Paper Trading）正式啟動，初始資金 $30,000。回顧模型從 v1 到 v4 的改進歷程。</p>
                 <div class="tags">
                     <span class="tag">模擬操作</span>
                     <span class="tag">v4模型</span>
-                    <span class="tag">限價單</span>
                     <span class="tag">量化策略</span>
                 </div>
                 <div class="read-more" style="margin-top:8px">閱讀全文 →</div>
@@ -90,24 +135,164 @@
             <a href="/blog/2026-10-07-sector-flow-analysis.html">
                 <div class="date">2026年10月7日</div>
                 <h2>板塊資金共振：為什麼「跟著錢走」比「選個股」更重要</h2>
-                <p class="excerpt">深入分析板塊資金流向如何影響個股表現。從 52 週資金流數據看：當整個板塊資金加速流入時，個股上漲機率提升多少？美台連動如何利用？</p>
+                <p class="excerpt">深入分析板塊資金流向如何影響個股表現。從 52 週資金流數據看：當整個板塊資金加速流入時，個股上漲機率提升多少？</p>
                 <div class="tags">
                     <span class="tag">板塊資金</span>
                     <span class="tag">資金流向</span>
-                    <span class="tag">美台連動</span>
                     <span class="tag">量化分析</span>
                 </div>
                 <div class="read-more" style="margin-top:8px">閱讀全文 →</div>
             </a>
         </div>
 
-        <div style="text-align:center;margin:40px 0;color:#94a3b8;font-size:13px">
-            <p>更多文章陸續更新中... 📝</p>
+        <!-- 投資教學 -->
+        <div class="section-title">📚 投資教學（常青內容）</div>
+
+        <div class="post-card">
+            <a href="/blog/2026-11-19-gpu-economics.html">
+                <div class="date">2026年11月19日</div>
+                <h2>GPU 經濟學：AI 資料中心的單位經濟怎麼算</h2>
+                <p class="excerpt">一張 H100 能賺多少錢？AI 資料中心的投資回報率怎麼算？深度拆解 GPU 成本結構、收入模型、ROI 計算，以及對投資的啟示。</p>
+                <div class="tags">
+                    <span class="tag">GPU</span>
+                    <span class="tag">AI資料中心</span>
+                    <span class="tag">NVIDIA</span>
+                </div>
+                <div class="read-more" style="margin-top:8px">閱讀全文 →</div>
+            </a>
         </div>
+
+        <div class="post-card">
+            <a href="/blog/2026-11-17-cds-credit-default-swap-guide.html">
+                <div class="date">2026年11月17日</div>
+                <h2>CDS 信用違約交換入門：為什麼它比股價更早反映風險</h2>
+                <p class="excerpt">CDS 是什麼？為什麼雷曼兄弟倒閉前 CDS 市場比股市更早發出警訊？散戶如何利用 CDS 數據作為風險預警指標。</p>
+                <div class="tags">
+                    <span class="tag">CDS</span>
+                    <span class="tag">信用風險</span>
+                    <span class="tag">風險指標</span>
+                </div>
+                <div class="read-more" style="margin-top:8px">閱讀全文 →</div>
+            </a>
+        </div>
+
+        <div class="post-card">
+            <a href="/blog/2026-11-15-what-is-quantitative-investing.html">
+                <div class="date">2026年11月15日</div>
+                <h2>什麼是量化投資？用數據取代直覺的投資方法</h2>
+                <p class="excerpt">從華爾街量化基金（Renaissance、Two Sigma）到散戶也能用的量化策略。解析因子投資、回測五大陷阱、AI 在投資中的應用。</p>
+                <div class="tags">
+                    <span class="tag">量化投資</span>
+                    <span class="tag">因子投資</span>
+                    <span class="tag">AI選股</span>
+                </div>
+                <div class="read-more" style="margin-top:8px">閱讀全文 →</div>
+            </a>
+        </div>
+
+        <div class="post-card">
+            <a href="/blog/2026-11-13-etf-beginners-guide.html">
+                <div class="date">2026年11月13日</div>
+                <h2>ETF 新手入門指南：被動投資的第一步</h2>
+                <p class="excerpt">ETF 完全入門：VOO vs QQQ vs VTI 比較、台股 ETF（0050、00878）解析、定期定額策略、常見誤區，以及何時從 ETF 進階到個股。</p>
+                <div class="tags">
+                    <span class="tag">ETF</span>
+                    <span class="tag">被動投資</span>
+                    <span class="tag">新手</span>
+                </div>
+                <div class="read-more" style="margin-top:8px">閱讀全文 →</div>
+            </a>
+        </div>
+
+        <div class="post-card">
+            <a href="/blog/2026-11-11-us-vs-tw-stock-comparison.html">
+                <div class="date">2026年11月11日</div>
+                <h2>美股 vs 台股差異比較：交易規則、稅務、流動性全面比較</h2>
+                <p class="excerpt">台灣投資人必看：美股與台股的交易時間、漲跌幅、稅務（資本利得免稅 vs 股利重稅）、開戶管道、流動性差異，以及建議的資金分配。</p>
+                <div class="tags">
+                    <span class="tag">美股</span>
+                    <span class="tag">台股</span>
+                    <span class="tag">稅務</span>
+                </div>
+                <div class="read-more" style="margin-top:8px">閱讀全文 →</div>
+            </a>
+        </div>
+
+        <div class="post-card">
+            <a href="/blog/2026-11-09-institutional-trading-analysis.html">
+                <div class="date">2026年11月9日</div>
+                <h2>法人買賣超解讀：台股三大法人動向怎麼看？</h2>
+                <p class="excerpt">外資、投信、自營商的操作邏輯差異，如何從法人數據判斷行情方向，以及散戶的三種法人跟單策略和常見陷阱。</p>
+                <div class="tags">
+                    <span class="tag">三大法人</span>
+                    <span class="tag">外資</span>
+                    <span class="tag">台股</span>
+                </div>
+                <div class="read-more" style="margin-top:8px">閱讀全文 →</div>
+            </a>
+        </div>
+
+        <div class="post-card">
+            <a href="/blog/2026-11-07-sector-rotation-strategy.html">
+                <div class="date">2026年11月7日</div>
+                <h2>板塊輪動策略入門：資金流向如何預測下一個熱門板塊</h2>
+                <p class="excerpt">美股 11 大板塊的景氣循環位置、三層資金流分析框架（4週/13週/52週）、三種實戰板塊輪動策略。</p>
+                <div class="tags">
+                    <span class="tag">板塊輪動</span>
+                    <span class="tag">資金流向</span>
+                    <span class="tag">景氣循環</span>
+                </div>
+                <div class="read-more" style="margin-top:8px">閱讀全文 →</div>
+            </a>
+        </div>
+
+        <div class="post-card">
+            <a href="/blog/2026-11-05-atr-dynamic-stop-loss.html">
+                <div class="date">2026年11月5日</div>
+                <h2>ATR 動態停損教學：比固定百分比停損更聰明的方法</h2>
+                <p class="excerpt">為什麼固定 -8% 停損會害你反覆被洗出場？如何用 ATR 設定隨市場波動自動調整的智慧停損，附回測數據和最佳 ATR 倍數分析。</p>
+                <div class="tags">
+                    <span class="tag">ATR</span>
+                    <span class="tag">停損策略</span>
+                    <span class="tag">風險管理</span>
+                </div>
+                <div class="read-more" style="margin-top:8px">閱讀全文 →</div>
+            </a>
+        </div>
+
+        <div class="post-card">
+            <a href="/blog/2026-11-03-obv-indicator-guide.html">
+                <div class="date">2026年11月3日</div>
+                <h2>OBV 指標完全解析：量能背離怎麼看？實戰案例</h2>
+                <p class="excerpt">OBV（能量潮）指標的計算原理、四種量價關係判讀、NVDA/ARKK/META 的實戰案例，以及 OBV 在 StockIQ 量化模型中的角色。</p>
+                <div class="tags">
+                    <span class="tag">OBV</span>
+                    <span class="tag">量價背離</span>
+                    <span class="tag">技術指標</span>
+                </div>
+                <div class="read-more" style="margin-top:8px">閱讀全文 →</div>
+            </a>
+        </div>
+
+        <div class="post-card">
+            <a href="/blog/2026-11-01-momentum-investing-guide.html">
+                <div class="date">2026年11月1日</div>
+                <h2>動能投資完全指南：什麼是動能投資？如何運用在美股？</h2>
+                <p class="excerpt">從 Jegadeesh-Titman 學術研究到實戰策略：動能因子的歷史績效、三種實戰方法（價格動能/量價結合/板塊輪動）、風險與陷阱分析。</p>
+                <div class="tags">
+                    <span class="tag">動能投資</span>
+                    <span class="tag">Momentum</span>
+                    <span class="tag">美股策略</span>
+                </div>
+                <div class="read-more" style="margin-top:8px">閱讀全文 →</div>
+            </a>
+        </div>
+
     </div>
 
     <footer>
         <p>© 2026 StockIQ (stockiq.tw)｜本平台分析報告不構成投資建議｜投資人應自行評估風險</p>
+        <p style="margin-top:8px"><a href="/privacy.html">隱私權政策</a></p>
         <p style="margin-top:8px"><a href="https://buymeacoffee.com/SmartLifeCalendar">☕ 請我喝杯咖啡 — 支持免費開發</a></p>
     </footer>
 </body>

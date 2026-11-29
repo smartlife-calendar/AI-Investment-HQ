@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATR 動態停損教學：比固定百分比停損更聰明的方法 — StockIQ</title>
+    <meta name="description" content="ATR（Average True Range）動態停損完全教學：為什麼固定 -8% 停損會害你反覆被洗出場？如何用 ATR 設定隨市場波動自動調整的智慧停損。">
+    <meta name="keywords" content="ATR, 動態停損, 停損策略, Average True Range, 波動率, 風險管理, StockIQ">
+    <link rel="canonical" href="https://stockiq.tw/blog/2026-11-05-atr-dynamic-stop-loss.html">
+    <meta property="og:title" content="ATR 動態停損教學：比固定百分比停損更聰明的方法">
+    <meta property="og:description" content="用 ATR 設定隨市場波動自動調整的智慧停損，比固定百分比停損更有效的風險管理方法。">
+    <meta property="og:url" content="https://stockiq.tw/blog/2026-11-05-atr-dynamic-stop-loss.html">
+    <meta property="og:type" content="article">
+    <link rel="icon" href="/favicon.png">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f8fafc; color: #1e293b; line-height: 1.8; }
+        .nav { background: #1e1b4b; padding: 12px 20px; text-align: center; }
+        .nav a { color: #a5b4fc; text-decoration: none; font-size: 13px; margin: 0 12px; }
+        .nav a:hover { color: white; }
+        .nav .brand { color: white; font-weight: 800; font-size: 18px; margin-right: 20px; }
+        .container { max-width: 720px; margin: 0 auto; padding: 40px 20px; }
+        h1 { font-size: 28px; font-weight: 900; color: #1e1b4b; margin-bottom: 8px; line-height: 1.3; }
+        h2 { font-size: 20px; font-weight: 800; color: #1e1b4b; margin: 32px 0 12px; }
+        h3 { font-size: 17px; font-weight: 700; color: #334155; margin: 24px 0 8px; }
+        p { margin-bottom: 16px; color: #475569; font-size: 15px; }
+        .breadcrumb { font-size: 12px; color: #94a3b8; margin-bottom: 24px; }
+        .breadcrumb a { color: #6366f1; text-decoration: none; }
+        .meta { color: #94a3b8; font-size: 13px; margin-bottom: 24px; }
+        .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 24px; }
+        .tag { background: #eef2ff; color: #4f46e5; padding: 2px 10px; border-radius: 12px; font-size: 11px; font-weight: 600; }
+        .callout { border-radius: 8px; padding: 16px; margin: 16px 0; }
+        .callout.yellow { background: #fefce8; border: 1px solid #fef08a; }
+        .callout.blue { background: #eef2ff; border: 1px solid #c7d2fe; }
+        .callout.green { background: #f0fdf4; border: 1px solid #bbf7d0; }
+        .callout.red { background: #fef2f2; border: 1px solid #fecaca; }
+        blockquote { border-left: 4px solid #4f46e5; padding: 12px 16px; margin: 16px 0; background: #f8fafc; font-style: italic; color: #64748b; }
+        ul, ol { margin-bottom: 16px; padding-left: 24px; color: #475569; }
+        li { margin-bottom: 6px; }
+        table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+        th, td { padding: 10px 12px; border: 1px solid #e2e8f0; text-align: left; }
+        th { background: #f1f5f9; font-weight: 700; color: #1e293b; }
+        .article-nav { display: flex; justify-content: space-between; margin-top: 40px; padding-top: 20px; border-top: 1px solid #e2e8f0; }
+        .article-nav a { color: #4f46e5; text-decoration: none; font-size: 13px; font-weight: 600; }
+        footer { text-align: center; padding: 40px 20px; color: #94a3b8; font-size: 12px; border-top: 1px solid #e2e8f0; margin-top: 48px; }
+        footer a { color: #f59e0b; text-decoration: none; font-weight: 700; }
+        strong { color: #1e293b; }
+        @media (max-width: 600px) { h1 { font-size: 22px; } }
+    </style>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "ATR 動態停損教學：比固定百分比停損更聰明的方法",
+        "datePublished": "2026-11-05",
+        "dateModified": "2026-11-05",
+        "author": { "@type": "Organization", "name": "StockIQ" },
+        "publisher": { "@type": "Organization", "name": "StockIQ", "url": "https://stockiq.tw" },
+        "description": "ATR 動態停損完全教學：如何用波動率設定智慧停損"
+    }
+    </script>
+</head>
+<body>
+    <nav class="nav">
+        <a href="/" class="brand">📊 StockIQ</a>
+        <a href="/about.html">關於我們</a>
+        <a href="/methodology.html">選股方法</a>
+        <a href="/blog/">市場分析</a>
+        <a href="/faq.html">常見問題</a>
+    </nav>
+
+    <div class="container">
+        <div class="breadcrumb"><a href="/">首頁</a> › <a href="/blog/">市場分析</a> › ATR 動態停損</div>
+
+        <h1>ATR 動態停損教學：比固定百分比停損更聰明的方法</h1>
+        <div class="meta">📅 2026年11月5日 · 閱讀時間 7 分鐘</div>
+        <div class="tags">
+            <span class="tag">ATR</span>
+            <span class="tag">停損策略</span>
+            <span class="tag">風險管理</span>
+            <span class="tag">波動率</span>
+        </div>
+
+        <p>「我設了 -8% 停損，結果被洗出場後股票就漲上去了。」這是每個投資人都經歷過的痛。問題不在於你設了停損，而在於你設了一個<strong>不會呼吸的停損</strong>。ATR 動態停損，能讓你的停損跟著市場脈搏一起跳動。</p>
+
+        <h2>🤔 固定百分比停損的致命缺陷</h2>
+
+        <p>假設你對所有股票統一設定 -8% 停損。聽起來很有紀律？但看看實際會發生什麼：</p>
+
+        <table>
+            <tr><th>股票</th><th>14日ATR</th><th>ATR占股價%</th><th>固定-8%停損</th><th>問題</th></tr>
+            <tr><td>JNJ（嬌生）</td><td>$1.80</td><td>1.1%</td><td>$145.6</td><td>太寬鬆，真正出事時虧太多</td></tr>
+            <tr><td>TSLA（特斯拉）</td><td>$12.50</td><td>4.8%</td><td>$239.2</td><td>大約 1.7 個 ATR，還算合理</td></tr>
+            <tr><td>SMCI（超微電腦）</td><td>$35.00</td><td>7.2%</td><td>$448.8</td><td>太緊，正常日波動就可能觸發</td></tr>
+        </table>
+
+        <p>問題很明顯：<strong>-8% 對低波動股太寬，對高波動股太緊</strong>。同樣的停損幅度，在不同股票上的效果天差地遠。</p>
+
+        <div class="callout red">
+            <strong>🔴 StockIQ v1 的慘痛教訓：</strong>v1 模型使用固定 -8% 停損，結果在 2026 年 7-8 月的回測中，經常在正常波動中被洗出場，然後眼看著股價反彈。模擬操作 30 天僅獲得 +0.7% 報酬，同期 SPY 上漲 +5.3%。這就是 v4 模型改用 ATR 動態停損的直接原因。
+        </div>
+
+        <h2>📐 ATR 是什麼？怎麼計算？</h2>
+
+        <p><strong>ATR（Average True Range）</strong>是由技術分析大師 J. Welles Wilder 在 1978 年提出的波動率指標。True Range（真實範圍）取以下三者的最大值：</p>
+        <ol>
+            <li>今日最高 - 今日最低</li>
+            <li>|今日最高 - 昨日收盤|</li>
+            <li>|今日最低 - 昨日收盤|</li>
+        </ol>
+        <p>ATR 就是 True Range 的 N 日移動平均（通常取 14 日）。</p>
+
+        <p>白話說：<strong>ATR 告訴你這支股票平均每天波動多少錢</strong>。如果 AAPL 的 14 日 ATR 是 $3.50，代表蘋果最近每天的真實波動幅度大約是 $3.50。</p>
+
+        <h2>🛠️ 如何設定 ATR 動態停損</h2>
+
+        <h3>基本公式</h3>
+        <p><strong>停損價 = 進場價 - (N × ATR)</strong></p>
+        <p>其中 N 是 ATR 倍數，通常取 2-3 倍。StockIQ v4 模型使用的是 <strong>2.5 倍 ATR</strong>，這是經過大量回測後得到的最佳參數。</p>
+
+        <h3>實際計算範例</h3>
+        <p>假設你以 $260 買入 AAPL，當時 14 日 ATR = $3.50：</p>
+        <ul>
+            <li>停損價 = $260 - (2.5 × $3.50) = $260 - $8.75 = <strong>$251.25</strong></li>
+            <li>停損幅度 = $8.75 / $260 = <strong>3.4%</strong></li>
+        </ul>
+        <p>如果用同樣的方法計算 SMCI（ATR = $35）：</p>
+        <ul>
+            <li>停損價 = $488 - (2.5 × $35) = $488 - $87.5 = <strong>$400.5</strong></li>
+            <li>停損幅度 = $87.5 / $488 = <strong>17.9%</strong></li>
+        </ul>
+        <p>看到了嗎？ATR 停損自動給了低波動的 AAPL 較緊的 3.4% 停損，高波動的 SMCI 較寬的 17.9% 停損。<strong>每支股票的停損都恰好是 2.5 個正常日波動的距離</strong>，不多不少。</p>
+
+        <h2>📊 為什麼 2.5 倍 ATR？</h2>
+
+        <p>ATR 倍數的選擇需要在兩個目標之間取得平衡：</p>
+        <ul>
+            <li><strong>倍數太小（1-1.5x）：</strong>停損太緊，正常波動就會被洗出。假陽性太高。</li>
+            <li><strong>倍數太大（4-5x）：</strong>停損太寬，失去保護意義。真正出事時虧損過大。</li>
+        </ul>
+
+        <p>根據 StockIQ 的回測數據（2020-2026 年美股前 500 大），不同 ATR 倍數的表現：</p>
+        <ul>
+            <li><strong>1.5x ATR：</strong>年化報酬 +9.2%，最大回撤 -18%，被假洗出場比率 42%</li>
+            <li><strong>2.0x ATR：</strong>年化報酬 +12.8%，最大回撤 -22%，假洗出場比率 23%</li>
+            <li><strong>2.5x ATR：</strong>年化報酬 +14.1%，最大回撤 -25%，假洗出場比率 12%</li>
+            <li><strong>3.0x ATR：</strong>年化報酬 +13.5%，最大回撤 -31%，假洗出場比率 7%</li>
+        </ul>
+
+        <p>2.5x 在報酬和風險之間取得了最佳平衡。假洗出場率控制在 12% 以下，同時最大回撤不至於太大。</p>
+
+        <h2>🔄 移動停損：讓利潤奔跑</h2>
+
+        <p>ATR 停損不只是靜態的。當股價上漲時，停損也應該跟著上移：</p>
+
+        <ol>
+            <li>進場時設定初始停損 = 進場價 - 2.5 × ATR</li>
+            <li>每天更新：新停損 = max(舊停損, 當前最高價 - 2.5 × ATR)</li>
+            <li>停損只會上移，永遠不會下移</li>
+        </ol>
+
+        <p>這就是著名的<strong>吊燈停損法（Chandelier Exit）</strong>，由 Chuck LeBeau 提出。它的精髓在於：<strong>在趨勢中給予足夠的呼吸空間，但絕不讓利潤全部回吐</strong>。</p>
+
+        <div class="callout blue">
+            <strong>💡 StockIQ v4 的改良：</strong>我們在標準 ATR 停損的基礎上，加入了兩個額外條件：(1) 當 <a href="/blog/2026-11-03-obv-indicator-guide.html">OBV 出現頂部背離</a> 時，ATR 倍數從 2.5 降到 2.0，收緊停損；(2) 觸發停損後有 5 天冷卻期，避免反覆進出。
+        </div>
+
+        <h2>🎯 ATR 停損的實際應用建議</h2>
+
+        <ol>
+            <li><strong>用 14 日 ATR：</strong>太短（5日）波動太大，太長（30日）反應太慢</li>
+            <li><strong>結合部位大小控制：</strong>如果 ATR 停損意味著虧損 $500，而你只願意每筆虧 $300，那就減少部位大小</li>
+            <li><strong>不要在盤中調整：</strong>用收盤價判斷是否觸停損，避免被盤中噪音干擾</li>
+            <li><strong>紀錄每次停損：</strong>追蹤你被停損後股價的後續走勢，定期檢視 ATR 倍數是否需要調整</li>
+        </ol>
+
+        <div class="callout green">
+            <strong>🚀 看 ATR 停損的實戰表現：</strong><a href="https://stockiq.tw">StockIQ</a> 的模擬交易完全使用 ATR 動態停損。前往 <a href="/blog/2026-11-25-paper-trading-performance.html">模擬交易績效報告</a> 查看實際的停損觸發紀錄和後續驗證。
+        </div>
+
+        <div class="callout yellow">
+            <strong>⚠️ 免責聲明：</strong>本文僅供教育和資訊目的，不構成任何投資建議。投資涉及風險，過去績效不代表未來表現。請根據自身情況獨立判斷。
+        </div>
+
+        <div class="article-nav">
+            <a href="/blog/2026-11-03-obv-indicator-guide.html">← OBV 指標解析</a>
+            <a href="/blog/">回到文章列表 →</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 StockIQ (stockiq.tw)｜本平台分析報告不構成投資建議｜投資人應自行評估風險</p>
+        <p style="margin-top:8px"><a href="https://buymeacoffee.com/SmartLifeCalendar">☕ 請我喝杯咖啡 — 支持免費開發</a></p>
+    </footer>
+</body>
+</html>

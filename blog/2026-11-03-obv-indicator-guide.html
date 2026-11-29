@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OBV 指標完全解析：量能背離怎麼看？實戰案例 — StockIQ</title>
+    <meta name="description" content="OBV（On-Balance Volume）能量潮指標完全解析：公式原理、量價背離判讀、搭配均線的實戰用法，以及 OBV 在 StockIQ 量化模型中的應用。">
+    <meta name="keywords" content="OBV, 能量潮, 量價背離, 技術指標, 成交量分析, 美股, StockIQ">
+    <link rel="canonical" href="https://stockiq.tw/blog/2026-11-03-obv-indicator-guide.html">
+    <meta property="og:title" content="OBV 指標完全解析：量能背離怎麼看？實戰案例">
+    <meta property="og:description" content="OBV 能量潮指標的原理、量價背離判讀、實戰案例，以及在量化模型中的應用。">
+    <meta property="og:url" content="https://stockiq.tw/blog/2026-11-03-obv-indicator-guide.html">
+    <meta property="og:type" content="article">
+    <link rel="icon" href="/favicon.png">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f8fafc; color: #1e293b; line-height: 1.8; }
+        .nav { background: #1e1b4b; padding: 12px 20px; text-align: center; }
+        .nav a { color: #a5b4fc; text-decoration: none; font-size: 13px; margin: 0 12px; }
+        .nav a:hover { color: white; }
+        .nav .brand { color: white; font-weight: 800; font-size: 18px; margin-right: 20px; }
+        .container { max-width: 720px; margin: 0 auto; padding: 40px 20px; }
+        h1 { font-size: 28px; font-weight: 900; color: #1e1b4b; margin-bottom: 8px; line-height: 1.3; }
+        h2 { font-size: 20px; font-weight: 800; color: #1e1b4b; margin: 32px 0 12px; }
+        h3 { font-size: 17px; font-weight: 700; color: #334155; margin: 24px 0 8px; }
+        p { margin-bottom: 16px; color: #475569; font-size: 15px; }
+        .breadcrumb { font-size: 12px; color: #94a3b8; margin-bottom: 24px; }
+        .breadcrumb a { color: #6366f1; text-decoration: none; }
+        .meta { color: #94a3b8; font-size: 13px; margin-bottom: 24px; }
+        .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 24px; }
+        .tag { background: #eef2ff; color: #4f46e5; padding: 2px 10px; border-radius: 12px; font-size: 11px; font-weight: 600; }
+        .callout { border-radius: 8px; padding: 16px; margin: 16px 0; }
+        .callout.yellow { background: #fefce8; border: 1px solid #fef08a; }
+        .callout.blue { background: #eef2ff; border: 1px solid #c7d2fe; }
+        .callout.green { background: #f0fdf4; border: 1px solid #bbf7d0; }
+        .callout.red { background: #fef2f2; border: 1px solid #fecaca; }
+        blockquote { border-left: 4px solid #4f46e5; padding: 12px 16px; margin: 16px 0; background: #f8fafc; font-style: italic; color: #64748b; }
+        ul, ol { margin-bottom: 16px; padding-left: 24px; color: #475569; }
+        li { margin-bottom: 6px; }
+        code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 13px; color: #4f46e5; }
+        .article-nav { display: flex; justify-content: space-between; margin-top: 40px; padding-top: 20px; border-top: 1px solid #e2e8f0; }
+        .article-nav a { color: #4f46e5; text-decoration: none; font-size: 13px; font-weight: 600; }
+        footer { text-align: center; padding: 40px 20px; color: #94a3b8; font-size: 12px; border-top: 1px solid #e2e8f0; margin-top: 48px; }
+        footer a { color: #f59e0b; text-decoration: none; font-weight: 700; }
+        strong { color: #1e293b; }
+        @media (max-width: 600px) { h1 { font-size: 22px; } }
+    </style>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "OBV 指標完全解析：量能背離怎麼看？實戰案例",
+        "datePublished": "2026-11-03",
+        "dateModified": "2026-11-03",
+        "author": { "@type": "Organization", "name": "StockIQ" },
+        "publisher": { "@type": "Organization", "name": "StockIQ", "url": "https://stockiq.tw" },
+        "description": "OBV 能量潮指標的原理、量價背離判讀、實戰案例解析"
+    }
+    </script>
+</head>
+<body>
+    <nav class="nav">
+        <a href="/" class="brand">📊 StockIQ</a>
+        <a href="/about.html">關於我們</a>
+        <a href="/methodology.html">選股方法</a>
+        <a href="/blog/">市場分析</a>
+        <a href="/faq.html">常見問題</a>
+    </nav>
+
+    <div class="container">
+        <div class="breadcrumb"><a href="/">首頁</a> › <a href="/blog/">市場分析</a> › OBV 指標解析</div>
+
+        <h1>OBV 指標完全解析：量能背離怎麼看？實戰案例</h1>
+        <div class="meta">📅 2026年11月3日 · 閱讀時間 7 分鐘</div>
+        <div class="tags">
+            <span class="tag">OBV</span>
+            <span class="tag">能量潮</span>
+            <span class="tag">量價背離</span>
+            <span class="tag">技術指標</span>
+        </div>
+
+        <p>在所有技術指標中，OBV（On-Balance Volume，能量潮）可能是最被低估的一個。它不像 RSI 或 MACD 那樣花俏，但卻能揭示一個市場上最重要的秘密：<strong>主力資金的真實方向</strong>。</p>
+
+        <h2>📐 OBV 的計算原理</h2>
+
+        <p>OBV 的計算邏輯出奇地簡單，由技術分析大師 Joe Granville 在 1963 年提出：</p>
+
+        <ul>
+            <li>如果今天收盤價 <strong>高於</strong> 昨天 → OBV = 昨天 OBV + 今天成交量</li>
+            <li>如果今天收盤價 <strong>低於</strong> 昨天 → OBV = 昨天 OBV - 今天成交量</li>
+            <li>如果今天收盤價 <strong>等於</strong> 昨天 → OBV 不變</li>
+        </ul>
+
+        <p>核心思想：<strong>成交量是股價的燃料</strong>。上漲日的成交量代表買方力量，下跌日的成交量代表賣方力量。OBV 就是把這兩股力量的累積差異視覺化。</p>
+
+        <div class="callout blue">
+            <strong>💡 重點：</strong>OBV 的絕對數值不重要（它只是一個累積值），重要的是它的<strong>趨勢方向</strong>和與股價的<strong>相對關係</strong>。
+        </div>
+
+        <h2>🔍 四種量價關係解讀</h2>
+
+        <h3>1. 價漲 + OBV 漲 ✅</h3>
+        <p>這是最健康的上漲。股價上漲的同時，成交量跟隨放大，代表有真實的買方力量支撐。在 <a href="/blog/2026-11-01-momentum-investing-guide.html">動能投資策略</a> 中，這是最理想的進場信號。</p>
+        <p><strong>實戰案例：</strong>NVDA 在 2024 年 1-3 月的上漲中，OBV 持續創新高，顯示機構資金大量湧入。股價從 $480 漲到 $900，OBV 一路確認趨勢的有效性。</p>
+
+        <h3>2. 價漲 + OBV 跌 ⚠️（頂部背離）</h3>
+        <p>股價創新高，但 OBV 沒有跟上，這是<strong>最危險的信號之一</strong>。它意味著：表面上股價在漲，但聰明錢已經在出貨。</p>
+        <p><strong>實戰案例：</strong>2021 年 11 月，ARKK（方舟創新 ETF）股價還在高位震盪，但 OBV 已經從 9 月開始持續下滑。隨後 ARKK 從 $125 一路跌到 2022 年的 $35，跌幅超過 70%。</p>
+
+        <h3>3. 價跌 + OBV 漲 🔄（底部背離）</h3>
+        <p>股價在跌，但 OBV 反而上升。這代表雖然股價承壓，但<strong>有資金在逢低吸納</strong>。這通常是底部即將形成的早期信號。</p>
+        <p><strong>實戰案例：</strong>META（Meta Platforms）在 2022 年 10-11 月，股價在 $90-100 之間築底。期間 OBV 開始回升，機構資金悄悄進場。之後 META 在 2023 年暴漲超過 190%。</p>
+
+        <h3>4. 價跌 + OBV 跌 ❌</h3>
+        <p>價量齊跌，趨勢確認。這不是抄底的時機，而是繼續觀望或止損的信號。</p>
+
+        <h2>🛠️ OBV 的進階用法</h2>
+
+        <h3>搭配均線使用</h3>
+        <p>單看 OBV 有時候波動很大，可以加一條 <strong>20 日均線</strong> 來平滑：</p>
+        <ul>
+            <li>OBV 在均線上方 → 買方佔優</li>
+            <li>OBV 在均線下方 → 賣方佔優</li>
+            <li>OBV 從下方穿越均線 → 量能轉多信號</li>
+        </ul>
+
+        <h3>OBV 斜率分析</h3>
+        <p>比 OBV 方向更有用的是它的<strong>斜率（變化速度）</strong>。StockIQ v4 模型計算的是 OBV 的加速度 —— 不只看 OBV 是否在漲，還看漲的速度是否在加快。OBV 斜率突然陡峭化，往往意味著主力資金加大力度進場。</p>
+
+        <h3>多時間框架確認</h3>
+        <p>在日線看到 OBV 上漲時，同時檢查週線 OBV 是否也在上漲。如果兩者一致，信號可靠度大幅提升。如果日線看多但週線看空，可能只是短期反彈而非趨勢反轉。</p>
+
+        <h2>🤖 OBV 在 StockIQ 模型中的角色</h2>
+
+        <p>在 StockIQ v4 選股模型中，OBV 是三大核心信號之一：</p>
+        <ol>
+            <li><strong>OBV 趨勢：</strong>確認量能方向是否支持股價趨勢</li>
+            <li><strong>板塊資金流向：</strong>確認整個板塊的資金動能（見 <a href="/blog/2026-10-07-sector-flow-analysis.html">板塊資金共振分析</a>）</li>
+            <li><strong>ATR 動態停損：</strong>管理下行風險（見 <a href="/blog/2026-11-05-atr-dynamic-stop-loss.html">ATR 停損教學</a>）</li>
+        </ol>
+
+        <p>只有當個股 OBV 和板塊資金流向同時看多時，StockIQ 才會發出買入信號。這就是我們說的<strong>「量價板塊共振」</strong>，能有效過濾掉大量假信號。</p>
+
+        <h2>⚠️ OBV 的局限性</h2>
+
+        <ul>
+            <li><strong>不適合低流動性股票：</strong>成交量太小的股票，OBV 波動過大，訊號不可靠</li>
+            <li><strong>盤整期可能失效：</strong>在橫盤整理期間，OBV 可能發出過多假信號</li>
+            <li><strong>不能單獨使用：</strong>OBV 是確認工具，不是獨立的交易系統。需要搭配趨勢判斷和風險管理</li>
+            <li><strong>隱藏量不計入：</strong>暗池交易和盤後交易的成交量不會反映在 OBV 中</li>
+        </ul>
+
+        <div class="callout green">
+            <strong>🚀 實際應用：</strong>想看 OBV 信號在實際股票上的表現？前往 <a href="https://stockiq.tw">StockIQ 主站</a>，每支被評分的股票都附帶 OBV 趨勢分析，幫你快速判斷量能方向。
+        </div>
+
+        <div class="callout yellow">
+            <strong>⚠️ 免責聲明：</strong>本文僅供教育和資訊目的，不構成任何投資建議。投資涉及風險，過去績效不代表未來表現。請根據自身情況獨立判斷。
+        </div>
+
+        <div class="article-nav">
+            <a href="/blog/2026-11-01-momentum-investing-guide.html">← 動能投資指南</a>
+            <a href="/blog/">回到文章列表 →</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 StockIQ (stockiq.tw)｜本平台分析報告不構成投資建議｜投資人應自行評估風險</p>
+        <p style="margin-top:8px"><a href="https://buymeacoffee.com/SmartLifeCalendar">☕ 請我喝杯咖啡 — 支持免費開發</a></p>
+    </footer>
+</body>
+</html>

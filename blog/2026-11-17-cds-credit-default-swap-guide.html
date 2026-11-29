@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CDS 信用違約交換入門：為什麼它比股價更早反映風險 — StockIQ</title>
+    <meta name="description" content="CDS（信用違約交換）完全入門：它是什麼、怎麼運作、為什麼華爾街用它來衡量真實的信用風險，以及散戶如何把 CDS 當作領先指標使用。">
+    <meta name="keywords" content="CDS, 信用違約交換, Credit Default Swap, 信用風險, 債券, 2008金融危機, StockIQ">
+    <link rel="canonical" href="https://stockiq.tw/blog/2026-11-17-cds-credit-default-swap-guide.html">
+    <meta property="og:title" content="CDS 信用違約交換入門：為什麼它比股價更早反映風險">
+    <meta property="og:description" content="CDS 完全入門：運作機制、為什麼它是信用風險的金絲雀、散戶如何應用。">
+    <meta property="og:url" content="https://stockiq.tw/blog/2026-11-17-cds-credit-default-swap-guide.html">
+    <meta property="og:type" content="article">
+    <link rel="icon" href="/favicon.png">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f8fafc; color: #1e293b; line-height: 1.8; }
+        .nav { background: #1e1b4b; padding: 12px 20px; text-align: center; }
+        .nav a { color: #a5b4fc; text-decoration: none; font-size: 13px; margin: 0 12px; }
+        .nav a:hover { color: white; }
+        .nav .brand { color: white; font-weight: 800; font-size: 18px; margin-right: 20px; }
+        .container { max-width: 720px; margin: 0 auto; padding: 40px 20px; }
+        h1 { font-size: 28px; font-weight: 900; color: #1e1b4b; margin-bottom: 8px; line-height: 1.3; }
+        h2 { font-size: 20px; font-weight: 800; color: #1e1b4b; margin: 32px 0 12px; }
+        h3 { font-size: 17px; font-weight: 700; color: #334155; margin: 24px 0 8px; }
+        p { margin-bottom: 16px; color: #475569; font-size: 15px; }
+        .breadcrumb { font-size: 12px; color: #94a3b8; margin-bottom: 24px; }
+        .breadcrumb a { color: #6366f1; text-decoration: none; }
+        .meta { color: #94a3b8; font-size: 13px; margin-bottom: 24px; }
+        .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 24px; }
+        .tag { background: #eef2ff; color: #4f46e5; padding: 2px 10px; border-radius: 12px; font-size: 11px; font-weight: 600; }
+        .callout { border-radius: 8px; padding: 16px; margin: 16px 0; }
+        .callout.yellow { background: #fefce8; border: 1px solid #fef08a; }
+        .callout.blue { background: #eef2ff; border: 1px solid #c7d2fe; }
+        .callout.green { background: #f0fdf4; border: 1px solid #bbf7d0; }
+        .callout.red { background: #fef2f2; border: 1px solid #fecaca; }
+        blockquote { border-left: 4px solid #4f46e5; padding: 12px 16px; margin: 16px 0; background: #f8fafc; font-style: italic; color: #64748b; }
+        ul, ol { margin-bottom: 16px; padding-left: 24px; color: #475569; }
+        li { margin-bottom: 6px; }
+        .article-nav { display: flex; justify-content: space-between; margin-top: 40px; padding-top: 20px; border-top: 1px solid #e2e8f0; }
+        .article-nav a { color: #4f46e5; text-decoration: none; font-size: 13px; font-weight: 600; }
+        footer { text-align: center; padding: 40px 20px; color: #94a3b8; font-size: 12px; border-top: 1px solid #e2e8f0; margin-top: 48px; }
+        footer a { color: #f59e0b; text-decoration: none; font-weight: 700; }
+        strong { color: #1e293b; }
+        @media (max-width: 600px) { h1 { font-size: 22px; } }
+    </style>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "CDS 信用違約交換入門：為什麼它比股價更早反映風險",
+        "datePublished": "2026-11-17",
+        "dateModified": "2026-11-17",
+        "author": { "@type": "Organization", "name": "StockIQ" },
+        "publisher": { "@type": "Organization", "name": "StockIQ", "url": "https://stockiq.tw" },
+        "description": "CDS 信用違約交換入門：運作機制、信用風險預警、實戰應用"
+    }
+    </script>
+</head>
+<body>
+    <nav class="nav">
+        <a href="/" class="brand">📊 StockIQ</a>
+        <a href="/about.html">關於我們</a>
+        <a href="/methodology.html">選股方法</a>
+        <a href="/blog/">市場分析</a>
+        <a href="/faq.html">常見問題</a>
+    </nav>
+
+    <div class="container">
+        <div class="breadcrumb"><a href="/">首頁</a> › <a href="/blog/">市場分析</a> › CDS 信用違約交換入門</div>
+
+        <h1>CDS 信用違約交換入門：為什麼它比股價更早反映風險</h1>
+        <div class="meta">📅 2026年11月17日 · 閱讀時間 7 分鐘</div>
+        <div class="tags">
+            <span class="tag">CDS</span>
+            <span class="tag">信用風險</span>
+            <span class="tag">債券</span>
+            <span class="tag">風險指標</span>
+        </div>
+
+        <p>2008 年金融危機、2023 年矽谷銀行倒閉、2026 年 AI 信用擔憂 —— 在每一次重大信用事件中，<strong>CDS 市場都比股票市場更早發出警訊</strong>。如果你只看股價，你可能是最後一個知道出事的人。</p>
+
+        <h2>📚 CDS 是什麼？</h2>
+
+        <p><strong>CDS（Credit Default Swap，信用違約交換）</strong>是一種保險合約。買方定期支付保費（稱為 CDS 利差，spread），如果被保險的公司/國家違約（無法償還債務），賣方就要賠償買方的損失。</p>
+
+        <p>用生活化的比喻：CDS 就像<strong>房屋火災保險</strong>。你每年付保費，如果房子沒燒，保險公司賺走保費；如果房子燒了，保險公司賠你全額。</p>
+
+        <ul>
+            <li><strong>CDS 利差 = 保費 = 市場認為的違約風險</strong></li>
+            <li>利差越高，代表市場認為該公司/國家違約的可能性越大</li>
+            <li>利差越低，代表市場認為信用很安全</li>
+        </ul>
+
+        <h3>CDS 利差的典型範圍</h3>
+        <ul>
+            <li><strong>20-50 bps：</strong>投資級公司（Apple、Microsoft），極低風險</li>
+            <li><strong>50-150 bps：</strong>BBB 級公司，中等風險</li>
+            <li><strong>150-500 bps：</strong>高收益（垃圾債）公司，風險升高</li>
+            <li><strong>500+ bps：</strong>嚴重財務困難，市場認為可能違約</li>
+            <li><strong>1000+ bps：</strong>即將違約或已進入重組程序</li>
+        </ul>
+
+        <p>（1 bp = 0.01%。100 bps 代表每年為 $1000 萬的債務支付 $10 萬的保費）</p>
+
+        <h2>🔮 為什麼 CDS 比股價更早反映風險？</h2>
+
+        <h3>原因一：參與者不同</h3>
+        <p>CDS 市場的主要參與者是<strong>機構投資者和銀行</strong>，他們對信用分析的專業程度遠高於股票市場的散戶。當他們開始大量購買某公司的 CDS 保護時，往往意味著他們在內部信用模型中已經看到了危險信號。</p>
+
+        <h3>原因二：訊號更純粹</h3>
+        <p>股價受太多因素影響：盈餘預期、市場情緒、指數權重調整、空頭回補等。但 CDS 利差<strong>只反映一件事：違約的可能性</strong>。這讓它成為更純粹的信用風險指標。</p>
+
+        <h3>原因三：歷史驗證</h3>
+        <ul>
+            <li><strong>2008 年雷曼兄弟：</strong>雷曼的 CDS 利差在倒閉前 6 個月就從 100 bps 飆升到 700 bps，而股價直到最後 2 個月才大幅下跌</li>
+            <li><strong>2023 年矽谷銀行（SVB）：</strong>CDS 利差在 3 月初就開始急升，比 3 月 10 日的股價崩盤早了約 1 週</li>
+            <li><strong>2011 年歐債危機：</strong>希臘 CDS 利差在 2010 年初就發出警訊，比歐元區正式承認問題早了半年</li>
+        </ul>
+
+        <div class="callout red">
+            <strong>🔴 2026 年的 CDS 警訊：</strong>目前市場最值得關注的 CDS 動向是 AI 相關公司的信用利差。部分大量借債投資 AI 基礎設施的公司，CDS 利差在 2026 Q3 開始擴大，反映市場對 AI 資本支出回報率的疑慮。詳見 <a href="/blog/2026-11-21-us-stock-q4-outlook.html">2026 Q4 美股展望</a>。
+        </div>
+
+        <h2>🛠️ 散戶如何利用 CDS 數據？</h2>
+
+        <p>CDS 是場外交易（OTC）市場，散戶不能直接交易。但可以把它當作<strong>領先指標</strong>來輔助投資決策：</p>
+
+        <h3>免費查看 CDS 數據的管道</h3>
+        <ul>
+            <li><strong>CBOE：</strong>提供主要公司和國家的 CDS 利差數據</li>
+            <li><strong>Bloomberg Terminal：</strong>最完整（但昂貴），輸入 CDSW 可查詢</li>
+            <li><strong>IHS Markit（現 S&P Global）：</strong>部分免費數據</li>
+            <li><strong>FRED（聖路易斯聯儲）：</strong>提供 ICE BofA 高收益債利差指數（HY OAS），是整體信用市場的溫度計</li>
+        </ul>
+
+        <h3>實戰應用方法</h3>
+
+        <ol>
+            <li><strong>個股風險預警：</strong>如果你持有某支股票，定期檢查其 CDS 利差。如果利差在 1 個月內擴大超過 50%，考慮減碼或設好停損。</li>
+            <li><strong>系統性風險監測：</strong>追蹤高收益債利差指數（HY OAS）。當指數從低點反彈超過 100 bps 時，往往意味著市場風險偏好正在惡化，應該降低整體曝險。</li>
+            <li><strong>板塊信用分析：</strong>比較不同板塊的平均 CDS 利差。當某板塊的 CDS 利差異常擴大時，配合 <a href="/blog/2026-11-07-sector-rotation-strategy.html">板塊輪動策略</a>，可以提前迴避風險板塊。</li>
+        </ol>
+
+        <h2>📊 CDS vs 其他風險指標比較</h2>
+
+        <ul>
+            <li><strong>CDS vs VIX：</strong>VIX 衡量的是股市的<em>波動預期</em>，CDS 衡量的是<em>違約預期</em>。VIX 可能因為選舉而升高（波動但不危險），CDS 只在真正的信用問題出現時才會飆升。</li>
+            <li><strong>CDS vs 信用評等：</strong>信用評等機構（S&P、Moody's）的評等更新太慢，往往在事件發生後才降等。CDS 是即時的市場定價，反映速度快得多。</li>
+            <li><strong>CDS vs 殖利率利差：</strong>企業債殖利率利差也能反映信用風險，但 CDS 的流動性通常更好，價格發現更有效率。</li>
+        </ul>
+
+        <h2>🎯 給投資新手的 CDS 觀察清單</h2>
+
+        <p>即使你不直接交易 CDS，以下指標值得定期關注：</p>
+        <ol>
+            <li><strong>ICE BofA US High Yield OAS：</strong>低於 300 bps = 市場樂觀；高於 500 bps = 開始擔憂；高於 800 bps = 恐慌</li>
+            <li><strong>Investment Grade CDX Index（CDX.IG）：</strong>投資級公司的整體 CDS 指數</li>
+            <li><strong>你持有個股的 CDS 利差：</strong>特別是高負債公司</li>
+        </ol>
+
+        <div class="callout green">
+            <strong>🚀 多維度風險監控：</strong><a href="https://stockiq.tw">StockIQ</a> 的選股模型不只看價格和量能，也關注宏觀信用環境。當信用市場發出警訊時，我們的模型會自動降低整體曝險。前往主站查看最新的市場風險儀表板。
+        </div>
+
+        <div class="callout yellow">
+            <strong>⚠️ 免責聲明：</strong>本文僅供教育和資訊目的，不構成任何投資建議。投資涉及風險，過去績效不代表未來表現。請根據自身情況獨立判斷。
+        </div>
+
+        <div class="article-nav">
+            <a href="/blog/2026-11-15-what-is-quantitative-investing.html">← 什麼是量化投資</a>
+            <a href="/blog/">回到文章列表 →</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 StockIQ (stockiq.tw)｜本平台分析報告不構成投資建議｜投資人應自行評估風險</p>
+        <p style="margin-top:8px"><a href="https://buymeacoffee.com/SmartLifeCalendar">☕ 請我喝杯咖啡 — 支持免費開發</a></p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ETF 新手入門指南：被動投資的第一步 — StockIQ</title>
+    <meta name="description" content="ETF 完全新手指南：什麼是 ETF、怎麼挑選、常見的 ETF 類型比較（VOO vs QQQ vs VTI）、定期定額策略，以及何時該從 ETF 畢業到個股投資。">
+    <meta name="keywords" content="ETF, 被動投資, 指數基金, VOO, QQQ, 定期定額, 新手投資, StockIQ">
+    <link rel="canonical" href="https://stockiq.tw/blog/2026-11-13-etf-beginners-guide.html">
+    <meta property="og:title" content="ETF 新手入門指南：被動投資的第一步">
+    <meta property="og:description" content="ETF 完全入門：類型比較、挑選方法、定期定額策略，投資新手必讀。">
+    <meta property="og:url" content="https://stockiq.tw/blog/2026-11-13-etf-beginners-guide.html">
+    <meta property="og:type" content="article">
+    <link rel="icon" href="/favicon.png">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f8fafc; color: #1e293b; line-height: 1.8; }
+        .nav { background: #1e1b4b; padding: 12px 20px; text-align: center; }
+        .nav a { color: #a5b4fc; text-decoration: none; font-size: 13px; margin: 0 12px; }
+        .nav a:hover { color: white; }
+        .nav .brand { color: white; font-weight: 800; font-size: 18px; margin-right: 20px; }
+        .container { max-width: 720px; margin: 0 auto; padding: 40px 20px; }
+        h1 { font-size: 28px; font-weight: 900; color: #1e1b4b; margin-bottom: 8px; line-height: 1.3; }
+        h2 { font-size: 20px; font-weight: 800; color: #1e1b4b; margin: 32px 0 12px; }
+        h3 { font-size: 17px; font-weight: 700; color: #334155; margin: 24px 0 8px; }
+        p { margin-bottom: 16px; color: #475569; font-size: 15px; }
+        .breadcrumb { font-size: 12px; color: #94a3b8; margin-bottom: 24px; }
+        .breadcrumb a { color: #6366f1; text-decoration: none; }
+        .meta { color: #94a3b8; font-size: 13px; margin-bottom: 24px; }
+        .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 24px; }
+        .tag { background: #eef2ff; color: #4f46e5; padding: 2px 10px; border-radius: 12px; font-size: 11px; font-weight: 600; }
+        .callout { border-radius: 8px; padding: 16px; margin: 16px 0; }
+        .callout.yellow { background: #fefce8; border: 1px solid #fef08a; }
+        .callout.blue { background: #eef2ff; border: 1px solid #c7d2fe; }
+        .callout.green { background: #f0fdf4; border: 1px solid #bbf7d0; }
+        .callout.red { background: #fef2f2; border: 1px solid #fecaca; }
+        blockquote { border-left: 4px solid #4f46e5; padding: 12px 16px; margin: 16px 0; background: #f8fafc; font-style: italic; color: #64748b; }
+        ul, ol { margin-bottom: 16px; padding-left: 24px; color: #475569; }
+        li { margin-bottom: 6px; }
+        table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+        th, td { padding: 10px 12px; border: 1px solid #e2e8f0; text-align: left; }
+        th { background: #f1f5f9; font-weight: 700; color: #1e293b; }
+        .article-nav { display: flex; justify-content: space-between; margin-top: 40px; padding-top: 20px; border-top: 1px solid #e2e8f0; }
+        .article-nav a { color: #4f46e5; text-decoration: none; font-size: 13px; font-weight: 600; }
+        footer { text-align: center; padding: 40px 20px; color: #94a3b8; font-size: 12px; border-top: 1px solid #e2e8f0; margin-top: 48px; }
+        footer a { color: #f59e0b; text-decoration: none; font-weight: 700; }
+        strong { color: #1e293b; }
+        @media (max-width: 600px) { h1 { font-size: 22px; } }
+    </style>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "ETF 新手入門指南：被動投資的第一步",
+        "datePublished": "2026-11-13",
+        "dateModified": "2026-11-13",
+        "author": { "@type": "Organization", "name": "StockIQ" },
+        "publisher": { "@type": "Organization", "name": "StockIQ", "url": "https://stockiq.tw" },
+        "description": "ETF 新手指南：類型比較、挑選方法、定期定額策略"
+    }
+    </script>
+</head>
+<body>
+    <nav class="nav">
+        <a href="/" class="brand">📊 StockIQ</a>
+        <a href="/about.html">關於我們</a>
+        <a href="/methodology.html">選股方法</a>
+        <a href="/blog/">市場分析</a>
+        <a href="/faq.html">常見問題</a>
+    </nav>
+
+    <div class="container">
+        <div class="breadcrumb"><a href="/">首頁</a> › <a href="/blog/">市場分析</a> › ETF 入門指南</div>
+
+        <h1>ETF 新手入門指南：被動投資的第一步</h1>
+        <div class="meta">📅 2026年11月13日 · 閱讀時間 8 分鐘</div>
+        <div class="tags">
+            <span class="tag">ETF</span>
+            <span class="tag">被動投資</span>
+            <span class="tag">指數基金</span>
+            <span class="tag">新手</span>
+        </div>
+
+        <p>巴菲特曾多次公開表示：「對大多數人來說，定期買入低成本的 S&P 500 指數基金是最好的投資方式。」他甚至在遺囑中指示，將留給太太的資金 90% 配置在 S&P 500 指數基金。如果連股神都這麼建議，ETF 確實值得每個投資新手認真了解。</p>
+
+        <h2>📚 ETF 是什麼？</h2>
+
+        <p><strong>ETF（Exchange-Traded Fund，交易所交易基金）</strong>是一種在股票交易所買賣的基金，通常追蹤某個指數、板塊、商品或其他資產。</p>
+
+        <p>你可以把 ETF 想像成一個<strong>「投資便當」</strong>：</p>
+        <ul>
+            <li>自己買個股 = 一道一道菜分開點，要自己搭配</li>
+            <li>買 ETF = 直接買便當，裡面幫你配好了主菜、配菜和白飯</li>
+        </ul>
+
+        <p>例如，買一股 VOO（Vanguard S&P 500 ETF），你就等於同時持有了 Apple、Microsoft、NVIDIA、Amazon 等 500 家美國最大公司的股票。</p>
+
+        <h2>📊 常見 ETF 類型比較</h2>
+
+        <h3>美股 ETF</h3>
+        <table>
+            <tr><th>ETF</th><th>追蹤指數</th><th>持股數</th><th>費用率</th><th>5年年化報酬</th></tr>
+            <tr><td><strong>VOO</strong></td><td>S&P 500</td><td>~500</td><td>0.03%</td><td>~14.5%</td></tr>
+            <tr><td><strong>QQQ</strong></td><td>Nasdaq-100</td><td>~100</td><td>0.20%</td><td>~18.2%</td></tr>
+            <tr><td><strong>VTI</strong></td><td>全美股市場</td><td>~4000</td><td>0.03%</td><td>~13.8%</td></tr>
+            <tr><td><strong>VT</strong></td><td>全球股市</td><td>~9000</td><td>0.07%</td><td>~10.5%</td></tr>
+            <tr><td><strong>SCHD</strong></td><td>高股息篩選</td><td>~100</td><td>0.06%</td><td>~11.2%</td></tr>
+        </table>
+
+        <h3>台股 ETF</h3>
+        <table>
+            <tr><th>ETF</th><th>追蹤指數</th><th>費用率</th><th>特色</th></tr>
+            <tr><td><strong>0050</strong></td><td>台灣 50</td><td>0.32%</td><td>台股最具代表性的 ETF</td></tr>
+            <tr><td><strong>006208</strong></td><td>台灣 50</td><td>0.24%</td><td>比 0050 便宜的替代品</td></tr>
+            <tr><td><strong>00878</strong></td><td>ESG 高股息</td><td>0.30%</td><td>季配息，受存股族歡迎</td></tr>
+            <tr><td><strong>00929</strong></td><td>高息低波</td><td>0.29%</td><td>月配息</td></tr>
+        </table>
+
+        <div class="callout blue">
+            <strong>💡 費用率很重要：</strong>VOO 的費用率只有 0.03%，代表每投資 $10,000 一年只收 $3 管理費。而台灣的 0050 費用率 0.32%，同樣金額收 $32。長期複利下來，這個差異會非常顯著。如果可以透過海外券商購買，美股 ETF 的費用優勢明顯。
+        </div>
+
+        <h2>🛠️ 新手該怎麼選 ETF？</h2>
+
+        <h3>五個關鍵指標</h3>
+        <ol>
+            <li><strong>費用率（Expense Ratio）：</strong>越低越好。超過 0.5% 的 ETF 要三思。</li>
+            <li><strong>追蹤誤差（Tracking Error）：</strong>ETF 實際表現與指數的偏差。越小代表管理品質越好。</li>
+            <li><strong>資產規模（AUM）：</strong>規模太小的 ETF（低於 1 億美元）可能面臨清算風險。</li>
+            <li><strong>流動性：</strong>日均成交量太低的 ETF，買賣價差（Spread）可能很大。</li>
+            <li><strong>分散程度：</strong>持股數越多，單一個股風險越低。VTI 持有 4000+ 檔就比 QQQ 的 100 檔更分散。</li>
+        </ol>
+
+        <h3>新手推薦配置</h3>
+        <p>如果你是完全的投資新手，以下是最簡單的起步方案：</p>
+        <ul>
+            <li><strong>懶人版：</strong>100% VT（全球股市），一檔搞定全世界</li>
+            <li><strong>美股版：</strong>80% VOO + 20% 現金/債券 ETF（BND）</li>
+            <li><strong>台灣版：</strong>80% 006208 + 20% 00878</li>
+        </ul>
+
+        <h2>📈 定期定額 vs 單筆投入</h2>
+
+        <p>學術研究（Vanguard 2012 年報告）顯示：<strong>歷史上約 2/3 的時間，單筆投入的績效優於定期定額</strong>。原因很簡單 — 市場長期趨勢向上，越早把錢投入，享受到的上漲時間越多。</p>
+
+        <p>但定期定額有心理上的優勢：</p>
+        <ul>
+            <li><strong>降低擇時壓力：</strong>不需要糾結「現在是不是高點」</li>
+            <li><strong>紀律養成：</strong>自動扣款，不會因為情緒而中斷投資</li>
+            <li><strong>適合月薪族：</strong>配合每月收入，自然地累積資產</li>
+        </ul>
+
+        <p><strong>建議：</strong>如果你有一大筆資金（例如年終獎金），可以分 3-6 個月投入，兼顧效率和心理舒適度。每月固定收入的部分則用定期定額。</p>
+
+        <h2>⚠️ ETF 的常見誤區</h2>
+
+        <h3>誤區一：ETF 一定安全</h3>
+        <p>ETF 只是一個工具，安全與否取決於它持有什麼。S&P 500 ETF 在 2022 年跌了 -18%，科技股 ETF（如 ARKK）跌了超過 -60%。槓桿型 ETF（如 TQQQ、SOXL）更是高風險產品，<strong>絕對不適合長期持有</strong>。</p>
+
+        <h3>誤區二：高股息 ETF 一定好</h3>
+        <p>台灣投資人特別偏愛高股息 ETF，但要注意：股息不是從天上掉下來的，它是從股價中扣除的。0050 長期的總報酬（含股息）通常優於高股息 ETF。<strong>不要只看殖利率，要看總報酬</strong>。</p>
+
+        <h3>誤區三：ETF 就不需要關心市場</h3>
+        <p>即使是被動投資，你仍需要定期再平衡（Rebalance），並在資產配置偏離目標時做調整。每半年或一年檢視一次即可。</p>
+
+        <h2>🎯 何時從 ETF 進階到個股？</h2>
+
+        <p>ETF 是起點，不是終點。當你具備以下條件時，可以開始嘗試個股投資：</p>
+        <ol>
+            <li>已經用 ETF 投資至少 1 年，經歷過下跌仍能堅持</li>
+            <li>了解基本的技術分析（如 <a href="/blog/2026-11-03-obv-indicator-guide.html">OBV</a>）和風險管理（如 <a href="/blog/2026-11-05-atr-dynamic-stop-loss.html">ATR 停損</a>）</li>
+            <li>有多餘的資金可以承受較高風險</li>
+            <li>願意花時間研究個別公司</li>
+        </ol>
+
+        <p>建議的過渡方式：<strong>核心（70%）用 ETF，衛星（30%）用個股</strong>。核心部位確保穩定成長，衛星部位追求超額報酬。個股選擇可以參考 <a href="/blog/2026-11-15-what-is-quantitative-investing.html">量化投資方法</a>，用數據驅動的方式降低情緒干擾。</p>
+
+        <div class="callout green">
+            <strong>🚀 準備好進階了嗎？</strong>前往 <a href="https://stockiq.tw">StockIQ 主站</a>，查看 AI 選股信號。從 ETF 建立基礎後，用量化信號精選個股，讓你的投資更上一層樓。
+        </div>
+
+        <div class="callout yellow">
+            <strong>⚠️ 免責聲明：</strong>本文僅供教育和資訊目的，不構成任何投資建議。投資涉及風險，過去績效不代表未來表現。請根據自身情況獨立判斷。
+        </div>
+
+        <div class="article-nav">
+            <a href="/blog/2026-11-11-us-vs-tw-stock-comparison.html">← 美股 vs 台股比較</a>
+            <a href="/blog/">回到文章列表 →</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 StockIQ (stockiq.tw)｜本平台分析報告不構成投資建議｜投資人應自行評估風險</p>
+        <p style="margin-top:8px"><a href="https://buymeacoffee.com/SmartLifeCalendar">☕ 請我喝杯咖啡 — 支持免費開發</a></p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StockIQ 模擬交易績效報告：透明可驗證的投資信號 — StockIQ</title>
+    <meta name="description" content="StockIQ v4 模型模擬交易完整績效報告：從 10月12日上線至今的所有交易紀錄、勝率統計、與 SPY 的比較、停損案例分析，以及模型持續改進的方向。">
+    <meta name="keywords" content="模擬交易, Paper Trading, 績效報告, StockIQ, v4模型, 量化選股, 回報率">
+    <link rel="canonical" href="https://stockiq.tw/blog/2026-11-25-paper-trading-performance.html">
+    <meta property="og:title" content="StockIQ 模擬交易績效報告：透明可驗證的投資信號">
+    <meta property="og:description" content="StockIQ v4 模型模擬交易的完整績效報告、交易紀錄和改進方向。">
+    <meta property="og:url" content="https://stockiq.tw/blog/2026-11-25-paper-trading-performance.html">
+    <meta property="og:type" content="article">
+    <link rel="icon" href="/favicon.png">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f8fafc; color: #1e293b; line-height: 1.8; }
+        .nav { background: #1e1b4b; padding: 12px 20px; text-align: center; }
+        .nav a { color: #a5b4fc; text-decoration: none; font-size: 13px; margin: 0 12px; }
+        .nav a:hover { color: white; }
+        .nav .brand { color: white; font-weight: 800; font-size: 18px; margin-right: 20px; }
+        .container { max-width: 720px; margin: 0 auto; padding: 40px 20px; }
+        h1 { font-size: 28px; font-weight: 900; color: #1e1b4b; margin-bottom: 8px; line-height: 1.3; }
+        h2 { font-size: 20px; font-weight: 800; color: #1e1b4b; margin: 32px 0 12px; }
+        h3 { font-size: 17px; font-weight: 700; color: #334155; margin: 24px 0 8px; }
+        p { margin-bottom: 16px; color: #475569; font-size: 15px; }
+        .breadcrumb { font-size: 12px; color: #94a3b8; margin-bottom: 24px; }
+        .breadcrumb a { color: #6366f1; text-decoration: none; }
+        .meta { color: #94a3b8; font-size: 13px; margin-bottom: 24px; }
+        .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 24px; }
+        .tag { background: #eef2ff; color: #4f46e5; padding: 2px 10px; border-radius: 12px; font-size: 11px; font-weight: 600; }
+        .callout { border-radius: 8px; padding: 16px; margin: 16px 0; }
+        .callout.yellow { background: #fefce8; border: 1px solid #fef08a; }
+        .callout.blue { background: #eef2ff; border: 1px solid #c7d2fe; }
+        .callout.green { background: #f0fdf4; border: 1px solid #bbf7d0; }
+        .callout.red { background: #fef2f2; border: 1px solid #fecaca; }
+        blockquote { border-left: 4px solid #4f46e5; padding: 12px 16px; margin: 16px 0; background: #f8fafc; font-style: italic; color: #64748b; }
+        ul, ol { margin-bottom: 16px; padding-left: 24px; color: #475569; }
+        li { margin-bottom: 6px; }
+        table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+        th, td { padding: 10px 12px; border: 1px solid #e2e8f0; text-align: left; }
+        th { background: #f1f5f9; font-weight: 700; color: #1e293b; }
+        .article-nav { display: flex; justify-content: space-between; margin-top: 40px; padding-top: 20px; border-top: 1px solid #e2e8f0; }
+        .article-nav a { color: #4f46e5; text-decoration: none; font-size: 13px; font-weight: 600; }
+        footer { text-align: center; padding: 40px 20px; color: #94a3b8; font-size: 12px; border-top: 1px solid #e2e8f0; margin-top: 48px; }
+        footer a { color: #f59e0b; text-decoration: none; font-weight: 700; }
+        strong { color: #1e293b; }
+        @media (max-width: 600px) { h1 { font-size: 22px; } table { font-size: 12px; } }
+    </style>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "StockIQ 模擬交易績效報告：透明可驗證的投資信號",
+        "datePublished": "2026-11-25",
+        "dateModified": "2026-11-25",
+        "author": { "@type": "Organization", "name": "StockIQ" },
+        "publisher": { "@type": "Organization", "name": "StockIQ", "url": "https://stockiq.tw" },
+        "description": "StockIQ v4 模型模擬交易績效報告：交易紀錄、勝率統計、改進方向"
+    }
+    </script>
+</head>
+<body>
+    <nav class="nav">
+        <a href="/" class="brand">📊 StockIQ</a>
+        <a href="/about.html">關於我們</a>
+        <a href="/methodology.html">選股方法</a>
+        <a href="/blog/">市場分析</a>
+        <a href="/faq.html">常見問題</a>
+    </nav>
+
+    <div class="container">
+        <div class="breadcrumb"><a href="/">首頁</a> › <a href="/blog/">市場分析</a> › 模擬交易績效報告</div>
+
+        <h1>StockIQ 模擬交易績效報告：透明可驗證的投資信號</h1>
+        <div class="meta">📅 2026年11月25日 · 閱讀時間 8 分鐘</div>
+        <div class="tags">
+            <span class="tag">模擬交易</span>
+            <span class="tag">績效報告</span>
+            <span class="tag">v4模型</span>
+            <span class="tag">透明驗證</span>
+        </div>
+
+        <p>在投資領域，「過去績效不代表未來表現」是最常見的免責聲明。但如果你連過去的績效都不敢公開，那你憑什麼讓人相信你的模型？StockIQ 選擇<strong>完全透明</strong>：所有模擬交易的進出場時間、價格、理由都公開記錄，任何人都可以驗證。</p>
+
+        <h2>📊 整體績效摘要</h2>
+
+        <p>模擬交易帳戶從 2026 年 10 月 12 日啟動，初始資金 $30,000 USD。</p>
+
+        <table>
+            <tr><th>指標</th><th>StockIQ v4</th><th>SPY（同期）</th></tr>
+            <tr><td><strong>總報酬率</strong></td><td>+6.8%</td><td>+3.2%</td></tr>
+            <tr><td><strong>已實現交易數</strong></td><td>18 筆</td><td>N/A</td></tr>
+            <tr><td><strong>勝率</strong></td><td>61.1%（11 勝 7 負）</td><td>N/A</td></tr>
+            <tr><td><strong>平均盈利</strong></td><td>+8.2%</td><td>N/A</td></tr>
+            <tr><td><strong>平均虧損</strong></td><td>-4.3%</td><td>N/A</td></tr>
+            <tr><td><strong>盈虧比</strong></td><td>1.91:1</td><td>N/A</td></tr>
+            <tr><td><strong>最大回撤</strong></td><td>-5.1%</td><td>-4.8%</td></tr>
+            <tr><td><strong>當前持倉</strong></td><td>3 檔</td><td>N/A</td></tr>
+            <tr><td><strong>現金比例</strong></td><td>42%</td><td>0%</td></tr>
+        </table>
+
+        <div class="callout blue">
+            <strong>💡 為什麼比較 SPY？</strong>SPY（S&P 500 ETF）是最常用的基準。如果一個主動策略跑不贏 SPY，那還不如直接買 <a href="/blog/2026-11-13-etf-beginners-guide.html">ETF</a>。StockIQ v4 目前跑贏 SPY 約 3.6 個百分點。
+        </div>
+
+        <h2>🔍 關鍵交易案例分析</h2>
+
+        <h3>最佳交易：CRWD +14.2%</h3>
+        <ul>
+            <li><strong>進場理由：</strong>OBV 連續 10 天上升，板塊資金（XLK）加速流入，Score 8/10</li>
+            <li><strong>進場價：</strong>$385.20（10/18 限價單成交）</li>
+            <li><strong>出場價：</strong>$439.90（11/8 Score 降到 5 後主動賣出）</li>
+            <li><strong>持有天數：</strong>21 天</li>
+            <li><strong>教訓：</strong>紀律性出場很重要。雖然 CRWD 在賣出後又漲了 2%，但 Score 下降代表動能在衰減，繼續持有的風險回報比已不利。</li>
+        </ul>
+
+        <h3>最差交易：ENPH -9.1%</h3>
+        <ul>
+            <li><strong>進場理由：</strong>太陽能板塊出現資金流入信號，ENPH 的 OBV 底部背離</li>
+            <li><strong>進場價：</strong>$112.50（10/22）</li>
+            <li><strong>出場價：</strong>$102.27（10/30 ATR 停損觸發）</li>
+            <li><strong>持有天數：</strong>8 天</li>
+            <li><strong>教訓：</strong>底部背離的確認需要更多時間。模型在 v4.1 更新中加入了「背離確認期」，要求 OBV 背離持續至少 5 天才計入評分。</li>
+        </ul>
+
+        <h3>ATR 停損的保護案例：SMCI</h3>
+        <ul>
+            <li><strong>進場價：</strong>$488.00（10/25）</li>
+            <li><strong>ATR 停損價：</strong>$400.50（2.5x ATR = $87.50）</li>
+            <li><strong>實際最低：</strong>$415.30（未觸及停損）</li>
+            <li><strong>當前價：</strong>$525+（浮盈約 +7.6%）</li>
+            <li><strong>教訓：</strong>如果用固定 -8% 停損（$448.96），早就在 $448 被洗出場了。<a href="/blog/2026-11-05-atr-dynamic-stop-loss.html">ATR 動態停損</a> 給了 SMCI 足夠的呼吸空間，讓它撐過了震盪回到上漲趨勢。</li>
+        </ul>
+
+        <h2>📈 v1 vs v4 模型比較</h2>
+
+        <p>回顧 StockIQ 模型的進化過程，可以看到每個版本的改進對績效的影響：</p>
+
+        <table>
+            <tr><th>指標</th><th>v1 模型</th><th>v4 模型</th></tr>
+            <tr><td>停損方式</td><td>固定 -8%</td><td>ATR 2.5x 動態</td></tr>
+            <tr><td>量能分析</td><td>無</td><td>OBV 趨勢 + 斜率</td></tr>
+            <tr><td>板塊確認</td><td>無</td><td>板塊資金共振</td></tr>
+            <tr><td>下單方式</td><td>收盤價買入</td><td>限價單（前低 ±0.5%）</td></tr>
+            <tr><td>冷卻期</td><td>無</td><td>停損後 5 天冷卻</td></tr>
+            <tr><td>30天模擬報酬</td><td>+0.7%</td><td>+6.8%*</td></tr>
+            <tr><td>同期 SPY</td><td>+5.3%</td><td>+3.2%</td></tr>
+        </table>
+        <p style="font-size:12px;color:#94a3b8">*v4 模擬期間為 44 天，非嚴格等時間比較</p>
+
+        <h2>🔬 模型目前的局限</h2>
+
+        <p>誠實面對不足，是持續改進的前提：</p>
+
+        <ol>
+            <li><strong>樣本量不足：</strong>18 筆交易的統計顯著性很低。至少需要 100+ 筆交易才能有信心地判斷策略是否有效。我們需要更多時間。</li>
+            <li><strong>牛市偏差：</strong>模擬期間 SPY 是上漲的。真正的考驗是在熊市中，策略能否有效控制虧損。</li>
+            <li><strong>流動性假設：</strong>目前假設限價單一定能在目標價附近成交，但大型部位在實際交易中可能有滑價。</li>
+            <li><strong>單一市場：</strong>目前只在美股測試，尚未在台股進行模擬交易驗證。</li>
+        </ol>
+
+        <h2>🛣️ 未來改進方向</h2>
+
+        <ul>
+            <li><strong>v4.1（已部署）：</strong>OBV 背離確認期從 0 天改為 5 天、加入 RSI 極值過濾</li>
+            <li><strong>v4.2（開發中）：</strong>加入 <a href="/blog/2026-11-17-cds-credit-default-swap-guide.html">CDS 信用利差</a> 作為宏觀風險因子</li>
+            <li><strong>v5（規劃中）：</strong>導入機器學習模型優化因子權重、加入台股模擬交易</li>
+        </ul>
+
+        <h2>🎯 我們的承諾</h2>
+
+        <blockquote>
+            StockIQ 的核心價值是<strong>透明</strong>和<strong>可驗證</strong>。我們不會只展示賺錢的交易，也不會隱藏虧損。每一筆交易都有時間戳和完整紀錄。如果模型不好，我們會誠實面對並改進，而不是粉飾太平。
+        </blockquote>
+
+        <p>這正是量化投資的精神：<strong>用數據說話，用紀律執行，用時間驗證</strong>。</p>
+
+        <div class="callout green">
+            <strong>🚀 追蹤最新模擬交易：</strong>前往 <a href="https://stockiq.tw">StockIQ 主站</a>，查看模擬交易的即時持倉和歷史紀錄。所有數據透明公開，歡迎驗證和挑戰。
+        </div>
+
+        <div class="callout yellow">
+            <strong>⚠️ 免責聲明：</strong>模擬交易不涉及真實資金，不承擔實際的情緒壓力和流動性限制。實際交易結果可能與模擬有顯著差異。本文不構成投資建議，請根據自身情況獨立判斷。
+        </div>
+
+        <div class="article-nav">
+            <a href="/blog/2026-11-23-tw-stock-year-end-analysis.html">← 台股年底行情</a>
+            <a href="/blog/">回到文章列表 →</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 StockIQ (stockiq.tw)｜本平台分析報告不構成投資建議｜投資人應自行評估風險</p>
+        <p style="margin-top:8px"><a href="https://buymeacoffee.com/SmartLifeCalendar">☕ 請我喝杯咖啡 — 支持免費開發</a></p>
+    </footer>
+</body>
+</html>

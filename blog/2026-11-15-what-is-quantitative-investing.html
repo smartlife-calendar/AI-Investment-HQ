@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>什麼是量化投資？用數據取代直覺的投資方法 — StockIQ</title>
+    <meta name="description" content="量化投資完全入門：從華爾街量化基金的運作方式，到散戶也能用的量化策略。解析因子投資、回測陷阱、以及 AI 在量化投資中的最新應用。">
+    <meta name="keywords" content="量化投資, Quant, 因子投資, 回測, AI選股, 系統化交易, StockIQ">
+    <link rel="canonical" href="https://stockiq.tw/blog/2026-11-15-what-is-quantitative-investing.html">
+    <meta property="og:title" content="什麼是量化投資？用數據取代直覺的投資方法">
+    <meta property="og:description" content="量化投資完全入門：華爾街的量化策略、散戶的量化工具、AI 在投資中的應用。">
+    <meta property="og:url" content="https://stockiq.tw/blog/2026-11-15-what-is-quantitative-investing.html">
+    <meta property="og:type" content="article">
+    <link rel="icon" href="/favicon.png">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f8fafc; color: #1e293b; line-height: 1.8; }
+        .nav { background: #1e1b4b; padding: 12px 20px; text-align: center; }
+        .nav a { color: #a5b4fc; text-decoration: none; font-size: 13px; margin: 0 12px; }
+        .nav a:hover { color: white; }
+        .nav .brand { color: white; font-weight: 800; font-size: 18px; margin-right: 20px; }
+        .container { max-width: 720px; margin: 0 auto; padding: 40px 20px; }
+        h1 { font-size: 28px; font-weight: 900; color: #1e1b4b; margin-bottom: 8px; line-height: 1.3; }
+        h2 { font-size: 20px; font-weight: 800; color: #1e1b4b; margin: 32px 0 12px; }
+        h3 { font-size: 17px; font-weight: 700; color: #334155; margin: 24px 0 8px; }
+        p { margin-bottom: 16px; color: #475569; font-size: 15px; }
+        .breadcrumb { font-size: 12px; color: #94a3b8; margin-bottom: 24px; }
+        .breadcrumb a { color: #6366f1; text-decoration: none; }
+        .meta { color: #94a3b8; font-size: 13px; margin-bottom: 24px; }
+        .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 24px; }
+        .tag { background: #eef2ff; color: #4f46e5; padding: 2px 10px; border-radius: 12px; font-size: 11px; font-weight: 600; }
+        .callout { border-radius: 8px; padding: 16px; margin: 16px 0; }
+        .callout.yellow { background: #fefce8; border: 1px solid #fef08a; }
+        .callout.blue { background: #eef2ff; border: 1px solid #c7d2fe; }
+        .callout.green { background: #f0fdf4; border: 1px solid #bbf7d0; }
+        .callout.red { background: #fef2f2; border: 1px solid #fecaca; }
+        blockquote { border-left: 4px solid #4f46e5; padding: 12px 16px; margin: 16px 0; background: #f8fafc; font-style: italic; color: #64748b; }
+        ul, ol { margin-bottom: 16px; padding-left: 24px; color: #475569; }
+        li { margin-bottom: 6px; }
+        .article-nav { display: flex; justify-content: space-between; margin-top: 40px; padding-top: 20px; border-top: 1px solid #e2e8f0; }
+        .article-nav a { color: #4f46e5; text-decoration: none; font-size: 13px; font-weight: 600; }
+        footer { text-align: center; padding: 40px 20px; color: #94a3b8; font-size: 12px; border-top: 1px solid #e2e8f0; margin-top: 48px; }
+        footer a { color: #f59e0b; text-decoration: none; font-weight: 700; }
+        strong { color: #1e293b; }
+        @media (max-width: 600px) { h1 { font-size: 22px; } }
+    </style>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "什麼是量化投資？用數據取代直覺的投資方法",
+        "datePublished": "2026-11-15",
+        "dateModified": "2026-11-15",
+        "author": { "@type": "Organization", "name": "StockIQ" },
+        "publisher": { "@type": "Organization", "name": "StockIQ", "url": "https://stockiq.tw" },
+        "description": "量化投資完全入門：因子投資、回測方法、AI 選股策略"
+    }
+    </script>
+</head>
+<body>
+    <nav class="nav">
+        <a href="/" class="brand">📊 StockIQ</a>
+        <a href="/about.html">關於我們</a>
+        <a href="/methodology.html">選股方法</a>
+        <a href="/blog/">市場分析</a>
+        <a href="/faq.html">常見問題</a>
+    </nav>
+
+    <div class="container">
+        <div class="breadcrumb"><a href="/">首頁</a> › <a href="/blog/">市場分析</a> › 量化投資入門</div>
+
+        <h1>什麼是量化投資？用數據取代直覺的投資方法</h1>
+        <div class="meta">📅 2026年11月15日 · 閱讀時間 8 分鐘</div>
+        <div class="tags">
+            <span class="tag">量化投資</span>
+            <span class="tag">Quant</span>
+            <span class="tag">因子投資</span>
+            <span class="tag">AI選股</span>
+        </div>
+
+        <p>「我覺得這支股票會漲」— 這句話可能是投資虧損最常見的起點。量化投資的核心理念恰好相反：<strong>不要「覺得」，要「算出來」</strong>。把投資決策從主觀判斷變成可重複、可驗證的數學模型。</p>
+
+        <h2>📚 量化投資的本質</h2>
+
+        <p>量化投資（Quantitative Investing）簡單來說就是：<strong>用數據和數學模型做投資決策</strong>。它包含三個核心步驟：</p>
+
+        <ol>
+            <li><strong>提出假說：</strong>例如「過去 12 個月漲幅最大的股票，未來 3 個月仍會跑贏」（<a href="/blog/2026-11-01-momentum-investing-guide.html">動能假說</a>）</li>
+            <li><strong>用歷史數據驗證：</strong>在過去 20 年的數據上回測，看假說是否成立</li>
+            <li><strong>系統化執行：</strong>把驗證過的策略寫成程式，自動選股、下單、停損</li>
+        </ol>
+
+        <p>與傳統投資的關鍵差異在於：量化投資<strong>消除了人類的情緒干擾</strong>。當市場暴跌時，散戶會恐慌性賣出；量化模型只會問：「根據數據，現在應該做什麼？」</p>
+
+        <h2>🏢 華爾街的量化巨頭</h2>
+
+        <p>全球最成功的量化基金有哪些？</p>
+
+        <ul>
+            <li><strong>Renaissance Technologies（文藝復興科技）：</strong>旗下 Medallion 基金在 1988-2018 年間，扣除費用後年化報酬約 39%。由數學家 Jim Simons 創立，使用信號處理和機器學習。</li>
+            <li><strong>Two Sigma：</strong>管理超過 $600 億，結合機器學習、分布式運算和大數據分析。</li>
+            <li><strong>AQR Capital Management：</strong>Cliff Asness 創立，專注於因子投資（Value、Momentum、Quality 等），學術研究轉化為投資策略的典範。</li>
+            <li><strong>D.E. Shaw：</strong>Jeff Bezos 在創立 Amazon 前曾在此工作。結合量化模型和人類判斷。</li>
+        </ul>
+
+        <p>這些基金管理的總資金超過 $1 兆美元，它們的存在證明了：<strong>量化方法在金融市場是有效的</strong>。</p>
+
+        <h2>🔬 因子投資：量化投資的基礎</h2>
+
+        <p>大多數量化策略都基於<strong>因子（Factor）</strong>的概念。因子就是能系統性解釋股票報酬差異的特徵。學術界公認的因子包括：</p>
+
+        <ul>
+            <li><strong>市場（Market）：</strong>股票整體相對於無風險利率的超額報酬</li>
+            <li><strong>規模（Size）：</strong>小型股傾向跑贏大型股（但近年效果減弱）</li>
+            <li><strong>價值（Value）：</strong>低估值股票傾向跑贏高估值（P/B、P/E 低的）</li>
+            <li><strong>動能（Momentum）：</strong>過去的贏家繼續贏，過去的輸家繼續輸。<a href="/blog/2026-11-01-momentum-investing-guide.html">詳見動能投資指南</a></li>
+            <li><strong>品質（Quality）：</strong>高 ROE、低負債的公司傾向跑贏</li>
+            <li><strong>低波動（Low Volatility）：</strong>低波動股票的風險調整後報酬反而更高（違反直覺但被反覆驗證）</li>
+        </ul>
+
+        <div class="callout blue">
+            <strong>💡 StockIQ 使用的因子：</strong>StockIQ v4 模型主要結合三個因子：(1) <a href="/blog/2026-11-01-momentum-investing-guide.html">動能</a> — 透過價格趨勢和 <a href="/blog/2026-11-03-obv-indicator-guide.html">OBV 量能</a> 衡量；(2) <a href="/blog/2026-11-07-sector-rotation-strategy.html">板塊動能</a> — 資金流向確認；(3) 風險管理 — <a href="/blog/2026-11-05-atr-dynamic-stop-loss.html">ATR 動態停損</a>。
+        </div>
+
+        <h2>⚠️ 回測的五個致命陷阱</h2>
+
+        <p>量化投資最危險的部分不是策略設計，而是<strong>回測陷阱</strong>。很多看似完美的回測結果，在實盤中會慘不忍睹：</p>
+
+        <h3>1. 過度擬合（Overfitting）</h3>
+        <p>在歷史數據上加太多條件，直到績效看起來完美。但這些條件只是在擬合歷史噪音，對未來沒有預測力。解法：策略規則越簡單越好。</p>
+
+        <h3>2. 生存者偏差（Survivorship Bias）</h3>
+        <p>回測數據只包含現在還存在的公司。那些倒閉、下市的公司被排除了，導致回測績效被高估。解法：使用包含下市公司的完整數據庫。</p>
+
+        <h3>3. 前視偏差（Look-Ahead Bias）</h3>
+        <p>在回測中使用了當時還不可能知道的資訊。例如用財報數據時，沒有考慮財報公布日期的延遲。解法：嚴格按照資料可用時間進行回測。</p>
+
+        <h3>4. 交易成本忽略</h3>
+        <p>回測中假設零交易成本，但實際上有佣金、滑價、市場衝擊成本。高頻交易策略特別容易因此失效。</p>
+
+        <h3>5. 資料挖掘偏差（Data Mining Bias）</h3>
+        <p>測試了 100 個策略，選了表現最好的那個來報告。統計上，100 個隨機策略中，有 5 個會在 5% 顯著性水準下「有效」。解法：樣本外驗證（Out-of-Sample Testing）。</p>
+
+        <h2>🤖 AI 在量化投資中的角色</h2>
+
+        <p>近年來 AI（特別是機器學習）在量化投資中的應用越來越廣泛：</p>
+
+        <ul>
+            <li><strong>NLP 情緒分析：</strong>用自然語言處理分析新聞、社群媒體、財報電話會議的文字，量化市場情緒</li>
+            <li><strong>替代數據：</strong>衛星圖像（追蹤停車場車輛數）、信用卡消費數據、網站流量等，比傳統財務數據更早反映趨勢</li>
+            <li><strong>深度學習預測：</strong>用 LSTM 等時間序列模型預測短期價格走勢（但容易過度擬合）</li>
+            <li><strong>強化學習：</strong>讓 AI 自己學習最佳的交易策略（仍在實驗階段）</li>
+        </ul>
+
+        <p>但要注意：<strong>AI 不是魔法</strong>。金融市場的信噪比極低，大部分價格波動是隨機噪音。AI 擅長的是在海量數據中找到微弱但持續的信號，而不是預測明天市場漲還是跌。</p>
+
+        <h2>🎯 散戶也能做量化投資嗎？</h2>
+
+        <p>絕對可以。你不需要 PhD 學位或百萬美元預算。從這些步驟開始：</p>
+
+        <ol>
+            <li><strong>學習基本的因子概念：</strong>理解動能、價值、品質因子的邏輯</li>
+            <li><strong>使用現成工具：</strong>StockIQ 這樣的平台已經把量化選股系統化，你只需要解讀信號</li>
+            <li><strong>嚴格執行紀律：</strong>量化投資最難的不是建模，而是在虧損時仍然信任系統</li>
+            <li><strong>持續學習和改進：</strong>記錄每筆交易，定期回顧績效</li>
+        </ol>
+
+        <div class="callout green">
+            <strong>🚀 體驗量化選股：</strong>前往 <a href="https://stockiq.tw">StockIQ 主站</a>，查看每日更新的量化選股信號。每支股票的評分都基於 OBV、板塊資金流、ATR 等量化因子，完全透明可驗證。<a href="/blog/2026-11-25-paper-trading-performance.html">模擬交易績效報告</a> 也公開展示了策略的實際表現。
+        </div>
+
+        <div class="callout yellow">
+            <strong>⚠️ 免責聲明：</strong>本文僅供教育和資訊目的，不構成任何投資建議。投資涉及風險，過去績效不代表未來表現。請根據自身情況獨立判斷。
+        </div>
+
+        <div class="article-nav">
+            <a href="/blog/2026-11-13-etf-beginners-guide.html">← ETF 入門指南</a>
+            <a href="/blog/">回到文章列表 →</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 StockIQ (stockiq.tw)｜本平台分析報告不構成投資建議｜投資人應自行評估風險</p>
+        <p style="margin-top:8px"><a href="https://buymeacoffee.com/SmartLifeCalendar">☕ 請我喝杯咖啡 — 支持免費開發</a></p>
+    </footer>
+</body>
+</html>

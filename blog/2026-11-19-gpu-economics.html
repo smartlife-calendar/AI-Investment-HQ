@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GPU 經濟學：AI 資料中心的單位經濟怎麼算 — StockIQ</title>
+    <meta name="description" content="GPU 經濟學深度解析：一張 H100 能賺多少錢？AI 資料中心的投資回報率怎麼算？為什麼 GPU 供需失衡正在重塑科技產業的投資邏輯。">
+    <meta name="keywords" content="GPU, AI資料中心, H100, B200, NVIDIA, 單位經濟, 資本支出, StockIQ">
+    <link rel="canonical" href="https://stockiq.tw/blog/2026-11-19-gpu-economics.html">
+    <meta property="og:title" content="GPU 經濟學：AI 資料中心的單位經濟怎麼算">
+    <meta property="og:description" content="深度解析 AI 資料中心的 GPU 投資回報：成本結構、收入模型、ROI 計算。">
+    <meta property="og:url" content="https://stockiq.tw/blog/2026-11-19-gpu-economics.html">
+    <meta property="og:type" content="article">
+    <link rel="icon" href="/favicon.png">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f8fafc; color: #1e293b; line-height: 1.8; }
+        .nav { background: #1e1b4b; padding: 12px 20px; text-align: center; }
+        .nav a { color: #a5b4fc; text-decoration: none; font-size: 13px; margin: 0 12px; }
+        .nav a:hover { color: white; }
+        .nav .brand { color: white; font-weight: 800; font-size: 18px; margin-right: 20px; }
+        .container { max-width: 720px; margin: 0 auto; padding: 40px 20px; }
+        h1 { font-size: 28px; font-weight: 900; color: #1e1b4b; margin-bottom: 8px; line-height: 1.3; }
+        h2 { font-size: 20px; font-weight: 800; color: #1e1b4b; margin: 32px 0 12px; }
+        h3 { font-size: 17px; font-weight: 700; color: #334155; margin: 24px 0 8px; }
+        p { margin-bottom: 16px; color: #475569; font-size: 15px; }
+        .breadcrumb { font-size: 12px; color: #94a3b8; margin-bottom: 24px; }
+        .breadcrumb a { color: #6366f1; text-decoration: none; }
+        .meta { color: #94a3b8; font-size: 13px; margin-bottom: 24px; }
+        .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 24px; }
+        .tag { background: #eef2ff; color: #4f46e5; padding: 2px 10px; border-radius: 12px; font-size: 11px; font-weight: 600; }
+        .callout { border-radius: 8px; padding: 16px; margin: 16px 0; }
+        .callout.yellow { background: #fefce8; border: 1px solid #fef08a; }
+        .callout.blue { background: #eef2ff; border: 1px solid #c7d2fe; }
+        .callout.green { background: #f0fdf4; border: 1px solid #bbf7d0; }
+        .callout.red { background: #fef2f2; border: 1px solid #fecaca; }
+        blockquote { border-left: 4px solid #4f46e5; padding: 12px 16px; margin: 16px 0; background: #f8fafc; font-style: italic; color: #64748b; }
+        ul, ol { margin-bottom: 16px; padding-left: 24px; color: #475569; }
+        li { margin-bottom: 6px; }
+        table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+        th, td { padding: 10px 12px; border: 1px solid #e2e8f0; text-align: left; }
+        th { background: #f1f5f9; font-weight: 700; color: #1e293b; }
+        .article-nav { display: flex; justify-content: space-between; margin-top: 40px; padding-top: 20px; border-top: 1px solid #e2e8f0; }
+        .article-nav a { color: #4f46e5; text-decoration: none; font-size: 13px; font-weight: 600; }
+        footer { text-align: center; padding: 40px 20px; color: #94a3b8; font-size: 12px; border-top: 1px solid #e2e8f0; margin-top: 48px; }
+        footer a { color: #f59e0b; text-decoration: none; font-weight: 700; }
+        strong { color: #1e293b; }
+        @media (max-width: 600px) { h1 { font-size: 22px; } }
+    </style>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "GPU 經濟學：AI 資料中心的單位經濟怎麼算",
+        "datePublished": "2026-11-19",
+        "dateModified": "2026-11-19",
+        "author": { "@type": "Organization", "name": "StockIQ" },
+        "publisher": { "@type": "Organization", "name": "StockIQ", "url": "https://stockiq.tw" },
+        "description": "AI 資料中心的 GPU 經濟學：成本、收入、ROI 完整分析"
+    }
+    </script>
+</head>
+<body>
+    <nav class="nav">
+        <a href="/" class="brand">📊 StockIQ</a>
+        <a href="/about.html">關於我們</a>
+        <a href="/methodology.html">選股方法</a>
+        <a href="/blog/">市場分析</a>
+        <a href="/faq.html">常見問題</a>
+    </nav>
+
+    <div class="container">
+        <div class="breadcrumb"><a href="/">首頁</a> › <a href="/blog/">市場分析</a> › GPU 經濟學</div>
+
+        <h1>GPU 經濟學：AI 資料中心的單位經濟怎麼算</h1>
+        <div class="meta">📅 2026年11月19日 · 閱讀時間 8 分鐘</div>
+        <div class="tags">
+            <span class="tag">GPU</span>
+            <span class="tag">AI資料中心</span>
+            <span class="tag">NVIDIA</span>
+            <span class="tag">資本支出</span>
+        </div>
+
+        <p>2024-2026 年，科技巨頭在 AI 基礎設施上的資本支出已經突破 $3000 億美元。Microsoft、Google、Amazon、Meta 每季在 GPU 上花費數百億。問題是：<strong>這些錢花得值得嗎？每張 GPU 到底能產生多少回報？</strong>這就是 GPU 經濟學要回答的問題。</p>
+
+        <h2>💰 一張 GPU 要多少錢？</h2>
+
+        <table>
+            <tr><th>GPU 型號</th><th>售價（估計）</th><th>HBM 記憶體</th><th>FP16 算力</th><th>功耗</th></tr>
+            <tr><td>NVIDIA H100 SXM</td><td>~$30,000</td><td>80GB HBM3</td><td>989 TFLOPS</td><td>700W</td></tr>
+            <tr><td>NVIDIA H200</td><td>~$35,000</td><td>141GB HBM3e</td><td>989 TFLOPS</td><td>700W</td></tr>
+            <tr><td>NVIDIA B200</td><td>~$40,000</td><td>192GB HBM3e</td><td>2,250 TFLOPS</td><td>1000W</td></tr>
+            <tr><td>NVIDIA GB200（雙晶片）</td><td>~$70,000</td><td>384GB HBM3e</td><td>4,500 TFLOPS</td><td>2700W</td></tr>
+            <tr><td>AMD MI300X</td><td>~$15,000</td><td>192GB HBM3</td><td>1,307 TFLOPS</td><td>750W</td></tr>
+        </table>
+
+        <p>但 GPU 本身只是成本的一部分。一個完整的 AI 資料中心的成本結構大約是：</p>
+        <ul>
+            <li><strong>GPU/加速器：</strong>50-60% — 最大的單一成本項目</li>
+            <li><strong>網路設備：</strong>10-15% — InfiniBand 或 RoCE，高速互聯成本驚人</li>
+            <li><strong>電力基礎設施：</strong>10-15% — 配電、冷卻系統、備用電源</li>
+            <li><strong>伺服器/CPU/記憶體：</strong>10-15% — CPU、DRAM、NVMe 存儲</li>
+            <li><strong>建築/土地：</strong>5-10% — 資料中心物理空間</li>
+        </ul>
+
+        <div class="callout blue">
+            <strong>💡 經驗法則：</strong>GPU 售價大約占總建置成本的一半。也就是說，要部署一張 $30,000 的 H100，你大約需要投入 $60,000 的總資本。一個有 10,000 張 H100 的資料中心，總投資約 $6 億美元。
+        </div>
+
+        <h2>📊 GPU 能產生多少收入？</h2>
+
+        <h3>雲端租賃模式</h3>
+        <p>目前主流的 GPU 收入模式是雲端租賃（GPU-as-a-Service）。各大雲端平台的 H100 定價大約：</p>
+        <ul>
+            <li><strong>AWS（p5 實例）：</strong>~$32/小時/H100（隨需定價）</li>
+            <li><strong>Google Cloud（A3 Mega）：</strong>~$30/小時/H100</li>
+            <li><strong>CoreWeave：</strong>~$2.49/小時/H100（長期合約價）</li>
+            <li><strong>Lambda Labs：</strong>~$2.49/小時/H100</li>
+        </ul>
+
+        <p>以中間值 $2.50/小時計算一張 H100 的年收入：</p>
+        <ul>
+            <li>年收入 = $2.50 × 24 小時 × 365 天 × 利用率</li>
+            <li>假設 85% 利用率 → 年收入 = $2.50 × 8,760 × 0.85 = <strong>$18,615</strong></li>
+            <li>GPU 成本 $30,000，總建置成本約 $60,000</li>
+            <li>不含營運成本的回本期 ≈ 60,000 / 18,615 ≈ <strong>3.2 年</strong></li>
+        </ul>
+
+        <h3>年度營運成本</h3>
+        <p>別忘了每年還有營運費用：</p>
+        <ul>
+            <li><strong>電力成本：</strong>700W × 24h × 365d × $0.07/kWh × 85% 利用率 ≈ $3,650/年/GPU</li>
+            <li><strong>冷卻成本：</strong>約為電力成本的 30-40%，約 $1,200/年/GPU</li>
+            <li><strong>維運人員：</strong>分攤約 $500-1,000/年/GPU</li>
+            <li><strong>年度營運成本合計：</strong>約 $5,500-6,500/年/GPU</li>
+        </ul>
+
+        <p>扣除營運成本後：淨年收入 ≈ $18,615 - $6,000 = $12,615。<strong>投資回本期約 4.8 年</strong>。考慮到 GPU 的技術生命週期大約 3-5 年，這個經濟模型是勉強可行但不特別肥美的。</p>
+
+        <h2>🏭 超大規模玩家的不同邏輯</h2>
+
+        <p>對 Microsoft、Google、Amazon 來說，GPU 的經濟邏輯跟獨立資料中心營運商不同：</p>
+
+        <ol>
+            <li><strong>內部使用價值：</strong>他們自己就是最大的客戶。Google 用 GPU 訓練 Gemini，Microsoft 用 GPU 給 OpenAI 和 Copilot。GPU 的價值不只是租賃收入，還有內部產品的改進。</li>
+            <li><strong>規模經濟：</strong>大量採購的折扣可以高達 30-40%。他們拿到的 H100 價格可能只有 $20,000 而非 $30,000。</li>
+            <li><strong>電力議價能力：</strong>在偏遠地區簽長約取得 $0.03-0.04/kWh 的電價，比一般的 $0.07 低一半以上。</li>
+            <li><strong>防禦性投資：</strong>即使短期 ROI 不高，不投資的後果是被競爭對手拉開差距。這是一場「不能不跑」的軍備競賽。</li>
+        </ol>
+
+        <div class="callout red">
+            <strong>🔴 關鍵風險：</strong>GPU 經濟學最大的不確定性是<strong>技術折舊速度</strong>。如果 B200 的性價比是 H100 的 4 倍（確實如此），那麼 H100 的殘值會急速下降。2 年前花 $30,000 買的 H100，今天的二手市場價可能只剩 $10,000-15,000。這對借錢買 GPU 的公司來說是重大風險。
+        </div>
+
+        <h2>📈 GPU 經濟學對投資的啟示</h2>
+
+        <h3>受益者</h3>
+        <ul>
+            <li><strong>NVIDIA：</strong>GPU 供應商，幾乎壟斷高端 AI 晶片市場，毛利率超過 70%</li>
+            <li><strong>台積電（TSMC）：</strong>製造所有 NVIDIA 和 AMD 的 AI 晶片</li>
+            <li><strong>電力基礎設施：</strong>Vertiv（散熱）、Eaton（配電）、Quanta（伺服器代工）</li>
+            <li><strong>液冷技術：</strong>GB200 需要液冷，推動了 CoolIT、GRC 等液冷公司的成長</li>
+        </ul>
+
+        <h3>風險承擔者</h3>
+        <ul>
+            <li><strong>高槓桿 GPU 租賃公司：</strong>大量借債購買 GPU 的公司（如 CoreWeave），如果利用率下降或 GPU 折舊過快，可能面臨財務困難</li>
+            <li><strong>過度投資的雲端公司：</strong>如果 AI 需求成長不如預期，巨額資本支出會成為沉重的折舊負擔</li>
+        </ul>
+
+        <p>想更深入了解 AI 信用風險對美股的影響？請閱讀 <a href="/blog/2026-11-21-us-stock-q4-outlook.html">2026 Q4 美股展望</a> 和 <a href="/blog/2026-11-17-cds-credit-default-swap-guide.html">CDS 信用違約交換入門</a>。</p>
+
+        <div class="callout green">
+            <strong>🚀 追蹤 AI 板塊動態：</strong><a href="https://stockiq.tw">StockIQ</a> 持續追蹤科技板塊的資金流向和 AI 相關個股的量化評分。前往主站查看最新的 AI 概念股信號分析。
+        </div>
+
+        <div class="callout yellow">
+            <strong>⚠️ 免責聲明：</strong>本文僅供教育和資訊目的，不構成任何投資建議。文中的價格和收入數據為估計值，實際情況可能因合約條件和市場變化而不同。投資涉及風險，請根據自身情況獨立判斷。
+        </div>
+
+        <div class="article-nav">
+            <a href="/blog/2026-11-17-cds-credit-default-swap-guide.html">← CDS 信用違約交換入門</a>
+            <a href="/blog/">回到文章列表 →</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 StockIQ (stockiq.tw)｜本平台分析報告不構成投資建議｜投資人應自行評估風險</p>
+        <p style="margin-top:8px"><a href="https://buymeacoffee.com/SmartLifeCalendar">☕ 請我喝杯咖啡 — 支持免費開發</a></p>
+    </footer>
+</body>
+</html>
