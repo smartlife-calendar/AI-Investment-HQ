@@ -1,0 +1,51 @@
+[
+  {
+    "date": "2026-11-29",
+    "credit": {
+      "status": "unknown",
+      "hyg": 76.61,
+      "lqd": 104.0,
+      "hyg_lqd_ratio": 0.7366,
+      "tlt": 81.27
+    },
+    "dollar": {
+      "status": "unknown",
+      "value": 104.01
+    },
+    "vix": {
+      "status": "flat",
+      "signal": "cautious",
+      "vix": 23.81,
+      "vix3m": 23.82,
+      "ratio": 1.0,
+      "status_zh": "平坦 — 市場緊張",
+      "level": "elevated",
+      "level_zh": "偏高"
+    },
+    "yield_curve": {
+      "status": "normal",
+      "10y": 4.936,
+      "spread_3m10y": 0.783,
+      "spread_3m10y_zh": "正利差 0.783%",
+      "spread_5y10y": 0.19,
+      "spread_10y30y": 0.389,
+      "status_zh": "正常正斜率",
+      "signal": "growth",
+      "3m": 4.153,
+      "5y": 4.746,
+      "30y": 5.325
+    },
+    "regime": {
+      "regime": "neutral",
+      "regime_zh": "🟡 中性 — 觀望",
+      "score": 0,
+      "contradictions": [],
+      "signals": {
+        "vix": "cautious",
+        "yield_curve": "growth",
+        "credit": "neutral",
+        "breadth": "balanced"
+      }
+    }
+  }
+]

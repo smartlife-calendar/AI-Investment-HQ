@@ -1,0 +1,124 @@
+{
+  "generated_at": "2026-11-29T07:18:05Z",
+  "regime": {
+    "regime": "neutral",
+    "regime_zh": "🟡 中性 — 觀望",
+    "score": 0,
+    "contradictions": [],
+    "signals": {
+      "vix": "cautious",
+      "yield_curve": "growth",
+      "credit": "neutral",
+      "breadth": "balanced"
+    }
+  },
+  "vix": {
+    "status": "flat",
+    "signal": "cautious",
+    "vix": 23.81,
+    "vix3m": 23.82,
+    "ratio": 1.0,
+    "status_zh": "平坦 — 市場緊張",
+    "level": "elevated",
+    "level_zh": "偏高"
+  },
+  "yield_curve": {
+    "status": "normal",
+    "10y": 4.936,
+    "spread_3m10y": 0.783,
+    "spread_3m10y_zh": "正利差 0.783%",
+    "spread_5y10y": 0.19,
+    "spread_10y30y": 0.389,
+    "status_zh": "正常正斜率",
+    "signal": "growth",
+    "3m": 4.153,
+    "5y": 4.746,
+    "30y": 5.325
+  },
+  "credit": {
+    "status": "unknown",
+    "hyg": 76.61,
+    "lqd": 104.0,
+    "hyg_lqd_ratio": 0.7366,
+    "tlt": 81.27
+  },
+  "dollar": {
+    "status": "unknown",
+    "value": 104.01
+  },
+  "breadth": {
+    "status": "balanced",
+    "spy_5d": 0.0558,
+    "rsp_5d": 0.0527,
+    "divergence": 0.0031,
+    "status_zh": "均衡",
+    "iwm_5d": 0.0669
+  },
+  "commodities": {
+    "gold": 3668.5,
+    "oil": 83.08,
+    "copper": 5.6005,
+    "gold_copper_ratio": 0.66
+  },
+  "sectors": {
+    "sectors": [
+      {
+        "ticker": "XLK",
+        "name_zh": "科技",
+        "return_5d": 0.0748
+      },
+      {
+        "ticker": "XLF",
+        "name_zh": "金融",
+        "return_5d": 0.0475
+      },
+      {
+        "ticker": "XLRE",
+        "name_zh": "房地產",
+        "return_5d": 0.0396
+      },
+      {
+        "ticker": "XLV",
+        "name_zh": "醫療",
+        "return_5d": 0.0393
+      },
+      {
+        "ticker": "XLU",
+        "name_zh": "公用事業",
+        "return_5d": 0.0244
+      },
+      {
+        "ticker": "XLE",
+        "name_zh": "能源",
+        "return_5d": 0.0192
+      }
+    ],
+    "rotation_zh": "資金流向：科技(+7.5%) ← → 能源(1.9%)"
+  },
+  "raw_prices": {
+    "^VIX": 23.81,
+    "^VIX3M": 23.82,
+    "^VIX6M": 25.02,
+    "^IRX": 4.153,
+    "^FVX": 4.746,
+    "^TNX": 4.936,
+    "^TYX": 5.325,
+    "DX-Y.NYB": 104.01,
+    "HYG": 76.61,
+    "LQD": 104.0,
+    "TLT": 81.27,
+    "GC=F": 3668.5,
+    "CL=F": 83.08,
+    "HG=F": 5.6005,
+    "RSP": 218.38,
+    "IWM": 273.79,
+    "XLK": 160.15,
+    "XLF": 57.16,
+    "XLE": 61.67,
+    "XLV": 184.2,
+    "XLU": 43.73,
+    "XLRE": 44.14,
+    "SQQQ": 45.76,
+    "SPY": 728.32
+  }
+}

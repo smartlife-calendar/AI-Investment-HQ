@@ -80,12 +80,32 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 <div class="container">
 <!-- Overview Tab -->
 <div id="tab-overview" class="tab-content active">
-<div class="section-title">📊 宏觀指標</div>
+<div class="section-title">📊 市場環境判斷</div>
+<div id="regimeCard" style="background:#0f172a;border-radius:12px;border:1px solid #334155;padding:16px;margin-bottom:12px">
+<div class="loading">載入中...</div>
+</div>
+
+<div class="section-title">🌡️ 宏觀指標</div>
 <div class="macro-row" id="macroIndicators">
 <div class="loading">載入中...</div>
 </div>
 
-<div class="section-title">🚨 今日異常偵測</div>
+<div class="section-title" style="margin-top:16px">📈 殖利率曲線</div>
+<div class="macro-row" id="yieldCurve">
+<div class="loading">載入中...</div>
+</div>
+
+<div class="section-title" style="margin-top:16px">🏭 板塊輪動</div>
+<div class="macro-row" id="sectorRotation">
+<div class="loading">載入中...</div>
+</div>
+
+<div class="section-title" style="margin-top:16px">⚠️ 矛盾訊號</div>
+<div id="contradictions" style="margin-bottom:12px">
+<div style="color:#64748b;font-size:13px">系統會自動偵測指標間的矛盾（例如：VIX 低但殖利率倒掛）</div>
+</div>
+
+<div class="section-title">🚨 異常偵測</div>
 <div id="alertList">
 <div class="loading">等待市場開盤後首次掃描...</div>
 </div>
@@ -151,6 +171,8 @@ function fmtPct(n){return n==null?'—':(n*100).toFixed(2)+'%'}
 function fmtVol(n){return n==null?'—':n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?(n/1e3).toFixed(0)+'K':''+n}
 function cls(n){return n==null?'neutral':n>0?'positive':'negative'}
 
+var macro={};
+
 async function loadData(){
 try{
 var t=Date.now();
@@ -161,11 +183,8 @@ fetch('/data/supply_chain_graph.json?t='+t).catch(function(){return null})
 baselines=(await bRes.json());
 if(gRes&&gRes.ok)graph=await gRes.json();
 
-// Try loading story seeds
-try{
-var sRes=await fetch('/data/story_seeds.json?t='+t);
-if(sRes.ok)stories=await sRes.json();
-}catch(e){}
+try{var sRes=await fetch('/data/story_seeds.json?t='+t);if(sRes.ok)stories=await sRes.json();}catch(e){}
+try{var mRes=await fetch('/data/macro_indicators.json?t='+t);if(mRes.ok)macro=await mRes.json();}catch(e){}
 
 renderAll();
 }catch(e){
@@ -175,7 +194,11 @@ document.getElementById('baselineGrid').innerHTML='<div class="empty-state">資�
 }
 
 function renderAll(){
+renderRegime();
 renderMacro();
+renderYieldCurve();
+renderSectorRotation();
+renderContradictions();
 renderBaselines();
 renderChains();
 renderHeatmap();
@@ -186,26 +209,91 @@ document.getElementById('lastUpdate').textContent='最後更新：'+new Date(bas
 }
 }
 
+function renderRegime(){
+var el=document.getElementById('regimeCard');
+var r=macro.regime||{};
+if(!r.regime_zh){el.innerHTML='<div style="color:#64748b">等待宏觀數據...</div>';return}
+var bgMap={'strong_bull':'#166534','mild_bull':'#14532d','neutral':'#422006','mild_bear':'#7c2d12','strong_bear':'#7f1d1d'};
+var bg=bgMap[r.regime]||'#1e293b';
+el.style.background=bg;
+el.style.borderColor=bg;
+var html='<div style="font-size:20px;font-weight:800;margin-bottom:8px">'+r.regime_zh+'</div>';
+html+='<div style="display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:#94a3b8">';
+var sigLabels={'vix':'VIX','yield_curve':'殖利率','credit':'信用','breadth':'市場寬度'};
+var sigEmoji={'calm':'🟢','fear':'🔴','cautious':'🟡','growth':'🟢','recession_warning':'🔴','risk_on':'🟢','risk_off':'🔴','broad_participation':'🟢','narrow_leadership':'🔴','neutral':'⚪','balanced':'⚪','unknown':'⚫'};
+Object.keys(r.signals||{}).forEach(function(k){
+var v=r.signals[k];
+html+='<span>'+(sigEmoji[v]||'⚪')+' '+(sigLabels[k]||k)+': '+v+'</span>';
+});
+html+='</div>';
+el.innerHTML=html;
+}
+
 function renderMacro(){
 var el=document.getElementById('macroIndicators');
-var b=baselines.baselines||{};
+var v=macro.vix||{};
+var d=macro.dollar||{};
+var c=macro.commodities||{};
+var cr=macro.credit||{};
 var items=[
-{label:'S&P 500',ticker:'SPY',key:'last_close',prefix:'$'},
-{label:'Nasdaq 100',ticker:'QQQ',key:'last_close',prefix:'$'},
-{label:'NVDA',ticker:'NVDA',key:'last_close',prefix:'$'},
-{label:'TSM',ticker:'TSM',key:'last_close',prefix:'$'},
-{label:'CRWV',ticker:'CRWV',key:'last_close',prefix:'$'},
-{label:'VIX',ticker:'^VIX',key:'last_close',prefix:''}
+{label:'VIX',value:v.vix,sub:v.level_zh||''},
+{label:'VIX/VIX3M',value:v.ratio,sub:v.status_zh||''},
+{label:'美元 DXY',value:d.value,sub:d.status_zh||''},
+{label:'黃金',value:c.gold?'$'+fmt(c.gold,0):'—',sub:''},
+{label:'原油 WTI',value:c.oil?'$'+fmt(c.oil):'—',sub:''},
+{label:'銅',value:c.copper?'$'+fmt(c.copper,2):'—',sub:''},
+{label:'HYG',value:cr.hyg?'$'+fmt(cr.hyg):'—',sub:cr.status_zh||''},
+{label:'TLT',value:cr.tlt?'$'+fmt(cr.tlt):'—',sub:'長期公債'}
 ];
 var html='';
 items.forEach(function(it){
-var d=b[it.ticker]||{};
-var val=d[it.key];
-var ret5=d.return_5d;
 html+='<div class="macro-item"><div class="label">'+it.label+'</div>';
-html+='<div class="value">'+it.prefix+fmt(val)+'</div>';
-html+='<div class="change '+cls(ret5)+'">5D: '+fmtPct(ret5)+'</div></div>';
+html+='<div class="value" style="font-size:16px">'+(typeof it.value==='number'?fmt(it.value,2):it.value||'—')+'</div>';
+if(it.sub)html+='<div class="change" style="color:#94a3b8">'+it.sub+'</div>';
+html+='</div>';
 });
+el.innerHTML=html||'<div class="empty-state">等待宏觀數據</div>';
+}
+
+function renderYieldCurve(){
+var el=document.getElementById('yieldCurve');
+var yc=macro.yield_curve||{};
+if(!yc['3m']){el.innerHTML='<div class="empty-state">等待殖利率數據</div>';return}
+var points=[
+{label:'3M',value:yc['3m']},
+{label:'5Y',value:yc['5y']},
+{label:'10Y',value:yc['10y']},
+{label:'30Y',value:yc['30y']}
+];
+var html='';
+points.forEach(function(p){
+if(p.value==null)return;
+html+='<div class="macro-item"><div class="label">'+p.label+'</div><div class="value" style="font-size:18px">'+fmt(p.value,3)+'%</div></div>';
+});
+// Spreads
+if(yc.spread_3m10y!=null)html+='<div class="macro-item"><div class="label">3M-10Y 利差</div><div class="value '+cls(yc.spread_3m10y)+'" style="font-size:18px">'+fmt(yc.spread_3m10y,3)+'%</div><div class="change">'+(yc.status_zh||'')+'</div></div>';
+el.innerHTML=html;
+}
+
+function renderSectorRotation(){
+var el=document.getElementById('sectorRotation');
+var sectors=(macro.sectors||{}).sectors||[];
+if(!sectors.length){el.innerHTML='<div class="empty-state">等待板塊數據</div>';return}
+var html='';
+sectors.forEach(function(s){
+var c=s.return_5d>0.01?'#166534':s.return_5d<-0.01?'#7f1d1d':'#1e293b';
+html+='<div class="macro-item" style="background:'+c+'"><div class="label">'+s.name_zh+'</div><div class="value '+cls(s.return_5d)+'" style="font-size:16px">'+fmtPct(s.return_5d)+'</div><div class="change" style="color:#94a3b8">'+s.ticker+'</div></div>';
+});
+el.innerHTML=html;
+}
+
+function renderContradictions(){
+var el=document.getElementById('contradictions');
+var r=macro.regime||{};
+var contras=r.contradictions||[];
+if(!contras.length){el.innerHTML='<div style="color:#22c55e;font-size:13px">✅ 目前各指標方向一致，無矛盾訊號</div>';return}
+var html='';
+contras.forEach(function(c){html+='<div class="story-card" style="border-color:#f59e0b"><div class="story-title">⚠️ 矛盾偵測</div><div class="story-body">'+c+'</div></div>';});
 el.innerHTML=html;
 }
 
