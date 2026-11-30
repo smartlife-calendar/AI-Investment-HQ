@@ -41,7 +41,12 @@
         .read-more { color: #4f46e5; font-weight: 700; font-size: 13px; }
         footer { text-align: center; padding: 40px 20px; color: #94a3b8; font-size: 12px; border-top: 1px solid #e2e8f0; margin-top: 48px; }
         footer a { color: #f59e0b; text-decoration: none; font-weight: 700; }
-        @media (max-width: 600px) { .hero h1 { font-size: 26px; } }
+        .snackbar { background: white; border-bottom: 1px solid #e2e8f0; padding: 12px 20px; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; position: sticky; top: 0; z-index: 100; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+        .snackbar a { display: inline-flex; align-items: center; gap: 4px; padding: 6px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; text-decoration: none; color: #475569; background: #f1f5f9; border: 1px solid #e2e8f0; transition: all 0.2s; white-space: nowrap; }
+        .snackbar a:hover, .snackbar a.active { background: #4f46e5; color: white; border-color: #4f46e5; }
+        .snackbar .count { background: rgba(0,0,0,0.1); padding: 1px 6px; border-radius: 10px; font-size: 11px; margin-left: 2px; }
+        .snackbar a:hover .count, .snackbar a.active .count { background: rgba(255,255,255,0.25); }
+        @media (max-width: 600px) { .hero h1 { font-size: 26px; } .snackbar { gap: 6px; padding: 10px 12px; } .snackbar a { padding: 5px 12px; font-size: 12px; } }
     </style>
 </head>
 <body>
@@ -58,6 +63,14 @@
         <p class="subtitle">深度研究 · 產業分析 · 市場觀點 · AI 選股策略</p>
     </div>
 
+    <div class="snackbar">
+        <a href="#deep-research">🔬 深度研究<span class="count">2</span></a>
+        <a href="#industry">🏭 產業分析<span class="count">3</span></a>
+        <a href="#market">📰 時事分析<span class="count">7</span></a>
+        <a href="#education">📚 投資教學<span class="count">7</span></a>
+        <a href="/methodology.html">📐 方法論</a>
+    </div>
+
     <div class="container">
         <div class="breadcrumb"><a href="/">首頁</a> › 市場分析</div>
 
@@ -68,7 +81,7 @@
         <!-- ═══════════════════════════════════════ -->
         <!-- 🔬 深度研究 -->
         <!-- ═══════════════════════════════════════ -->
-        <div class="section-title">🔬 深度研究</div>
+        <div class="section-title" id="deep-research">🔬 深度研究</div>
 
         <a class="post-card" href="/blog/2026-11-29-nand-analysis.html">
             <div class="date">2026年11月29日</div>
@@ -100,7 +113,7 @@
         <!-- ═══════════════════════════════════════ -->
         <!-- 🏭 產業分析 -->
         <!-- ═══════════════════════════════════════ -->
-        <div class="section-title">🏭 產業分析</div>
+        <div class="section-title" id="industry">🏭 產業分析</div>
 
         <a class="post-card" href="/blog/2026-11-30-csp-custom-silicon.html">
             <div class="date">2026年11月30日</div>
@@ -145,7 +158,7 @@
         <!-- ═══════════════════════════════════════ -->
         <!-- 📰 時事分析 -->
         <!-- ═══════════════════════════════════════ -->
-        <div class="section-title">📰 時事分析</div>
+        <div class="section-title" id="market">📰 時事分析</div>
 
         <a class="post-card" href="/blog/2026-11-29-daily-intelligence.html">
             <div class="date">2026年11月29日</div>
@@ -247,7 +260,7 @@
         <!-- ═══════════════════════════════════════ -->
         <!-- 📚 投資教學 -->
         <!-- ═══════════════════════════════════════ -->
-        <div class="section-title">📚 投資教學</div>
+        <div class="section-title" id="education">📚 投資教學</div>
 
         <a class="post-card" href="/blog/2026-11-17-cds-credit-default-swap-guide.html">
             <div class="date">2026年11月17日</div>
@@ -328,5 +341,31 @@
         <p style="margin-top:8px"><a href="/privacy.html">隱私權政策</a></p>
         <p style="margin-top:8px"><a href="https://buymeacoffee.com/SmartLifeCalendar">☕ 請我喝杯咖啡 — 支持免費開發</a></p>
     </footer>
+    <script>
+    // Smooth scroll for snackbar links
+    document.querySelectorAll('.snackbar a[href^="#"]').forEach(a => {
+        a.addEventListener('click', e => {
+            e.preventDefault();
+            const target = document.querySelector(a.getAttribute('href'));
+            if (target) {
+                const offset = 60; // snackbar height
+                window.scrollTo({ top: target.offsetTop - offset, behavior: 'smooth' });
+            }
+        });
+    });
+
+    // Highlight active section on scroll
+    const sections = document.querySelectorAll('.section-title[id]');
+    const navLinks = document.querySelectorAll('.snackbar a[href^="#"]');
+    window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(s => {
+            if (window.scrollY >= s.offsetTop - 80) current = s.id;
+        });
+        navLinks.forEach(a => {
+            a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+        });
+    });
+    </script>
 </body>
 </html>
