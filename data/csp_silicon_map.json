@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "updated": "2026-11-29",
+  "description": "CSP 自研晶片供應鏈地圖 — 追蹤誰做什麼、用誰的東西",
+
+  "csp_programs": {
+    "GOOG": {
+      "name": "Google TPU",
+      "chips": ["TPU v5p", "TPU v6 (Trillium)"],
+      "design_partner": "AVGO",
+      "foundry": "TSM",
+      "memory": "HBM",
+      "packaging": "CoWoS (TSM)",
+      "use": "training + inference",
+      "notes": "Broadcom 是 Google TPU 的核心 ASIC 設計夥伴，這是 AVGO AI revenue 的主要來源之一"
+    },
+    "AMZN": {
+      "name": "Trainium / Inferentia",
+      "chips": ["Trainium 2", "Inferentia 2"],
+      "design_partner": "Annapurna Labs (AWS subsidiary)",
+      "foundry": "TSM",
+      "memory": "HBM",
+      "packaging": "CoWoS (TSM)",
+      "use": "Trainium=training, Inferentia=inference",
+      "notes": "AWS 自有設計團隊，不依賴 AVGO/MRVL"
+    },
+    "MSFT": {
+      "name": "Maia + Cobalt",
+      "chips": ["Maia 100 (AI)", "Cobalt (ARM CPU)"],
+      "design_partner": "unknown (internal + partners)",
+      "foundry": "TSM",
+      "memory": "HBM",
+      "packaging": "CoWoS (TSM)",
+      "use": "Maia=AI acceleration, Cobalt=general compute",
+      "notes": "Azure 同時大量採購 NVDA GPU，自研比例仍低"
+    },
+    "META": {
+      "name": "MTIA",
+      "chips": ["MTIA v2"],
+      "design_partner": "internal",
+      "foundry": "TSM",
+      "memory": "HBM",
+      "packaging": "CoWoS (TSM)",
+      "use": "inference (recommendation, ranking, content understanding)",
+      "notes": "主攻推理（推薦系統），訓練仍用 NVDA GPU"
+    }
+  },
+
+  "common_bottlenecks": [
+    {
+      "component": "TSMC CoWoS 封裝",
+      "severity": "critical",
+      "reason": "所有 AI 晶片（GPU + custom ASIC）都需要 CoWoS 封裝 HBM",
+      "tracking": "TSMC 法說會提及 CoWoS 產能擴張計畫"
+    },
+    {
+      "component": "HBM 供給",
+      "severity": "critical",
+      "suppliers": ["SK Hynix (市佔~50%)", "Samsung (~40%)", "MU (~10%)"],
+      "reason": "HBM 佔晶圓面積大，擴 HBM 就壓縮 DRAM/NAND 產能",
+      "tracking": "MU 10-Q RPO, SK Hynix 財報, Samsung 財報"
+    },
+    {
+      "component": "先進製程 (3nm/2nm)",
+      "severity": "high",
+      "supplier": "TSM (壟斷)",
+      "reason": "NVDA/AMD/AVGO/QCOM 全排隊等 TSMC 先進節點",
+      "tracking": "TSMC CapEx, 新廠進度 (Arizona, Kumamoto, Dresden)"
+    },
+    {
+      "component": "ASIC 設計能力",
+      "severity": "medium",
+      "suppliers": ["AVGO (Google TPU)", "MRVL (Amazon DPU?)"],
+      "reason": "能做 7nm+ custom AI ASIC 的公司只有幾家",
+      "tracking": "AVGO AI revenue segment, MRVL custom ASIC wins"
+    }
+  ],
+
+  "nvda_vs_custom_dynamics": {
+    "nvda_moat": [
+      "CUDA 軟體生態系（10年+積累，開發者鎖定）",
+      "新架構迭代速度（Hopper→Blackwell→Rubin，每年升級）",
+      "全棧方案（GPU+NVLink+DGX+networking）",
+      "time-to-market（自研晶片從設計到量產需 2-3 年）"
+    ],
+    "custom_advantage": [
+      "TCO 優化（不付 NVDA 70%+ 毛利）",
+      "工作負載定制（推理效率可比 GPU 高 3-5x）",
+      "供應鏈自主（不受 NVDA 分配控制）"
+    ],
+    "current_pattern": "CSPs 用 NVDA GPU 做 training + 用 custom ASIC 做 inference",
+    "risk_to_nvda": "長期推理市場可能被自研晶片侵蝕，但訓練市場短期無替代",
+    "tracking_signals": [
+      "CSP 財報中 CapEx 分配（多少給 NVDA vs 自研）— 目前不公開",
+      "AVGO 季報 AI revenue 成長 = Google TPU 訂單 proxy",
+      "CSP 自研晶片世代更新速度（越快 = NVDA 壓力越大）",
+      "開源模型對 CUDA 依賴度（若降低 = NVDA 軟體護城河縮小）"
+    ]
+  },
+
+  "news_keywords_to_watch": {
+    "zh": ["TPU", "Trainium", "Inferentia", "Maia", "MTIA", "自研晶片", "客製晶片", "CoWoS", "HBM", "先進封裝"],
+    "en": ["TPU", "Trainium", "Inferentia", "Maia", "MTIA", "custom silicon", "custom ASIC", "CoWoS", "HBM", "advanced packaging", "in-house chip"]
+  }
+}

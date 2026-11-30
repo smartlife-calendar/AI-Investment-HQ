@@ -1,0 +1,784 @@
+{
+  "ai_compute": {
+    "sector": "ai_compute",
+    "name": "AI 運算",
+    "timestamp": "2026-11-29 23:34 UTC",
+    "date": "2026-11-29",
+    "supply_score": 34.4,
+    "demand_score": 62.7,
+    "company_scores": {
+      "NVDA": {
+        "gm": 56.3,
+        "dio": 0,
+        "rpo": 25.0,
+        "revenue": 90,
+        "capex": null,
+        "dso": 46.7,
+        "health": 46.90523287178565,
+        "composite": 39.8
+      },
+      "AMD": {
+        "gm": 29.6,
+        "dio": 0,
+        "rpo": 25,
+        "revenue": 58.0,
+        "capex": 90,
+        "dso": 48.3,
+        "health": 60.68865658991383,
+        "composite": 29.0
+      },
+      "MSFT": {
+        "capex": 84.3,
+        "revenue": 55.6,
+        "composite": 70.0
+      },
+      "GOOG": {
+        "capex": 84.3,
+        "revenue": 51.1,
+        "composite": 67.7
+      },
+      "META": {
+        "capex": 72.3,
+        "revenue": 53.1,
+        "composite": 62.7
+      },
+      "AMZN": {
+        "capex": null,
+        "revenue": 50.4,
+        "composite": 50.4
+      }
+    },
+    "contradictions": [],
+    "raw_signals": {
+      "NVDA": {
+        "gm_latest": 75.0,
+        "gm_trend": 8.4,
+        "dio_latest": 128.0,
+        "dio_trend": 11.0,
+        "rpo_rev_ratio": 0.0,
+        "rpo_latest": 3200000000,
+        "rpo_growth": 100.0,
+        "rev_growth_qoq": 95.8,
+        "dso": 64.0,
+        "cash_latest": 22443000000,
+        "debt_latest": 33366000000
+      },
+      "AMD": {
+        "gm_latest": 53.9,
+        "gm_trend": 1.1,
+        "dio_latest": 167.0,
+        "dio_trend": 17.0,
+        "rpo_rev_ratio": 0.0,
+        "rpo_latest": 246000000,
+        "rpo_growth": 189.0,
+        "rev_growth_qoq": 16.0,
+        "capex_growth": 142.0,
+        "capex_latest": 1197000000,
+        "dso": 62.0,
+        "cash_latest": 7404000000,
+        "debt_latest": 7079000000
+      },
+      "MSFT": {
+        "gm_latest": 67.8,
+        "gm_trend": -1.2,
+        "dio_latest": 6.0,
+        "dio_trend": 2.0,
+        "rpo_rev_ratio": 7.4,
+        "rpo_latest": 683000000000,
+        "rpo_growth": 125.0,
+        "rev_growth_qoq": 11.3,
+        "capex_growth": 103.0,
+        "capex_latest": 39367000000,
+        "dso": 61.0,
+        "cash_latest": 20281000000,
+        "debt_latest": 35481000000
+      },
+      "GOOG": {
+        "dio_latest": 24.0,
+        "dio_trend": 3.0,
+        "rpo_rev_ratio": 6.3,
+        "rpo_latest": 567700000000,
+        "rpo_growth": 509.0,
+        "rev_growth_qoq": 2.2,
+        "capex_growth": 103.0,
+        "capex_latest": 80598000000,
+        "dso": 72.0,
+        "cash_latest": 56334000000,
+        "debt_latest": 49085000000
+      },
+      "META": {
+        "rev_growth_qoq": 6.2,
+        "capex_growth": 67.0,
+        "capex_latest": 49113000000,
+        "dso": 32.0,
+        "cash_latest": 11222000000,
+        "debt_latest": 83664000000
+      },
+      "AMZN": {
+        "dio_latest": 41.0,
+        "dio_trend": 4.0,
+        "rev_growth_qoq": 0.7,
+        "dso": 44.0,
+        "cash_latest": 55783000000,
+        "debt_latest": 180887000000
+      }
+    }
+  },
+  "ai_networking": {
+    "sector": "ai_networking",
+    "name": "AI 網通",
+    "timestamp": "2026-11-29 23:35 UTC",
+    "date": "2026-11-29",
+    "supply_score": 46.0,
+    "demand_score": 62.7,
+    "company_scores": {
+      "AVGO": {
+        "gm": 42.2,
+        "dio": 48.8,
+        "rpo": 67.4,
+        "revenue": 66.7,
+        "capex": 82.3,
+        "dso": 65.0,
+        "health": 36.13961864050219,
+        "composite": 55.6
+      },
+      "MRVL": {
+        "gm": 41.3,
+        "dio": 0,
+        "rpo": null,
+        "revenue": 51.1,
+        "capex": 48.7,
+        "dso": 65.8,
+        "health": 83.3415,
+        "composite": 36.4
+      },
+      "MSFT": {
+        "capex": 84.3,
+        "revenue": 55.6,
+        "composite": 70.0
+      },
+      "GOOG": {
+        "capex": 84.3,
+        "revenue": 51.1,
+        "composite": 67.7
+      },
+      "META": {
+        "capex": 72.3,
+        "revenue": 53.1,
+        "composite": 62.7
+      },
+      "AMZN": {
+        "capex": null,
+        "revenue": 50.4,
+        "composite": 50.4
+      }
+    },
+    "contradictions": [],
+    "raw_signals": {
+      "AVGO": {
+        "gm_latest": 69.1,
+        "gm_trend": 1.0,
+        "dio_latest": 45.0,
+        "dio_trend": 2.0,
+        "rpo_rev_ratio": 6.1,
+        "rpo_latest": 179200000000,
+        "rpo_growth": 774.0,
+        "rev_growth_qoq": 33.4,
+        "capex_growth": 97.0,
+        "capex_latest": 481000000,
+        "dso": 42.0,
+        "cash_latest": 23975000000,
+        "debt_latest": 59419000000
+      },
+      "MRVL": {
+        "gm_latest": 68.7,
+        "gm_trend": 0.6,
+        "dio_latest": 262.0,
+        "dio_trend": -51.0,
+        "rev_growth_qoq": 2.2,
+        "capex_growth": -4.0,
+        "capex_latest": 733000000,
+        "dso": 41.0,
+        "cash_latest": 6683000000,
+        "debt_latest": 0
+      },
+      "MSFT": {
+        "gm_latest": 67.8,
+        "gm_trend": -1.2,
+        "dio_latest": 6.0,
+        "dio_trend": 2.0,
+        "rpo_rev_ratio": 7.4,
+        "rpo_latest": 683000000000,
+        "rpo_growth": 125.0,
+        "rev_growth_qoq": 11.3,
+        "capex_growth": 103.0,
+        "capex_latest": 39367000000,
+        "dso": 61.0,
+        "cash_latest": 20281000000,
+        "debt_latest": 35481000000
+      },
+      "GOOG": {
+        "dio_latest": 24.0,
+        "dio_trend": 3.0,
+        "rpo_rev_ratio": 6.3,
+        "rpo_latest": 567700000000,
+        "rpo_growth": 509.0,
+        "rev_growth_qoq": 2.2,
+        "capex_growth": 103.0,
+        "capex_latest": 80598000000,
+        "dso": 72.0,
+        "cash_latest": 56334000000,
+        "debt_latest": 49085000000
+      },
+      "META": {
+        "rev_growth_qoq": 6.2,
+        "capex_growth": 67.0,
+        "capex_latest": 49113000000,
+        "dso": 32.0,
+        "cash_latest": 11222000000,
+        "debt_latest": 83664000000
+      },
+      "AMZN": {
+        "dio_latest": 41.0,
+        "dio_trend": 4.0,
+        "rev_growth_qoq": 0.7,
+        "dso": 44.0,
+        "cash_latest": 55783000000,
+        "debt_latest": 180887000000
+      }
+    }
+  },
+  "ai_server": {
+    "sector": "ai_server",
+    "name": "AI 伺服器",
+    "timestamp": "2026-11-29 23:35 UTC",
+    "date": "2026-11-29",
+    "supply_score": 38.5,
+    "demand_score": 62.7,
+    "company_scores": {
+      "DELL": {
+        "gm": 0,
+        "dio": 28.3,
+        "rpo": 44.8,
+        "revenue": 85.4,
+        "capex": 90,
+        "dso": 61.7,
+        "health": 33.42656531074102,
+        "composite": 36.7
+      },
+      "SMCI": {
+        "gm": 4.2,
+        "dio": 44.2,
+        "rpo": 30.7,
+        "revenue": 90,
+        "capex": 59.7,
+        "dso": 63.3,
+        "health": 90,
+        "composite": 40.3
+      },
+      "MSFT": {
+        "capex": 84.3,
+        "revenue": 55.6,
+        "composite": 70.0
+      },
+      "GOOG": {
+        "capex": 84.3,
+        "revenue": 51.1,
+        "composite": 67.7
+      },
+      "META": {
+        "capex": 72.3,
+        "revenue": 53.1,
+        "composite": 62.7
+      },
+      "AMZN": {
+        "capex": null,
+        "revenue": 50.4,
+        "composite": 50.4
+      }
+    },
+    "contradictions": [],
+    "raw_signals": {
+      "DELL": {
+        "gm_latest": 19.4,
+        "gm_trend": -0.1,
+        "dio_latest": 53.0,
+        "dio_trend": 24.0,
+        "rpo_rev_ratio": 1.5,
+        "rpo_latest": 132000000000,
+        "rpo_growth": 257.0,
+        "rev_growth_qoq": 70.8,
+        "capex_growth": 288.0,
+        "capex_latest": 2202000000,
+        "dso": 46.0,
+        "cash_latest": 11569000000,
+        "debt_latest": 34466000000
+      },
+      "SMCI": {
+        "gm_latest": 12.7,
+        "gm_trend": 3.4,
+        "dio_latest": 79.0,
+        "dio_trend": -36.0,
+        "rpo_rev_ratio": 0.3,
+        "rpo_latest": 5665700000,
+        "rpo_growth": 846.0,
+        "rev_growth_qoq": 94.7,
+        "capex_growth": 29.0,
+        "capex_latest": 41588000,
+        "dso": 44.0,
+        "cash_latest": 6897497000,
+        "debt_latest": 85646000
+      },
+      "MSFT": {
+        "gm_latest": 67.8,
+        "gm_trend": -1.2,
+        "dio_latest": 6.0,
+        "dio_trend": 2.0,
+        "rpo_rev_ratio": 7.4,
+        "rpo_latest": 683000000000,
+        "rpo_growth": 125.0,
+        "rev_growth_qoq": 11.3,
+        "capex_growth": 103.0,
+        "capex_latest": 39367000000,
+        "dso": 61.0,
+        "cash_latest": 20281000000,
+        "debt_latest": 35481000000
+      },
+      "GOOG": {
+        "dio_latest": 24.0,
+        "dio_trend": 3.0,
+        "rpo_rev_ratio": 6.3,
+        "rpo_latest": 567700000000,
+        "rpo_growth": 509.0,
+        "rev_growth_qoq": 2.2,
+        "capex_growth": 103.0,
+        "capex_latest": 80598000000,
+        "dso": 72.0,
+        "cash_latest": 56334000000,
+        "debt_latest": 49085000000
+      },
+      "META": {
+        "rev_growth_qoq": 6.2,
+        "capex_growth": 67.0,
+        "capex_latest": 49113000000,
+        "dso": 32.0,
+        "cash_latest": 11222000000,
+        "debt_latest": 83664000000
+      },
+      "AMZN": {
+        "dio_latest": 41.0,
+        "dio_trend": 4.0,
+        "rev_growth_qoq": 0.7,
+        "dso": 44.0,
+        "cash_latest": 55783000000,
+        "debt_latest": 180887000000
+      }
+    }
+  },
+  "memory": {
+    "sector": "memory",
+    "name": "記憶體/存儲",
+    "timestamp": "2026-11-29 23:35 UTC",
+    "date": "2026-11-29",
+    "supply_score": 63.1,
+    "demand_score": 62.7,
+    "company_scores": {
+      "MU": {
+        "gm": 75,
+        "dio": 47.7,
+        "rpo": 56.1,
+        "revenue": 86.8,
+        "capex": 89.7,
+        "dso": 42.5,
+        "health": 90,
+        "composite": 64.8
+      },
+      "SNDK": {
+        "gm": 75,
+        "dio": 2.5,
+        "rpo": 72.8,
+        "revenue": 90,
+        "capex": 52.7,
+        "dso": 55.0,
+        "health": 82.568,
+        "composite": 61.5
+      },
+      "MSFT": {
+        "capex": 84.3,
+        "revenue": 55.6,
+        "composite": 70.0
+      },
+      "GOOG": {
+        "capex": 84.3,
+        "revenue": 51.1,
+        "composite": 67.7
+      },
+      "META": {
+        "capex": 72.3,
+        "revenue": 53.1,
+        "composite": 62.7
+      },
+      "AMZN": {
+        "capex": null,
+        "revenue": 50.4,
+        "composite": 50.4
+      }
+    },
+    "contradictions": [
+      {
+        "type": "RPO↑_DIO↑",
+        "severity": "high",
+        "title": "SNDK: 訂單積壓深 (RPO 8.1x) 但庫存也在增加 (DIO +50天)",
+        "interpretation": "可能在備料等高端產品（正面），也可能消費端賣不動（負面）。需觀察 GM 是否維持。",
+        "watch": "GM 下季是否下滑 → 若 GM 維持/上升 = 備料策略；GM 下降 = 滯銷"
+      },
+      {
+        "type": "DIO_high_GM_high",
+        "severity": "medium",
+        "title": "SNDK: 庫存天數極高 (164天) 但毛利率也極高 (85.0%)",
+        "interpretation": "高端產品庫存週期本來較長（正常），或是正在囤積原料等漲價。",
+        "watch": "下季 DIO 是否開始下降 → 若下降 = 庫存消化中；繼續上升 = 風險"
+      }
+    ],
+    "raw_signals": {
+      "MU": {
+        "gm_latest": 84.6,
+        "gm_trend": 28.6,
+        "dio_latest": 120.0,
+        "dio_trend": -3.0,
+        "rpo_rev_ratio": 3.2,
+        "rpo_latest": 134000000000,
+        "rpo_growth": 2580.0,
+        "rev_growth_qoq": 73.7,
+        "capex_growth": 119.0,
+        "capex_latest": 11776000000,
+        "dso": 69.0,
+        "cash_latest": 38364000000,
+        "debt_latest": 2792000000
+      },
+      "SNDK": {
+        "gm_latest": 85.0,
+        "gm_trend": 55.2,
+        "dio_latest": 164.0,
+        "dio_trend": 50.0,
+        "rpo_rev_ratio": 8.1,
+        "rpo_latest": 88900000000,
+        "rpo_growth": 114.0,
+        "rev_growth_qoq": 85.4,
+        "capex_growth": 8.0,
+        "capex_latest": 54000000,
+        "dso": 54.0,
+        "cash_latest": 5136000000,
+        "debt_latest": 0
+      },
+      "MSFT": {
+        "gm_latest": 67.8,
+        "gm_trend": -1.2,
+        "dio_latest": 6.0,
+        "dio_trend": 2.0,
+        "rpo_rev_ratio": 7.4,
+        "rpo_latest": 683000000000,
+        "rpo_growth": 125.0,
+        "rev_growth_qoq": 11.3,
+        "capex_growth": 103.0,
+        "capex_latest": 39367000000,
+        "dso": 61.0,
+        "cash_latest": 20281000000,
+        "debt_latest": 35481000000
+      },
+      "GOOG": {
+        "dio_latest": 24.0,
+        "dio_trend": 3.0,
+        "rpo_rev_ratio": 6.3,
+        "rpo_latest": 567700000000,
+        "rpo_growth": 509.0,
+        "rev_growth_qoq": 2.2,
+        "capex_growth": 103.0,
+        "capex_latest": 80598000000,
+        "dso": 72.0,
+        "cash_latest": 56334000000,
+        "debt_latest": 49085000000
+      },
+      "META": {
+        "rev_growth_qoq": 6.2,
+        "capex_growth": 67.0,
+        "capex_latest": 49113000000,
+        "dso": 32.0,
+        "cash_latest": 11222000000,
+        "debt_latest": 83664000000
+      },
+      "AMZN": {
+        "dio_latest": 41.0,
+        "dio_trend": 4.0,
+        "rev_growth_qoq": 0.7,
+        "dso": 44.0,
+        "cash_latest": 55783000000,
+        "debt_latest": 180887000000
+      }
+    }
+  },
+  "semicon_equip": {
+    "sector": "semicon_equip",
+    "name": "半導體設備",
+    "timestamp": "2026-11-29 23:35 UTC",
+    "date": "2026-11-29",
+    "supply_score": 57.5,
+    "demand_score": 68.4,
+    "company_scores": {
+      "ASML": {
+        "gm": null,
+        "dio": null,
+        "rpo": null,
+        "revenue": null,
+        "capex": null,
+        "dso": null,
+        "health": 90,
+        "composite": 90.0
+      },
+      "AMAT": {
+        "gm": 26.9,
+        "dio": 54.8,
+        "rpo": null,
+        "revenue": 57.6,
+        "capex": 64.7,
+        "dso": 36.7,
+        "health": 65.12488083889419,
+        "composite": 44.9
+      },
+      "LRCX": {
+        "gm": 29.3,
+        "dio": null,
+        "rpo": 20.3,
+        "revenue": 70.3,
+        "capex": null,
+        "dso": 48.3,
+        "health": 74.97284568952524,
+        "composite": 37.7
+      },
+      "MU": {
+        "capex": 89.7,
+        "revenue": 86.8,
+        "composite": 88.2
+      },
+      "SNDK": {
+        "capex": 52.7,
+        "revenue": 90,
+        "composite": 71.3
+      },
+      "INTC": {
+        "capex": 40.3,
+        "revenue": 51.2,
+        "composite": 45.8
+      },
+      "TSM": {
+        "capex": null,
+        "revenue": null,
+        "composite": null
+      }
+    },
+    "contradictions": [],
+    "raw_signals": {
+      "ASML": {
+        "cash_latest": 12916000000,
+        "debt_latest": 2709000000
+      },
+      "AMAT": {
+        "gm_latest": 50.3,
+        "gm_trend": 1.3,
+        "dio_latest": 130.0,
+        "dio_trend": -21.0,
+        "rev_growth_qoq": 15.2,
+        "capex_growth": 44.0,
+        "capex_latest": 1281000000,
+        "dso": 76.0,
+        "cash_latest": 7037000000,
+        "debt_latest": 5245000000
+      },
+      "LRCX": {
+        "gm_latest": 52.3,
+        "gm_trend": 1.9,
+        "rpo_rev_ratio": 0.3,
+        "rpo_latest": 2661231000,
+        "rpo_growth": 31.0,
+        "rev_growth_qoq": 40.7,
+        "dso": 62.0,
+        "cash_latest": 7437384000,
+        "debt_latest": 3722061000
+      },
+      "MU": {
+        "gm_latest": 84.6,
+        "gm_trend": 28.6,
+        "dio_latest": 120.0,
+        "dio_trend": -3.0,
+        "rpo_rev_ratio": 3.2,
+        "rpo_latest": 134000000000,
+        "rpo_growth": 2580.0,
+        "rev_growth_qoq": 73.7,
+        "capex_growth": 119.0,
+        "capex_latest": 11776000000,
+        "dso": 69.0,
+        "cash_latest": 38364000000,
+        "debt_latest": 2792000000
+      },
+      "SNDK": {
+        "gm_latest": 85.0,
+        "gm_trend": 55.2,
+        "dio_latest": 164.0,
+        "dio_trend": 50.0,
+        "rpo_rev_ratio": 8.1,
+        "rpo_latest": 88900000000,
+        "rpo_growth": 114.0,
+        "rev_growth_qoq": 85.4,
+        "capex_growth": 8.0,
+        "capex_latest": 54000000,
+        "dso": 54.0,
+        "cash_latest": 5136000000,
+        "debt_latest": 0
+      },
+      "INTC": {
+        "gm_latest": 43.0,
+        "gm_trend": 3.6,
+        "dio_latest": 125.0,
+        "dio_trend": -11.0,
+        "rev_growth_qoq": 2.4,
+        "capex_growth": -29.0,
+        "capex_latest": 6192000000,
+        "dso": 22.0,
+        "cash_latest": 21846000000,
+        "debt_latest": 46585000000
+      },
+      "TSM": {
+        "cash_latest": 0,
+        "debt_latest": 0
+      }
+    }
+  },
+  "mobile_consumer": {
+    "sector": "mobile_consumer",
+    "name": "手機/消費",
+    "timestamp": "2026-11-29 23:35 UTC",
+    "date": "2026-11-29",
+    "supply_score": 28.4,
+    "demand_score": 63.5,
+    "company_scores": {
+      "QCOM": {
+        "gm": null,
+        "dio": 0,
+        "rpo": null,
+        "revenue": 46.9,
+        "capex": null,
+        "dso": 80.0,
+        "health": 34.694136291600636,
+        "composite": 28.4
+      },
+      "AAPL": {
+        "capex": 77.7,
+        "revenue": 49.2,
+        "composite": 63.5
+      }
+    },
+    "contradictions": [],
+    "raw_signals": {
+      "QCOM": {
+        "dio_latest": 161.0,
+        "dio_trend": 53.0,
+        "rev_growth_qoq": -6.2,
+        "dso": 24.0,
+        "cash_latest": 4636000000,
+        "debt_latest": 12620000000
+      },
+      "AAPL": {
+        "gm_latest": 50.1,
+        "gm_trend": 1.9,
+        "dio_latest": 18.0,
+        "dio_trend": 11.0,
+        "rev_growth_qoq": -1.6,
+        "capex_growth": 83.0,
+        "capex_latest": 4344000000,
+        "dso": 36.0,
+        "cash_latest": 36305000000,
+        "debt_latest": 78114000000
+      }
+    }
+  },
+  "traditional_compute": {
+    "sector": "traditional_compute",
+    "name": "傳統運算",
+    "timestamp": "2026-11-29 23:35 UTC",
+    "date": "2026-11-29",
+    "supply_score": 28.5,
+    "demand_score": 87.7,
+    "company_scores": {
+      "INTC": {
+        "gm": 23.7,
+        "dio": 0,
+        "rpo": null,
+        "revenue": 51.2,
+        "capex": 40.3,
+        "dso": 81.7,
+        "health": 38.75796930342385,
+        "composite": 28.0
+      },
+      "AMD": {
+        "gm": 29.6,
+        "dio": 0,
+        "rpo": 25,
+        "revenue": 58.0,
+        "capex": 90,
+        "dso": 48.3,
+        "health": 60.68865658991383,
+        "composite": 29.0
+      },
+      "DELL": {
+        "capex": 90,
+        "revenue": 85.4,
+        "composite": 87.7
+      }
+    },
+    "contradictions": [],
+    "raw_signals": {
+      "INTC": {
+        "gm_latest": 43.0,
+        "gm_trend": 3.6,
+        "dio_latest": 125.0,
+        "dio_trend": -11.0,
+        "rev_growth_qoq": 2.4,
+        "capex_growth": -29.0,
+        "capex_latest": 6192000000,
+        "dso": 22.0,
+        "cash_latest": 21846000000,
+        "debt_latest": 46585000000
+      },
+      "AMD": {
+        "gm_latest": 53.9,
+        "gm_trend": 1.1,
+        "dio_latest": 167.0,
+        "dio_trend": 17.0,
+        "rpo_rev_ratio": 0.0,
+        "rpo_latest": 246000000,
+        "rpo_growth": 189.0,
+        "rev_growth_qoq": 16.0,
+        "capex_growth": 142.0,
+        "capex_latest": 1197000000,
+        "dso": 62.0,
+        "cash_latest": 7404000000,
+        "debt_latest": 7079000000
+      },
+      "DELL": {
+        "gm_latest": 19.4,
+        "gm_trend": -0.1,
+        "dio_latest": 53.0,
+        "dio_trend": 24.0,
+        "rpo_rev_ratio": 1.5,
+        "rpo_latest": 132000000000,
+        "rpo_growth": 257.0,
+        "rev_growth_qoq": 70.8,
+        "capex_growth": 288.0,
+        "capex_latest": 2202000000,
+        "dso": 46.0,
+        "cash_latest": 11569000000,
+        "debt_latest": 34466000000
+      }
+    }
+  }
+}
