@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-01",
+  "generated_at": "2026-12-01T10:02:59.391099+08:00",
+  "filter": "vol_ratio >= 2.0",
+  "count": 2,
+  "stocks": [
+    {
+      "symbol": "SMMT",
+      "name": "Summit Therapeutics Inc.",
+      "price": 20.41,
+      "change_pct": 92.0,
+      "vol_ratio": 9.5,
+      "volume": 62980250,
+      "avg_volume": 6629500
+    },
+    {
+      "symbol": "GOOGL",
+      "name": "Alphabet Inc.",
+      "price": 295.16,
+      "change_pct": 7.35,
+      "vol_ratio": 2.1,
+      "volume": 69049943,
+      "avg_volume": 32880925
+    }
+  ]
+}
