@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-02",
+  "generated_at": "2026-12-02T10:02:43.815730+08:00",
+  "filter": "vol_ratio >= 2.0",
+  "count": 2,
+  "stocks": [
+    {
+      "symbol": "NIO",
+      "name": "NIO Inc.",
+      "price": 2.68,
+      "change_pct": -7.27,
+      "vol_ratio": 2.5,
+      "volume": 96543550,
+      "avg_volume": 38617420
+    },
+    {
+      "symbol": "MRVL",
+      "name": "Marvell Technology, Inc.",
+      "price": 153.67,
+      "change_pct": 6.03,
+      "vol_ratio": 2.2,
+      "volume": 52959497,
+      "avg_volume": 24072498
+    }
+  ]
+}
