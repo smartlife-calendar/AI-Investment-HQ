@@ -19,7 +19,7 @@
       "t2_hit": false,
       "current_price": 466.52,
       "current_return": 11.72,
-      "last_updated": "2026-11-30",
+      "last_updated": "2026-12-01",
       "entry_ohlcv": {
         "symbol": "AMGN",
         "date": "2026-10-14",
@@ -43,7 +43,7 @@
         "low": 463.87,
         "close": 466.52,
         "volume": 5330900,
-        "market_price": 466.52,
+        "market_price": 466.63,
         "previous_close": 0,
         "currency": "USD",
         "exchange": "NMS",
@@ -66,7 +66,7 @@
       "t2_hit": false,
       "current_price": 1079.73,
       "current_return": 12.2,
-      "last_updated": "2026-11-30",
+      "last_updated": "2026-12-01",
       "entry_ohlcv": {
         "symbol": "COST",
         "date": "2026-10-14",
@@ -90,7 +90,7 @@
         "low": 1079.13,
         "close": 1079.73,
         "volume": 4383700,
-        "market_price": 1079.73,
+        "market_price": 1077.06,
         "previous_close": 0,
         "currency": "USD",
         "exchange": "NMS",
@@ -113,7 +113,7 @@
       "t2_hit": false,
       "current_price": 228.98,
       "current_return": 4.2,
-      "last_updated": "2026-11-30",
+      "last_updated": "2026-12-01",
       "entry_ohlcv": {
         "symbol": "DHR",
         "date": "2026-10-21",
@@ -137,7 +137,7 @@
         "low": 227.13,
         "close": 228.98,
         "volume": 3730700,
-        "market_price": 228.98,
+        "market_price": 224.79,
         "previous_close": 0,
         "currency": "USD",
         "exchange": "NYQ",
@@ -159,7 +159,7 @@
       "t2_hit": false,
       "current_price": 172.96,
       "current_return": 6.58,
-      "last_updated": "2026-11-30",
+      "last_updated": "2026-12-01",
       "entry_ohlcv": {
         "symbol": "PG",
         "date": "2026-10-22",
@@ -183,7 +183,7 @@
         "low": 172.21,
         "close": 172.96,
         "volume": 10417900,
-        "market_price": 172.96,
+        "market_price": 172.02,
         "previous_close": 0,
         "currency": "USD",
         "exchange": "NYQ",
@@ -205,7 +205,7 @@
       "t2_hit": false,
       "current_price": 610.65,
       "current_return": 5.63,
-      "last_updated": "2026-11-30",
+      "last_updated": "2026-12-01",
       "entry_ohlcv": {
         "symbol": "LMT",
         "date": "2026-10-22",
@@ -229,7 +229,7 @@
         "low": 601.7,
         "close": 610.65,
         "volume": 2400800,
-        "market_price": 610.65,
+        "market_price": 599.25,
         "previous_close": 0,
         "currency": "USD",
         "exchange": "NYQ",
@@ -251,7 +251,7 @@
       "t2_hit": false,
       "current_price": 517.73,
       "current_return": -3.78,
-      "last_updated": "2026-11-30",
+      "last_updated": "2026-12-01",
       "entry_ohlcv": {
         "symbol": "VRTX",
         "date": "2026-11-04",
@@ -275,7 +275,7 @@
         "low": 516.45,
         "close": 517.73,
         "volume": 2695500,
-        "market_price": 517.73,
+        "market_price": 519.73,
         "previous_close": 0,
         "currency": "USD",
         "exchange": "NMS",
@@ -297,7 +297,7 @@
       "t2_hit": false,
       "current_price": 558.59,
       "current_return": 3.9,
-      "last_updated": "2026-11-30",
+      "last_updated": "2026-12-01",
       "entry_ohlcv": {
         "symbol": "NOC",
         "date": "2026-11-10",
@@ -321,7 +321,7 @@
         "low": 555.0,
         "close": 558.59,
         "volume": 1148100,
-        "market_price": 558.59,
+        "market_price": 554.95,
         "previous_close": 0,
         "currency": "USD",
         "exchange": "NYQ",
@@ -343,7 +343,7 @@
       "t2_hit": false,
       "current_price": 199.02,
       "current_return": 1.41,
-      "last_updated": "2026-11-30",
+      "last_updated": "2026-12-01",
       "entry_ohlcv": {
         "symbol": "RTX",
         "date": "2026-11-10",
@@ -367,7 +367,7 @@
         "low": 197.2,
         "close": 199.02,
         "volume": 4679500,
-        "market_price": 199.02,
+        "market_price": 200.21,
         "previous_close": 0,
         "currency": "USD",
         "exchange": "NYQ",
@@ -1063,6 +1063,14 @@
       "positions_value": 18682.69,
       "n_positions": 8,
       "return_pct": -2.83
+    },
+    {
+      "date": "2026-12-01",
+      "nav": 29150.83,
+      "cash": 10468.14,
+      "positions_value": 18682.69,
+      "n_positions": 8,
+      "return_pct": -2.83
     }
   ],
   "cooldown": {},
@@ -1079,7 +1087,7 @@
     "cash": 10468.14,
     "positions_value": 18682.69,
     "regime": "BEAR",
-    "last_updated": "2026-11-30"
+    "last_updated": "2026-12-01"
   },
   "audit_log": [
     {
