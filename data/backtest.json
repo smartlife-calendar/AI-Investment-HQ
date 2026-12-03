@@ -1,1 +1,256 @@
-{"generated_at": "2026-12-03T10:02:21+08:00", "algorithm": "v6_rolling_30d", "entry_criteria": "score>=7, direction=bullish", "signal_count": 49, "symbols_analyzed": 49, "targets": {"5d": {"avg_return": 0.5, "win_rate": 50}, "10d": {"avg_return": 1.0, "win_rate": 50}, "20d": {"avg_return": 1.5, "win_rate": 50}}, "results": {"5d": {"n": 49, "avg_return": 0.2, "median_return": 0.4, "win_rate": 57.1, "best": {"symbol": "FISV", "entry": "2026-11-03", "exit": "2026-11-10", "entry_price": 51.93, "exit_price": 63.31999969482422, "return_pct": 21.93, "score": 7}, "worst": {"symbol": "QLYS", "entry": "2026-11-03", "exit": "2026-11-10", "entry_price": 207.6, "exit_price": 175.11000061035156, "return_pct": -15.65, "score": 7}}, "10d": {"n": 49, "avg_return": -2.42, "median_return": -1.94, "win_rate": 26.5, "best": {"symbol": "FISV", "entry": "2026-11-03", "exit": "2026-11-17", "entry_price": 51.93, "exit_price": 62.310001373291016, "return_pct": 19.99, "score": 7}, "worst": {"symbol": "PACB", "entry": "2026-11-03", "exit": "2026-11-17", "entry_price": 2.35, "exit_price": 1.8200000524520874, "return_pct": -22.55, "score": 8}}, "20d": {"n": 49, "avg_return": -2.59, "median_return": -1.39, "win_rate": 34.7, "best": {"symbol": "SIRI", "entry": "2026-11-03", "exit": "2026-12-01", "entry_price": 29.57, "exit_price": 33.0099983215332, "return_pct": 11.63, "score": 7}, "worst": {"symbol": "PACB", "entry": "2026-11-03", "exit": "2026-12-01", "entry_price": 2.35, "exit_price": 1.600000023841858, "return_pct": -31.91, "score": 8}}}, "alerts": ["⚠️ 5d avg return +0.20% < target +0.5%", "⚠️ 10d avg return -2.42% < target +1.0%", "⚠️ 10d win rate 26.5% < target 50%", "⚠️ 20d avg return -2.59% < target +1.5%", "⚠️ 20d win rate 34.7% < target 50%"], "status": "⚠️ BELOW TARGET"}
+{
+  "generated_at": "2026-12-03T10:05:27+08:00",
+  "algorithm": "v3_rolling_with_stoploss",
+  "entry_criteria": "BUY/SCALE_IN, mcap≥$2.0B, stop_loss=-8%",
+  "signal_count": 63,
+  "symbols_analyzed": 63,
+  "market_regime": "CAUTION",
+  "targets": {
+    "5d": {
+      "avg_return": 0.5,
+      "win_rate": 50
+    },
+    "10d": {
+      "avg_return": 1.0,
+      "win_rate": 50
+    },
+    "20d": {
+      "avg_return": 1.5,
+      "win_rate": 50
+    }
+  },
+  "results": {
+    "5d": {
+      "n": 50,
+      "avg_return": -1.82,
+      "median_return": 0.09,
+      "win_rate": 50.0,
+      "avg_win": 2.28,
+      "avg_loss": -5.92,
+      "stopped_out": 11,
+      "stop_rate": 22.0,
+      "best": {
+        "symbol": "RXRX",
+        "entry": "2026-10-16",
+        "return_pct": 6.78,
+        "score": 8
+      },
+      "worst": {
+        "symbol": "NU",
+        "entry": "2026-10-23",
+        "return_pct": -16.95,
+        "score": 7
+      }
+    },
+    "10d": {
+      "n": 39,
+      "avg_return": -3.29,
+      "median_return": -2.59,
+      "win_rate": 38.5,
+      "avg_win": 4.81,
+      "avg_loss": -8.36,
+      "stopped_out": 15,
+      "stop_rate": 38.5,
+      "best": {
+        "symbol": "RXRX",
+        "entry": "2026-10-16",
+        "return_pct": 16.31,
+        "score": 8
+      },
+      "worst": {
+        "symbol": "UNHG",
+        "entry": "2026-11-05",
+        "return_pct": -23.59,
+        "score": 8
+      }
+    },
+    "20d": {
+      "n": 31,
+      "avg_return": -5.86,
+      "median_return": -8.29,
+      "win_rate": 16.1,
+      "avg_win": 4.98,
+      "avg_loss": -7.95,
+      "stopped_out": 17,
+      "stop_rate": 54.8,
+      "best": {
+        "symbol": "MCD",
+        "entry": "2026-10-16",
+        "return_pct": 11.94,
+        "score": 7
+      },
+      "worst": {
+        "symbol": "NU",
+        "entry": "2026-10-23",
+        "return_pct": -16.95,
+        "score": 7
+      }
+    }
+  },
+  "score_breakdown": {
+    "5d": {
+      "7": {
+        "n": 34,
+        "avg": -2.02,
+        "win_rate": 47.1
+      },
+      "8": {
+        "n": 15,
+        "avg": -1.47,
+        "win_rate": 60.0
+      },
+      "9": {
+        "n": 1,
+        "avg": -0.32,
+        "win_rate": 0.0
+      }
+    },
+    "10d": {
+      "7": {
+        "n": 28,
+        "avg": -2.53,
+        "win_rate": 46.4
+      },
+      "8": {
+        "n": 11,
+        "avg": -5.24,
+        "win_rate": 18.2
+      }
+    }
+  },
+  "recent_trades": [
+    {
+      "symbol": "RTX",
+      "entry_date": "2026-11-17",
+      "exit_date": "2026-11-24",
+      "entry_price": 198.0,
+      "exit_price": 195.33,
+      "return_pct": -1.35,
+      "score": 7,
+      "exit_reason": "hold",
+      "mcap_b": 999
+    },
+    {
+      "symbol": "LMT",
+      "entry_date": "2026-11-17",
+      "exit_date": "2026-11-24",
+      "entry_price": 590.34,
+      "exit_price": 586.63,
+      "return_pct": -0.63,
+      "score": 7,
+      "exit_reason": "hold",
+      "mcap_b": 999
+    },
+    {
+      "symbol": "KO",
+      "entry_date": "2026-11-17",
+      "exit_date": "2026-11-24",
+      "entry_price": 98.79,
+      "exit_price": 97.62,
+      "return_pct": -1.18,
+      "score": 8,
+      "exit_reason": "hold",
+      "mcap_b": 999
+    },
+    {
+      "symbol": "ABBV",
+      "entry_date": "2026-11-17",
+      "exit_date": "2026-11-24",
+      "entry_price": 292.82,
+      "exit_price": 300.28,
+      "return_pct": 2.55,
+      "score": 7,
+      "exit_reason": "hold",
+      "mcap_b": 999
+    },
+    {
+      "symbol": "PG",
+      "entry_date": "2026-11-17",
+      "exit_date": "2026-11-24",
+      "entry_price": 171.72,
+      "exit_price": 172.47,
+      "return_pct": 0.44,
+      "score": 8,
+      "exit_reason": "hold",
+      "mcap_b": 999
+    },
+    {
+      "symbol": "LLY",
+      "entry_date": "2026-11-17",
+      "exit_date": "2026-11-24",
+      "entry_price": 1415.55,
+      "exit_price": 1407.59,
+      "return_pct": -0.56,
+      "score": 7,
+      "exit_reason": "hold",
+      "mcap_b": 999
+    },
+    {
+      "symbol": "VRTX",
+      "entry_date": "2026-11-17",
+      "exit_date": "2026-11-24",
+      "entry_price": 534.2,
+      "exit_price": 563.92,
+      "return_pct": 5.56,
+      "score": 8,
+      "exit_reason": "hold",
+      "mcap_b": 999
+    },
+    {
+      "symbol": "PEP",
+      "entry_date": "2026-11-17",
+      "exit_date": "2026-11-24",
+      "entry_price": 142.02,
+      "exit_price": 142.68,
+      "return_pct": 0.46,
+      "score": 7,
+      "exit_reason": "hold",
+      "mcap_b": 999
+    },
+    {
+      "symbol": "RACE",
+      "entry_date": "2026-11-17",
+      "exit_date": "2026-11-24",
+      "entry_price": 399.11,
+      "exit_price": 397.82,
+      "return_pct": -0.32,
+      "score": 9,
+      "exit_reason": "hold",
+      "mcap_b": 999
+    },
+    {
+      "symbol": "COST",
+      "entry_date": "2026-11-17",
+      "exit_date": "2026-11-24",
+      "entry_price": 1110.08,
+      "exit_price": 1091.71,
+      "return_pct": -1.65,
+      "score": 7,
+      "exit_reason": "hold",
+      "mcap_b": 999
+    }
+  ],
+  "alerts": [
+    {
+      "level": "warn",
+      "msg": "⚠️ 5d avg return -1.82% < target +0.5%"
+    },
+    {
+      "level": "warn",
+      "msg": "⚠️ 10d avg return -3.29% < target +1.0%"
+    },
+    {
+      "level": "warn",
+      "msg": "⚠️ 10d win rate 38.5% < target 50%"
+    },
+    {
+      "level": "warn",
+      "msg": "⚠️ 20d avg return -5.86% < target +1.5%"
+    },
+    {
+      "level": "warn",
+      "msg": "⚠️ 20d win rate 16.1% < target 50%"
+    }
+  ],
+  "status": "⚠️ BELOW TARGET"
+}
