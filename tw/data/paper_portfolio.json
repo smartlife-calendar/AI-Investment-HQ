@@ -2,8 +2,8 @@
   "initial_capital": 1000000,
   "currency": "TWD",
   "cash": 140178,
-  "nav": 928656,
-  "pnl_pct": -7.13,
+  "nav": 915315,
+  "pnl_pct": -8.47,
   "positions": [
     {
       "code": "3703",
@@ -11,10 +11,10 @@
       "entry_date": "2026-10-29",
       "entry_price": 20.75,
       "shares": 2650,
-      "current_price": 20.95,
+      "current_price": 21.25,
       "peak_price": 23.95,
-      "pnl_pct": 0.96,
-      "market_value": 55518.0,
+      "pnl_pct": 2.41,
+      "market_value": 56312.0,
       "t1_sold": true,
       "t1_date": "2026-11-10"
     },
@@ -24,10 +24,10 @@
       "entry_date": "2026-11-09",
       "entry_price": 21.2,
       "shares": 3600,
-      "current_price": 21.65,
+      "current_price": 21.15,
       "peak_price": 23.5,
-      "pnl_pct": 2.12,
-      "market_value": 77940.0,
+      "pnl_pct": -0.24,
+      "market_value": 76140.0,
       "t1_sold": false
     },
     {
@@ -36,10 +36,10 @@
       "entry_date": "2026-11-09",
       "entry_price": 43.6,
       "shares": 1700,
-      "current_price": 46.75,
+      "current_price": 44.85,
       "peak_price": 49.95,
-      "pnl_pct": 7.22,
-      "market_value": 79475.0,
+      "pnl_pct": 2.87,
+      "market_value": 76245.0,
       "t1_sold": false
     },
     {
@@ -60,10 +60,10 @@
       "entry_date": "2026-11-18",
       "entry_price": 71.8,
       "shares": 1400,
-      "current_price": 72.0,
+      "current_price": 71.6,
       "peak_price": 72.5,
-      "pnl_pct": 0.28,
-      "market_value": 100800.0,
+      "pnl_pct": -0.28,
+      "market_value": 100240.0,
       "t1_sold": false
     },
     {
@@ -72,10 +72,10 @@
       "entry_date": "2026-11-20",
       "entry_price": 57.3,
       "shares": 1400,
-      "current_price": 58.3,
+      "current_price": 57.7,
       "peak_price": 58.3,
-      "pnl_pct": 1.75,
-      "market_value": 81620.0,
+      "pnl_pct": 0.7,
+      "market_value": 80780.0,
       "t1_sold": false
     },
     {
@@ -84,10 +84,10 @@
       "entry_date": "2026-11-23",
       "entry_price": 27.45,
       "shares": 1300,
-      "current_price": 34.35,
+      "current_price": 33.4,
       "peak_price": 34.4,
-      "pnl_pct": 25.14,
-      "market_value": 44655.0,
+      "pnl_pct": 21.68,
+      "market_value": 43420.0,
       "t1_sold": true,
       "t1_date": "2026-11-24"
     },
@@ -97,10 +97,10 @@
       "entry_date": "2026-11-25",
       "entry_price": 1375.0,
       "shares": 50,
-      "current_price": 1640.0,
+      "current_price": 1550.0,
       "peak_price": 1735.0,
-      "pnl_pct": 19.27,
-      "market_value": 82000.0,
+      "pnl_pct": 12.73,
+      "market_value": 77500.0,
       "t1_sold": true,
       "t1_date": "2026-11-27"
     },
@@ -110,10 +110,10 @@
       "entry_date": "2026-11-25",
       "entry_price": 21.0,
       "shares": 4100,
-      "current_price": 22.1,
+      "current_price": 22.0,
       "peak_price": 22.1,
-      "pnl_pct": 5.24,
-      "market_value": 90610.0,
+      "pnl_pct": 4.76,
+      "market_value": 90200.0,
       "t1_sold": false
     },
     {
@@ -122,10 +122,10 @@
       "entry_date": "2026-11-26",
       "entry_price": 25.8,
       "shares": 3900,
-      "current_price": 25.8,
+      "current_price": 25.4,
       "peak_price": 26.45,
-      "pnl_pct": 0.0,
-      "market_value": 100620.0,
+      "pnl_pct": -1.55,
+      "market_value": 99060.0,
       "t1_sold": false
     }
   ],
@@ -333,7 +333,7 @@
   "losses": 15,
   "best_trade": -8.18,
   "worst_trade": -15.35,
-  "updated_at": "2026-12-03T15:01:56+08:00",
+  "updated_at": "2026-12-04T15:00:38+08:00",
   "audit_log": [
     {
       "date": "2026-10-28",
