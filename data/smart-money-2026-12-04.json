@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-04",
+  "generated_at": "2026-12-04T10:03:14.341578+08:00",
+  "filter": "vol_ratio >= 2.0",
+  "count": 5,
+  "stocks": [
+    {
+      "symbol": "RKT",
+      "name": "Rocket Companies, Inc.",
+      "price": 14.9,
+      "change_pct": -4.36,
+      "vol_ratio": 7.0,
+      "volume": 271524941,
+      "avg_volume": 38789277
+    },
+    {
+      "symbol": "MSTR",
+      "name": "Strategy Inc",
+      "price": 70.96,
+      "change_pct": -15.49,
+      "vol_ratio": 4.5,
+      "volume": 94753225,
+      "avg_volume": 21056272
+    },
+    {
+      "symbol": "RGTI",
+      "name": "Rigetti Computing, Inc.",
+      "price": 12.03,
+      "change_pct": 16.12,
+      "vol_ratio": 3.6,
+      "volume": 60626121,
+      "avg_volume": 16840589
+    },
+    {
+      "symbol": "QBTS",
+      "name": "D-Wave Quantum Inc.",
+      "price": 10.64,
+      "change_pct": 13.43,
+      "vol_ratio": 3.5,
+      "volume": 57505877,
+      "avg_volume": 16430250
+    },
+    {
+      "symbol": "IONQ",
+      "name": "IonQ, Inc.",
+      "price": 34.64,
+      "change_pct": 20.32,
+      "vol_ratio": 3.4,
+      "volume": 81799464,
+      "avg_volume": 24058665
+    }
+  ]
+}
