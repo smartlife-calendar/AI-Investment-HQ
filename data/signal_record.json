@@ -2924,12 +2924,75 @@
       "price": 32.11,
       "regime": "CAUTION",
       "confidence": 30
+    },
+    {
+      "date": "2026-12-04",
+      "symbol": "COST",
+      "action": "SCALE_IN",
+      "score": 9,
+      "price": 1090.29,
+      "regime": "CAUTION",
+      "confidence": 51
+    },
+    {
+      "date": "2026-12-04",
+      "symbol": "LLY",
+      "action": "SCALE_IN",
+      "score": 8,
+      "price": 1410.55,
+      "regime": "CAUTION",
+      "confidence": 51
+    },
+    {
+      "date": "2026-12-04",
+      "symbol": "NOC",
+      "action": "SCALE_IN",
+      "score": 7,
+      "price": 565.61,
+      "regime": "CAUTION",
+      "confidence": 49
+    },
+    {
+      "date": "2026-12-04",
+      "symbol": "HON",
+      "action": "SCALE_IN",
+      "score": 7,
+      "price": 236.28,
+      "regime": "CAUTION",
+      "confidence": 47
+    },
+    {
+      "date": "2026-12-04",
+      "symbol": "LAES",
+      "action": "SCALE_IN",
+      "score": 7,
+      "price": 3.01,
+      "regime": "CAUTION",
+      "confidence": 40
+    },
+    {
+      "date": "2026-12-04",
+      "symbol": "VRTX",
+      "action": "SCALE_IN",
+      "score": 8,
+      "price": 539.87,
+      "regime": "CAUTION",
+      "confidence": 37
+    },
+    {
+      "date": "2026-12-04",
+      "symbol": "XLF",
+      "action": "SCALE_IN",
+      "score": 7,
+      "price": 57.21,
+      "regime": "CAUTION",
+      "confidence": 37
     }
   ],
   "metadata": {
     "created": "2026-09-04",
     "description": "每日訊號記錄（真實數據）",
-    "last_updated": "2026-12-03",
-    "total_entries": 325
+    "last_updated": "2026-12-04",
+    "total_entries": 332
   }
 }
