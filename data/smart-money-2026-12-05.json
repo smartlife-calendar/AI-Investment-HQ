@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-05",
+  "generated_at": "2026-12-05T10:04:43.862345+08:00",
+  "filter": "vol_ratio >= 2.0",
+  "count": 3,
+  "stocks": [
+    {
+      "symbol": "IONQ",
+      "name": "IonQ, Inc.",
+      "price": 30.99,
+      "change_pct": -10.54,
+      "vol_ratio": 2.9,
+      "volume": 72794644,
+      "avg_volume": 25101601
+    },
+    {
+      "symbol": "MSTR",
+      "name": "Strategy Inc",
+      "price": 64.4,
+      "change_pct": -9.24,
+      "vol_ratio": 2.8,
+      "volume": 62682159,
+      "avg_volume": 22386485
+    },
+    {
+      "symbol": "PATH",
+      "name": "UiPath, Inc.",
+      "price": 10.44,
+      "change_pct": -8.5,
+      "vol_ratio": 2.4,
+      "volume": 81503560,
+      "avg_volume": 33959816
+    }
+  ]
+}
