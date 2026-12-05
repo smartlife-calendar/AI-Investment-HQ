@@ -1,35 +1,35 @@
 {
-  "generated_at": "2026-12-04T10:00:02+08:00",
+  "generated_at": "2026-12-05T10:00:02+08:00",
   "indices": {
     "^GSPC": {
       "name": "S&P 500",
-      "price": 7405.98,
-      "pct": 0.06
+      "price": 7297.07,
+      "pct": -1.47
     },
     "^IXIC": {
       "name": "NASDAQ",
-      "price": 24773.02,
-      "pct": 0.34
+      "price": 24186.78,
+      "pct": -2.37
     },
     "^DJI": {
       "name": "DOW",
-      "price": 51156.87,
-      "pct": -0.2
+      "price": 50760.79,
+      "pct": -0.77
     },
     "^VIX": {
       "name": "VIX",
-      "price": 18.46,
-      "pct": 0.44
+      "price": 21.67,
+      "pct": 17.39
     },
     "^TNX": {
       "name": "10Y Bond",
-      "price": 5.08,
-      "pct": -0.0
+      "price": 5.02,
+      "pct": -1.06
     },
     "DX-Y.NYB": {
       "name": "DXY",
-      "price": 105.1,
-      "pct": 0.25
+      "price": 104.94,
+      "pct": -0.09
     }
   }
 }
