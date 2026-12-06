@@ -85,6 +85,16 @@ def main():
     r = requests.put(api_url, headers=HEADERS, json=payload)
     if r.status_code in (200, 201):
         print(f"✅ Earnings calendar updated: {len(upcoming)} upcoming dates")
+        # Gate 1: Interlock
+        try:
+            from interlock import verify_json_fresh
+            verify_json_fresh(
+                f'https://raw.githubusercontent.com/{REPO}/{BRANCH}/data/earnings_roe.json',
+                'generated_at', '財報日曆', max_age_hours=24,
+                headers=HEADERS
+            )
+        except Exception:
+            pass
         return True
     else:
         print(f"❌ Push failed: {r.status_code}")

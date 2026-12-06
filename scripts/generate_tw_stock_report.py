@@ -462,6 +462,12 @@ def run():
     
     print(f"\n✅ Done — {len(reports)} reports at stockiq.tw/tw/reports/")
     update_research_index_tw(len(reports))
+    # Gate 1: Interlock verification
+    try:
+        from interlock import verify_url
+        verify_url('https://stockiq.tw/tw/reports/index.html', '台股深度報告')
+    except Exception:
+        pass
 
 
 def update_research_index_tw(count):

@@ -354,6 +354,29 @@ def run_audit():
             if d['severity'] == 'warning':
                 print(f"  🟡 {d['name']} ({d['producer']}) — {d['detail']}")
     
+    # 4. Check interlock log (Gate 1 results)
+    print("\n🔒 Interlock 記錄 (Gate 1):")
+    try:
+        with open('/data/workspace/data/interlock_log.json') as f:
+            ilog = json.load(f)
+        recent = [e for e in ilog.get('entries', []) 
+                  if e.get('timestamp', '') > (datetime.utcnow() - timedelta(hours=24)).strftime('%Y-%m-%dT%H:%M:%SZ')]
+        
+        passes = sum(1 for e in recent if e['status'] == 'pass')
+        fails = sum(1 for e in recent if e['status'] == 'FAIL')
+        results['interlock'] = {'pass': passes, 'fail': fails, 'recent': recent[-5:]}
+        
+        if fails > 0:
+            print(f"  ⚠️ {fails} FAIL in last 24h:")
+            for e in recent:
+                if e['status'] == 'FAIL':
+                    print(f"    🔴 {e['name']}: {e.get('detail','')}")
+        else:
+            print(f"  ✅ {passes} checks passed in last 24h")
+    except FileNotFoundError:
+        print("  ℹ️ No interlock log yet")
+        results['interlock'] = {'pass': 0, 'fail': 0, 'recent': []}
+
     # Save status
     status_path = '/data/workspace/data/delivery_status.json'
     os.makedirs(os.path.dirname(status_path), exist_ok=True)

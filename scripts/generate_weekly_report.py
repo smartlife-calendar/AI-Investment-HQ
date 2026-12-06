@@ -392,6 +392,12 @@ def main():
     if success:
         print(f"✅ Weekly report published: https://stockiq.tw/blog/{date_str}-weekly-report.html")
         update_blog_index_with_report(date_str)
+        # Gate 1: Interlock verification
+        try:
+            from interlock import verify_url
+            verify_url(f'https://stockiq.tw/blog/{date_str}-weekly-report.html', '週報')
+        except Exception:
+            pass
     
     return success
 
