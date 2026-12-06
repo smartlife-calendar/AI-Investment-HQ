@@ -1,41 +1,79 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>AI 深度個股報告（美股） — StockIQ</title>
-<style>
-body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;max-width:900px;margin:0 auto;padding:16px;background:#f8fafc;color:#1e293b}
-a{color:#6366f1;text-decoration:none}
-.nav{display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap;font-size:13px}
-.date-header{font-size:14px;font-weight:700;padding:8px 12px;background:#eef2ff;border-radius:8px;display:flex;justify-content:space-between;align-items:center;margin:16px 0 6px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px}
-.card{display:block;padding:10px 12px;border-radius:8px;font-size:13px;font-weight:600;background:white;border-left:3px solid #7c3aed;box-shadow:0 1px 2px rgba(0,0,0,0.05);transition:transform 0.1s}
-.card:hover{transform:scale(1.02)}
-.card small{display:block;font-weight:400;font-size:10px;color:#64748b;margin-top:2px}
-</style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>AI 深度個股分析 — StockIQ</title>
+<meta name="description" content="AI 生成的深度個股分析報告，涵蓋投資論點、催化劑、進場計畫、護城河分析">
+<link rel="canonical" href="https://stockiq.tw/reports/">
+<style>*{{margin:0;padding:0;box-sizing:border-box}}body{{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f8fafc;color:#1e293b}}</style>
 </head>
 <body>
-<div style="background:linear-gradient(90deg,#f59e0b,#d97706);text-align:center;padding:8px 16px;border-radius:8px;margin-bottom:12px">
-    <a href="https://buymeacoffee.com/SmartLifeCalendar" target="_blank" style="color:white;text-decoration:none;font-weight:600;font-size:13px">☕ Support StockIQ — <span style="text-decoration:underline">Buy Me a Coffee</span> · 請我喝杯咖啡</a>
+<div style="max-width:800px;margin:0 auto;padding:16px">
+<a href="/" style="color:#4f46e5;text-decoration:none;font-size:13px">← 返回總覽</a>
+<h1 style="font-size:22px;font-weight:900;margin:12px 0 4px">🔬 AI 深度個股分析</h1>
+<p style="font-size:13px;color:#64748b;margin-bottom:4px">每週六自動生成 · 針對 BUY/SCALE_IN 訊號股票</p>
+<p style="font-size:11px;color:#94a3b8;margin-bottom:16px">共 4 份報告 · 按發布日期排列</p>
+<div style="margin-bottom:24px">
+<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+<div style="font-size:15px;font-weight:800;color:#1e293b">📅 2026-12-06</div>
+<span style="font-size:11px;color:#64748b;background:#f1f5f9;padding:2px 8px;border-radius:10px">4 份報告</span>
+</div><a href="/reports/txn.html" style="text-decoration:none;color:inherit;display:block;margin-bottom:8px">
+<div style="background:white;border-radius:12px;padding:14px 16px;border:1px solid #e2e8f0;transition:transform 0.2s;cursor:pointer;display:flex;justify-content:space-between;align-items:center" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 4px 12px rgba(0,0,0,0.08)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+<div style="flex:1">
+<div style="display:flex;align-items:center;gap:8px">
+<strong style="font-size:15px">TXN</strong>
+<span style="background:#2563eb;color:white;font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px">波段做多</span>
+<span style="font-size:11px;color:#94a3b8">Technology · </span>
 </div>
-<div class="nav">
-    <a href="/">← 首頁</a>
-    <a href="/research/">📚 研究中心</a>
-    <a href="/reports/">🇺🇸 美股報告</a>
-    <a href="/tw/reports/">🇹🇼 台股報告</a>
-    <a href="/earnings/">📋 財報</a>
+<div style="font-size:12px;color:#374151;margin-top:4px">類比芯片龍頭PE壓縮+產業景氣復甦，能源收穫市場爆發催化劑在前</div>
 </div>
-
-<h1 style="font-size:22px">🇺🇸 AI 深度個股報告（美股）</h1>
-<p style="color:#64748b;font-size:13px;margin-bottom:16px">
-    12 份報告 · 3 個報告日期 · 每週六自動更新
-</p>
-<div class="date-header">📅 2026/10/10 (六)<span style="font-size:12px;font-weight:400">4 份</span></div><div class="grid"><a href="amzn-2026-10-10.html" class="card">🔬 AMZN<small>2026-10-10</small></a><a href="mdb-2026-10-10.html" class="card">🔬 MDB<small>2026-10-10</small></a><a href="nu-2026-10-10.html" class="card">🔬 NU<small>2026-10-10</small></a><a href="sony-2026-10-10.html" class="card">🔬 SONY<small>2026-10-10</small></a></div><div class="date-header">📅 2026/10/09 (五)<span style="font-size:12px;font-weight:400">7 份</span></div><div class="grid"><a href="cvx-2026-10-09.html" class="card">🔬 CVX<small>2026-10-09</small></a><a href="hd-2026-10-09.html" class="card">🔬 HD<small>2026-10-09</small></a><a href="meli-2026-10-09.html" class="card">🔬 MELI<small>2026-10-09</small></a><a href="peng-2026-10-09.html" class="card">🔬 PENG<small>2026-10-09</small></a><a href="pm-2026-10-09.html" class="card">🔬 PM<small>2026-10-09</small></a><a href="xle-2026-10-09.html" class="card">🔬 XLE<small>2026-10-09</small></a><a href="xom-2026-10-09.html" class="card">🔬 XOM<small>2026-10-09</small></a></div><div class="date-header">📅 2026/10/05 (一)<span style="font-size:12px;font-weight:400">1 份</span></div><div class="grid"><a href="snps-2026-10-05.html" class="card">🔬 SNPS<small>2026-10-05</small></a></div>
-<div style="text-align:center;margin:20px 0">
-    <a href="https://buymeacoffee.com/SmartLifeCalendar" target="_blank" style="display:inline-block;background:linear-gradient(135deg,#f59e0b,#d97706);color:white;padding:14px 40px;border-radius:24px;font-size:15px;font-weight:700;text-decoration:none;box-shadow:0 4px 12px rgba(245,158,11,0.4)">☕ 覺得有用？請我喝杯咖啡 · Buy Me a Coffee</a>
+<div style="text-align:right;margin-left:12px">
+<div style="font-size:14px;font-weight:800;color:#1e293b">Score 7</div>
 </div>
-<div style="text-align:center;padding:16px;font-size:11px;color:#94a3b8">
-    © 2026 StockIQ.tw · <a href="/">首頁</a> · <a href="mailto:smartlifecalendar@gmail.com">📧 聯絡</a>
+</div></a><a href="/reports/celh.html" style="text-decoration:none;color:inherit;display:block;margin-bottom:8px">
+<div style="background:white;border-radius:12px;padding:14px 16px;border:1px solid #e2e8f0;transition:transform 0.2s;cursor:pointer;display:flex;justify-content:space-between;align-items:center" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 4px 12px rgba(0,0,0,0.08)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+<div style="flex:1">
+<div style="display:flex;align-items:center;gap:8px">
+<strong style="font-size:15px">CELH</strong>
+<span style="background:#2563eb;color:white;font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px">波段做多</span>
+<span style="font-size:11px;color:#94a3b8">Consumer Defensive · </span>
 </div>
-</body></html>
+<div style="font-size:12px;color:#374151;margin-top:4px">能量飲市場承壓下的估值重估機會——回調買點浮現，但需警惕基本面轉弱信號</div>
+</div>
+<div style="text-align:right;margin-left:12px">
+<div style="font-size:14px;font-weight:800;color:#1e293b">Score 7</div>
+</div>
+</div></a><a href="/reports/lmt.html" style="text-decoration:none;color:inherit;display:block;margin-bottom:8px">
+<div style="background:white;border-radius:12px;padding:14px 16px;border:1px solid #e2e8f0;transition:transform 0.2s;cursor:pointer;display:flex;justify-content:space-between;align-items:center" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 4px 12px rgba(0,0,0,0.08)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+<div style="flex:1">
+<div style="display:flex;align-items:center;gap:8px">
+<strong style="font-size:15px">LMT</strong>
+<span style="background:#2563eb;color:white;font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px">波段做多</span>
+<span style="font-size:11px;color:#94a3b8">Industrials · </span>
+</div>
+<div style="font-size:12px;color:#374151;margin-top:4px">防禦型藍籌股的低估陷阱：高槓桿下的虛假ROE與板塊輪動機會</div>
+</div>
+<div style="text-align:right;margin-left:12px">
+<div style="font-size:14px;font-weight:800;color:#1e293b">Score 7</div>
+</div>
+</div></a><a href="/reports/rbrk.html" style="text-decoration:none;color:inherit;display:block;margin-bottom:8px">
+<div style="background:white;border-radius:12px;padding:14px 16px;border:1px solid #e2e8f0;transition:transform 0.2s;cursor:pointer;display:flex;justify-content:space-between;align-items:center" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 4px 12px rgba(0,0,0,0.08)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+<div style="flex:1">
+<div style="display:flex;align-items:center;gap:8px">
+<strong style="font-size:15px">RBRK</strong>
+<span style="background:#2563eb;color:white;font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px">波段做多</span>
+<span style="font-size:11px;color:#94a3b8">Technology · </span>
+</div>
+<div style="font-size:12px;color:#374151;margin-top:4px">網路安全龍頭IPO後漲幅驚人，估值高估26%但產業強勢支撐——分批進場策略</div>
+</div>
+<div style="text-align:right;margin-left:12px">
+<div style="font-size:14px;font-weight:800;color:#1e293b">Score 7</div>
+</div>
+</div></a></div>
+<div style="text-align:center;padding:24px;font-size:11px;color:#94a3b8">
+⚠️ AI 生成報告僅供參考，不構成投資建議<br><a href="https://buymeacoffee.com/SmartLifeCalendar" target="_blank" style="color:#f59e0b;text-decoration:none;font-weight:700"></div>
+<div style="text-align:center;margin:12px 0">
+<a href="https://buymeacoffee.com/SmartLifeCalendar" target="_blank" style="display:inline-block;background:linear-gradient(135deg,#f59e0b,#d97706);color:white;padding:12px 32px;border-radius:24px;font-size:15px;font-weight:700;text-decoration:none;box-shadow:0 4px 12px rgba(245,158,11,0.4)">☕ 覺得有用？請我喝杯咖啡</a>
+</div>
+<div style="font-size:10px;color:#94a3b8;text-align:center">© 2026 StockIQ.tw</div>
+</div></body></html>
