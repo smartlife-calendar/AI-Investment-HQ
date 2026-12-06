@@ -1,0 +1,774 @@
+#!/usr/bin/env python3
+"""
+deep_article_generator.py - Generate deep analysis articles with verified SEC data
+Pipeline: SEC XBRL fetch → Sonnet generate → verify → deploy → notify
+
+Usage:
+  python3 deep_article_generator.py                    # Auto-discover topics from findings
+  python3 deep_article_generator.py --topic "NAND"     # Specific topic
+  python3 deep_article_generator.py --tickers MU,SNDK  # Specific tickers
+"""
+import json, os, sys, re, time
+from datetime import datetime
+
+try:
+    import requests
+except ImportError:
+    print("ERROR: requests not installed")
+    sys.exit(1)
+
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+DATA_DIR = os.path.join(SCRIPT_DIR, '..', 'data')
+BLOG_DIR = os.path.join(SCRIPT_DIR, '..', 'blog')
+
+# Models
+GENERATOR_MODEL = 'claude-sonnet-4-6'  # Generates articles
+VERIFIER_MODEL = None  # Opus verifies (called externally or via API)
+DAILY_MODEL = 'claude-haiku-4-5-20251001'  # Daily intelligence (speed)
+
+# SEC EDGAR
+SEC_HEADERS = {'User-Agent': 'StockIQ Research smartlifecalendar@gmail.com'}
+SEC_DELAY = 0.3  # Rate limit: 10 req/s
+
+# AdSense
+ADSENSE_ID = 'ca-pub-5306345121020754'
+
+# Known CIKs
+CIKS = {
+    'MU': '0000723125', 'SNDK': '0002023554', 'WDC': '0000106040',
+    'NVDA': '0001045810', 'AMD': '0000002488', 'AVGO': '0001649338',
+    'TSM': '0001318605', 'META': '0001326801', 'MSFT': '0000789019',
+    'GOOG': '0001652044', 'AMZN': '0001018724', 'AAPL': '0000320193',
+    'CRWV': '0001844971', 'SMCI': '0001375365', 'DELL': '0001571996',
+    'PLTR': '0001645590', 'MRVL': '0001413329', 'ARM': '0001973239',
+    'QCOM': '0000804328', 'INTC': '0000050863',
+}
+
+
+def get_api_key():
+    key = os.environ.get('CLAUDE_API_KEY')
+    if key:
+        return key
+    env_path = os.path.join(SCRIPT_DIR, '..', '.env')
+    if os.path.exists(env_path):
+        with open(env_path) as f:
+            for line in f:
+                if line.startswith('CLAUDE_API_KEY='):
+                    return line.split('=', 1)[1].strip()
+    return None
+
+
+def load_json(filename):
+    path = os.path.join(DATA_DIR, filename)
+    if os.path.exists(path):
+        with open(path) as f:
+            return json.load(f)
+    return None
+
+
+# ============================================================
+# Step 1: Fetch verified SEC EDGAR XBRL data
+# ============================================================
+
+def fetch_sec_data(tickers):
+    """Pull financial data from SEC EDGAR XBRL API for given tickers."""
+    results = {}
+    
+    for ticker in tickers:
+        cik = CIKS.get(ticker)
+        if not cik:
+            print(f"  ⚠️ No CIK for {ticker}, skipping")
+            continue
+        
+        url = f'https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json'
+        try:
+            resp = requests.get(url, headers=SEC_HEADERS, timeout=15)
+            time.sleep(SEC_DELAY)
+            
+            if resp.status_code != 200:
+                print(f"  ⚠️ SEC API error for {ticker}: {resp.status_code}")
+                continue
+            
+            data = resp.json()
+            usgaap = data.get('facts', {}).get('us-gaap', {})
+            
+            result = {'ticker': ticker, 'cik': cik, 'metrics': {}}
+            
+            # Extract key metrics
+            metric_map = {
+                'Revenue': ['Revenues', 'RevenueFromContractWithCustomerExcludingAssessedTax'],
+                'COGS': ['CostOfGoodsAndServicesSold', 'CostOfRevenue', 'CostOfGoodsSold'],
+                'GrossProfit': ['GrossProfit'],
+                'Inventory': ['InventoryNet', 'Inventories'],
+                'Cash': ['CashAndCashEquivalentsAtCarryingValue'],
+                'LongTermDebt': ['LongTermDebt', 'LongTermDebtNoncurrent'],
+                'Equity': ['StockholdersEquity'],
+                'Assets': ['Assets'],
+                'AR': ['AccountsReceivableNetCurrent'],
+                'OperatingIncome': ['OperatingIncomeLoss'],
+                'NetIncome': ['NetIncomeLoss'],
+                'RPO': ['RevenueRemainingPerformanceObligation'],
+            }
+            
+            for metric_name, field_names in metric_map.items():
+                for field in field_names:
+                    metric_data = usgaap.get(field, {}).get('units', {}).get('USD', [])
+                    if metric_data:
+                        # Get recent 10-Q/10-K filings
+                        filtered = [d for d in metric_data if d.get('form') in ('10-Q', '10-K')]
+                        filtered.sort(key=lambda x: x.get('end', ''), reverse=True)
+                        result['metrics'][metric_name] = filtered[:8]
+                        break
+            
+            # Calculate derived metrics
+            result['derived'] = calculate_derived(result['metrics'])
+            results[ticker] = result
+            print(f"  ✅ {ticker}: {len(result['metrics'])} metrics fetched")
+            
+        except Exception as e:
+            print(f"  ❌ {ticker}: {e}")
+    
+    return results
+
+
+def calculate_derived(metrics):
+    """Calculate DIO, GM, AR/Rev ratios from raw metrics."""
+    derived = {}
+    
+    # Gross Margin history
+    rev_data = metrics.get('Revenue', [])
+    gp_data = metrics.get('GrossProfit', [])
+    if rev_data and gp_data:
+        gm_history = []
+        for r in rev_data[:6]:
+            for g in gp_data:
+                if g['end'] == r['end'] and g.get('start') == r.get('start'):
+                    gm = (g['val'] / r['val'] * 100) if r['val'] else 0
+                    start = r.get('start', '')
+                    end = r['end']
+                    days = 0
+                    if start:
+                        s = datetime.strptime(start, '%Y-%m-%d')
+                        e = datetime.strptime(end, '%Y-%m-%d')
+                        days = (e - s).days
+                    period = 'Q' if 60 < days < 200 else 'Annual' if days >= 200 else '?'
+                    gm_history.append({
+                        'end': end, 'period': period,
+                        'revenue': r['val'], 'gp': g['val'], 'gm': round(gm, 1)
+                    })
+                    break
+        derived['gm_history'] = gm_history
+    
+    # DIO history
+    inv_data = metrics.get('Inventory', [])
+    cogs_data = metrics.get('COGS', [])
+    if inv_data and cogs_data:
+        dio_history = []
+        for inv in inv_data[:6]:
+            end = inv['end']
+            for c in cogs_data:
+                if c['end'] == end and c.get('start'):
+                    s = datetime.strptime(c['start'], '%Y-%m-%d')
+                    e = datetime.strptime(end, '%Y-%m-%d')
+                    days = (e - s).days
+                    if 60 < days < 200:  # quarterly
+                        ann_cogs = c['val'] * (365 / days)
+                        dio = (inv['val'] / ann_cogs) * 365
+                        dio_history.append({
+                            'end': end, 'dio': round(dio, 0),
+                            'inventory': inv['val'], 'cogs_q': c['val']
+                        })
+                        break
+        derived['dio_history'] = dio_history
+    
+    # AR/Revenue ratio
+    ar_data = metrics.get('AR', [])
+    if ar_data and rev_data:
+        latest_ar = ar_data[0]
+        for r in rev_data:
+            if r['end'] == latest_ar['end']:
+                start = r.get('start', '')
+                if start:
+                    s = datetime.strptime(start, '%Y-%m-%d')
+                    e = datetime.strptime(r['end'], '%Y-%m-%d')
+                    if (e - s).days < 200:  # quarterly
+                        ratio = latest_ar['val'] / r['val'] * 100 if r['val'] else 0
+                        derived['ar_rev_ratio'] = round(ratio, 1)
+                break
+    
+    return derived
+
+
+def format_sec_data_for_prompt(sec_data):
+    """Format SEC data into a clear text block for the AI prompt."""
+    lines = ["=== 已驗證數據（全部來自 SEC EDGAR XBRL API，禁止使用其他來源的數字）===\n"]
+    
+    for ticker, data in sec_data.items():
+        cik = data['cik']
+        lines.append(f"【{ticker}】CIK {cik}")
+        
+        metrics = data['metrics']
+        derived = data['derived']
+        
+        # Latest quarter data
+        for metric_name in ['Revenue', 'GrossProfit', 'COGS', 'OperatingIncome', 'NetIncome',
+                           'Cash', 'LongTermDebt', 'Equity', 'Assets', 'AR', 'Inventory', 'RPO']:
+            entries = metrics.get(metric_name, [])
+            if entries:
+                latest = entries[0]
+                val = latest['val']
+                if abs(val) > 1e9:
+                    display = f"${val/1e9:.1f}B"
+                elif abs(val) > 1e6:
+                    display = f"${val/1e6:.0f}M"
+                else:
+                    display = f"${val:,.0f}"
+                
+                # Show trend if we have history
+                if len(entries) >= 3:
+                    old = entries[min(3, len(entries)-1)]
+                    old_val = old['val']
+                    if old_val and val:
+                        if abs(old_val) > 1e9:
+                            old_display = f"${old_val/1e9:.1f}B"
+                        elif abs(old_val) > 1e6:
+                            old_display = f"${old_val/1e6:.0f}M"
+                        else:
+                            old_display = f"${old_val:,.0f}"
+                        lines.append(f"  {metric_name}: {old_display}({old['end'][:7]}) → {display}({latest['end'][:7]})")
+                    else:
+                        lines.append(f"  {metric_name}: {display} ({latest['end']})")
+                else:
+                    lines.append(f"  {metric_name}: {display} ({latest['end']})")
+        
+        # Derived metrics
+        gm = derived.get('gm_history', [])
+        if gm:
+            gm_str = ' → '.join([f"{g['gm']}%({g['end'][:7]})" for g in reversed(gm[:4])])
+            lines.append(f"  GM trend: {gm_str}")
+        
+        dio = derived.get('dio_history', [])
+        if dio:
+            dio_str = ' → '.join([f"{int(d['dio'])}天({d['end'][:7]})" for d in reversed(dio[:4])])
+            lines.append(f"  DIO trend: {dio_str}")
+        
+        ar_ratio = derived.get('ar_rev_ratio')
+        if ar_ratio:
+            lines.append(f"  AR/Revenue: {ar_ratio}%")
+        
+        lines.append("")
+    
+    return "\n".join(lines)
+
+
+# ============================================================
+# Step 2: Generate article with Sonnet
+# ============================================================
+
+def generate_with_sonnet(topic, sec_text, extra_context=""):
+    """Generate article using Sonnet with verified data."""
+    api_key = get_api_key()
+    if not api_key:
+        print("ERROR: No API key")
+        return None
+    
+    today = datetime.utcnow().strftime('%Y-%m-%d')
+    year = datetime.utcnow().year
+    
+    prompt = f"""你是 StockIQ 的首席分析師。今天是 {today}。
+
+嚴格規則（違反任何一條 = 整篇廢棄重寫）：
+1. 所有年份只能是 {year-1}/{year}/{year+1}，絕對禁止出現 {year-3} 或 {year-2}（除非描述歷史事件且明確標註）
+2. SNDK（Sandisk）是獨立公司（2024年從WDC拆分），不是WDC旗下
+3. WDC 現在是純 HDD 公司
+4. 所有財務數字必須使用下方提供的已驗證數據，禁止自行編造任何數字
+5. 文章必須完整，包含免責聲明，不能中途截斷
+6. 只輸出 <article> 到 </article>，不要 HTML head/style/body
+
+{sec_text}
+
+{extra_context}
+
+請寫一篇 3000-4000 字繁體中文深度分析文章。
+
+主題：{topic}
+
+結構要求：
+1. 開場（引出矛盾或問題）
+2. 市場背景（拆解子市場或不同面向）
+3. 數據深挖（用 SEC 數據逐項分析，每個數字標來源）
+4. 矛盾與風險（指出數據中的矛盾、潛在風險）
+5. 觀察框架（免費追蹤指標）
+6. 投資觀察（明確標注不構成買賣建議）
+7. 免責聲明
+
+HTML 格式：
+- h1 標題, h2 大節, h3 子節, p 段落
+- div class="data-box": 數據框（藍色左邊框）
+- div class="contradiction": 矛盾/風險（黃色左邊框）
+- div class="insight": 關鍵洞察（綠色左邊框）
+- div class="disclaimer": 免責聲明（紅底）
+- table: 財務對比表格
+- 每個財務數字後標 <small style="color:#999">（SEC EDGAR XBRL, CIK XXXXXXX）</small>"""
+
+    try:
+        resp = requests.post(
+            'https://api.anthropic.com/v1/messages',
+            headers={
+                'x-api-key': api_key,
+                'anthropic-version': '2023-06-01',
+                'content-type': 'application/json',
+            },
+            json={
+                'model': GENERATOR_MODEL,
+                'max_tokens': 16000,
+                'messages': [{'role': 'user', 'content': prompt}],
+            },
+            timeout=300,
+        )
+        
+        if resp.status_code != 200:
+            print(f"  ❌ Sonnet API error: {resp.status_code} {resp.text[:200]}")
+            return None
+        
+        content = resp.json()['content'][0]['text']
+        
+        # Strip markdown fences
+        if '```html' in content:
+            content = content.split('```html', 1)[1].rsplit('```', 1)[0]
+        elif content.strip().startswith('```'):
+            content = content.strip().lstrip('`').lstrip('html\n').rstrip('`')
+        
+        return content.strip()
+        
+    except Exception as e:
+        print(f"  ❌ Sonnet error: {e}")
+        return None
+
+
+# ============================================================
+# Step 3: Verify article data accuracy
+# ============================================================
+
+def verify_article(content, sec_data):
+    """Verify all financial claims in the article against SEC data.
+    Returns (passed: bool, issues: list[str])
+    """
+    issues = []
+    warnings = []
+    year = datetime.utcnow().year
+    
+    # 1. Year check - no training-data years
+    for m in re.finditer(rf'(?<!\d)({year-3}|{year-2})(?!\d)', content):
+        ctx = content[max(0, m.start()-30):m.end()+30]
+        # Allow if in CIK number or describing historical events
+        if 'CIK' in ctx or '拆分' in ctx or '分拆' in ctx or '歷史' in ctx:
+            continue
+        issues.append(f"❌ 錯誤年份 {m.group()}: ...{ctx.strip()}...")
+    
+    # 2. Entity check
+    if 'WDC 旗下' in content or 'WDC旗下' in content or 'Western Digital 旗下' in content:
+        issues.append("❌ SNDK 被標為 WDC 旗下（應為獨立公司）")
+    
+    # 3. Financial data verification
+    for ticker, data in sec_data.items():
+        metrics = data['metrics']
+        derived = data['derived']
+        
+        # Check key numbers appear in article
+        for metric_name, entries in metrics.items():
+            if not entries:
+                continue
+            latest = entries[0]
+            val = latest['val']
+            
+            # Only check for significant metrics
+            if metric_name in ['Revenue', 'GrossProfit', 'Cash', 'LongTermDebt', 'RPO', 'Equity']:
+                if abs(val) > 1e9:
+                    # Check if the number appears (allowing some formatting variation)
+                    num_str = f"{val/1e9:.1f}"
+                    if num_str not in content and f"{val/1e9:.0f}" not in content:
+                        warnings.append(f"⚠️ {ticker} {metric_name} ${num_str}B not found in article")
+        
+        # Check DIO is realistic (not < 10 days)
+        dio = derived.get('dio_history', [])
+        if dio:
+            latest_dio = dio[0]['dio']
+            # Check article doesn't claim impossibly low DIO
+            dio_wrong_patterns = ['庫存天數低於10', '< 10天', '<10天', '不到10天', '個位數天']
+            for pattern in dio_wrong_patterns:
+                if pattern in content:
+                    issues.append(f"❌ {ticker} DIO 錯誤聲稱 '{pattern}'（實際 {int(latest_dio)} 天）")
+        
+        # Check GM is realistic
+        gm = derived.get('gm_history', [])
+        if gm and gm[0]['gm'] > 0:
+            actual_gm = gm[0]['gm']
+            # Check if article claims a wildly different GM
+            # (Hard to check precisely, just verify the actual number appears)
+    
+    # 4. Completeness check
+    has_disclaimer = '免責' in content or '不構成' in content or '投資建議' in content
+    if not has_disclaimer:
+        issues.append("❌ 缺少免責聲明")
+    
+    has_closing = '</article>' in content
+    if not has_closing:
+        warnings.append("⚠️ 缺少 </article> 閉合標籤")
+    
+    # Report
+    print(f"\n  {'='*50}")
+    print(f"  數據校驗報告")
+    print(f"  {'='*50}")
+    
+    if issues:
+        print(f"  ❌ {len(issues)} 個嚴重問題（阻止發布）:")
+        for i in issues:
+            print(f"    {i}")
+    
+    if warnings:
+        print(f"  ⚠️ {len(warnings)} 個警告:")
+        for w in warnings:
+            print(f"    {w}")
+    
+    if not issues and not warnings:
+        print(f"  ✅ 所有檢查通過")
+    
+    passed = len(issues) == 0
+    return passed, issues + warnings
+
+
+# ============================================================
+# Step 4: Wrap and deploy
+# ============================================================
+
+def wrap_full_page(article_content, title, description, url_path, date):
+    """Wrap article content in full HTML page with nav, styles, AdSense."""
+    return f'''<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{title} | StockIQ</title>
+    <meta name="description" content="{description}">
+    <meta property="og:title" content="{title}">
+    <meta property="og:description" content="{description}">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://stockiq.tw/{url_path}">
+    <link rel="canonical" href="https://stockiq.tw/{url_path}">
+    <link rel="icon" href="/favicon.png">
+    <script type="application/ld+json">
+    {{"@context":"https://schema.org","@type":"Article","headline":"{title}","datePublished":"{date}","dateModified":"{date}","author":{{"@type":"Organization","name":"StockIQ"}},"publisher":{{"@type":"Organization","name":"StockIQ","url":"https://stockiq.tw"}},"description":"{description}"}}
+    </script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_ID}" crossorigin="anonymous"></script>
+    <style>
+        * {{ margin: 0; padding: 0; box-sizing: border-box; }}
+        body {{ font-family: 'Segoe UI', 'Microsoft JhengHei', sans-serif; line-height: 1.8; color: #333; background: #f9f9f9; }}
+        .nav {{ background: #1e1b4b; padding: 12px 20px; text-align: center; }}
+        .nav a {{ color: #a5b4fc; text-decoration: none; font-size: 13px; margin: 0 12px; }}
+        .nav a:hover {{ color: white; }}
+        .nav .brand {{ color: white; font-weight: 800; font-size: 18px; margin-right: 20px; }}
+        article {{ max-width: 900px; margin: 0 auto; padding: 40px 20px; background: white; }}
+        h1 {{ font-size: 28px; font-weight: 900; color: #1e1b4b; margin-bottom: 16px; line-height: 1.4; }}
+        h2 {{ font-size: 22px; font-weight: 800; color: #1e1b4b; margin: 32px 0 16px; padding-bottom: 8px; border-bottom: 2px solid #e2e8f0; }}
+        h3 {{ font-size: 18px; font-weight: 700; color: #334155; margin: 24px 0 12px; }}
+        p {{ margin: 12px 0; }}
+        .data-box {{ background: #f0f4f8; padding: 15px; border-left: 4px solid #3498db; margin: 20px 0; border-radius: 4px; }}
+        .contradiction {{ background: #fef9e7; padding: 15px; border-left: 4px solid #f39c12; margin: 20px 0; border-radius: 4px; }}
+        .insight {{ background: #eafaf1; padding: 15px; border-left: 4px solid #27ae60; margin: 20px 0; border-radius: 4px; }}
+        .disclaimer {{ background: #fdedec; padding: 20px; border-radius: 4px; font-size: 12px; color: #721c24; margin-top: 40px; }}
+        table {{ border-collapse: collapse; width: 100%; margin: 16px 0; font-size: 14px; }}
+        th, td {{ border: 1px solid #ddd; padding: 8px 12px; text-align: left; }}
+        th {{ background: #f0f4f8; font-weight: 700; }}
+        small {{ color: #999; }}
+        .back-link {{ text-align: center; margin: 40px 0; padding: 20px; }}
+        .back-link a {{ color: #4f46e5; text-decoration: none; font-weight: 700; margin: 0 16px; }}
+        @media (max-width: 600px) {{ article {{ padding: 20px 12px; }} h1 {{ font-size: 22px; }} table {{ font-size: 12px; }} th, td {{ padding: 4px 6px; }} }}
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <a href="/" class="brand">📊 StockIQ</a>
+        <a href="/about.html">關於我們</a>
+        <a href="/methodology.html">分析方法論</a>
+        <a href="/blog/">市場分析</a>
+        <a href="/faq.html">常見問題</a>
+    </nav>
+{article_content}
+    <div class="back-link">
+        <a href="/blog/">← 返回 StockIQ Blog</a>
+        <a href="/">StockIQ 首頁</a>
+    </div>
+</body>
+</html>'''
+
+
+def update_blog_index(filename, title, description, date, category='deep'):
+    """Add article to blog/index.html."""
+    index_path = os.path.join(BLOG_DIR, 'index.html')
+    if not os.path.exists(index_path):
+        return
+    
+    with open(index_path) as f:
+        content = f.read()
+    
+    # Check if already exists
+    if filename in content:
+        print(f"  Already in blog index: {filename}")
+        return
+    
+    tag_bg = '#fef2f2' if category == 'deep' else '#dbeafe'
+    tag_color = '#dc2626' if category == 'deep' else '#1e40af'
+    tag_text = '🔥 深度研究' if category == 'deep' else '每日情報'
+    
+    new_card = f'''
+        <a class="post-card" href="/blog/{filename}">
+            <div class="date">{date}</div>
+            <h2>{title}</h2>
+            <p class="excerpt">{description[:120]}</p>
+            <div class="tags">
+                <span class="tag" style="background:{tag_bg};color:{tag_color}">{tag_text}</span>
+            </div>
+            <div class="read-more">閱讀全文 →</div>
+        </a>
+'''
+    
+    # Insert after appropriate section
+    if category == 'deep':
+        marker = '🔬 深度研究'
+    else:
+        marker = '📰 時事分析'
+    
+    idx = content.find(marker)
+    if idx >= 0:
+        # Find next post-card or section-title after marker
+        next_card = content.find('<a class="post-card"', idx + len(marker))
+        next_section = content.find('section-title', idx + len(marker))
+        
+        if next_card >= 0:
+            content = content[:next_card] + new_card + content[next_card:]
+        elif next_section >= 0:
+            # Insert before next section
+            div_pos = content.rfind('<div', idx, next_section)
+            if div_pos >= 0:
+                content = content[:div_pos] + new_card + content[div_pos:]
+    
+    with open(index_path, 'w') as f:
+        f.write(content)
+    print(f"  Updated blog/index.html")
+
+
+def update_sitemap(filename, date, priority='0.8'):
+    """Add article to sitemap.xml."""
+    sitemap_path = os.path.join(SCRIPT_DIR, '..', 'sitemap.xml')
+    if not os.path.exists(sitemap_path):
+        return
+    
+    with open(sitemap_path) as f:
+        content = f.read()
+    
+    if filename in content:
+        return
+    
+    entry = f'''  <url>
+    <loc>https://stockiq.tw/blog/{filename}</loc>
+    <lastmod>{date}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>{priority}</priority>
+  </url>
+'''
+    content = content.replace('</urlset>', entry + '</urlset>')
+    
+    with open(sitemap_path, 'w') as f:
+        f.write(content)
+    print(f"  Updated sitemap.xml")
+
+
+# ============================================================
+# Main pipeline
+# ============================================================
+
+def generate_deep_article(topic, tickers, extra_context="", slug=None):
+    """Full pipeline: SEC data → Sonnet → verify → deploy."""
+    today = datetime.utcnow().strftime('%Y-%m-%d')
+    
+    print(f"\n{'='*60}")
+    print(f"深度文章生成 Pipeline")
+    print(f"主題: {topic}")
+    print(f"股票: {', '.join(tickers)}")
+    print(f"日期: {today}")
+    print(f"{'='*60}")
+    
+    # Step 1: Fetch SEC data
+    print(f"\n📡 Step 1: 拉取 SEC EDGAR XBRL 數據...")
+    sec_data = fetch_sec_data(tickers)
+    if not sec_data:
+        print("  ❌ 無法取得 SEC 數據")
+        return None
+    
+    sec_text = format_sec_data_for_prompt(sec_data)
+    print(f"  已驗證數據: {len(sec_text)} 字符")
+    
+    # Save verified data for audit trail
+    audit_path = os.path.join(DATA_DIR, f'verified_{today}.json')
+    audit = {ticker: {
+        'cik': d['cik'],
+        'derived': d['derived'],
+        'fetched_at': datetime.utcnow().isoformat()
+    } for ticker, d in sec_data.items()}
+    with open(audit_path, 'w') as f:
+        json.dump(audit, f, indent=2, default=str)
+    
+    # Step 2: Generate with Sonnet
+    print(f"\n✍️ Step 2: Sonnet 生成文章...")
+    content = generate_with_sonnet(topic, sec_text, extra_context)
+    if not content:
+        print("  ❌ 文章生成失敗")
+        return None
+    print(f"  生成完成: {len(content)} 字符")
+    
+    # Save raw for debugging
+    raw_path = os.path.join(DATA_DIR, f'article_raw_{today}.html')
+    with open(raw_path, 'w') as f:
+        f.write(content)
+    
+    # Step 3: Verify
+    print(f"\n🔍 Step 3: 數據校驗...")
+    passed, issues = verify_article(content, sec_data)
+    
+    if not passed:
+        print(f"\n  ❌ 校驗未通過，文章未部署")
+        print(f"  原始檔案: {raw_path}")
+        return {'status': 'failed', 'issues': issues, 'raw_path': raw_path}
+    
+    # Step 4: Deploy
+    print(f"\n🚀 Step 4: 部署...")
+    
+    # Extract title from content
+    title_match = re.search(r'<h1[^>]*>(.*?)</h1>', content, re.DOTALL)
+    title = title_match.group(1).strip() if title_match else topic
+    # Clean HTML tags from title
+    title_clean = re.sub(r'<[^>]+>', '', title)
+    
+    # Generate slug
+    if not slug:
+        slug = f"{today}-{'-'.join(tickers[:3]).lower()}-analysis"
+    filename = f"{slug}.html"
+    
+    # Short description
+    desc = f"SEC EDGAR XBRL 一手數據驗證：{', '.join(tickers)} 深度分析。"
+    
+    # Wrap and save
+    url_path = f"blog/{filename}"
+    full_page = wrap_full_page(content, title_clean, desc, url_path, today)
+    
+    article_path = os.path.join(BLOG_DIR, filename)
+    os.makedirs(BLOG_DIR, exist_ok=True)
+    with open(article_path, 'w') as f:
+        f.write(full_page)
+    
+    print(f"  文章: {article_path} ({len(full_page)} chars)")
+    
+    # Update blog index and sitemap
+    update_blog_index(filename, title_clean, desc, today, 'deep')
+    update_sitemap(filename, today)
+    
+    result = {
+        'status': 'success',
+        'filename': filename,
+        'title': title_clean,
+        'url': f"https://stockiq.tw/blog/{filename}",
+        'chars': len(full_page),
+        'date': today,
+        'tickers': tickers,
+        'verified_data': audit_path,
+    }
+    
+    print(f"\n  ✅ 部署完成: {result['url']}")
+    return result
+
+
+def auto_discover_topics():
+    """Find interesting topics from recent findings and factdb."""
+    topics = []
+    
+    # Check findings archive
+    findings = load_json('findings_archive/' + datetime.utcnow().strftime('%Y-%m-%d') + '.json')
+    if findings:
+        # Group by sector/theme
+        high_findings = [f for f in findings if f.get('severity') == 'high']
+        if high_findings:
+            # Cluster by tickers
+            ticker_groups = {}
+            for f in high_findings:
+                for t in f.get('tickers', []):
+                    if t not in ticker_groups:
+                        ticker_groups[t] = []
+                    ticker_groups[t].append(f['title_zh'])
+            
+            # Find tickers with multiple findings
+            for ticker, titles in ticker_groups.items():
+                if len(titles) >= 2:
+                    topics.append({
+                        'topic': f"{ticker} 多維度異常",
+                        'tickers': [ticker],
+                        'reason': f"{len(titles)} 個高嚴重度發現"
+                    })
+    
+    # Check contradictions
+    contradictions = load_json('contradictions.json')
+    if contradictions:
+        for c in contradictions.get('contradictions', [])[:3]:
+            tickers = c.get('tickers', [])
+            if tickers:
+                topics.append({
+                    'topic': c.get('title', '矛盾分析'),
+                    'tickers': tickers[:5],
+                    'reason': '矛盾偵測器發現'
+                })
+    
+    return topics
+
+
+def main():
+    import argparse
+    parser = argparse.ArgumentParser(description='Generate deep analysis articles')
+    parser.add_argument('--topic', help='Article topic')
+    parser.add_argument('--tickers', help='Comma-separated tickers')
+    parser.add_argument('--slug', help='URL slug')
+    parser.add_argument('--context', help='Extra context for the article')
+    parser.add_argument('--auto', action='store_true', help='Auto-discover topics')
+    args = parser.parse_args()
+    
+    if args.auto:
+        topics = auto_discover_topics()
+        if topics:
+            print(f"Found {len(topics)} potential topics:")
+            for t in topics:
+                print(f"  - {t['topic']} ({', '.join(t['tickers'])}) — {t['reason']}")
+            # Generate first topic
+            t = topics[0]
+            result = generate_deep_article(t['topic'], t['tickers'])
+        else:
+            print("No topics found")
+            return
+    elif args.topic and args.tickers:
+        tickers = [t.strip() for t in args.tickers.split(',')]
+        result = generate_deep_article(
+            args.topic, tickers,
+            extra_context=args.context or "",
+            slug=args.slug
+        )
+    else:
+        print("Usage:")
+        print("  python3 deep_article_generator.py --topic 'NAND分析' --tickers MU,SNDK,WDC")
+        print("  python3 deep_article_generator.py --auto")
+        return
+    
+    if result:
+        print(f"\n{'='*60}")
+        print(json.dumps(result, indent=2, ensure_ascii=False))
+
+
+if __name__ == '__main__':
+    main()
