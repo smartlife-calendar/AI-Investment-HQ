@@ -704,6 +704,31 @@ def generate_index_html(reports_meta):
 # Main
 # ═══════════════════════════════════════════
 
+def update_research_index(count):
+    import requests, base64, re
+    """Update US deep count in research/index.html."""
+    import base64, re
+    api_url = f"https://api.github.com/repos/{REPO}/contents/research/index.html"
+    r = requests.get(api_url, headers=GH_HEADERS, params={'ref': BRANCH})
+    if r.status_code != 200:
+        print(f"⚠️ Could not fetch research index: {r.status_code}")
+        return
+    data = r.json()
+    sha = data['sha']
+    html = base64.b64decode(data['content']).decode('utf-8')
+    
+    old = re.search(r'>(\d+)</div>.*?美股深度', html, re.DOTALL)
+    if old and int(old.group(1)) != count:
+        html = html.replace(f'>{old.group(1)}</div>', f'>{count}</div>', 1)
+        encoded = base64.b64encode(html.encode('utf-8')).decode('utf-8')
+        payload = {'message': f'Research: US deep count → {count}', 'content': encoded, 'branch': BRANCH, 'sha': sha}
+        r = requests.put(api_url, headers=GH_HEADERS, json=payload)
+        if r.status_code in (200, 201):
+            print(f"✅ Research index: US deep = {count}")
+        else:
+            print(f"⚠️ Research index update failed: {r.status_code}")
+
+
 def run():
     print("=" * 60)
     print(f"StockIQ Deep Stock Report — {datetime.now(TW_TZ).strftime('%Y-%m-%d %H:%M')}")
