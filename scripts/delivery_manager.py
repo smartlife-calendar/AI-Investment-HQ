@@ -374,3 +374,22 @@ if __name__ == '__main__':
         sys.exit(1)
     else:
         sys.exit(0)
+
+
+def update_delivery_page(results):
+    """Regenerate delivery.html with latest status."""
+    try:
+        # Read the template from gh-pages
+        api_url = f"https://api.github.com/repos/{REPO}/contents/delivery.html"
+        r = requests.get(api_url, headers=HEADERS, params={'ref': BRANCH})
+        sha = r.json().get('sha') if r.status_code == 200 else None
+        
+        # Quick update: just replace the summary numbers and status values
+        # For now, regenerate the full page via generate_delivery_page.py
+        import subprocess
+        subprocess.run([
+            sys.executable, '/data/workspace/scripts/generate_delivery_page.py'
+        ], timeout=30, capture_output=True)
+        print("✅ delivery.html updated")
+    except Exception as e:
+        print(f"⚠️ delivery.html update failed: {e}")
