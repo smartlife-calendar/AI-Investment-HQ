@@ -4,17 +4,21 @@ Allow: /about.html
 Allow: /methodology.html
 Allow: /faq.html
 Allow: /blog/
-Allow: /tw/
-Allow: /en/
-Allow: /daily/
-Allow: /news/
+Allow: /weekly/
+Allow: /earnings/
+Allow: /research/
 Allow: /reports/
+Allow: /tw/
 Allow: /tw/reports/
+Allow: /daily/
+Allow: /intelligence.html
+Allow: /delivery.html
+Allow: /tracking.html
 Disallow: /data/
 Disallow: /tw/data/
+Disallow: /scripts/
 Disallow: /*?persona=
 Disallow: /*?t=
 Disallow: /*.json$
 
 Sitemap: https://stockiq.tw/sitemap.xml
-Sitemap: https://stockiq.tw/tw/sitemap.xml
