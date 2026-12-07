@@ -1,0 +1,207 @@
+{
+  "version": "1.0",
+  "purpose": "StockIQ 分析工具箱 — 品管 × 商業分析框架，對應市場分析場景",
+
+  "quality_tools": {
+
+    "FMEA": {
+      "full_name": "失效模式與效應分析 (Failure Mode & Effects Analysis)",
+      "market_application": "預判一家公司/一個產業可能出什麼問題，以及出問題後的影響有多大",
+      "framework": {
+        "失效模式": "什麼會壞？（營收下滑、供應鏈斷裂、政策打擊、管理層出事）",
+        "失效效應": "壞了之後影響誰？沿供應鏈傳導到哪？",
+        "嚴重度_S": "1-10，對股價/營運/產業的衝擊程度",
+        "發生度_O": "1-10，這件事發生的機率多高",
+        "偵測度_D": "1-10，市場能不能提前發現（1=很早發現，10=完全意外）",
+        "RPN": "S × O × D，風險優先數 — 越高越要優先處理"
+      },
+      "use_when": "評估個股或產業的風險清單（像 NVDA 的合規風險、CRWV 的信用風險）",
+      "article_format": "FMEA 風險矩陣表：列出前 5 大失效模式 + RPN 排序",
+      "example": "NVDA FMEA: 10-Q遲交(S8×O7×D3=168) > 出口管制擴大(S9×O5×D4=180) > 客戶轉單(S7×O3×D6=126)"
+    },
+
+    "8D": {
+      "full_name": "8D 問題解決法",
+      "market_application": "當市場出現異常事件時的系統化分析流程",
+      "steps": {
+        "D0_準備": "事件發生 — 偵測到異常訊號",
+        "D1_團隊": "啟動哪些記者線來調查",
+        "D2_問題描述": "用數據精確描述：什麼指標、偏離多少、從什麼時候開始",
+        "D3_臨時圍堵": "短線操作建議（停損/減碼/觀望）",
+        "D4_根因分析": "為什麼會發生？供應鏈上的哪個環節出問題？",
+        "D5_永久對策": "長線投資策略調整",
+        "D6_驗證": "對策有效嗎？追蹤指標是否改善？",
+        "D7_預防": "建立監控機制，同類問題下次能更早偵測",
+        "D8_結案": "整個敘事線從觸發到解決的完整紀錄"
+      },
+      "use_when": "重大市場事件分析（NVDA 10-Q、供應鏈中斷、政策衝擊）",
+      "article_format": "8D 事件分析報告 — 每個 D 步驟一個段落"
+    },
+
+    "QC_7_tools": {
+      "full_name": "品管七大手法 (QC 7 Tools)",
+      "tools": {
+        "特性要因圖_fishbone": {
+          "market_use": "拆解一個現象的所有可能原因",
+          "example": "SOXX 下跌的原因：人(管理層)、機(產能)、料(記憶體供給)、法(出口管制)、環(總經)、測(財報數據)",
+          "article_format": "魚骨圖分析：用文字版列出 4-6 個主因類別 + 子因"
+        },
+        "柏拉圖_pareto": {
+          "market_use": "80/20 法則 — 哪些因素貢獻最大影響",
+          "example": "標普500本週下跌：NVDA 貢獻 33 點(45%)、ORCL 15 點(20%)、其他 26 點(35%)",
+          "article_format": "Pareto 排序：前 3 大因素占 X% 的影響"
+        },
+        "管制圖_control_chart": {
+          "market_use": "追蹤指標是否脫離正常範圍（UCL/LCL）",
+          "example": "VIX 管制圖：中心線 20，UCL 35，超過 UCL = 異常訊號",
+          "article_format": "管制狀態：指標目前在 UCL/LCL 的哪個位置"
+        },
+        "散佈圖_scatter": {
+          "market_use": "兩個變數之間的相關性",
+          "example": "油價 vs 10年期殖利率 相關係數 0.72 → 強正相關",
+          "article_format": "相關性分析：X 和 Y 的關聯強度"
+        },
+        "直方圖_histogram": {
+          "market_use": "數據的分佈型態",
+          "example": "費半成分股本週報酬分佈：雙峰（記憶體漲、設備跌）",
+          "article_format": "分佈觀察：數據集中在哪？有沒有異常的分群？"
+        },
+        "查檢表_checklist": {
+          "market_use": "系統化收集和分類資訊",
+          "example": "財報季查檢：營收beat/miss、毛利率趨勢、指引上修/下修、庫藏股",
+          "article_format": "查檢結果：✅ / ❌ / 🟡 快速掃描"
+        },
+        "層別法_stratification": {
+          "market_use": "把混在一起的數據分層看，才不會被平均數騙",
+          "example": "費半漲 2.63% 但要分層：記憶體 +10%、設備 -3%、NVDA -7.76%",
+          "article_format": "分層透視：整體數字 vs 分層後的真相"
+        }
+      },
+      "use_when": "日常市場分析、週報、數據解讀"
+    },
+
+    "new_QC_7_tools": {
+      "full_name": "新品管七大手法 (New QC 7 Tools)",
+      "tools": {
+        "親和圖_affinity": {
+          "market_use": "把零散的市場訊號分群歸類",
+          "example": "68 個記者發現 → 歸類成 4 大主題：AI 供應鏈重組、能源定價權、政策風險、資金輪動"
+        },
+        "關連圖_relations": {
+          "market_use": "找出因果關係的方向 — 誰影響誰",
+          "example": "油價上漲 → 通膨預期 → 聯準會升息 → 長端利率上升 → 成長股估值壓縮"
+        },
+        "系統圖_tree": {
+          "market_use": "把一個大目標拆成可執行的子項",
+          "example": "判斷 AI 是否泡沫 → 拆成：CapEx 回報率、模型商營收成長率、企業 AI 導入率、雲端利用率"
+        },
+        "矩陣圖_matrix": {
+          "market_use": "多維度比較",
+          "example": "NVDA vs AMD vs INTC 矩陣：成長率 / 本益比 / 自由現金流 / 風險等級"
+        },
+        "矩陣數據分析_matrix_data": {
+          "market_use": "量化多因素排序",
+          "example": "10 檔半導體股用 5 個維度評分加權排序"
+        },
+        "PDPC_過程決策程序圖": {
+          "market_use": "預判事件的不同發展路徑及應對方案",
+          "example": "NVDA 10-Q: 路徑A(準時交→短線反彈) / 路徑B(遲交但乾淨→震盪) / 路徑C(重編→崩盤)"
+        },
+        "箭頭圖_arrow": {
+          "market_use": "事件時間軸和關鍵節點",
+          "example": "12/9 FOMC → 12/10 CPI → 12/18 四巫日 → 12/21 標普換股 → 關鍵路徑"
+        }
+      },
+      "use_when": "策略規劃、主題研究、敘事線建構"
+    },
+
+    "DMAIC": {
+      "full_name": "Define-Measure-Analyze-Improve-Control (六標準差)",
+      "market_application": "持續改善投資流程和分析品質",
+      "steps": {
+        "Define": "定義問題 — 我們要分析什麼？目標是什麼？（例：判斷記憶體供需是否反轉）",
+        "Measure": "量測現狀 — 收集相關數據（DIO、營收、RPO、產能利用率）",
+        "Analyze": "分析根因 — 用魚骨圖/散佈圖/層別法拆解",
+        "Improve": "提出對策 — 投資策略建議 + 配置調整",
+        "Control": "建立監控 — 追蹤指標 + 驗證窗口 + 管制圖"
+      },
+      "use_when": "深度研究報告、供需追蹤月報",
+      "article_format": "DMAIC 五步分析，每步一個段落"
+    },
+
+    "SPC": {
+      "full_name": "統計製程管制 (Statistical Process Control)",
+      "market_application": "持續監控市場指標是否脫離正常範圍",
+      "implementation": {
+        "管制圖指標": ["VIX", "信用利差", "10年期殖利率", "油價", "美元指數", "費半/標普比值"],
+        "UCL_trigger": "超過上管制界限 = 🔴強訊號，需要啟動 8D 分析",
+        "trend_rules": "連續7點同向 or 連續2點在2σ外 = 趨勢變化"
+      },
+      "use_when": "每日/每週市場體檢"
+    }
+  },
+
+  "business_tools": {
+
+    "Porter_5_forces": {
+      "full_name": "波特五力分析 (Porter's Five Forces)",
+      "market_application": "評估一個產業/公司的競爭結構",
+      "forces": {
+        "供應商議價力": "上游有多少選擇？台積電對 AI 晶片的定價權有多強？",
+        "買方議價力": "客戶能不能殺價或轉單？hyperscaler 對 NVDA 的議價力？",
+        "新進入者威脅": "誰可能搶進來？ASIC 客製晶片對 GPU 的威脅？",
+        "替代品威脅": "有沒有替代方案？CPU 推論 vs GPU 推論？",
+        "現有競爭強度": "產業內競爭多激烈？NVDA vs AMD vs INTC ASIC？"
+      },
+      "use_when": "產業分析、個股深度研究",
+      "article_format": "五力雷達：每力給 1-5 分，畫出競爭態勢"
+    },
+
+    "SWOT": {
+      "full_name": "SWOT 分析",
+      "market_application": "個股或產業的全景掃描",
+      "quadrants": {
+        "Strengths": "內部優勢 — 技術壁壘、現金流、市佔率",
+        "Weaknesses": "內部劣勢 — 治理問題、依賴單一客戶、高槓桿",
+        "Opportunities": "外部機會 — 新市場、政策利多、產業週期向上",
+        "Threats": "外部威脅 — 政策風險、競爭者、總經壓力"
+      },
+      "enhancement": "加上 TOWS 策略矩陣：SO策略(用優勢抓機會) / WO策略(改弱點抓機會) / ST策略(用優勢防威脅) / WT策略(改弱點防威脅)",
+      "use_when": "個股推薦報告、季度回顧"
+    },
+
+    "BCG_matrix": {
+      "full_name": "BCG 矩陣 (成長-市佔矩陣)",
+      "market_application": "對投資組合裡的持股分類",
+      "quadrants": {
+        "明星_star": "高成長 + 高市佔 → 加碼持有（如 AMD 在伺服器 CPU）",
+        "金牛_cash_cow": "低成長 + 高市佔 → 收割現金流（如成熟期的 INTC PC 業務）",
+        "問題兒童_question": "高成長 + 低市佔 → 觀察，決定加碼或放棄（如 INTC ASIC）",
+        "瘦狗_dog": "低成長 + 低市佔 → 減碼出場"
+      },
+      "use_when": "投資組合檢視、板塊配置"
+    },
+
+    "value_chain": {
+      "full_name": "價值鏈分析 (Value Chain Analysis)",
+      "market_application": "拆解供應鏈每一環節的附加價值和利潤分配",
+      "example": "AI 伺服器價值鏈：晶片設計(NVDA 50%+毛利) → 製造(TSM 55%毛利) → 封裝(日月光 25%毛利) → 組裝(廣達 5%毛利) → 雲端部署(MSFT 60%+毛利)",
+      "use_when": "供應鏈分析、找出誰賺最多/誰最脆弱"
+    }
+  },
+
+  "tool_selection_guide": {
+    "description": "什麼場景用什麼工具",
+    "scenarios": {
+      "重大事件爆發": "8D + FMEA + PDPC",
+      "產業深度研究": "五力分析 + 價值鏈 + DMAIC",
+      "個股分析": "SWOT + FMEA + 矩陣比較",
+      "週報/日報": "SPC管制圖 + 層別法 + Pareto",
+      "供需判斷": "DMAIC + 散佈圖 + 管制圖",
+      "風險評估": "FMEA + PDPC + 關連圖",
+      "投資組合": "BCG矩陣 + 矩陣數據分析",
+      "敘事線建構": "箭頭圖 + 關連圖 + 親和圖",
+      "板塊輪動": "層別法 + Pareto + 親和圖"
+    }
+  }
+}

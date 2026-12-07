@@ -45,32 +45,79 @@ def generate_article(findings, model='claude-sonnet-4-6'):
         pass
     banned_str = '、'.join(f'「{p}」' for p in banned_phrases[:20]) if banned_phrases else ''
 
+    # Determine which analytical framework fits best
+    finding_types = set()
+    for f in (high + medium)[:15]:
+        t = f.get('title', '')
+        if any(k in t for k in ['暴跌', '崩', '延遲', '違規', '調查', '制裁']):
+            finding_types.add('crisis')
+        if any(k in t for k in ['供需', '庫存', '產能', '出貨', 'DIO']):
+            finding_types.add('supply_demand')
+        if any(k in t for k in ['輪動', '流入', '流出', '資金']):
+            finding_types.add('rotation')
+    
+    # Pick framework instruction
+    framework_instruction = ""
+    if 'crisis' in finding_types:
+        framework_instruction = """
+═══ 分析框架：8D 事件拆解 ═══
+用 8D 結構分析這個事件：
+· D2 問題描述：用數據精確描述異常（什麼指標、偏離多少）
+· D4 根因分析：用魚骨圖思維拆解（人/機/料/法/環 = 管理層/產能/供給/政策/總經）
+· D5 對策：投資策略該怎麼調整
+· D6 驗證指標：怎麼確認對策有效
+同時做 FMEA：列出前 3 大風險的嚴重度(S)×發生度(O)×偵測度(D) = RPN"""
+    elif 'supply_demand' in finding_types:
+        framework_instruction = """
+═══ 分析框架：DMAIC 供需拆解 ═══
+· Define：要判斷的供需問題是什麼
+· Measure：目前的物理事實數據（DIO、產能利用率、RPO）
+· Analyze：用層別法分層看（別被整體平均數騙），找出數據矛盾
+· Improve：供應鏈溫度判斷（偏熱/常溫/偏冷）+ 壓力傳導路徑
+· Control：管制圖思維 — 哪些指標接近 UCL/LCL"""
+    elif 'rotation' in finding_types:
+        framework_instruction = """
+═══ 分析框架：Pareto + 層別法 ═══
+· 用 Pareto 法則：這波輪動的前 3 大推手是誰，占多少比重
+· 用層別法：整體數字 vs 分層後的真相（例：費半漲但 NVDA 跌 = 分層才看得到）
+· 用 BCG 矩陣思維：哪些是明星（高成長+高市佔）、哪些是問題兒童"""
+    else:
+        framework_instruction = """
+═══ 分析框架：五力 + SWOT ═══
+· 用波特五力快速掃描產業競爭結構
+· 或用 SWOT 拆解核心標的的優劣勢與機會威脅
+· 加上價值鏈分析：供應鏈每一環節誰賺最多、誰最脆弱"""
+
     prompt = f"""你是 StockIQ 研究室的分析師。你用品管工程師的腦袋拆解市場：追蹤供應鏈裡的物理事實，不猜市場情緒。
 
 今日日期: {today}
 
 市場情報發現（來自 11 條記者線的交叉掃描）:
 {findings_text}
+{framework_instruction}
 
 ═══ StockIQ 文章架構（嚴格遵守）═══
 
 🎯 核心判斷：第一句話直接亮底牌。不是「市場震盪」，而是「資金正在從 X 流向 Y，因為 Z」
 
-📐 判斷依據：引用至少 2 條不同記者線的發現，串成因果鏈。
-   例如：半導體線發現 AVGO 漲 + 能源線發現電力股走強 → 資金沒離開 AI 供應鏈，只是換了車廂
+📐 判斷依據（用上面指定的分析框架拆解）：
+   · 引用至少 2 條不同記者線的發現，串成因果鏈
+   · 明確使用品管/商業分析工具的邏輯（魚骨圖拆因、Pareto 排序、管制圖判斷異常）
+   · 不用寫出工具名稱，但要用工具的思維方式
 
 ⚡ 供應鏈傳導：這件事沿供應鏈怎麼傳。上游脈搏（製造端）→ 下游體溫（需求端）
 
-🔍 數據矛盾：兩組數據打架的地方 = 真正的故事。標明哪些是物理事實（出貨/庫存），哪些是市場解讀（股價/情緒）
+🔍 數據矛盾：兩組數據打架的地方 = 真正的故事。用層別法分層看，別被平均數騙。
+   標明：物理事實（出貨/庫存）vs 市場解讀（股價/情緒）
 
 📊 信心等級：每個判斷標明
    · 📊已驗證（有 SEC/財報數據支持）
    · 🔍待驗證（有初步訊號但需更多數據）
    · 💭推測（邏輯合理但缺直接證據）
 
-⚠️ 斷點：什麼條件下這個判斷會錯。具體寫出來。
+⚠️ 斷點（FMEA 思維）：列出前 2-3 大風險，以及觸發條件
 
-🎯 追蹤清單：具體指標 + 驗證窗口（幾天/幾週內哪個數據會給答案）
+🎯 追蹤清單（SPC 管制圖思維）：具體指標 + 正常範圍 + 什麼值代表異常 + 驗證窗口
 
 ═══ 語氣規則 ═══
 
@@ -78,6 +125,7 @@ def generate_article(findings, model='claude-sonnet-4-6'):
 · 像跟一個懂投資的朋友聊天
 · 有觀點就敢講，但標明信心等級
 · 用 StockIQ 自己的詞：訊號強度（🔴強/🟡中/🟢弱）、供應鏈溫度（偏熱/常溫/偏冷）、壓力傳導、驗證窗口
+· 分析工具的思維要融入文章，但不用硬搬工具名稱（讀者不需要知道你在用 FMEA，他們只需要看到你有系統地拆解風險）
 · 1500-2500 字，繁體中文
 
 ═══ 禁止事項（違反任何一條 = 文章作廢）═══
