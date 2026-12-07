@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-07T05:50:06Z",
+  "timestamp": "2026-12-07T05:50:44Z",
   "deliveries": {
     "signals_us": {
       "name": "美股訊號 + 模擬交易",
@@ -169,8 +169,8 @@
       "nextRun": "12/12 18:00 TW"
     },
     "stockiq-delivery-audit": {
-      "status": "warning",
-      "errors": 2,
+      "status": "ok",
+      "errors": 0,
       "lastRun": "2026-12-06 17:00",
       "schedule": "0 17 * * *",
       "nextRun": "12/08 01:00 TW"
