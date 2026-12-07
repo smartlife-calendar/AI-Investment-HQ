@@ -1,11 +1,11 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-07T10:04:32.706052Z",
+  "generated_at": "2026-12-07T22:00:14.437152Z",
   "description": "StockIQ 分析資料庫 — 品管×商業分析框架的系統化應用",
   "modules": {
     "spc_baselines": {
       "description": "SPC管制圖基線：超出UCL/LCL = 異常訊號，需啟動8D分析",
-      "updated_at": "2026-12-07T10:04:32.706074Z",
+      "updated_at": "2026-12-07T22:00:14.437177Z",
       "indicators": {
         "VIX": {
           "name": "恐慌指數",
@@ -27,8 +27,8 @@
           "center_line": 4.5,
           "ucl": 5.5,
           "lcl": 3.5,
-          "current": 5.02,
-          "status": "above_center",
+          "current": null,
+          "status": "unknown",
           "interpretation": {
             "above_ucl": "🔴 資金成本過高 — 壓縮成長股估值",
             "above_center": "🟡 偏緊 — 利率敏感股承壓",
@@ -56,8 +56,8 @@
           "center_line": 104,
           "ucl": 112,
           "lcl": 98,
-          "current": 104.78,
-          "status": "normal",
+          "current": null,
+          "status": "unknown",
           "interpretation": {
             "above_ucl": "🔴 美元過強 — 新興市場+出口股承壓",
             "normal": "🟢 正常波動",
@@ -70,8 +70,8 @@
           "ucl": 100,
           "lcl": 70,
           "unit": "USD/barrel",
-          "current": 92.61,
-          "status": "normal",
+          "current": null,
+          "status": "unknown",
           "interpretation": {
             "above_ucl": "🔴 能源通膨風險 — 聯準會被迫升息",
             "normal": "🟢 可控",
@@ -83,8 +83,8 @@
           "center_line": 0.19,
           "ucl": 0.22,
           "lcl": 0.15,
-          "current": 0.189,
-          "status": "normal",
+          "current": null,
+          "status": "unknown",
           "interpretation": {
             "above_ucl": "🟡 半導體過熱 — 均值回歸風險",
             "normal": "🟢 正常範圍",
@@ -95,7 +95,7 @@
     },
     "fmea_registry": {
       "description": "FMEA風險清冊：RPN = 嚴重度(S) × 發生度(O) × 偵測度(D)，1-10分，越高越要優先處理",
-      "updated_at": "2026-12-07T10:04:32.709576Z",
+      "updated_at": "2026-12-07T22:00:14.444244Z",
       "risk_items": [
         {
           "ticker": "NVDA",
@@ -227,7 +227,7 @@
     },
     "five_forces": {
       "description": "波特五力分析：1=很弱 5=很強。分數越高=該力量對產業利潤的壓力越大",
-      "updated_at": "2026-12-07T10:04:32.709599Z",
+      "updated_at": "2026-12-07T22:00:14.444272Z",
       "industries": {
         "AI_GPU": {
           "name": "AI 加速器（GPU/ASIC）",
@@ -377,7 +377,7 @@
     },
     "value_chain": {
       "description": "供應鏈價值圖：誰賺最多、誰最脆弱、利潤如何分配",
-      "updated_at": "2026-12-07T10:04:32.709604Z",
+      "updated_at": "2026-12-07T22:00:14.444277Z",
       "chains": {
         "AI_server": {
           "name": "AI 伺服器供應鏈",
@@ -516,7 +516,7 @@
     },
     "sector_baselines": {
       "description": "板塊分層基線：用層別法拆解，不被整體平均數騙",
-      "updated_at": "2026-12-07T10:04:32.709832Z",
+      "updated_at": "2026-12-07T22:00:14.447042Z",
       "sectors": {
         "AI晶片": {
           "tickers": [
@@ -862,7 +862,7 @@
     },
     "swot": {
       "description": "SWOT + TOWS策略矩陣：SO(用優勢抓機會)/WO(改弱點抓機會)/ST(用優勢防威脅)/WT(改弱點防威脅)",
-      "updated_at": "2026-12-07T10:04:32.709886Z",
+      "updated_at": "2026-12-07T22:00:14.447149Z",
       "companies": {
         "NVDA": {
           "strengths": [
@@ -958,7 +958,7 @@
     },
     "bcg_matrix": {
       "description": "BCG矩陣：按成長性和市場地位分類。明星(加碼)/金牛(收割)/問題兒童(觀察)/瘦狗(減碼)",
-      "updated_at": "2026-12-07T10:04:32.712734Z",
+      "updated_at": "2026-12-07T22:00:14.450439Z",
       "matrix": {
         "stars": {
           "label": "⭐ 明星（高成長+高市佔）",
