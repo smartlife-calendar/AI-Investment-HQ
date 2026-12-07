@@ -1,12 +1,12 @@
 {
-  "timestamp": "2026-12-07T05:01:01Z",
+  "timestamp": "2026-12-07T05:02:28Z",
   "deliveries": {
     "signals_us": {
       "name": "美股訊號 + 模擬交易",
       "producer": "Railway",
       "schedule": "10:00",
       "status": "warning",
-      "detail": "2026-12-05T10:04:54+08:00 (51h ago, max=48h) | No generated_at field",
+      "detail": "2026-12-05T10:04:54+08:00 (51h ago, max=48h) | 2026-10-13 (1325h ago, max=48h)",
       "desc": "signals.json, paper_portfolio.json"
     },
     "signals_tw": {
@@ -45,8 +45,8 @@
       "name": "週報",
       "producer": "OpenClaw",
       "schedule": "週六 22:00",
-      "status": "critical",
-      "detail": "blog/2026-12-05-weekly-report.html missing",
+      "status": "ok",
+      "detail": "blog/2026-12-04-weekly-report.html exists",
       "desc": "blog/YYYY-MM-DD-weekly-report.html"
     },
     "deep_article": {
@@ -61,16 +61,16 @@
       "name": "美股深度個股報告",
       "producer": "OpenClaw",
       "schedule": "週六 18:00",
-      "status": "critical",
-      "detail": "No recent reports found",
+      "status": "ok",
+      "detail": "4 reports this week (latest 2026-12-06)",
       "desc": "reports/ 深度分析"
     },
     "deep_report_tw": {
       "name": "台股深度個股報告",
       "producer": "OpenClaw",
       "schedule": "週六 18:00",
-      "status": "critical",
-      "detail": "No recent reports found",
+      "status": "ok",
+      "detail": "8 reports this week (latest 2026-12-06)",
       "desc": "tw/reports/ 深度分析"
     },
     "earnings_calendar": {
@@ -101,15 +101,15 @@
       "name": "供需追蹤",
       "producer": "OpenClaw",
       "schedule": "每月1日 18:00",
-      "status": "warning",
-      "detail": "No timestamp field",
+      "status": "ok",
+      "detail": "File exists (no date tracking)",
       "desc": "supply_demand_tracker.json"
     }
   },
   "summary": {
-    "ok": 5,
-    "warning": 5,
-    "critical": 3
+    "ok": 9,
+    "warning": 4,
+    "critical": 0
   },
   "cron_health": {
     "market-monitor": {
