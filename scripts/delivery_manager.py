@@ -451,8 +451,65 @@ def run_audit():
     return results
 
 
+def calc_next_run(expr):
+    """Calculate next run time from cron expression (simple parser)."""
+    try:
+        parts = expr.split()
+        if len(parts) != 5:
+            return '—'
+        minute, hour, dom, mon, dow = parts
+        now = datetime.utcnow()
+        
+        # Simple cases
+        if dom == '*' and mon == '*':
+            h = int(hour) if hour != '*' else now.hour
+            m = int(minute) if minute != '*' else 0
+            
+            if dow != '*':
+                # Specific days of week
+                target_days = []
+                for d in dow.replace('1-5','1,2,3,4,5').replace('2-6','2,3,4,5,6').split(','):
+                    target_days.append(int(d))
+                
+                candidate = now.replace(hour=h, minute=m, second=0, microsecond=0)
+                for offset in range(8):
+                    test = candidate + timedelta(days=offset)
+                    # cron: 0=Sun, 1=Mon... but Python: 0=Mon
+                    cron_dow = (test.weekday() + 1) % 7
+                    if cron_dow in target_days and test > now:
+                        return (test + timedelta(hours=8)).strftime('%m/%d %H:%M TW')
+            else:
+                # Every day or */interval
+                if '/' in minute:
+                    return f'每{minute.split("/")[1]}分'
+                candidate = now.replace(hour=h, minute=m, second=0, microsecond=0)
+                if candidate <= now:
+                    candidate += timedelta(days=1)
+                return (candidate + timedelta(hours=8)).strftime('%m/%d %H:%M TW')
+        
+        elif dom != '*':
+            # Monthly (e.g., 1st)
+            days = [int(d) for d in dom.split(',')]
+            h = int(hour); m = int(minute)
+            for month_offset in range(3):
+                test_month = now.month + month_offset
+                test_year = now.year + (test_month - 1) // 12
+                test_month = ((test_month - 1) % 12) + 1
+                for d in days:
+                    try:
+                        candidate = datetime(test_year, test_month, d, h, m)
+                        if candidate > now:
+                            return (candidate + timedelta(hours=8)).strftime('%m/%d %H:%M TW')
+                    except ValueError:
+                        pass
+        
+        return '—'
+    except:
+        return '—'
+
+
 def check_cron_health():
-    """Check OpenClaw cron job error counts."""
+    """Check OpenClaw cron job error counts + schedule info."""
     try:
         with open('/data/.openclaw/cron/jobs.json') as f:
             data = json.load(f)
@@ -464,11 +521,21 @@ def check_cron_health():
             errors = state.get('consecutiveErrors', 0)
             last_ms = state.get('lastRunAtMs')
             last_dt = datetime.utcfromtimestamp(last_ms/1000).strftime('%Y-%m-%d %H:%M') if last_ms else 'never'
+            
+            expr = j.get('schedule', {}).get('expr', '')
+            next_run = calc_next_run(expr)
+            
             status = 'critical' if errors >= 5 else 'warning' if errors >= 2 else 'ok'
-            results[j['name']] = {'status': status, 'errors': errors, 'lastRun': last_dt}
+            results[j['name']] = {
+                'status': status, 
+                'errors': errors, 
+                'lastRun': last_dt,
+                'schedule': expr,
+                'nextRun': next_run,
+            }
         return results
     except Exception as e:
-        return {'error': {'status': 'critical', 'errors': 0, 'lastRun': str(e)}}
+        return {'error': {'status': 'critical', 'errors': 0, 'lastRun': str(e), 'schedule': '', 'nextRun': ''}}
 
 
 def push_delivery_page(results):
@@ -514,9 +581,11 @@ def push_delivery_page(results):
         if isinstance(info, dict):
             cron_rows += f'''<tr>
 <td>{name}</td>
+<td style="font-family:monospace;font-size:11px;color:#64748b">{info.get('schedule','')}</td>
 <td style="font-family:monospace;font-size:12px">{info.get('lastRun','')}</td>
+<td style="font-family:monospace;font-size:12px;color:#3b82f6">{info.get('nextRun','')}</td>
 <td>{status_badge(info.get('status',''))}</td>
-<td style="font-size:12px;color:#64748b">{info.get('errors',0)} errors</td>
+<td style="font-size:12px;color:#64748b">{info.get('errors',0)} err</td>
 </tr>'''
 
     html = f'''<!DOCTYPE html>
@@ -556,10 +625,10 @@ footer{{text-align:center;padding:30px 20px;color:#94a3b8;font-size:12px}}
 <nav class="nav">
 <a href="/" class="brand">📊 StockIQ</a>
 <a href="/research/">研究中心</a>
+<a href="/intelligence.html">市場情報</a>
 <a href="/blog/">市場分析</a>
-<a href="/about.html">關於我們</a>
-<a href="/methodology.html">方法論</a>
-<a href="/faq.html">常見問題</a>
+<a href="/about.html">關於</a>
+<a href="/delivery.html" style="color:white;font-weight:700">📋 交付管理</a>
 </nav>
 <div class="container">
 <h1>📋 報表交付計畫表</h1>
@@ -577,7 +646,7 @@ footer{{text-align:center;padding:30px 20px;color:#94a3b8;font-size:12px}}
 
 <div class="section">
 <h2>🔧 Cron 系統狀態</h2>
-<table><tr><th>Job</th><th>上次執行</th><th>狀態</th><th>錯誤</th></tr>
+<table><tr><th>Job</th><th>排程</th><th>上次執行</th><th>下次預計</th><th>狀態</th><th>錯誤</th></tr>
 {cron_rows}</table>
 </div>
 
