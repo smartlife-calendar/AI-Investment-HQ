@@ -1,0 +1,217 @@
+#!/usr/bin/env python3
+"""
+Article Generator — 從記者發現生成 Blog 文章
+=============================================
+Reads newsroom_report.json, picks high-severity findings,
+generates a blog article using Claude API.
+"""
+import json, os, sys, requests, base64, re
+from datetime import datetime
+
+CLAUDE_API_KEY = os.environ.get('CLAUDE_API_KEY', '')
+GH_TOKEN = os.environ.get('GH_TOKEN', '')
+REPO = 'smartlife-calendar/AI-Investment-HQ'
+BRANCH = 'gh-pages'
+
+
+def generate_article(findings, model='claude-sonnet-4-6'):
+    """Generate a blog article from findings."""
+    if not CLAUDE_API_KEY:
+        print("❌ No CLAUDE_API_KEY")
+        return None
+    
+    # Build prompt from findings
+    high = [f for f in findings if f.get('severity') == 'high']
+    medium = [f for f in findings if f.get('severity') == 'medium']
+    
+    if not high and not medium:
+        print("ℹ️ No significant findings to write about")
+        return None
+    
+    findings_text = ""
+    for f in (high + medium)[:15]:
+        findings_text += f"\n- [{f['severity'].upper()}] {f['emoji']} {f['title']}: {f['detail']}"
+    
+    today = datetime.utcnow().strftime('%Y-%m-%d')
+    
+    prompt = f"""你是 StockIQ 研究團隊的資深分析師。根據以下市場情報發現，撰寫一篇深度分析文章。
+
+今日日期: {today}
+
+市場情報發現:
+{findings_text}
+
+要求:
+1. 文章標題要有觀點（不是中性報導，要有判斷）
+2. 開頭用一句話抓住讀者（hook）
+3. 分析「為什麼」而不只是「是什麼」
+4. 連結不同發現之間的關聯性
+5. 給出具體的投資啟示（不是買賣建議，而是思考方向）
+6. 結尾預告下一步要觀察什麼
+7. 1500-2500 字
+8. 使用繁體中文
+9. 語氣要像真人分析師，不是 AI
+
+輸出純 HTML（不需要 DOCTYPE/head/body，只要文章內容的 HTML）。
+用 h2, h3, p, ul/li, blockquote 等標籤。
+不要用 markdown。"""
+
+    headers = {
+        'x-api-key': CLAUDE_API_KEY,
+        'content-type': 'application/json',
+        'anthropic-version': '2023-06-01',
+    }
+    
+    payload = {
+        'model': model,
+        'max_tokens': 4096,
+        'messages': [{'role': 'user', 'content': prompt}],
+    }
+    
+    try:
+        r = requests.post('https://api.anthropic.com/v1/messages', 
+                         headers=headers, json=payload, timeout=120)
+        if r.status_code == 200:
+            content = r.json()['content'][0]['text']
+            # Clean markdown fences if any
+            content = re.sub(r'^```html\s*', '', content)
+            content = re.sub(r'\s*```\s*$', '', content)
+            return content
+        else:
+            print(f"❌ Claude API error: {r.status_code} {r.text[:200]}")
+            return None
+    except Exception as e:
+        print(f"❌ Article generation failed: {e}")
+        return None
+
+
+def wrap_article(content, title, date_str):
+    """Wrap article content in full HTML page."""
+    slug = re.sub(r'[^\w\s-]', '', title.lower()).strip().replace(' ', '-')[:50]
+    
+    return f'''<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{title} — StockIQ</title>
+<meta name="description" content="{title} - StockIQ 研究團隊深度分析">
+<link rel="canonical" href="https://stockiq.tw/blog/{date_str}-daily-intelligence.html">
+<meta property="og:title" content="{title}">
+<meta property="og:type" content="article">
+<script type="application/ld+json">
+{{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "{title}",
+  "datePublished": "{date_str}",
+  "author": {{"@type": "Organization", "name": "StockIQ 研究團隊"}},
+  "publisher": {{"@type": "Organization", "name": "StockIQ"}}
+}}
+</script>
+<style>
+body{{font-family:-apple-system,BlinkMacSystemFont,sans-serif;max-width:800px;margin:0 auto;padding:20px;color:#1e293b;line-height:1.8}}
+.nav{{background:#1e1b4b;padding:12px 20px;text-align:center;margin:-20px -20px 20px}}
+.nav a{{color:#a5b4fc;text-decoration:none;font-size:13px;margin:0 12px}}
+.nav .brand{{color:white;font-weight:800;font-size:18px;margin-right:20px}}
+h1{{font-size:24px;font-weight:900;margin:20px 0 8px}}
+h2{{font-size:18px;margin:24px 0 8px;color:#1e1b4b}}
+h3{{font-size:15px;margin:16px 0 6px}}
+p{{margin:8px 0}}
+blockquote{{border-left:4px solid #6366f1;padding:8px 16px;margin:12px 0;background:#f8fafc;color:#475569}}
+ul,ol{{padding-left:24px}}
+li{{margin:4px 0}}
+.meta{{color:#64748b;font-size:13px}}
+.disclaimer{{background:#fef3c7;padding:12px;border-radius:8px;font-size:12px;margin:20px 0;color:#92400e}}
+</style>
+</head>
+<body>
+<nav class="nav">
+<a href="/" class="brand">📊 StockIQ</a>
+<a href="/research/">研究中心</a>
+<a href="/intelligence.html">市場情報</a>
+<a href="/blog/">市場分析</a>
+<a href="/about.html">關於</a>
+</nav>
+<h1>{title}</h1>
+<p class="meta">📅 {date_str} · StockIQ 研究團隊</p>
+{content}
+<div class="disclaimer">⚠️ 本文由 StockIQ 研究團隊撰寫，僅供參考，不構成投資建議。投資有風險，請自行評估。</div>
+<p style="text-align:center;margin:20px 0"><a href="/blog/" style="color:#6366f1">← 更多分析文章</a></p>
+</body>
+</html>'''
+
+
+def publish_article(html, filename):
+    """Push article to gh-pages."""
+    if not GH_TOKEN:
+        # Save locally only
+        os.makedirs('/data/workspace/blog', exist_ok=True)
+        with open(f'/data/workspace/blog/{filename}', 'w') as f:
+            f.write(html)
+        print(f"✅ Saved locally: blog/{filename}")
+        return True
+    
+    headers = {'Authorization': f'token {GH_TOKEN}'}
+    api_url = f'https://api.github.com/repos/{REPO}/contents/blog/{filename}'
+    
+    r = requests.get(api_url, headers=headers, params={'ref': BRANCH})
+    sha = r.json().get('sha') if r.status_code == 200 else None
+    
+    encoded = base64.b64encode(html.encode('utf-8')).decode('utf-8')
+    payload = {
+        'message': f'📝 Daily intelligence: {filename}',
+        'content': encoded,
+        'branch': BRANCH,
+    }
+    if sha:
+        payload['sha'] = sha
+    
+    r = requests.put(api_url, headers=headers, json=payload)
+    if r.status_code in (200, 201):
+        print(f"✅ Published: blog/{filename}")
+        return True
+    else:
+        print(f"❌ Publish failed: {r.status_code}")
+        return False
+
+
+def main():
+    """Generate article from latest newsroom report."""
+    report_path = '/data/workspace/data/newsroom_report.json'
+    
+    if not os.path.exists(report_path):
+        print("❌ No newsroom_report.json — run newsroom.py first")
+        return
+    
+    with open(report_path) as f:
+        report = json.load(f)
+    
+    findings = report.get('findings', [])
+    if not findings:
+        print("ℹ️ No findings to write about")
+        return
+    
+    print(f"📝 Generating article from {len(findings)} findings...")
+    
+    # Generate article
+    content = generate_article(findings)
+    if not content:
+        return
+    
+    # Extract title (first h2 or use default)
+    title_match = re.search(r'<h2[^>]*>(.*?)</h2>', content)
+    if title_match:
+        title = re.sub(r'<[^>]+>', '', title_match.group(1))
+    else:
+        title = f"市場情報日報 — {datetime.utcnow().strftime('%Y-%m-%d')}"
+    
+    today = datetime.utcnow().strftime('%Y-%m-%d')
+    filename = f'{today}-daily-intelligence.html'
+    
+    full_html = wrap_article(content, title, today)
+    publish_article(full_html, filename)
+
+
+if __name__ == '__main__':
+    main()
