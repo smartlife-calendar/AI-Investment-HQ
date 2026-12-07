@@ -1,50 +1,176 @@
-<!DOCTYPE html><html lang="zh-TW"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>AI 台股深度分析 — StockIQ</title>
-<style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:-apple-system,sans-serif;background:#f8fafc;color:#1e293b}</style></head><body>
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>台股 AI 深度個股分析 — StockIQ</title>
+<meta name="description" content="台股 AI 深度個股分析，涵蓋投資論點、催化劑、進場計畫、護城河分析">
+<link rel="canonical" href="https://stockiq.tw/tw/reports/">
+<style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f8fafc;color:#1e293b;line-height:1.6}</style>
+</head>
+<body>
 <div style="max-width:800px;margin:0 auto;padding:16px">
-<a href="/tw/" style="color:#4f46e5;text-decoration:none;font-size:13px">← 返回台股總覽</a>
-<h1 style="font-size:20px;font-weight:900;margin:12px 0 4px">🔬 AI 台股深度分析</h1>
-<p style="font-size:12px;color:#64748b">每週六自動生成 · 共 8 份報告 · 按日期排列</p>
-<div style="margin-top:16px"><div style="margin-bottom:20px"><div style="font-size:14px;font-weight:800;margin-bottom:8px">📅 2026-12-06 <span style="font-size:11px;color:#64748b;background:#f1f5f9;padding:2px 8px;border-radius:10px">8份</span></div><a href="/tw/reports/1451.html" style="text-decoration:none;color:inherit;display:block;margin-bottom:6px">
-<div style="background:white;border-radius:10px;padding:12px 14px;border:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;transition:transform 0.15s" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">
-<div><strong>1451 年興</strong> <span style="background:#2563eb;color:white;font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;margin-left:4px">波段做多</span>
-<div style="font-size:12px;color:#374151;margin-top:2px">紡織回暖週期股，低估值+高殖利率吸引法人重佈局</div>
-<div style="font-size:10px;color:#94a3b8">紡織 · Score 11</div>
-</div></div></a><a href="/tw/reports/2542.html" style="text-decoration:none;color:inherit;display:block;margin-bottom:6px">
-<div style="background:white;border-radius:10px;padding:12px 14px;border:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;transition:transform 0.15s" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">
-<div><strong>2542 興富發</strong> <span style="background:#2563eb;color:white;font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;margin-left:4px">波段做多</span>
-<div style="font-size:12px;color:#374151;margin-top:2px">高殖利率營建股，估值吸引但成長減速，大盤空頭風險需謹慎</div>
-<div style="font-size:10px;color:#94a3b8">營建 · Score 10</div>
-</div></div></a><a href="/tw/reports/2395.html" style="text-decoration:none;color:inherit;display:block;margin-bottom:6px">
-<div style="background:white;border-radius:10px;padding:12px 14px;border:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;transition:transform 0.15s" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">
-<div><strong>2395 研華</strong> <span style="background:#2563eb;color:white;font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;margin-left:4px">波段做多</span>
-<div style="font-size:12px;color:#374151;margin-top:2px">研華(2395)：工業電腦景氣復甦，營收爆發+88%但估值需謹慎</div>
-<div style="font-size:10px;color:#94a3b8">電腦週邊 · Score 10</div>
-</div></div></a><a href="/tw/reports/2636.html" style="text-decoration:none;color:inherit;display:block;margin-bottom:6px">
-<div style="background:white;border-radius:10px;padding:12px 14px;border:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;transition:transform 0.15s" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">
-<div><strong>2636 台驊控股</strong> <span style="background:#2563eb;color:white;font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;margin-left:4px">波段做多</span>
-<div style="font-size:12px;color:#374151;margin-top:2px">航運景氣復甦+低估值雙引擎，但ROE效率隱憂待觀察</div>
-<div style="font-size:10px;color:#94a3b8">航運 · Score 10</div>
-</div></div></a><a href="/tw/reports/5434.html" style="text-decoration:none;color:inherit;display:block;margin-bottom:6px">
-<div style="background:white;border-radius:10px;padding:12px 14px;border:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;transition:transform 0.15s" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">
-<div><strong>5434 崇越</strong> <span style="background:#2563eb;color:white;font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;margin-left:4px">波段做多</span>
-<div style="font-size:12px;color:#374151;margin-top:2px">電子通路龍頭營收爆發，法人同買加速，但ROE效率堪憂需密切觀察</div>
-<div style="font-size:10px;color:#94a3b8">電子通路 · Score 10</div>
-</div></div></a><a href="/tw/reports/1603.html" style="text-decoration:none;color:inherit;display:block;margin-bottom:6px">
-<div style="background:white;border-radius:10px;padding:12px 14px;border:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;transition:transform 0.15s" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">
-<div><strong>1603 華電</strong> <span style="background:#2563eb;color:white;font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;margin-left:4px">波段做多</span>
-<div style="font-size:12px;color:#374151;margin-top:2px">華電低估值高殖利率股，法人搶籌面臨大盤空頭逆風</div>
-<div style="font-size:10px;color:#94a3b8">電纜 · Score 10</div>
-</div></div></a><a href="/tw/reports/2357.html" style="text-decoration:none;color:inherit;display:block;margin-bottom:6px">
-<div style="background:white;border-radius:10px;padding:12px 14px;border:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;transition:transform 0.15s" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">
-<div><strong>2357 華碩</strong> <span style="background:#2563eb;color:white;font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;margin-left:4px">波段做多</span>
-<div style="font-size:12px;color:#374151;margin-top:2px">華碩營收爆發+低估值，外資連買但投信倒貨，短期需防空頭風險</div>
-<div style="font-size:10px;color:#94a3b8">電腦週邊 · Score 10</div>
-</div></div></a><a href="/tw/reports/8213.html" style="text-decoration:none;color:inherit;display:block;margin-bottom:6px">
-<div style="background:white;border-radius:10px;padding:12px 14px;border:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;transition:transform 0.15s" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">
-<div><strong>8213 志超</strong> <span style="background:#2563eb;color:white;font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;margin-left:4px">波段做多</span>
-<div style="font-size:12px;color:#374151;margin-top:2px">志超(8213)：低估值高成長電子零組件，法人連買信號強烈</div>
-<div style="font-size:10px;color:#94a3b8">電子零組件 · Score 10</div>
-</div></div></a></div></div>
-<div style="text-align:center;padding:20px;font-size:11px;color:#94a3b8">⚠️ AI 生成僅供參考<br>© 2026 StockIQ.tw</div>
+<a href="/tw/" style="color:#4f46e5;text-decoration:none;font-size:13px">← 返回</a>
+<h1 style="font-size:22px;font-weight:900;margin:12px 0 4px">🔬 台股 AI 深度個股分析</h1>
+<p style="font-size:13px;color:#64748b;margin-bottom:4px">每週六自動生成 · 針對 BUY 訊號股票深度分析</p>
+<p style="font-size:11px;color:#94a3b8;margin-bottom:16px">28 支股票 · 4 個報告日期 · 34 份歷史報告</p>
+<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px"><a href="#2026-12-06" style="padding:4px 12px;border-radius:12px;font-size:12px;font-weight:600;background:#4f46e5;color:white;text-decoration:none">最新 (8)</a><a href="#2026-10-10" style="padding:4px 12px;border-radius:12px;font-size:12px;font-weight:600;background:#f1f5f9;color:#475569;text-decoration:none">2026-10-10 (8)</a><a href="#2026-10-09" style="padding:4px 12px;border-radius:12px;font-size:12px;font-weight:600;background:#f1f5f9;color:#475569;text-decoration:none">2026-10-09 (8)</a><a href="#2026-10-05" style="padding:4px 12px;border-radius:12px;font-size:12px;font-weight:600;background:#f1f5f9;color:#475569;text-decoration:none">2026-10-05 (10)</a></div>
+<div id="2026-12-06" style="margin-bottom:24px">
+<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+<div style="font-size:15px;font-weight:800;color:#1e293b">📅 2026-12-06</div>
+<span style="font-size:11px;color:#64748b;background:#f1f5f9;padding:2px 8px;border-radius:10px">8 份報告</span>
+</div><a href="/tw/reports/1451-2026-12-06.html" style="text-decoration:none;color:inherit;display:block;margin-bottom:6px">
+<div style="background:white;border-radius:10px;padding:12px 16px;border:1px solid #e2e8f0;display:flex;align-items:center;gap:10px" onmouseover="this.style.boxShadow='0 2px 8px rgba(0,0,0,0.08)'" onmouseout="this.style.boxShadow=''">
+<strong style="font-size:14px;min-width:60px">1451</strong>
+<span style="font-size:12px;color:#64748b">2026-12-06</span>
+</div></a><a href="/tw/reports/1603-2026-12-06.html" style="text-decoration:none;color:inherit;display:block;margin-bottom:6px">
+<div style="background:white;border-radius:10px;padding:12px 16px;border:1px solid #e2e8f0;display:flex;align-items:center;gap:10px" onmouseover="this.style.boxShadow='0 2px 8px rgba(0,0,0,0.08)'" onmouseout="this.style.boxShadow=''">
+<strong style="font-size:14px;min-width:60px">1603</strong>
+<span style="font-size:12px;color:#64748b">2026-12-06</span>
+</div></a><a href="/tw/reports/2357-2026-12-06.html" style="text-decoration:none;color:inherit;display:block;margin-bottom:6px">
+<div style="background:white;border-radius:10px;padding:12px 16px;border:1px solid #e2e8f0;display:flex;align-items:center;gap:10px" onmouseover="this.style.boxShadow='0 2px 8px rgba(0,0,0,0.08)'" onmouseout="this.style.boxShadow=''">
+<strong style="font-size:14px;min-width:60px">2357</strong>
+<span style="font-size:12px;color:#64748b">2026-12-06</span>
+</div></a><a href="/tw/reports/2395-2026-12-06.html" style="text-decoration:none;color:inherit;display:block;margin-bottom:6px">
+<div style="background:white;border-radius:10px;padding:12px 16px;border:1px solid #e2e8f0;display:flex;align-items:center;gap:10px" onmouseover="this.style.boxShadow='0 2px 8px rgba(0,0,0,0.08)'" onmouseout="this.style.boxShadow=''">
+<strong style="font-size:14px;min-width:60px">2395</strong>
+<span style="font-size:12px;color:#64748b">2026-12-06</span>
+</div></a><a href="/tw/reports/2542-2026-12-06.html" style="text-decoration:none;color:inherit;display:block;margin-bottom:6px">
+<div style="background:white;border-radius:10px;padding:12px 16px;border:1px solid #e2e8f0;display:flex;align-items:center;gap:10px" onmouseover="this.style.boxShadow='0 2px 8px rgba(0,0,0,0.08)'" onmouseout="this.style.boxShadow=''">
+<strong style="font-size:14px;min-width:60px">2542</strong>
+<span style="font-size:12px;color:#64748b">2026-12-06</span>
+</div></a><a href="/tw/reports/2636-2026-12-06.html" style="text-decoration:none;color:inherit;display:block;margin-bottom:6px">
+<div style="background:white;border-radius:10px;padding:12px 16px;border:1px solid #e2e8f0;display:flex;align-items:center;gap:10px" onmouseover="this.style.boxShadow='0 2px 8px rgba(0,0,0,0.08)'" onmouseout="this.style.boxShadow=''">
+<strong style="font-size:14px;min-width:60px">2636</strong>
+<span style="font-size:12px;color:#64748b">2026-12-06</span>
+</div></a><a href="/tw/reports/5434-2026-12-06.html" style="text-decoration:none;color:inherit;display:block;margin-bottom:6px">
+<div style="background:white;border-radius:10px;padding:12px 16px;border:1px solid #e2e8f0;display:flex;align-items:center;gap:10px" onmouseover="this.style.boxShadow='0 2px 8px rgba(0,0,0,0.08)'" onmouseout="this.style.boxShadow=''">
+<strong style="font-size:14px;min-width:60px">5434</strong>
+<span style="font-size:12px;color:#64748b">2026-12-06</span>
+</div></a><a href="/tw/reports/8213-2026-12-06.html" style="text-decoration:none;color:inherit;display:block;margin-bottom:6px">
+<div style="background:white;border-radius:10px;padding:12px 16px;border:1px solid #e2e8f0;display:flex;align-items:center;gap:10px" onmouseover="this.style.boxShadow='0 2px 8px rgba(0,0,0,0.08)'" onmouseout="this.style.boxShadow=''">
+<strong style="font-size:14px;min-width:60px">8213</strong>
+<span style="font-size:12px;color:#64748b">2026-12-06</span>
+</div></a></div><div id="2026-10-10" style="margin-bottom:24px">
+<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+<div style="font-size:15px;font-weight:800;color:#1e293b">📅 2026-10-10</div>
+<span style="font-size:11px;color:#64748b;background:#f1f5f9;padding:2px 8px;border-radius:10px">8 份報告</span>
+</div><a href="/tw/reports/2027-2026-10-10.html" style="text-decoration:none;color:inherit;display:block;margin-bottom:6px">
+<div style="background:white;border-radius:10px;padding:12px 16px;border:1px solid #e2e8f0;display:flex;align-items:center;gap:10px" onmouseover="this.style.boxShadow='0 2px 8px rgba(0,0,0,0.08)'" onmouseout="this.style.boxShadow=''">
+<strong style="font-size:14px;min-width:60px">2027</strong>
+<span style="font-size:12px;color:#64748b">2026-10-10</span>
+</div></a><a href="/tw/reports/2072-2026-10-10.html" style="text-decoration:none;color:inherit;display:block;margin-bottom:6px">
+<div style="background:white;border-radius:10px;padding:12px 16px;border:1px solid #e2e8f0;display:flex;align-items:center;gap:10px" onmouseover="this.style.boxShadow='0 2px 8px rgba(0,0,0,0.08)'" onmouseout="this.style.boxShadow=''">
+<strong style="font-size:14px;min-width:60px">2072</strong>
+<span style="font-size:12px;color:#64748b">2026-10-10</span>
+</div></a><a href="/tw/reports/2855-2026-10-10.html" style="text-decoration:none;color:inherit;display:block;margin-bottom:6px">
+<div style="background:white;border-radius:10px;padding:12px 16px;border:1px solid #e2e8f0;display:flex;align-items:center;gap:10px" onmouseover="this.style.boxShadow='0 2px 8px rgba(0,0,0,0.08)'" onmouseout="this.style.boxShadow=''">
+<strong style="font-size:14px;min-width:60px">2855</strong>
+<span style="font-size:12px;color:#64748b">2026-10-10</span>
+</div></a><a href="/tw/reports/3231-2026-10-10.html" style="text-decoration:none;color:inherit;display:block;margin-bottom:6px">
+<div style="background:white;border-radius:10px;padding:12px 16px;border:1px solid #e2e8f0;display:flex;align-items:center;gap:10px" onmouseover="this.style.boxShadow='0 2px 8px rgba(0,0,0,0.08)'" onmouseout="this.style.boxShadow=''">
+<strong style="font-size:14px;min-width:60px">3231</strong>
+<span style="font-size:12px;color:#64748b">2026-10-10</span>
+</div></a><a href="/tw/reports/6214-2026-10-10.html" style="text-decoration:none;color:inherit;display:block;margin-bottom:6px">
+<div style="background:white;border-radius:10px;padding:12px 16px;border:1px solid #e2e8f0;display:flex;align-items:center;gap:10px" onmouseover="this.style.boxShadow='0 2px 8px rgba(0,0,0,0.08)'" onmouseout="this.style.boxShadow=''">
+<strong style="font-size:14px;min-width:60px">6214</strong>
+<span style="font-size:12px;color:#64748b">2026-10-10</span>
+</div></a><a href="/tw/reports/6691-2026-10-10.html" style="text-decoration:none;color:inherit;display:block;margin-bottom:6px">
+<div style="background:white;border-radius:10px;padding:12px 16px;border:1px solid #e2e8f0;display:flex;align-items:center;gap:10px" onmouseover="this.style.boxShadow='0 2px 8px rgba(0,0,0,0.08)'" onmouseout="this.style.boxShadow=''">
+<strong style="font-size:14px;min-width:60px">6691</strong>
+<span style="font-size:12px;color:#64748b">2026-10-10</span>
+</div></a><a href="/tw/reports/9904-2026-10-10.html" style="text-decoration:none;color:inherit;display:block;margin-bottom:6px">
+<div style="background:white;border-radius:10px;padding:12px 16px;border:1px solid #e2e8f0;display:flex;align-items:center;gap:10px" onmouseover="this.style.boxShadow='0 2px 8px rgba(0,0,0,0.08)'" onmouseout="this.style.boxShadow=''">
+<strong style="font-size:14px;min-width:60px">9904</strong>
+<span style="font-size:12px;color:#64748b">2026-10-10</span>
+</div></a><a href="/tw/reports/9945-2026-10-10.html" style="text-decoration:none;color:inherit;display:block;margin-bottom:6px">
+<div style="background:white;border-radius:10px;padding:12px 16px;border:1px solid #e2e8f0;display:flex;align-items:center;gap:10px" onmouseover="this.style.boxShadow='0 2px 8px rgba(0,0,0,0.08)'" onmouseout="this.style.boxShadow=''">
+<strong style="font-size:14px;min-width:60px">9945</strong>
+<span style="font-size:12px;color:#64748b">2026-10-10</span>
+</div></a></div><div id="2026-10-09" style="margin-bottom:24px">
+<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+<div style="font-size:15px;font-weight:800;color:#1e293b">📅 2026-10-09</div>
+<span style="font-size:11px;color:#64748b;background:#f1f5f9;padding:2px 8px;border-radius:10px">8 份報告</span>
+</div><a href="/tw/reports/2360-2026-10-09.html" style="text-decoration:none;color:inherit;display:block;margin-bottom:6px">
+<div style="background:white;border-radius:10px;padding:12px 16px;border:1px solid #e2e8f0;display:flex;align-items:center;gap:10px" onmouseover="this.style.boxShadow='0 2px 8px rgba(0,0,0,0.08)'" onmouseout="this.style.boxShadow=''">
+<strong style="font-size:14px;min-width:60px">2360</strong>
+<span style="font-size:12px;color:#64748b">2026-10-09</span>
+</div></a><a href="/tw/reports/2404-2026-10-09.html" style="text-decoration:none;color:inherit;display:block;margin-bottom:6px">
+<div style="background:white;border-radius:10px;padding:12px 16px;border:1px solid #e2e8f0;display:flex;align-items:center;gap:10px" onmouseover="this.style.boxShadow='0 2px 8px rgba(0,0,0,0.08)'" onmouseout="this.style.boxShadow=''">
+<strong style="font-size:14px;min-width:60px">2404</strong>
+<span style="font-size:12px;color:#64748b">2026-10-09</span>
+</div></a><a href="/tw/reports/2451-2026-10-09.html" style="text-decoration:none;color:inherit;display:block;margin-bottom:6px">
+<div style="background:white;border-radius:10px;padding:12px 16px;border:1px solid #e2e8f0;display:flex;align-items:center;gap:10px" onmouseover="this.style.boxShadow='0 2px 8px rgba(0,0,0,0.08)'" onmouseout="this.style.boxShadow=''">
+<strong style="font-size:14px;min-width:60px">2451</strong>
+<span style="font-size:12px;color:#64748b">2026-10-09</span>
+</div></a><a href="/tw/reports/3028-2026-10-09.html" style="text-decoration:none;color:inherit;display:block;margin-bottom:6px">
+<div style="background:white;border-radius:10px;padding:12px 16px;border:1px solid #e2e8f0;display:flex;align-items:center;gap:10px" onmouseover="this.style.boxShadow='0 2px 8px rgba(0,0,0,0.08)'" onmouseout="this.style.boxShadow=''">
+<strong style="font-size:14px;min-width:60px">3028</strong>
+<span style="font-size:12px;color:#64748b">2026-10-09</span>
+</div></a><a href="/tw/reports/6196-2026-10-09.html" style="text-decoration:none;color:inherit;display:block;margin-bottom:6px">
+<div style="background:white;border-radius:10px;padding:12px 16px;border:1px solid #e2e8f0;display:flex;align-items:center;gap:10px" onmouseover="this.style.boxShadow='0 2px 8px rgba(0,0,0,0.08)'" onmouseout="this.style.boxShadow=''">
+<strong style="font-size:14px;min-width:60px">6196</strong>
+<span style="font-size:12px;color:#64748b">2026-10-09</span>
+</div></a><a href="/tw/reports/6214-2026-10-09.html" style="text-decoration:none;color:inherit;display:block;margin-bottom:6px">
+<div style="background:white;border-radius:10px;padding:12px 16px;border:1px solid #e2e8f0;display:flex;align-items:center;gap:10px" onmouseover="this.style.boxShadow='0 2px 8px rgba(0,0,0,0.08)'" onmouseout="this.style.boxShadow=''">
+<strong style="font-size:14px;min-width:60px">6214</strong>
+<span style="font-size:12px;color:#64748b">2026-10-09</span>
+</div></a><a href="/tw/reports/6691-2026-10-09.html" style="text-decoration:none;color:inherit;display:block;margin-bottom:6px">
+<div style="background:white;border-radius:10px;padding:12px 16px;border:1px solid #e2e8f0;display:flex;align-items:center;gap:10px" onmouseover="this.style.boxShadow='0 2px 8px rgba(0,0,0,0.08)'" onmouseout="this.style.boxShadow=''">
+<strong style="font-size:14px;min-width:60px">6691</strong>
+<span style="font-size:12px;color:#64748b">2026-10-09</span>
+</div></a><a href="/tw/reports/9945-2026-10-09.html" style="text-decoration:none;color:inherit;display:block;margin-bottom:6px">
+<div style="background:white;border-radius:10px;padding:12px 16px;border:1px solid #e2e8f0;display:flex;align-items:center;gap:10px" onmouseover="this.style.boxShadow='0 2px 8px rgba(0,0,0,0.08)'" onmouseout="this.style.boxShadow=''">
+<strong style="font-size:14px;min-width:60px">9945</strong>
+<span style="font-size:12px;color:#64748b">2026-10-09</span>
+</div></a></div><div id="2026-10-05" style="margin-bottom:24px">
+<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+<div style="font-size:15px;font-weight:800;color:#1e293b">📅 2026-10-05</div>
+<span style="font-size:11px;color:#64748b;background:#f1f5f9;padding:2px 8px;border-radius:10px">10 份報告</span>
+</div><a href="/tw/reports/2072-2026-10-05.html" style="text-decoration:none;color:inherit;display:block;margin-bottom:6px">
+<div style="background:white;border-radius:10px;padding:12px 16px;border:1px solid #e2e8f0;display:flex;align-items:center;gap:10px" onmouseover="this.style.boxShadow='0 2px 8px rgba(0,0,0,0.08)'" onmouseout="this.style.boxShadow=''">
+<strong style="font-size:14px;min-width:60px">2072</strong>
+<span style="font-size:12px;color:#64748b">2026-10-05</span>
+</div></a><a href="/tw/reports/2347-2026-10-05.html" style="text-decoration:none;color:inherit;display:block;margin-bottom:6px">
+<div style="background:white;border-radius:10px;padding:12px 16px;border:1px solid #e2e8f0;display:flex;align-items:center;gap:10px" onmouseover="this.style.boxShadow='0 2px 8px rgba(0,0,0,0.08)'" onmouseout="this.style.boxShadow=''">
+<strong style="font-size:14px;min-width:60px">2347</strong>
+<span style="font-size:12px;color:#64748b">2026-10-05</span>
+</div></a><a href="/tw/reports/2376-2026-10-05.html" style="text-decoration:none;color:inherit;display:block;margin-bottom:6px">
+<div style="background:white;border-radius:10px;padding:12px 16px;border:1px solid #e2e8f0;display:flex;align-items:center;gap:10px" onmouseover="this.style.boxShadow='0 2px 8px rgba(0,0,0,0.08)'" onmouseout="this.style.boxShadow=''">
+<strong style="font-size:14px;min-width:60px">2376</strong>
+<span style="font-size:12px;color:#64748b">2026-10-05</span>
+</div></a><a href="/tw/reports/2404-2026-10-05.html" style="text-decoration:none;color:inherit;display:block;margin-bottom:6px">
+<div style="background:white;border-radius:10px;padding:12px 16px;border:1px solid #e2e8f0;display:flex;align-items:center;gap:10px" onmouseover="this.style.boxShadow='0 2px 8px rgba(0,0,0,0.08)'" onmouseout="this.style.boxShadow=''">
+<strong style="font-size:14px;min-width:60px">2404</strong>
+<span style="font-size:12px;color:#64748b">2026-10-05</span>
+</div></a><a href="/tw/reports/2491-2026-10-05.html" style="text-decoration:none;color:inherit;display:block;margin-bottom:6px">
+<div style="background:white;border-radius:10px;padding:12px 16px;border:1px solid #e2e8f0;display:flex;align-items:center;gap:10px" onmouseover="this.style.boxShadow='0 2px 8px rgba(0,0,0,0.08)'" onmouseout="this.style.boxShadow=''">
+<strong style="font-size:14px;min-width:60px">2491</strong>
+<span style="font-size:12px;color:#64748b">2026-10-05</span>
+</div></a><a href="/tw/reports/3054-2026-10-05.html" style="text-decoration:none;color:inherit;display:block;margin-bottom:6px">
+<div style="background:white;border-radius:10px;padding:12px 16px;border:1px solid #e2e8f0;display:flex;align-items:center;gap:10px" onmouseover="this.style.boxShadow='0 2px 8px rgba(0,0,0,0.08)'" onmouseout="this.style.boxShadow=''">
+<strong style="font-size:14px;min-width:60px">3054</strong>
+<span style="font-size:12px;color:#64748b">2026-10-05</span>
+</div></a><a href="/tw/reports/3702-2026-10-05.html" style="text-decoration:none;color:inherit;display:block;margin-bottom:6px">
+<div style="background:white;border-radius:10px;padding:12px 16px;border:1px solid #e2e8f0;display:flex;align-items:center;gap:10px" onmouseover="this.style.boxShadow='0 2px 8px rgba(0,0,0,0.08)'" onmouseout="this.style.boxShadow=''">
+<strong style="font-size:14px;min-width:60px">3702</strong>
+<span style="font-size:12px;color:#64748b">2026-10-05</span>
+</div></a><a href="/tw/reports/3706-2026-10-05.html" style="text-decoration:none;color:inherit;display:block;margin-bottom:6px">
+<div style="background:white;border-radius:10px;padding:12px 16px;border:1px solid #e2e8f0;display:flex;align-items:center;gap:10px" onmouseover="this.style.boxShadow='0 2px 8px rgba(0,0,0,0.08)'" onmouseout="this.style.boxShadow=''">
+<strong style="font-size:14px;min-width:60px">3706</strong>
+<span style="font-size:12px;color:#64748b">2026-10-05</span>
+</div></a><a href="/tw/reports/6152-2026-10-05.html" style="text-decoration:none;color:inherit;display:block;margin-bottom:6px">
+<div style="background:white;border-radius:10px;padding:12px 16px;border:1px solid #e2e8f0;display:flex;align-items:center;gap:10px" onmouseover="this.style.boxShadow='0 2px 8px rgba(0,0,0,0.08)'" onmouseout="this.style.boxShadow=''">
+<strong style="font-size:14px;min-width:60px">6152</strong>
+<span style="font-size:12px;color:#64748b">2026-10-05</span>
+</div></a><a href="/tw/reports/6691-2026-10-05.html" style="text-decoration:none;color:inherit;display:block;margin-bottom:6px">
+<div style="background:white;border-radius:10px;padding:12px 16px;border:1px solid #e2e8f0;display:flex;align-items:center;gap:10px" onmouseover="this.style.boxShadow='0 2px 8px rgba(0,0,0,0.08)'" onmouseout="this.style.boxShadow=''">
+<strong style="font-size:14px;min-width:60px">6691</strong>
+<span style="font-size:12px;color:#64748b">2026-10-05</span>
+</div></a></div>
+<div style="text-align:center;padding:24px;font-size:11px;color:#94a3b8">
+⚠️ AI 生成報告僅供參考，不構成投資建議
+</div>
+<div style="text-align:center;margin:12px 0">
+<a href="https://buymeacoffee.com/SmartLifeCalendar" target="_blank" style="display:inline-block;background:linear-gradient(135deg,#f59e0b,#d97706);color:white;padding:12px 32px;border-radius:24px;font-size:14px;font-weight:700;text-decoration:none">☕ 請我喝杯咖啡</a>
+</div>
 </div></body></html>
