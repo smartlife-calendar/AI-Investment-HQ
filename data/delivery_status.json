@@ -1,12 +1,12 @@
 {
-  "timestamp": "2026-12-07T05:02:28Z",
+  "timestamp": "2026-12-07T05:50:06Z",
   "deliveries": {
     "signals_us": {
       "name": "美股訊號 + 模擬交易",
       "producer": "Railway",
       "schedule": "10:00",
       "status": "warning",
-      "detail": "2026-12-05T10:04:54+08:00 (51h ago, max=48h) | 2026-10-13 (1325h ago, max=48h)",
+      "detail": "2026-12-05T10:04:54+08:00 (52h ago, max=48h) | 2026-10-13 (1326h ago, max=48h)",
       "desc": "signals.json, paper_portfolio.json"
     },
     "signals_tw": {
@@ -14,7 +14,7 @@
       "producer": "Railway",
       "schedule": "15:00",
       "status": "warning",
-      "detail": "2026-12-03T15:00:03+08:00 (94h ago, max=72h)",
+      "detail": "2026-12-03T15:00:03+08:00 (95h ago, max=72h)",
       "desc": "tw_signals.json"
     },
     "daily_report": {
@@ -38,7 +38,7 @@
       "producer": "OpenClaw",
       "schedule": "06:00",
       "status": "warning",
-      "detail": "2026-12-01T22:01:20Z (127h ago, max=48h)",
+      "detail": "2026-12-01T22:01:20Z (128h ago, max=48h)",
       "desc": "newsroom_report.json"
     },
     "weekly_report": {
@@ -78,7 +78,7 @@
       "producer": "OpenClaw",
       "schedule": "週六 18:00",
       "status": "ok",
-      "detail": "2026-12-06T03:06:26+08:00 (34h ago)",
+      "detail": "2026-12-06T03:06:26+08:00 (35h ago)",
       "desc": "earnings_roe.json"
     },
     "earnings_reports": {
@@ -115,47 +115,65 @@
     "market-monitor": {
       "status": "ok",
       "errors": 0,
-      "lastRun": "2026-12-04 23:47"
+      "lastRun": "2026-12-04 23:47",
+      "schedule": "*/15 8-23 * * 1-5",
+      "nextRun": "—"
     },
     "stockiq-weekly-report": {
       "status": "ok",
       "errors": 0,
-      "lastRun": "2026-12-05 14:00"
+      "lastRun": "2026-12-05 14:00",
+      "schedule": "0 14 * * 6",
+      "nextRun": "12/12 22:00 TW"
     },
     "stockiq-monthly-report": {
       "status": "ok",
       "errors": 0,
-      "lastRun": "2026-12-01 06:00"
+      "lastRun": "2026-12-01 06:00",
+      "schedule": "0 6 1 * *",
+      "nextRun": "01/01 14:00 TW"
     },
     "stockiq-market-intelligence": {
       "status": "ok",
       "errors": 0,
-      "lastRun": "2026-12-04 22:00"
+      "lastRun": "2026-12-04 22:00",
+      "schedule": "0 22 * * 1-5",
+      "nextRun": "12/08 06:00 TW"
     },
     "stockiq-tracking-review": {
       "status": "ok",
       "errors": 0,
-      "lastRun": "2026-12-01 08:00"
+      "lastRun": "2026-12-01 08:00",
+      "schedule": "0 8 1,15 * *",
+      "nextRun": "12/15 16:00 TW"
     },
     "stockiq-supply-demand-tracker": {
       "status": "ok",
       "errors": 0,
-      "lastRun": "2026-12-01 10:00"
+      "lastRun": "2026-12-01 10:00",
+      "schedule": "0 10 1 * *",
+      "nextRun": "01/01 18:00 TW"
     },
     "stockiq-weekly-deep-article": {
       "status": "ok",
       "errors": 0,
-      "lastRun": "2026-12-05 16:00"
+      "lastRun": "2026-12-05 16:00",
+      "schedule": "0 16 * * 6",
+      "nextRun": "12/13 00:00 TW"
     },
     "stockiq-deep-stock-reports": {
       "status": "ok",
       "errors": 0,
-      "lastRun": "never"
+      "lastRun": "never",
+      "schedule": "0 10 * * 6",
+      "nextRun": "12/12 18:00 TW"
     },
     "stockiq-delivery-audit": {
       "status": "warning",
       "errors": 2,
-      "lastRun": "2026-12-06 17:00"
+      "lastRun": "2026-12-06 17:00",
+      "schedule": "0 17 * * *",
+      "nextRun": "12/08 01:00 TW"
     }
   },
   "interlock": {
