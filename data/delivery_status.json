@@ -1,0 +1,165 @@
+{
+  "timestamp": "2026-12-07T05:01:01Z",
+  "deliveries": {
+    "signals_us": {
+      "name": "美股訊號 + 模擬交易",
+      "producer": "Railway",
+      "schedule": "10:00",
+      "status": "warning",
+      "detail": "2026-12-05T10:04:54+08:00 (51h ago, max=48h) | No generated_at field",
+      "desc": "signals.json, paper_portfolio.json"
+    },
+    "signals_tw": {
+      "name": "台股訊號",
+      "producer": "Railway",
+      "schedule": "15:00",
+      "status": "warning",
+      "detail": "2026-12-03T15:00:03+08:00 (94h ago, max=72h)",
+      "desc": "tw_signals.json"
+    },
+    "daily_report": {
+      "name": "每日報告",
+      "producer": "Railway",
+      "schedule": "10:00",
+      "status": "ok",
+      "detail": "URL OK (2026-12-04)",
+      "desc": "daily/YYYY-MM-DD.html"
+    },
+    "sector_flow": {
+      "name": "板塊資金流",
+      "producer": "Railway",
+      "schedule": "10:00",
+      "status": "ok",
+      "detail": "URL OK (2026-12-04)",
+      "desc": "sector-flow-YYYY-MM-DD.json"
+    },
+    "market_intelligence": {
+      "name": "市場情報",
+      "producer": "OpenClaw",
+      "schedule": "06:00",
+      "status": "warning",
+      "detail": "2026-12-01T22:01:20Z (127h ago, max=48h)",
+      "desc": "newsroom_report.json"
+    },
+    "weekly_report": {
+      "name": "週報",
+      "producer": "OpenClaw",
+      "schedule": "週六 22:00",
+      "status": "critical",
+      "detail": "blog/2026-12-05-weekly-report.html missing",
+      "desc": "blog/YYYY-MM-DD-weekly-report.html"
+    },
+    "deep_article": {
+      "name": "深度文章",
+      "producer": "OpenClaw",
+      "schedule": "週日 00:00",
+      "status": "ok",
+      "detail": "3 articles this week",
+      "desc": "blog/ 產業分析文章"
+    },
+    "deep_report_us": {
+      "name": "美股深度個股報告",
+      "producer": "OpenClaw",
+      "schedule": "週六 18:00",
+      "status": "critical",
+      "detail": "No recent reports found",
+      "desc": "reports/ 深度分析"
+    },
+    "deep_report_tw": {
+      "name": "台股深度個股報告",
+      "producer": "OpenClaw",
+      "schedule": "週六 18:00",
+      "status": "critical",
+      "detail": "No recent reports found",
+      "desc": "tw/reports/ 深度分析"
+    },
+    "earnings_calendar": {
+      "name": "財報日曆",
+      "producer": "OpenClaw",
+      "schedule": "週六 18:00",
+      "status": "ok",
+      "detail": "2026-12-06T03:06:26+08:00 (34h ago)",
+      "desc": "earnings_roe.json"
+    },
+    "earnings_reports": {
+      "name": "財報解讀",
+      "producer": "OpenClaw",
+      "schedule": "週六 18:00",
+      "status": "ok",
+      "detail": "2026Q3:94, 2026Q2:510, 2026Q1:56, 2021Q2:2",
+      "desc": "earnings/ Q3+Q4 覆蓋率"
+    },
+    "monthly_report": {
+      "name": "月報",
+      "producer": "OpenClaw",
+      "schedule": "每月1日 14:00",
+      "status": "warning",
+      "detail": "Latest is 2026-11 (this month missing)",
+      "desc": "blog/YYYY-MM-monthly-report.html"
+    },
+    "supply_demand": {
+      "name": "供需追蹤",
+      "producer": "OpenClaw",
+      "schedule": "每月1日 18:00",
+      "status": "warning",
+      "detail": "No timestamp field",
+      "desc": "supply_demand_tracker.json"
+    }
+  },
+  "summary": {
+    "ok": 5,
+    "warning": 5,
+    "critical": 3
+  },
+  "cron_health": {
+    "market-monitor": {
+      "status": "ok",
+      "errors": 0,
+      "lastRun": "2026-12-04 23:47"
+    },
+    "stockiq-weekly-report": {
+      "status": "ok",
+      "errors": 0,
+      "lastRun": "2026-12-05 14:00"
+    },
+    "stockiq-monthly-report": {
+      "status": "ok",
+      "errors": 0,
+      "lastRun": "2026-12-01 06:00"
+    },
+    "stockiq-market-intelligence": {
+      "status": "ok",
+      "errors": 0,
+      "lastRun": "2026-12-04 22:00"
+    },
+    "stockiq-tracking-review": {
+      "status": "ok",
+      "errors": 0,
+      "lastRun": "2026-12-01 08:00"
+    },
+    "stockiq-supply-demand-tracker": {
+      "status": "ok",
+      "errors": 0,
+      "lastRun": "2026-12-01 10:00"
+    },
+    "stockiq-weekly-deep-article": {
+      "status": "ok",
+      "errors": 0,
+      "lastRun": "2026-12-05 16:00"
+    },
+    "stockiq-deep-stock-reports": {
+      "status": "ok",
+      "errors": 0,
+      "lastRun": "never"
+    },
+    "stockiq-delivery-audit": {
+      "status": "warning",
+      "errors": 2,
+      "lastRun": "2026-12-06 17:00"
+    }
+  },
+  "interlock": {
+    "pass": 0,
+    "fail": 0
+  }
+}
