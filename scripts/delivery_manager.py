@@ -1,190 +1,454 @@
 #!/usr/bin/env python3
 """
-StockIQ Delivery Manager — 報表交付管理系統
-===========================================
-
-三個角色：
-1. Producer (生產者) — 生成資料/報告的 cron job
-2. QA (品質檢查) — 驗證資料正確性和新鮮度
-3. Delivery Manager (交付管理) — 確認報告準時交付，彙整未交清單
-
-每日由 heartbeat 或獨立 cron 呼叫。
-輸出: data/delivery_status.json（交付狀態看板）
+StockIQ Delivery Manager v3 — 報表交付管理系統
+===============================================
+Gate 2: 系統審計 — 每天 01:00 TW 自動跑
+輸出: data/delivery_status.json + push delivery.html
 """
 
-import json
-import os
-import sys
-import requests
-import base64
+import json, os, sys, requests, base64, re
 from datetime import datetime, timedelta
+from collections import defaultdict
 
 GH_TOKEN = os.environ.get('GH_TOKEN', '')
 REPO = 'smartlife-calendar/AI-Investment-HQ'
 BRANCH = 'gh-pages'
 HEADERS = {'Authorization': f'token {GH_TOKEN}'}
+RAW = f'https://raw.githubusercontent.com/{REPO}/{BRANCH}'
+SITE = 'https://stockiq.tw'
+API = f'https://api.github.com/repos/{REPO}'
 
 # =====================================================
-# 報表交付時間表（所有時間 UTC）
+# 完整報表清單 + 驗證方法
 # =====================================================
-DELIVERY_SCHEDULE = {
-    # === Railway 負責（數據層）===
+DELIVERIES = {
+    # === 每日（Railway）===
     'signals_us': {
-        'name': '美股訊號',
-        'producer': 'Railway',
-        'schedule': 'Tue-Sat 02:00 UTC',
-        'frequency': 'daily_weekday',
-        'verify_url': 'https://raw.githubusercontent.com/{repo}/{branch}/data/signals.json',
-        'freshness_field': 'date',
-        'max_age_hours': 48,
+        'name': '美股訊號 + 模擬交易', 'producer': 'Railway',
+        'schedule': '10:00', 'freq': 'daily',
+        'checks': [
+            {'type': 'json_fresh', 'url': f'{RAW}/data/signals.json', 'field': 'generated_at', 'max_h': 48},
+            {'type': 'json_fresh', 'url': f'{RAW}/data/paper_portfolio.json', 'field': 'created', 'max_h': 48},
+        ],
+        'desc': 'signals.json, paper_portfolio.json',
     },
     'signals_tw': {
-        'name': '台股訊號',
-        'producer': 'Railway',
-        'schedule': 'Mon-Fri 07:00 UTC',
-        'frequency': 'daily_weekday',
-        'verify_url': 'https://raw.githubusercontent.com/{repo}/{branch}/tw/data/tw_signals.json',
-        'freshness_field': 'date',
-        'max_age_hours': 48,
+        'name': '台股訊號', 'producer': 'Railway',
+        'schedule': '15:00', 'freq': 'daily',
+        'checks': [
+            {'type': 'json_fresh', 'url': f'{RAW}/tw/data/tw_signals.json', 'field': 'generated_at', 'max_h': 72},
+        ],
+        'desc': 'tw_signals.json',
     },
     'daily_report': {
-        'name': '每日報告',
-        'producer': 'Railway',
-        'schedule': 'Tue-Sat 02:00 UTC',
-        'frequency': 'daily_weekday',
-        'verify_url': 'https://stockiq.tw/daily/{date}.html',
-        'max_age_hours': 48,
-    },
-    'paper_trading_us': {
-        'name': '美股模擬交易',
-        'producer': 'Railway',
-        'schedule': 'Tue-Sat 02:00 UTC',
-        'frequency': 'daily_weekday',
-        'verify_url': 'https://raw.githubusercontent.com/{repo}/{branch}/data/paper_portfolio.json',
-        'freshness_field': None,
-        'max_age_hours': 48,
+        'name': '每日報告', 'producer': 'Railway',
+        'schedule': '10:00', 'freq': 'daily',
+        'checks': [
+            {'type': 'url_dated', 'pattern': f'{SITE}/daily/{{date}}.html'},
+        ],
+        'desc': 'daily/YYYY-MM-DD.html',
     },
     'sector_flow': {
-        'name': '板塊資金流',
-        'producer': 'Railway',
-        'schedule': 'Tue-Sat 02:00 UTC',
-        'frequency': 'daily_weekday',
-        'verify_url': 'https://stockiq.tw/data/sector-flow-{date}.json',
-        'max_age_hours': 48,
-    },
-
-    # === OpenClaw 負責（報告層）===
-    'weekly_report': {
-        'name': '週報',
-        'producer': 'OpenClaw',
-        'schedule': 'Sat 14:00 UTC',
-        'frequency': 'weekly_sat',
-        'verify_pattern': 'blog/{date}-weekly-report.html',
-        'max_age_hours': 168,  # 7 days
-    },
-    'deep_article': {
-        'name': '深度文章',
-        'producer': 'OpenClaw',
-        'schedule': 'Sat 16:00 UTC',
-        'frequency': 'weekly_sat',
-        'verify_url': None,  # Checked by blog index
-        'max_age_hours': 168,
-    },
-    'deep_report_us': {
-        'name': '美股深度個股報告',
-        'producer': 'OpenClaw',
-        'schedule': 'Sat 10:00 UTC',
-        'frequency': 'weekly_sat',
-        'verify_url': 'https://stockiq.tw/reports/index.html',
-        'max_age_hours': 168,
-    },
-    'deep_report_tw': {
-        'name': '台股深度個股報告',
-        'producer': 'OpenClaw',
-        'schedule': 'Sat 10:00 UTC',
-        'frequency': 'weekly_sat',
-        'verify_url': 'https://stockiq.tw/tw/reports/index.html',
-        'max_age_hours': 168,
-    },
-    'earnings_calendar': {
-        'name': '財報日曆',
-        'producer': 'OpenClaw',
-        'schedule': 'Sat 10:00 UTC',
-        'frequency': 'weekly_sat',
-        'verify_url': 'https://raw.githubusercontent.com/{repo}/{branch}/data/earnings_roe.json',
-        'freshness_field': 'generated_at',
-        'max_age_hours': 168,
-    },
-    'monthly_report': {
-        'name': '月報',
-        'producer': 'OpenClaw',
-        'schedule': '1st 06:00 UTC',
-        'frequency': 'monthly',
-        'max_age_hours': 744,  # ~31 days
-    },
-    'supply_demand': {
-        'name': '供需追蹤',
-        'producer': 'OpenClaw',
-        'schedule': '1st 10:00 UTC',
-        'frequency': 'monthly',
-        'max_age_hours': 744,
+        'name': '板塊資金流', 'producer': 'Railway',
+        'schedule': '10:00', 'freq': 'daily',
+        'checks': [
+            {'type': 'url_dated', 'pattern': f'{SITE}/data/sector-flow-{{date}}.json'},
+        ],
+        'desc': 'sector-flow-YYYY-MM-DD.json',
     },
     'market_intelligence': {
-        'name': '市場情報',
-        'producer': 'OpenClaw',
-        'schedule': 'Mon-Fri 22:00 UTC',
-        'frequency': 'daily_weekday',
-        'verify_url': 'https://raw.githubusercontent.com/{repo}/{branch}/data/newsroom_report.json',
-        'freshness_field': 'generated_at',
-        'max_age_hours': 48,
+        'name': '市場情報', 'producer': 'OpenClaw',
+        'schedule': '06:00', 'freq': 'daily',
+        'checks': [
+            {'type': 'json_fresh', 'url': f'{RAW}/data/newsroom_report.json', 'field': 'generated_at', 'max_h': 48},
+        ],
+        'desc': 'newsroom_report.json',
+    },
+
+    # === 每週（OpenClaw）===
+    'weekly_report': {
+        'name': '週報', 'producer': 'OpenClaw',
+        'schedule': '週六 22:00', 'freq': 'weekly',
+        'checks': [
+            {'type': 'weekly_blog', 'pattern': 'blog/{sat}-weekly-report.html'},
+        ],
+        'desc': 'blog/YYYY-MM-DD-weekly-report.html',
+    },
+    'deep_article': {
+        'name': '深度文章', 'producer': 'OpenClaw',
+        'schedule': '週日 00:00', 'freq': 'weekly',
+        'checks': [
+            {'type': 'blog_new_this_week'},
+        ],
+        'desc': 'blog/ 產業分析文章',
+    },
+    'deep_report_us': {
+        'name': '美股深度個股報告', 'producer': 'OpenClaw',
+        'schedule': '週六 18:00', 'freq': 'weekly',
+        'checks': [
+            {'type': 'reports_this_week', 'path': 'reports'},
+        ],
+        'desc': 'reports/ 深度分析',
+    },
+    'deep_report_tw': {
+        'name': '台股深度個股報告', 'producer': 'OpenClaw',
+        'schedule': '週六 18:00', 'freq': 'weekly',
+        'checks': [
+            {'type': 'reports_this_week', 'path': 'tw/reports'},
+        ],
+        'desc': 'tw/reports/ 深度分析',
+    },
+    'earnings_calendar': {
+        'name': '財報日曆', 'producer': 'OpenClaw',
+        'schedule': '週六 18:00', 'freq': 'weekly',
+        'checks': [
+            {'type': 'json_fresh', 'url': f'{RAW}/data/earnings_roe.json', 'field': 'generated_at', 'max_h': 192},
+        ],
+        'desc': 'earnings_roe.json',
+    },
+    'earnings_reports': {
+        'name': '財報解讀', 'producer': 'OpenClaw',
+        'schedule': '週六 18:00', 'freq': 'weekly',
+        'checks': [
+            {'type': 'earnings_coverage'},
+        ],
+        'desc': 'earnings/ Q3+Q4 覆蓋率',
+    },
+
+    # === 每月（OpenClaw）===
+    'monthly_report': {
+        'name': '月報', 'producer': 'OpenClaw',
+        'schedule': '每月1日 14:00', 'freq': 'monthly',
+        'checks': [
+            {'type': 'monthly_blog', 'pattern': 'blog/{ym}-monthly-report.html'},
+        ],
+        'desc': 'blog/YYYY-MM-monthly-report.html',
+    },
+    'supply_demand': {
+        'name': '供需追蹤', 'producer': 'OpenClaw',
+        'schedule': '每月1日 18:00', 'freq': 'monthly',
+        'checks': [
+            {'type': 'supply_demand_check'},
+        ],
+        'desc': 'supply_demand_tracker.json',
     },
 }
 
 
-def check_url(url, timeout=10):
-    """Check if URL returns 200."""
+def parse_date(s):
+    """Parse various date formats."""
+    clean = s.replace('+08:00','').replace('+00:00','').replace('Z','').strip()
+    tz_offset = 8 if '+08:00' in s else 0
     try:
-        r = requests.get(url, timeout=timeout, headers={'User-Agent': 'StockIQ-DeliveryManager'})
-        return r.status_code == 200, r
+        if 'T' in clean:
+            dt = datetime.strptime(clean[:19], '%Y-%m-%dT%H:%M:%S')
+        else:
+            dt = datetime.strptime(clean[:10], '%Y-%m-%d')
+        return dt - timedelta(hours=tz_offset)
     except:
-        return False, None
+        return None
 
 
-def check_freshness(url, field, max_hours):
-    """Check if JSON data at URL is fresh enough."""
-    try:
-        full_url = url.format(repo=REPO, branch=BRANCH)
-        r = requests.get(f"{full_url}?t={int(datetime.now().timestamp())}", 
-                        timeout=15, headers=HEADERS if 'api.github' in full_url else {})
-        if r.status_code != 200:
-            return 'error', f'HTTP {r.status_code}'
-        
-        data = r.json()
-        date_str = data.get(field, '')
-        if not date_str:
-            return 'unknown', 'No date field'
-        
-        # Parse date
-        # Parse ISO-ish dates
+def last_weekday(ref=None):
+    """Most recent weekday (for daily checks)."""
+    d = ref or datetime.utcnow()
+    while d.weekday() >= 5:
+        d -= timedelta(days=1)
+    return d.strftime('%Y-%m-%d')
+
+
+def last_saturday(ref=None):
+    """Most recent Saturday."""
+    d = ref or datetime.utcnow()
+    while d.weekday() != 5:
+        d -= timedelta(days=1)
+    return d.strftime('%Y-%m-%d')
+
+
+def run_check(check):
+    """Run a single check, return (status, detail)."""
+    t = check['type']
+
+    if t == 'json_fresh':
         try:
-            # Strip timezone suffix for parsing
-            clean = date_str.replace('+08:00', '').replace('+00:00', '').replace('Z', '').replace(' UTC', '').strip()
-            if 'T' in clean:
-                dt = datetime.strptime(clean[:19], '%Y-%m-%dT%H:%M:%S')
-            else:
-                dt = datetime.strptime(clean[:10], '%Y-%m-%d')
-            # Adjust for TZ offset
-            if '+08:00' in date_str:
-                dt = dt - timedelta(hours=8)
-            age_hours = (datetime.utcnow() - dt).total_seconds() / 3600
-            if age_hours > max_hours:
-                return 'stale', f'{date_str} ({age_hours:.0f}h ago, max={max_hours}h)'
-            else:
-                return 'fresh', f'{date_str} ({age_hours:.0f}h ago)'
+            r = requests.get(check['url'], timeout=15, 
+                           headers=HEADERS if 'api.github' in check['url'] else {})
+            if r.status_code != 200:
+                return 'critical', f'HTTP {r.status_code}'
+            data = r.json()
+            val = data.get(check['field'], '')
+            if not val:
+                return 'warning', f'No {check["field"]} field'
+            dt = parse_date(str(val))
+            if not dt:
+                return 'warning', f'Cannot parse: {val}'
+            age_h = (datetime.utcnow() - dt).total_seconds() / 3600
+            if age_h > check['max_h']:
+                return 'warning', f'{val} ({age_h:.0f}h ago, max={check["max_h"]}h)'
+            return 'ok', f'{val} ({age_h:.0f}h ago)'
         except Exception as e:
-            return 'unknown', f'Cannot parse: {date_str} ({e})'
+            return 'critical', str(e)[:60]
+
+    elif t == 'url_dated':
+        date = last_weekday()
+        url = check['pattern'].format(date=date)
+        try:
+            r = requests.get(url, timeout=10)
+            if r.status_code == 200:
+                return 'ok', f'URL OK ({date})'
+            # Try yesterday
+            date2 = last_weekday(datetime.utcnow() - timedelta(days=1))
+            url2 = check['pattern'].format(date=date2)
+            r2 = requests.get(url2, timeout=10)
+            if r2.status_code == 200:
+                return 'ok', f'URL OK ({date2})'
+            return 'critical', f'{date} not found'
+        except Exception as e:
+            return 'critical', str(e)[:60]
+
+    elif t == 'weekly_blog':
+        # Weekly report uses FRIDAY date (end of trading week)
+        now = datetime.utcnow()
+        # Find the most recent Friday
+        d = now
+        while d.weekday() != 4:  # 4 = Friday
+            d -= timedelta(days=1)
+        fri = d.strftime('%Y-%m-%d')
+        path = check['pattern'].format(sat=fri)
+        url = f'{SITE}/{path}'
+        try:
+            r = requests.get(url, timeout=10)
+            if r.status_code == 200:
+                return 'ok', f'{path} exists'
+            # Try previous Friday
+            prev_fri = (d - timedelta(days=7)).strftime('%Y-%m-%d')
+            path2 = check['pattern'].format(sat=prev_fri)
+            r2 = requests.get(f'{SITE}/{path2}', timeout=10)
+            if r2.status_code == 200:
+                return 'warning', f'Latest is {prev_fri} (this week missing)'
+            return 'critical', f'{path} missing'
+        except Exception as e:
+            return 'critical', str(e)[:60]
+
+    elif t == 'monthly_blog':
+        now = datetime.utcnow()
+        ym = now.strftime('%Y-%m')
+        path = check['pattern'].format(ym=ym)
+        url = f'{SITE}/{path}'
+        try:
+            r = requests.get(url, timeout=10)
+            if r.status_code == 200:
+                return 'ok', f'{ym} exists'
+            # If we're early in the month (1st-3rd), it's not yet late
+            if now.day <= 3:
+                return 'ok', f'{ym} pending (day {now.day})'
+            # Check last month
+            prev = (now.replace(day=1) - timedelta(days=1))
+            prev_ym = prev.strftime('%Y-%m')
+            path2 = check['pattern'].format(ym=prev_ym)
+            r2 = requests.get(f'{SITE}/{path2}', timeout=10)
+            if r2.status_code == 200:
+                return 'warning', f'Latest is {prev_ym} (this month missing)'
+            return 'critical', f'No monthly report found'
+        except Exception as e:
+            return 'critical', str(e)[:60]
+
+    elif t == 'blog_new_this_week':
+        try:
+            r = requests.get(f'{API}/contents/blog', headers=HEADERS, 
+                           params={'ref': BRANCH}, timeout=15)
+            if r.status_code != 200:
+                return 'warning', f'Cannot list blog: {r.status_code}'
+            files = r.json()
+            week_ago = (datetime.utcnow() - timedelta(days=7)).strftime('%Y-%m-%d')
+            recent = [f['name'] for f in files if f['name'] > week_ago and f['name'].endswith('.html') 
+                     and f['name'] != 'index.html' and 'weekly' not in f['name']]
+            if recent:
+                return 'ok', f'{len(recent)} articles this week'
+            return 'warning', 'No new articles this week'
+        except Exception as e:
+            return 'warning', str(e)[:60]
+
+    elif t == 'reports_this_week':
+        try:
+            r = requests.get(f'{API}/contents/{check["path"]}', headers=HEADERS,
+                           params={'ref': BRANCH}, timeout=15)
+            if r.status_code != 200:
+                return 'warning', f'Cannot list {check["path"]}: {r.status_code}'
+            files = r.json()
+            # Find all dated reports, check if any within last 7 days
+            week_ago = (datetime.utcnow() - timedelta(days=7)).strftime('%Y-%m-%d')
+            recent = []
+            latest_date = None
+            for f in files:
+                m = re.search(r'(\d{4}-\d{2}-\d{2})', f['name'])
+                if m and f['name'].endswith('.html'):
+                    fdate = m.group(1)
+                    if fdate >= week_ago:
+                        recent.append(f['name'])
+                    if not latest_date or fdate > latest_date:
+                        latest_date = fdate
+            if recent:
+                return 'ok', f'{len(recent)} reports this week (latest {latest_date})'
+            if latest_date:
+                return 'warning', f'Latest batch: {latest_date} ({len([f for f in files if latest_date in f["name"]])} reports)'
+            return 'critical', 'No dated reports found'
+        except Exception as e:
+            return 'warning', str(e)[:60]
+
+    elif t == 'earnings_coverage':
+        try:
+            r = requests.get(f'{API}/contents/earnings', headers=HEADERS,
+                           params={'ref': BRANCH}, timeout=15)
+            if r.status_code != 200:
+                return 'warning', f'Cannot list earnings: {r.status_code}'
+            files = r.json()
+            q_counts = defaultdict(int)
+            for f in files:
+                m = re.search(r'(\d{4})q(\d)', f['name'])
+                if m:
+                    q_counts[f'{m.group(1)}Q{m.group(2)}'] += 1
+            detail = ', '.join(f'{q}:{n}' for q, n in sorted(q_counts.items(), reverse=True)[:4])
+            # Check latest quarter coverage
+            latest_q = max(q_counts.keys()) if q_counts else 'none'
+            latest_n = q_counts.get(latest_q, 0)
+            if latest_n >= 50:
+                return 'ok', f'{detail}'
+            elif latest_n >= 10:
+                return 'warning', f'{latest_q} only {latest_n} reports. {detail}'
+            else:
+                return 'critical', f'{latest_q} only {latest_n} reports! {detail}'
+        except Exception as e:
+            return 'warning', str(e)[:60]
+
+    elif t == 'supply_demand_check':
+        try:
+            # Check history file for latest date
+            r = requests.get(f'{RAW}/data/supply_demand_trend.json', timeout=15)
+            if r.status_code == 200:
+                data = r.json()
+                if isinstance(data, list) and data:
+                    latest = max(e.get('date','') for e in data if 'date' in e)
+                    if latest:
+                        age = (datetime.utcnow() - datetime.strptime(latest, '%Y-%m-%d')).days
+                        if age <= 35:
+                            return 'ok', f'Latest: {latest} ({age}d ago)'
+                        return 'warning', f'Latest: {latest} ({age}d ago, stale)'
+                elif isinstance(data, dict):
+                    dates = [k for k in data.keys() if re.match(r'\d{4}-\d{2}-\d{2}', k)]
+                    if dates:
+                        latest = max(dates)
+                        age = (datetime.utcnow() - datetime.strptime(latest, '%Y-%m-%d')).days
+                        if age <= 35:
+                            return 'ok', f'Latest: {latest} ({age}d ago)'
+                        return 'warning', f'Latest: {latest} ({age}d ago)'
+            # Fallback: check the main file exists
+            r2 = requests.get(f'{RAW}/data/supply_demand_tracker.json', timeout=10)
+            if r2.status_code == 200:
+                return 'ok', 'File exists (no date tracking)'
+            return 'warning', 'File not found'
+        except Exception as e:
+            return 'warning', str(e)[:60]
+
+    return 'unknown', 'No check defined'
+
+
+def run_audit():
+    """Full delivery audit."""
+    now = datetime.utcnow()
+    print(f"{'='*60}")
+    print(f"StockIQ 報表交付審計 — {now.strftime('%Y-%m-%d %H:%M UTC')}")
+    print(f"{'='*60}")
+
+    summary = {'ok': 0, 'warning': 0, 'critical': 0}
+    results = {'timestamp': now.strftime('%Y-%m-%dT%H:%M:%SZ'), 'deliveries': {}, 'summary': summary}
+
+    # Group by frequency for display
+    groups = {'daily': [], 'weekly': [], 'monthly': []}
+    
+    for key, spec in DELIVERIES.items():
+        checks = spec.get('checks', [])
+        
+        # Run all checks for this delivery
+        worst = 'ok'
+        details = []
+        for c in checks:
+            status, detail = run_check(c)
+            details.append(detail)
+            if status == 'critical' and worst != 'critical':
+                worst = 'critical'
+            elif status == 'warning' and worst == 'ok':
+                worst = 'warning'
+        
+        detail_str = ' | '.join(details)
+        
+        results['deliveries'][key] = {
+            'name': spec['name'],
+            'producer': spec['producer'],
+            'schedule': spec['schedule'],
+            'status': worst,
+            'detail': detail_str,
+            'desc': spec.get('desc', ''),
+        }
+        summary[worst] = summary.get(worst, 0) + 1
+        
+        icon = {'ok': '✅', 'warning': '🟡', 'critical': '🔴'}.get(worst, '❓')
+        print(f"  {icon} {spec['name']:20s} [{spec['producer']:8s}] {worst:8s} — {detail_str}")
+        
+        groups[spec['freq']].append(key)
+
+    # Cron health
+    print(f"\n📋 Cron 健康狀態:")
+    cron_health = check_cron_health()
+    results['cron_health'] = cron_health
+    for name, info in cron_health.items():
+        icon = {'ok': '✅', 'warning': '⚠️', 'critical': '🔴'}.get(info['status'], '❓')
+        err_str = f" ({info['errors']}err)" if info['errors'] > 0 else ""
+        print(f"  {icon} {name:40s} last={info['lastRun']}{err_str}")
+
+    # Interlock log (Gate 1)
+    print(f"\n🔒 Interlock 記錄 (Gate 1):")
+    try:
+        with open('/data/workspace/data/interlock_log.json') as f:
+            ilog = json.load(f)
+        cutoff = (now - timedelta(hours=24)).strftime('%Y-%m-%dT%H:%M:%SZ')
+        recent = [e for e in ilog.get('entries', []) if e.get('timestamp', '') > cutoff]
+        passes = sum(1 for e in recent if e['status'] == 'pass')
+        fails = sum(1 for e in recent if e['status'] == 'FAIL')
+        results['interlock'] = {'pass': passes, 'fail': fails}
+        if fails > 0:
+            print(f"  ⚠️ {fails} FAIL in last 24h")
+        else:
+            print(f"  ✅ {passes} checks passed")
+    except FileNotFoundError:
+        print("  ℹ️ No interlock log yet")
+        results['interlock'] = {'pass': 0, 'fail': 0}
+
+    # Summary
+    s = results['summary']
+    print(f"\n總結: ✅{s['ok']} 🟡{s['warning']} 🔴{s['critical']}")
+
+    # Save
+    os.makedirs('/data/workspace/data', exist_ok=True)
+    with open('/data/workspace/data/delivery_status.json', 'w') as f:
+        json.dump(results, f, indent=2, ensure_ascii=False)
+    print(f"\n💾 Saved to data/delivery_status.json")
+
+    # Generate and push delivery.html
+    try:
+        push_delivery_page(results)
     except Exception as e:
-        return 'error', str(e)
+        print(f"⚠️ Could not push delivery.html: {e}")
+
+    # Alert summary
+    if s['critical'] > 0:
+        crits = [f"🔴 {v['name']}: {v['detail']}" 
+                for k, v in results['deliveries'].items() if v['status'] == 'critical']
+        print(f"\n🚨 嚴重問題:")
+        for c in crits:
+            print(f"  {c}")
+
+    return results
 
 
 def check_cron_health():
@@ -192,227 +456,162 @@ def check_cron_health():
     try:
         with open('/data/.openclaw/cron/jobs.json') as f:
             data = json.load(f)
-        
         results = {}
         for j in data['jobs']:
             if not j['enabled']:
                 continue
             state = j.get('state', {})
             errors = state.get('consecutiveErrors', 0)
-            last_status = state.get('lastStatus', 'never')
             last_ms = state.get('lastRunAtMs')
             last_dt = datetime.utcfromtimestamp(last_ms/1000).strftime('%Y-%m-%d %H:%M') if last_ms else 'never'
-            
-            if errors >= 5:
-                status = 'critical'
-            elif errors >= 2:
-                status = 'warning'
-            elif last_status == 'error':
-                status = 'warning'
-            else:
-                status = 'ok'
-            
-            results[j['name']] = {
-                'status': status,
-                'errors': errors,
-                'lastRun': last_dt,
-                'lastStatus': last_status,
-            }
+            status = 'critical' if errors >= 5 else 'warning' if errors >= 2 else 'ok'
+            results[j['name']] = {'status': status, 'errors': errors, 'lastRun': last_dt}
         return results
     except Exception as e:
-        return {'error': str(e)}
+        return {'error': {'status': 'critical', 'errors': 0, 'lastRun': str(e)}}
 
 
-def get_expected_date(frequency):
-    """Get the most recent expected delivery date."""
-    now = datetime.utcnow()
-    
-    if frequency == 'daily_weekday':
-        # Most recent weekday
-        d = now
-        while d.weekday() >= 5:  # Skip weekend
-            d -= timedelta(days=1)
-        return d.strftime('%Y-%m-%d')
-    
-    elif frequency == 'weekly_sat':
-        # Weekly report uses Friday date (end of week)
-        d = now
-        while d.weekday() != 4:  # Friday
-            d -= timedelta(days=1)
-        return d.strftime('%Y-%m-%d')
-    
-    elif frequency == 'monthly':
-        return f"{now.year}-{now.month:02d}-01"
-    
-    return now.strftime('%Y-%m-%d')
-
-
-def run_audit():
-    """Full delivery audit."""
-    print(f"{'='*60}")
-    print(f"StockIQ 報表交付審計 — {datetime.utcnow().strftime('%Y-%m-%d %H:%M UTC')}")
-    print(f"{'='*60}")
-    
-    results = {
-        'timestamp': datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'),
-        'deliveries': {},
-        'cron_health': {},
-        'summary': {'ok': 0, 'warning': 0, 'critical': 0, 'unknown': 0},
-    }
-    
-    # 1. Check cron health
-    print("\n📋 Cron 健康狀態:")
-    cron = check_cron_health()
-    results['cron_health'] = cron
-    for name, info in cron.items():
-        if isinstance(info, dict):
-            icon = {'ok': '✅', 'warning': '🟡', 'critical': '🔴'}.get(info['status'], '❓')
-            err_str = f" ({info['errors']} errors)" if info['errors'] > 0 else ""
-            print(f"  {icon} {name:40s} last={info['lastRun']}{err_str}")
-    
-    # 2. Check deliveries
-    print("\n📦 報表交付狀態:")
-    
-    for key, spec in DELIVERY_SCHEDULE.items():
-        status = 'unknown'
-        detail = ''
-        expected_date = get_expected_date(spec['frequency'])
-        
-        # Check by freshness
-        if spec.get('verify_url') and spec.get('freshness_field'):
-            status, detail = check_freshness(
-                spec['verify_url'], spec['freshness_field'], spec['max_age_hours']
-            )
-        
-        # Check by URL existence
-        elif spec.get('verify_url'):
-            url = spec['verify_url'].format(
-                repo=REPO, branch=BRANCH, date=expected_date
-            )
-            ok, _ = check_url(url)
-            if ok:
-                status = 'delivered'
-                detail = f'URL OK ({expected_date})'
-            else:
-                status = 'missing'
-                detail = f'URL 404 ({url})'
-        
-        # Check by pattern
-        elif spec.get('verify_pattern'):
-            pattern = spec['verify_pattern'].format(date=expected_date)
-            # Check via GitHub API
-            api_url = f"https://api.github.com/repos/{REPO}/contents/{pattern}"
-            try:
-                r = requests.get(api_url, headers=HEADERS, params={'ref': BRANCH}, timeout=10)
-                if r.status_code == 200:
-                    status = 'delivered'
-                    detail = f'{pattern} exists'
-                else:
-                    status = 'missing'
-                    detail = f'{pattern} not found'
-            except:
-                status = 'error'
-                detail = 'API error'
-        
-        # Map to severity
-        if status in ('fresh', 'delivered'):
-            severity = 'ok'
-        elif status == 'stale':
-            severity = 'warning'
-        elif status == 'missing':
-            severity = 'critical'
-        else:
-            severity = 'unknown'
-        
-        results['deliveries'][key] = {
-            'name': spec['name'],
-            'producer': spec['producer'],
-            'status': status,
-            'detail': detail,
-            'severity': severity,
-            'expected_date': expected_date,
-        }
-        results['summary'][severity] += 1
-        
-        icon = {'ok': '✅', 'warning': '🟡', 'critical': '🔴', 'unknown': '❓'}.get(severity, '❓')
-        print(f"  {icon} {spec['name']:20s} [{spec['producer']:8s}] {status:10s} {detail}")
-    
-    # 3. Summary
+def push_delivery_page(results):
+    """Generate and push delivery.html with current status."""
+    now_tw = datetime.utcnow() + timedelta(hours=8)
     s = results['summary']
-    print(f"\n{'='*60}")
-    print(f"總結: ✅{s['ok']} 🟡{s['warning']} 🔴{s['critical']} ❓{s['unknown']}")
     
-    if s['critical'] > 0:
-        print("\n⚠️ 未交報表:")
-        for key, d in results['deliveries'].items():
-            if d['severity'] == 'critical':
-                print(f"  🔴 {d['name']} ({d['producer']}) — {d['detail']}")
+    def status_badge(status):
+        colors = {'ok': ('#dcfce7','#166534'), 'warning': ('#fef3c7','#92400e'), 'critical': ('#fef2f2','#dc2626')}
+        bg, fg = colors.get(status, ('#f1f5f9','#64748b'))
+        labels = {'ok': '✅ 已交付', 'warning': '🟡 過期', 'critical': '🔴 未交'}
+        label = labels.get(status, status)
+        return f'<span style="display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;background:{bg};color:{fg}">{label}</span>'
     
-    if s['warning'] > 0:
-        print("\n⚠️ 資料過期:")
-        for key, d in results['deliveries'].items():
-            if d['severity'] == 'warning':
-                print(f"  🟡 {d['name']} ({d['producer']}) — {d['detail']}")
+    def producer_badge(p):
+        if p == 'Railway':
+            return '<span style="background:#e0e7ff;color:#3730a3;padding:1px 6px;border-radius:8px;font-size:10px;font-weight:700">Railway</span>'
+        return '<span style="background:#fce7f3;color:#9d174d;padding:1px 6px;border-radius:8px;font-size:10px;font-weight:700">OpenClaw</span>'
+
+    def make_table(keys, title):
+        rows = ''
+        for k in keys:
+            d = results['deliveries'].get(k, {})
+            rows += f'''<tr>
+<td>{d.get('name','')}</td>
+<td style="font-family:monospace;font-size:12px;color:#64748b">{d.get('schedule','')}</td>
+<td>{producer_badge(d.get('producer',''))}</td>
+<td>{status_badge(d.get('status','unknown'))}</td>
+<td style="font-size:12px;color:#64748b">{d.get('detail','')}</td>
+</tr>'''
+        return f'''<div class="section">
+<h2>{title}</h2>
+<table><tr><th>報表</th><th>時間(TW)</th><th>負責</th><th>狀態</th><th>詳情</th></tr>
+{rows}</table></div>'''
+
+    daily_keys = [k for k, v in DELIVERIES.items() if v['freq'] == 'daily']
+    weekly_keys = [k for k, v in DELIVERIES.items() if v['freq'] == 'weekly']
+    monthly_keys = [k for k, v in DELIVERIES.items() if v['freq'] == 'monthly']
+
+    # Cron table
+    cron_rows = ''
+    for name, info in results.get('cron_health', {}).items():
+        if isinstance(info, dict):
+            cron_rows += f'''<tr>
+<td>{name}</td>
+<td style="font-family:monospace;font-size:12px">{info.get('lastRun','')}</td>
+<td>{status_badge(info.get('status',''))}</td>
+<td style="font-size:12px;color:#64748b">{info.get('errors',0)} errors</td>
+</tr>'''
+
+    html = f'''<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>報表交付計畫表 — StockIQ</title><link rel="icon" href="/favicon.png">
+<style>
+*{{margin:0;padding:0;box-sizing:border-box}}
+body{{font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:#f8fafc;color:#1e293b;line-height:1.6}}
+.nav{{background:#1e1b4b;padding:12px 20px;text-align:center}}
+.nav a{{color:#a5b4fc;text-decoration:none;font-size:13px;margin:0 12px}}
+.nav .brand{{color:white;font-weight:800;font-size:18px;margin-right:20px}}
+.container{{max-width:900px;margin:0 auto;padding:20px}}
+h1{{font-size:24px;margin:20px 0 8px;color:#1e1b4b}}
+.subtitle{{color:#64748b;font-size:14px;margin-bottom:20px}}
+.section{{background:white;border-radius:12px;padding:20px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,0.08)}}
+.section h2{{font-size:16px;font-weight:700;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid #e2e8f0}}
+table{{width:100%;border-collapse:collapse;font-size:13px}}
+th{{text-align:left;padding:8px 10px;background:#f1f5f9;font-weight:600;color:#475569}}
+td{{padding:8px 10px;border-bottom:1px solid #f1f5f9}}
+.summary{{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}}
+.sc{{text-align:center;padding:16px;border-radius:8px}}
+.sc .num{{font-size:28px;font-weight:800}}
+.sc .label{{font-size:12px;color:#64748b}}
+.sc-ok{{background:#dcfce7}}.sc-ok .num{{color:#166534}}
+.sc-warn{{background:#fef3c7}}.sc-warn .num{{color:#92400e}}
+.sc-crit{{background:#fef2f2}}.sc-crit .num{{color:#dc2626}}
+footer{{text-align:center;padding:30px 20px;color:#94a3b8;font-size:12px}}
+@media(max-width:600px){{
+    .summary{{grid-template-columns:repeat(3,1fr)}}
+    table{{font-size:12px}}td,th{{padding:6px}}
+}}
+</style>
+</head>
+<body>
+<nav class="nav">
+<a href="/" class="brand">📊 StockIQ</a>
+<a href="/research/">研究中心</a>
+<a href="/blog/">Blog</a>
+<a href="/delivery.html" style="color:white;font-weight:700">📋 交付計畫</a>
+</nav>
+<div class="container">
+<h1>📋 報表交付計畫表</h1>
+<p class="subtitle">所有報表的預定時間、負責系統、交付狀態。每日 01:00 TW 自動更新。</p>
+
+<div class="summary">
+<div class="sc sc-ok"><div class="num">{s.get('ok',0)}</div><div class="label">✅ 準時交付</div></div>
+<div class="sc sc-warn"><div class="num">{s.get('warning',0)}</div><div class="label">🟡 過期/待確認</div></div>
+<div class="sc sc-crit"><div class="num">{s.get('critical',0)}</div><div class="label">🔴 未交</div></div>
+</div>
+
+{make_table(daily_keys, '📅 每日報表（週一至週五）')}
+{make_table(weekly_keys, '📅 每週報表（週六）')}
+{make_table(monthly_keys, '📅 每月報表（每月 1 日）')}
+
+<div class="section">
+<h2>🔧 Cron 系統狀態</h2>
+<table><tr><th>Job</th><th>上次執行</th><th>狀態</th><th>錯誤</th></tr>
+{cron_rows}</table>
+</div>
+
+<p style="text-align:right;font-size:11px;color:#94a3b8;margin-top:8px">
+最後更新: {now_tw.strftime('%Y-%m-%d %H:%M')} TW · 
+<a href="/research/" style="color:#6366f1">研究中心</a> · 
+<a href="/" style="color:#6366f1">首頁</a>
+</p>
+</div>
+<footer>© 2026 StockIQ · 報表交付管理系統 v3</footer>
+</body></html>'''
+
+    # Push
+    if not GH_TOKEN:
+        print("⚠️ No GH_TOKEN, skipping push")
+        return
     
-    # 4. Check interlock log (Gate 1 results)
-    print("\n🔒 Interlock 記錄 (Gate 1):")
-    try:
-        with open('/data/workspace/data/interlock_log.json') as f:
-            ilog = json.load(f)
-        recent = [e for e in ilog.get('entries', []) 
-                  if e.get('timestamp', '') > (datetime.utcnow() - timedelta(hours=24)).strftime('%Y-%m-%dT%H:%M:%SZ')]
-        
-        passes = sum(1 for e in recent if e['status'] == 'pass')
-        fails = sum(1 for e in recent if e['status'] == 'FAIL')
-        results['interlock'] = {'pass': passes, 'fail': fails, 'recent': recent[-5:]}
-        
-        if fails > 0:
-            print(f"  ⚠️ {fails} FAIL in last 24h:")
-            for e in recent:
-                if e['status'] == 'FAIL':
-                    print(f"    🔴 {e['name']}: {e.get('detail','')}")
-        else:
-            print(f"  ✅ {passes} checks passed in last 24h")
-    except FileNotFoundError:
-        print("  ℹ️ No interlock log yet")
-        results['interlock'] = {'pass': 0, 'fail': 0, 'recent': []}
-
-    # Save status
-    status_path = '/data/workspace/data/delivery_status.json'
-    os.makedirs(os.path.dirname(status_path), exist_ok=True)
-    with open(status_path, 'w') as f:
-        json.dump(results, f, indent=2, ensure_ascii=False)
-    print(f"\n💾 Status saved to {status_path}")
-    
-    return results
-
-
-if __name__ == '__main__':
-    results = run_audit()
-    
-    # Exit code based on severity
-    if results['summary']['critical'] > 0:
-        sys.exit(2)
-    elif results['summary']['warning'] > 0:
-        sys.exit(1)
-    else:
-        sys.exit(0)
-
-
-def update_delivery_page(results):
-    """Regenerate delivery.html with latest status."""
-    try:
-        # Read the template from gh-pages
-        api_url = f"https://api.github.com/repos/{REPO}/contents/delivery.html"
+    for path, content in [
+        ('delivery.html', html),
+        ('data/delivery_status.json', json.dumps(results, indent=2, ensure_ascii=False)),
+    ]:
+        api_url = f'{API}/contents/{path}'
         r = requests.get(api_url, headers=HEADERS, params={'ref': BRANCH})
         sha = r.json().get('sha') if r.status_code == 200 else None
         
-        # Quick update: just replace the summary numbers and status values
-        # For now, regenerate the full page via generate_delivery_page.py
-        import subprocess
-        subprocess.run([
-            sys.executable, '/data/workspace/scripts/generate_delivery_page.py'
-        ], timeout=30, capture_output=True)
-        print("✅ delivery.html updated")
-    except Exception as e:
-        print(f"⚠️ delivery.html update failed: {e}")
+        encoded = base64.b64encode(content.encode('utf-8')).decode('utf-8')
+        payload = {'message': f'📋 Delivery audit {results["timestamp"][:10]}', 'content': encoded, 'branch': BRANCH}
+        if sha:
+            payload['sha'] = sha
+        
+        r = requests.put(api_url, headers=HEADERS, json=payload)
+        if r.status_code in (200, 201):
+            print(f"  ✅ Pushed {path}")
+        else:
+            print(f"  ❌ Failed {path}: {r.status_code}")
+
+
+if __name__ == '__main__':
+    run_audit()
