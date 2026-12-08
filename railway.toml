@@ -2,9 +2,9 @@
 builder = "NIXPACKS"
 
 [deploy]
-startCommand = "uvicorn api.main:app --host 0.0.0.0 --port $PORT"
-healthcheckPath = "/health"
-healthcheckTimeout = 120
+# startCommand removed — set per-service in Railway dashboard:
+# AI-Investment-HQ: uvicorn api.main:app --host 0.0.0.0 --port $PORT
+# stockiq-data-cron: python scripts/update_data.py && python scripts/paper_trading.py && python scripts/collect_sector_flow.py && python scripts/update_briefing.py && python scripts/paper_trading_tw.py
 restartPolicyType = "ON_FAILURE"
 
 # Force redeploy: v3.2.1 2026-05-10T02:05Z
