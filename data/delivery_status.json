@@ -1,12 +1,12 @@
 {
-  "timestamp": "2026-12-08T04:03:43Z",
+  "timestamp": "2026-12-08T06:59:48Z",
   "deliveries": {
     "signals_us": {
       "name": "美股訊號 + 模擬交易",
       "producer": "Railway",
       "schedule": "10:00",
-      "status": "warning",
-      "detail": "2026-12-05T10:04:54+08:00 (74h ago) | NAV $29,676 (-1.1%) @ 2026-12-04 (100h ago)",
+      "status": "ok",
+      "detail": "2026-12-05T10:04:54+08:00 (77h ago) | NAV $29,643 (-1.2%) @ 2026-12-07",
       "desc": "signals.json, paper_portfolio.json"
     },
     "signals_tw": {
@@ -14,7 +14,7 @@
       "producer": "Railway",
       "schedule": "15:00",
       "status": "ok",
-      "detail": "2026-12-03T15:00:03+08:00 (117h ago)",
+      "detail": "2026-12-03T15:00:03+08:00 (120h ago)",
       "desc": "tw_signals.json"
     },
     "daily_report": {
@@ -38,7 +38,7 @@
       "producer": "OpenClaw",
       "schedule": "06:00",
       "status": "ok",
-      "detail": "2026-12-07T22:01:25Z (6h ago)",
+      "detail": "2026-12-07T22:01:25Z (9h ago)",
       "desc": "newsroom_report.json + 11線記者"
     },
     "newsroom_reporters": {
@@ -54,7 +54,7 @@
       "producer": "OpenClaw",
       "schedule": "06:00",
       "status": "ok",
-      "detail": "2026-12-07T22:00:14.437152Z (6h ago)",
+      "detail": "2026-12-07T22:00:14.437152Z (9h ago)",
       "desc": "SPC管制圖 + FMEA風險 + 五力 + SWOT + BCG"
     },
     "weekly_report": {
@@ -94,7 +94,7 @@
       "producer": "OpenClaw",
       "schedule": "週六 18:00",
       "status": "ok",
-      "detail": "2026-12-06T03:06:26+08:00 (57h ago)",
+      "detail": "2026-12-06T03:06:26+08:00 (60h ago)",
       "desc": "earnings_roe.json"
     },
     "earnings_reports": {
@@ -123,8 +123,8 @@
     }
   },
   "summary": {
-    "ok": 11,
-    "warning": 2,
+    "ok": 12,
+    "warning": 1,
     "critical": 2
   },
   "cron_health": {
