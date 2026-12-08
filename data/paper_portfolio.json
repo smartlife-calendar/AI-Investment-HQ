@@ -2,7 +2,7 @@
   "version": "v4",
   "created": "2026-10-13",
   "initial_capital": 30000,
-  "cash": 4247.85,
+  "cash": 5754.59,
   "positions": {
     "AMGN": {
       "entry_date": "2026-10-14",
@@ -19,7 +19,7 @@
       "t2_hit": false,
       "current_price": 481.26,
       "current_return": 15.25,
-      "last_updated": "2026-12-07",
+      "last_updated": "2026-12-08",
       "entry_ohlcv": {
         "symbol": "AMGN",
         "date": "2026-10-14",
@@ -36,12 +36,18 @@
       },
       "order_type": "LIMIT",
       "last_ohlcv": {
+        "symbol": "AMGN",
+        "date": "2026-12-07",
         "open": 484.05,
         "high": 487.59,
         "low": 476.24,
         "close": 481.26,
         "volume": 2602700,
-        "date": "2026-12-07"
+        "market_price": 481.26,
+        "previous_close": 0,
+        "currency": "USD",
+        "exchange": "NMS",
+        "market_state": ""
       },
       "t1_date": "2026-11-05"
     },
@@ -60,7 +66,7 @@
       "t2_hit": false,
       "current_price": 1096.73,
       "current_return": 13.96,
-      "last_updated": "2026-12-07",
+      "last_updated": "2026-12-08",
       "entry_ohlcv": {
         "symbol": "COST",
         "date": "2026-10-14",
@@ -77,12 +83,18 @@
       },
       "order_type": "LIMIT",
       "last_ohlcv": {
+        "symbol": "COST",
+        "date": "2026-12-07",
         "open": 1118.0,
         "high": 1118.0,
         "low": 1094.65,
         "close": 1096.73,
         "volume": 1773000,
-        "date": "2026-12-07"
+        "market_price": 1096.73,
+        "previous_close": 0,
+        "currency": "USD",
+        "exchange": "NMS",
+        "market_state": ""
       },
       "t1_date": "2026-11-13"
     },
@@ -101,7 +113,7 @@
       "t2_hit": false,
       "current_price": 233.3,
       "current_return": 6.16,
-      "last_updated": "2026-12-07",
+      "last_updated": "2026-12-08",
       "entry_ohlcv": {
         "symbol": "DHR",
         "date": "2026-10-21",
@@ -118,12 +130,18 @@
       },
       "order_type": "LIMIT",
       "last_ohlcv": {
+        "symbol": "DHR",
+        "date": "2026-12-07",
         "open": 232.48,
         "high": 235.98,
         "low": 230.79,
         "close": 233.3,
         "volume": 2677400,
-        "date": "2026-12-07"
+        "market_price": 233.3,
+        "previous_close": 0,
+        "currency": "USD",
+        "exchange": "NYQ",
+        "market_state": ""
       },
       "target_1_decayed": true,
       "decay_steps": 2
@@ -131,19 +149,19 @@
     "PG": {
       "entry_date": "2026-10-22",
       "entry_price": 162.28,
-      "shares": 10,
-      "cost": 1622.8,
+      "shares": 5,
+      "cost": 811.4,
       "score": 9,
       "signal": "SCALE_IN",
       "stop_loss": 154.17,
       "target_1": 175.97,
       "target_2": 202.85,
       "peak_price": 177.88,
-      "t1_hit": false,
+      "t1_hit": true,
       "t2_hit": false,
       "current_price": 176.77,
       "current_return": 8.93,
-      "last_updated": "2026-12-07",
+      "last_updated": "2026-12-08",
       "entry_ohlcv": {
         "symbol": "PG",
         "date": "2026-10-22",
@@ -160,32 +178,39 @@
       },
       "order_type": "LIMIT",
       "last_ohlcv": {
+        "symbol": "PG",
+        "date": "2026-12-07",
         "open": 177.83,
         "high": 177.88,
         "low": 176.5,
         "close": 176.77,
         "volume": 6631500,
-        "date": "2026-12-07"
+        "market_price": 176.77,
+        "previous_close": 0,
+        "currency": "USD",
+        "exchange": "NYQ",
+        "market_state": ""
       },
       "target_1_decayed": true,
-      "decay_steps": 2
+      "decay_steps": 2,
+      "t1_date": "2026-12-08"
     },
     "LMT": {
       "entry_date": "2026-10-22",
       "entry_price": 578.11,
-      "shares": 3,
-      "cost": 1734.33,
+      "shares": 2,
+      "cost": 1156.22,
       "score": 9,
       "signal": "SCALE_IN",
       "stop_loss": 549.2,
       "target_1": 626.89,
       "target_2": 722.64,
       "peak_price": 657.0,
-      "t1_hit": false,
+      "t1_hit": true,
       "t2_hit": false,
       "current_price": 618.24,
       "current_return": 6.94,
-      "last_updated": "2026-12-07",
+      "last_updated": "2026-12-08",
       "entry_ohlcv": {
         "symbol": "LMT",
         "date": "2026-10-22",
@@ -202,15 +227,22 @@
       },
       "order_type": "LIMIT",
       "last_ohlcv": {
+        "symbol": "LMT",
+        "date": "2026-12-07",
         "open": 627.0,
         "high": 627.0,
         "low": 613.52,
         "close": 618.24,
         "volume": 774700,
-        "date": "2026-12-07"
+        "market_price": 618.24,
+        "previous_close": 0,
+        "currency": "USD",
+        "exchange": "NYQ",
+        "market_state": ""
       },
       "target_1_decayed": true,
-      "decay_steps": 2
+      "decay_steps": 2,
+      "t1_date": "2026-12-08"
     },
     "VRTX": {
       "entry_date": "2026-11-05",
@@ -227,7 +259,7 @@
       "t2_hit": false,
       "current_price": 546.05,
       "current_return": 1.48,
-      "last_updated": "2026-12-07",
+      "last_updated": "2026-12-08",
       "entry_ohlcv": {
         "symbol": "VRTX",
         "date": "2026-11-04",
@@ -244,12 +276,18 @@
       },
       "order_type": "LIMIT",
       "last_ohlcv": {
+        "symbol": "VRTX",
+        "date": "2026-12-07",
         "open": 539.0,
         "high": 547.72,
         "low": 539.0,
         "close": 546.05,
         "volume": 936000,
-        "date": "2026-12-07"
+        "market_price": 546.05,
+        "previous_close": 0,
+        "currency": "USD",
+        "exchange": "NMS",
+        "market_state": ""
       },
       "target_1_decayed": true,
       "decay_steps": 1
@@ -269,7 +307,7 @@
       "t2_hit": false,
       "current_price": 575.09,
       "current_return": 6.97,
-      "last_updated": "2026-12-07",
+      "last_updated": "2026-12-08",
       "entry_ohlcv": {
         "symbol": "NOC",
         "date": "2026-11-10",
@@ -286,12 +324,18 @@
       },
       "order_type": "LIMIT",
       "last_ohlcv": {
+        "symbol": "NOC",
+        "date": "2026-12-07",
         "open": 588.96,
         "high": 590.76,
         "low": 574.5,
         "close": 575.09,
         "volume": 644200,
-        "date": "2026-12-07"
+        "market_price": 575.09,
+        "previous_close": 0,
+        "currency": "USD",
+        "exchange": "NYQ",
+        "market_state": ""
       }
     },
     "RTX": {
@@ -309,7 +353,7 @@
       "t2_hit": false,
       "current_price": 203.16,
       "current_return": 3.52,
-      "last_updated": "2026-12-07",
+      "last_updated": "2026-12-08",
       "entry_ohlcv": {
         "symbol": "RTX",
         "date": "2026-11-10",
@@ -326,12 +370,18 @@
       },
       "order_type": "LIMIT",
       "last_ohlcv": {
+        "symbol": "RTX",
+        "date": "2026-12-07",
         "open": 206.09,
         "high": 207.25,
         "low": 202.03,
         "close": 203.16,
         "volume": 3718600,
-        "date": "2026-12-07"
+        "market_price": 203.16,
+        "previous_close": 0,
+        "currency": "USD",
+        "exchange": "NYQ",
+        "market_state": ""
       }
     },
     "AMZN": {
@@ -349,7 +399,7 @@
       "t2_hit": false,
       "current_price": 255.26,
       "current_return": -0.77,
-      "last_updated": "2026-12-07",
+      "last_updated": "2026-12-08",
       "entry_ohlcv": {
         "symbol": "AMZN",
         "date": "2026-12-01",
@@ -366,12 +416,18 @@
       },
       "order_type": "LIMIT",
       "last_ohlcv": {
+        "symbol": "AMZN",
+        "date": "2026-12-07",
         "open": 255.83,
         "high": 257.85,
         "low": 254.15,
         "close": 255.26,
         "volume": 30105600,
-        "date": "2026-12-07"
+        "market_price": 255.26,
+        "previous_close": 0,
+        "currency": "USD",
+        "exchange": "NMS",
+        "market_state": ""
       }
     },
     "HD": {
@@ -389,7 +445,7 @@
       "t2_hit": false,
       "current_price": 352.2,
       "current_return": 1.16,
-      "last_updated": "2026-12-07",
+      "last_updated": "2026-12-08",
       "entry_ohlcv": {
         "symbol": "HD",
         "date": "2026-12-01",
@@ -406,12 +462,18 @@
       },
       "order_type": "LIMIT",
       "last_ohlcv": {
+        "symbol": "HD",
+        "date": "2026-12-07",
         "open": 359.96,
         "high": 360.0,
         "low": 351.34,
         "close": 352.2,
         "volume": 4676800,
-        "date": "2026-12-07"
+        "market_price": 352.2,
+        "previous_close": 0,
+        "currency": "USD",
+        "exchange": "NYQ",
+        "market_state": ""
       }
     }
   },
@@ -821,6 +883,60 @@
         "exchange": "NYQ",
         "market_state": ""
       }
+    },
+    {
+      "symbol": "PG",
+      "entry_date": "2026-10-22",
+      "exit_date": "2026-12-08",
+      "entry_price": 162.28,
+      "exit_price": 175.97,
+      "shares_sold": 5,
+      "proceeds": 879.85,
+      "pnl": 68.45,
+      "return_pct": 8.44,
+      "hold_days": 47,
+      "reason": "T1停利 +15%",
+      "exit_ohlcv": {
+        "symbol": "PG",
+        "date": "2026-12-07",
+        "open": 177.83,
+        "high": 177.88,
+        "low": 176.5,
+        "close": 176.77,
+        "volume": 6631500,
+        "market_price": 176.77,
+        "previous_close": 0,
+        "currency": "USD",
+        "exchange": "NYQ",
+        "market_state": ""
+      }
+    },
+    {
+      "symbol": "LMT",
+      "entry_date": "2026-10-22",
+      "exit_date": "2026-12-08",
+      "entry_price": 578.11,
+      "exit_price": 626.89,
+      "shares_sold": 1,
+      "proceeds": 626.89,
+      "pnl": 48.78,
+      "return_pct": 8.44,
+      "hold_days": 47,
+      "reason": "T1停利 +15%",
+      "exit_ohlcv": {
+        "symbol": "LMT",
+        "date": "2026-12-07",
+        "open": 627.0,
+        "high": 627.0,
+        "low": 613.52,
+        "close": 618.24,
+        "volume": 774700,
+        "market_price": 618.24,
+        "previous_close": 0,
+        "currency": "USD",
+        "exchange": "NYQ",
+        "market_state": ""
+      }
     }
   ],
   "daily_nav": [
@@ -1143,23 +1259,31 @@
       "positions_value": 25395.3,
       "n_positions": 10,
       "return_pct": -1.19
+    },
+    {
+      "date": "2026-12-08",
+      "nav": 29647.8,
+      "cash": 5754.59,
+      "positions_value": 23893.21,
+      "n_positions": 10,
+      "return_pct": -1.17
     }
   ],
   "cooldown": {},
   "stats": {
-    "total_trades": 15,
+    "total_trades": 17,
     "open_positions": 10,
-    "win_rate": 20.0,
-    "avg_return": -3.09,
-    "avg_win": 10.93,
+    "win_rate": 29.4,
+    "avg_return": -1.74,
+    "avg_win": 9.94,
     "avg_loss": -6.6,
-    "total_pnl": -1667.55,
-    "nav": 29675.89,
-    "nav_return_pct": -1.08,
-    "cash": 4247.85,
-    "positions_value": 25428.04,
+    "total_pnl": -1550.32,
+    "nav": 29647.8,
+    "nav_return_pct": -1.17,
+    "cash": 5754.59,
+    "positions_value": 23893.21,
     "regime": "CAUTION",
-    "last_updated": "2026-12-04"
+    "last_updated": "2026-12-08"
   },
   "audit_log": [
     {
@@ -1926,6 +2050,40 @@
         "ma_distance_pct": 1.96,
         "score_boost": 1
       }
+    },
+    {
+      "date": "2026-12-08",
+      "action": "SELL",
+      "symbol": "PG",
+      "shares": 5,
+      "price": 175.97,
+      "reason": "T1停利 +15%",
+      "cash_after": 5127.7,
+      "ohlcv": {
+        "open": 177.83,
+        "high": 177.88,
+        "low": 176.5,
+        "close": 176.77,
+        "volume": 6631500
+      },
+      "verifiable": "YF PG 2026-12-08: O=177.83 H=177.88 L=176.5 C=176.77"
+    },
+    {
+      "date": "2026-12-08",
+      "action": "SELL",
+      "symbol": "LMT",
+      "shares": 1,
+      "price": 626.89,
+      "reason": "T1停利 +15%",
+      "cash_after": 5754.59,
+      "ohlcv": {
+        "open": 627.0,
+        "high": 627.0,
+        "low": 613.52,
+        "close": 618.24,
+        "volume": 774700
+      },
+      "verifiable": "YF LMT 2026-12-08: O=627.0 H=627.0 L=613.52 C=618.24"
     }
   ],
   "model_version": "v4"
