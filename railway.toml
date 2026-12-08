@@ -2,29 +2,5 @@
 builder = "NIXPACKS"
 
 [deploy]
-# startCommand removed — set per-service in Railway dashboard:
-# AI-Investment-HQ: uvicorn api.main:app --host 0.0.0.0 --port $PORT
-# stockiq-data-cron: python scripts/update_data.py && python scripts/paper_trading.py && python scripts/collect_sector_flow.py && python scripts/update_briefing.py && python scripts/paper_trading_tw.py
+startCommand = "uvicorn api.main:app --host 0.0.0.0 --port $PORT"
 restartPolicyType = "ON_FAILURE"
-
-# Force redeploy: v3.2.1 2026-05-10T02:05Z
-
-# v3.2.1b redeploy trigger
-
-# v3.2.2 - remove false warnings, add sentiment score, add EPS/DE/YoY
-
-# v3.2.3 - fix 10K vs 10Q selection
-
-# Force v3.7.8 deploy
-
-# v3.8.0 force
-
-# v3.9.0 parallel fetch
-
-# v4.2.5 auth + JWT
-
-# v4.4.0 redeploy 2026-05-13T01:08
-
-# v4.6.1 force 2026-05-31T10:42
-
-# force v4.8.0 2026-06-20T06:26
