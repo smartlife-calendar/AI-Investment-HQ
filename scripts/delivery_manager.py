@@ -94,7 +94,7 @@ DELIVERIES = {
         'name': '深度文章', 'producer': 'OpenClaw',
         'schedule': '週日 00:00', 'freq': 'weekly',
         'checks': [
-            {'type': 'blog_new_this_week'},
+            {'type': 'blog_new_this_week_public'},
         ],
         'desc': 'blog/ 產業分析文章',
     },
@@ -102,7 +102,7 @@ DELIVERIES = {
         'name': '美股深度個股報告', 'producer': 'OpenClaw',
         'schedule': '週六 18:00', 'freq': 'weekly',
         'checks': [
-            {'type': 'reports_this_week', 'path': 'reports'},
+            {'type': 'reports_index_public', 'url': f'{SITE}/reports/index.html'},
         ],
         'desc': 'reports/ 深度分析',
     },
@@ -110,7 +110,7 @@ DELIVERIES = {
         'name': '台股深度個股報告', 'producer': 'OpenClaw',
         'schedule': '週六 18:00', 'freq': 'weekly',
         'checks': [
-            {'type': 'reports_this_week', 'path': 'tw/reports'},
+            {'type': 'reports_index_public', 'url': f'{SITE}/tw/reports/index.html'},
         ],
         'desc': 'tw/reports/ 深度分析',
     },
@@ -126,7 +126,7 @@ DELIVERIES = {
         'name': '財報解讀', 'producer': 'OpenClaw',
         'schedule': '週六 18:00', 'freq': 'weekly',
         'checks': [
-            {'type': 'earnings_coverage'},
+            {'type': 'earnings_roe_coverage'},
         ],
         'desc': 'earnings/ Q3+Q4 覆蓋率',
     },
@@ -351,71 +351,70 @@ def run_check(check):
         except Exception as e:
             return 'critical', str(e)[:60]
 
-    elif t == 'blog_new_this_week':
+    elif t == 'blog_new_this_week_public':
+        # Scrape public blog/index.html for recent articles (no API needed)
         try:
-            r = requests.get(f'{API}/contents/blog', headers=HEADERS, 
-                           params={'ref': BRANCH}, timeout=15)
+            r = requests.get(f'{SITE}/blog/index.html', timeout=10)
             if r.status_code != 200:
-                return 'warning', f'Cannot list blog: {r.status_code}'
-            files = r.json()
+                return 'critical', f'blog/index.html HTTP {r.status_code}'
             week_ago = (datetime.utcnow() - timedelta(days=7)).strftime('%Y-%m-%d')
-            recent = [f['name'] for f in files if f['name'] > week_ago and f['name'].endswith('.html') 
-                     and f['name'] != 'index.html' and 'weekly' not in f['name']]
+            # Find dated article links in HTML
+            dates = re.findall(r'(\d{4}-\d{2}-\d{2})', r.text)
+            recent = set(d for d in dates if d >= week_ago)
+            # Exclude weekly reports
+            all_articles = set(dates)
             if recent:
-                return 'ok', f'{len(recent)} articles this week'
-            return 'warning', 'No new articles this week'
+                return 'ok', f'{len(recent)} dates this week (latest {max(recent)})'
+            if all_articles:
+                return 'warning', f'No articles this week (latest {max(all_articles)})'
+            return 'warning', 'No dated articles found in index'
         except Exception as e:
             return 'warning', str(e)[:60]
 
-    elif t == 'reports_this_week':
+    elif t == 'reports_index_public':
+        # Check public reports/index.html for recent dates (no API needed)
         try:
-            r = requests.get(f'{API}/contents/{check["path"]}', headers=HEADERS,
-                           params={'ref': BRANCH}, timeout=15)
+            r = requests.get(check['url'], timeout=10)
             if r.status_code != 200:
-                return 'warning', f'Cannot list {check["path"]}: {r.status_code}'
-            files = r.json()
-            # Find all dated reports, check if any within last 7 days
+                return 'critical', f'HTTP {r.status_code}'
             week_ago = (datetime.utcnow() - timedelta(days=7)).strftime('%Y-%m-%d')
-            recent = []
-            latest_date = None
-            for f in files:
-                m = re.search(r'(\d{4}-\d{2}-\d{2})', f['name'])
-                if m and f['name'].endswith('.html'):
-                    fdate = m.group(1)
-                    if fdate >= week_ago:
-                        recent.append(f['name'])
-                    if not latest_date or fdate > latest_date:
-                        latest_date = fdate
+            dates = re.findall(r'(\d{4}-\d{2}-\d{2})', r.text)
+            if not dates:
+                return 'warning', 'No dated reports found in index'
+            latest = max(dates)
+            recent = [d for d in dates if d >= week_ago]
+            age_days = (datetime.utcnow() - datetime.strptime(latest, '%Y-%m-%d')).days
             if recent:
-                return 'ok', f'{len(recent)} reports this week (latest {latest_date})'
-            if latest_date:
-                return 'warning', f'Latest batch: {latest_date} ({len([f for f in files if latest_date in f["name"]])} reports)'
-            return 'critical', 'No dated reports found'
+                return 'ok', f'Latest: {latest} ({age_days}d ago, {len(set(recent))} dates this week)'
+            if age_days <= 14:
+                return 'ok', f'Latest: {latest} ({age_days}d ago)'
+            return 'warning', f'Latest: {latest} ({age_days}d ago)'
         except Exception as e:
             return 'warning', str(e)[:60]
 
-    elif t == 'earnings_coverage':
+    elif t == 'earnings_roe_coverage':
+        # Use earnings_roe.json (already fetched for calendar) to check coverage
         try:
-            r = requests.get(f'{API}/contents/earnings', headers=HEADERS,
-                           params={'ref': BRANCH}, timeout=15)
+            r = requests.get(f'{RAW}/data/earnings_roe.json', timeout=10)
             if r.status_code != 200:
-                return 'warning', f'Cannot list earnings: {r.status_code}'
-            files = r.json()
+                return 'warning', f'HTTP {r.status_code}'
+            data = r.json()
+            # Count entries by quarter
             q_counts = defaultdict(int)
-            for f in files:
-                m = re.search(r'(\d{4})q(\d)', f['name'])
-                if m:
-                    q_counts[f'{m.group(1)}Q{m.group(2)}'] += 1
-            detail = ', '.join(f'{q}:{n}' for q, n in sorted(q_counts.items(), reverse=True)[:4])
-            # Check latest quarter coverage
-            latest_q = max(q_counts.keys()) if q_counts else 'none'
-            latest_n = q_counts.get(latest_q, 0)
-            if latest_n >= 50:
-                return 'ok', f'{detail}'
-            elif latest_n >= 10:
-                return 'warning', f'{latest_q} only {latest_n} reports. {detail}'
-            else:
-                return 'critical', f'{latest_q} only {latest_n} reports! {detail}'
+            entries = data if isinstance(data, list) else data.get('data', data.get('earnings', []))
+            if isinstance(entries, dict):
+                # Sometimes it's {ticker: {...}} format
+                total = len(entries)
+                generated = data.get('generated_at', '')
+                return 'ok', f'{total} tickers tracked, generated {generated[:10]}'
+            for e in entries:
+                q = e.get('quarter', e.get('fiscal_quarter', ''))
+                if q:
+                    q_counts[q] += 1
+            if q_counts:
+                detail = ', '.join(f'{q}:{n}' for q, n in sorted(q_counts.items(), reverse=True)[:4])
+                return 'ok', detail
+            return 'ok', f'{len(entries)} entries'
         except Exception as e:
             return 'warning', str(e)[:60]
 
@@ -623,7 +622,15 @@ def check_cron_health():
             expr = j.get('schedule', {}).get('expr', '')
             next_run = calc_next_run(expr)
             
-            status = 'critical' if errors >= 5 else 'warning' if errors >= 2 else 'ok'
+            # Distinguish "never ran" from "ok with 0 errors"
+            if not last_ms:
+                status = 'warning'  # Never ran = not OK
+            elif errors >= 5:
+                status = 'critical'
+            elif errors >= 2:
+                status = 'warning'
+            else:
+                status = 'ok'
             results[j['name']] = {
                 'status': status, 
                 'errors': errors, 

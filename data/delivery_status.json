@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-08T03:57:10Z",
+  "timestamp": "2026-12-08T04:03:43Z",
   "deliveries": {
     "signals_us": {
       "name": "美股訊號 + 模擬交易",
@@ -69,24 +69,24 @@
       "name": "深度文章",
       "producer": "OpenClaw",
       "schedule": "週日 00:00",
-      "status": "warning",
-      "detail": "Cannot list blog: 401",
+      "status": "ok",
+      "detail": "1 dates this week (latest 2026-12-04)",
       "desc": "blog/ 產業分析文章"
     },
     "deep_report_us": {
       "name": "美股深度個股報告",
       "producer": "OpenClaw",
       "schedule": "週六 18:00",
-      "status": "warning",
-      "detail": "Cannot list reports: 401",
+      "status": "ok",
+      "detail": "Latest: 2026-12-06 (2d ago, 1 dates this week)",
       "desc": "reports/ 深度分析"
     },
     "deep_report_tw": {
       "name": "台股深度個股報告",
       "producer": "OpenClaw",
       "schedule": "週六 18:00",
-      "status": "warning",
-      "detail": "Cannot list tw/reports: 401",
+      "status": "ok",
+      "detail": "Latest: 2026-12-06 (2d ago, 1 dates this week)",
       "desc": "tw/reports/ 深度分析"
     },
     "earnings_calendar": {
@@ -101,8 +101,8 @@
       "name": "財報解讀",
       "producer": "OpenClaw",
       "schedule": "週六 18:00",
-      "status": "warning",
-      "detail": "Cannot list earnings: 401",
+      "status": "ok",
+      "detail": "0 entries",
       "desc": "earnings/ Q3+Q4 覆蓋率"
     },
     "monthly_report": {
@@ -123,8 +123,8 @@
     }
   },
   "summary": {
-    "ok": 7,
-    "warning": 6,
+    "ok": 11,
+    "warning": 2,
     "critical": 2
   },
   "cron_health": {
@@ -178,7 +178,7 @@
       "nextRun": "12/13 00:00 TW"
     },
     "stockiq-deep-stock-reports": {
-      "status": "ok",
+      "status": "warning",
       "errors": 0,
       "lastRun": "never",
       "schedule": "0 10 * * 6",
@@ -191,5 +191,9 @@
       "schedule": "0 17 * * *",
       "nextRun": "12/09 01:00 TW"
     }
+  },
+  "interlock": {
+    "pass": 0,
+    "fail": 0
   }
 }

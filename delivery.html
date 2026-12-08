@@ -24,11 +24,18 @@ td{padding:8px 10px;border-bottom:1px solid #f1f5f9}
 .sc-ok{background:#dcfce7}.sc-ok .num{color:#166534}
 .sc-warn{background:#fef3c7}.sc-warn .num{color:#92400e}
 .sc-crit{background:#fef2f2}.sc-crit .num{color:#dc2626}
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600}
+.badge-ok{background:#dcfce7;color:#166534}
+.badge-warning{background:#fef3c7;color:#92400e}
+.badge-critical{background:#fef2f2;color:#dc2626}
+.producer-railway{background:#e0e7ff;color:#3730a3;padding:1px 6px;border-radius:8px;font-size:10px;font-weight:700}
+.producer-openclaw{background:#fce7f3;color:#9d174d;padding:1px 6px;border-radius:8px;font-size:10px;font-weight:700}
+.loading{text-align:center;padding:40px;color:#94a3b8}
+.error{text-align:center;padding:20px;color:#dc2626;background:#fef2f2;border-radius:8px}
+.fresh{color:#16a34a;font-size:11px}
+.stale{color:#dc2626;font-size:11px}
 footer{text-align:center;padding:30px 20px;color:#94a3b8;font-size:12px}
-@media(max-width:600px){
-    .summary{grid-template-columns:repeat(3,1fr)}
-    table{font-size:12px}td,th{padding:6px}
-}
+@media(max-width:600px){.summary{grid-template-columns:repeat(3,1fr)}table{font-size:12px}td,th{padding:6px}}
 </style>
 </head>
 <body>
@@ -45,188 +52,100 @@ footer{text-align:center;padding:30px 20px;color:#94a3b8;font-size:12px}
 <p class="subtitle">所有報表的預定時間、負責系統、交付狀態。每日 01:00 TW 自動更新。</p>
 
 <div class="summary">
-<div class="sc sc-ok"><div class="num">7</div><div class="label">✅ 準時交付</div></div>
-<div class="sc sc-warn"><div class="num">6</div><div class="label">🟡 過期/待確認</div></div>
-<div class="sc sc-crit"><div class="num">2</div><div class="label">🔴 未交</div></div>
+<div class="sc sc-ok"><div class="num" id="cnt-ok">—</div><div class="label">✅ 準時交付</div></div>
+<div class="sc sc-warn"><div class="num" id="cnt-warn">—</div><div class="label">🟡 過期/待確認</div></div>
+<div class="sc sc-crit"><div class="num" id="cnt-crit">—</div><div class="label">🔴 未交</div></div>
 </div>
 
-<div class="section">
-<h2>📅 每日報表（週一至週五）</h2>
-<table><tr><th>報表</th><th>時間(TW)</th><th>負責</th><th>狀態</th><th>詳情</th></tr>
-<tr>
-<td>美股訊號 + 模擬交易</td>
-<td style="font-family:monospace;font-size:12px;color:#64748b">10:00</td>
-<td><span style="background:#e0e7ff;color:#3730a3;padding:1px 6px;border-radius:8px;font-size:10px;font-weight:700">Railway</span></td>
-<td><span style="display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;background:#fef3c7;color:#92400e">🟡 過期</span></td>
-<td style="font-size:12px;color:#64748b">2026-12-05T10:04:54+08:00 (74h ago) | NAV $29,676 (-1.1%) @ 2026-12-04 (100h ago)</td>
-</tr><tr>
-<td>台股訊號</td>
-<td style="font-family:monospace;font-size:12px;color:#64748b">15:00</td>
-<td><span style="background:#e0e7ff;color:#3730a3;padding:1px 6px;border-radius:8px;font-size:10px;font-weight:700">Railway</span></td>
-<td><span style="display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;background:#dcfce7;color:#166534">✅ 已交付</span></td>
-<td style="font-size:12px;color:#64748b">2026-12-03T15:00:03+08:00 (117h ago)</td>
-</tr><tr>
-<td>每日報告</td>
-<td style="font-family:monospace;font-size:12px;color:#64748b">10:00</td>
-<td><span style="background:#e0e7ff;color:#3730a3;padding:1px 6px;border-radius:8px;font-size:10px;font-weight:700">Railway</span></td>
-<td><span style="display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;background:#fef2f2;color:#dc2626">🔴 未交</span></td>
-<td style="font-size:12px;color:#64748b">2026-12-08 not found</td>
-</tr><tr>
-<td>板塊資金流</td>
-<td style="font-family:monospace;font-size:12px;color:#64748b">10:00</td>
-<td><span style="background:#e0e7ff;color:#3730a3;padding:1px 6px;border-radius:8px;font-size:10px;font-weight:700">Railway</span></td>
-<td><span style="display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;background:#fef2f2;color:#dc2626">🔴 未交</span></td>
-<td style="font-size:12px;color:#64748b">2026-12-08 not found</td>
-</tr><tr>
-<td>市場情報</td>
-<td style="font-family:monospace;font-size:12px;color:#64748b">06:00</td>
-<td><span style="background:#fce7f3;color:#9d174d;padding:1px 6px;border-radius:8px;font-size:10px;font-weight:700">OpenClaw</span></td>
-<td><span style="display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;background:#dcfce7;color:#166534">✅ 已交付</span></td>
-<td style="font-size:12px;color:#64748b">2026-12-07T22:01:25Z (6h ago)</td>
-</tr><tr>
-<td>記者線掃描</td>
-<td style="font-family:monospace;font-size:12px;color:#64748b">06:00</td>
-<td><span style="background:#fce7f3;color:#9d174d;padding:1px 6px;border-radius:8px;font-size:10px;font-weight:700">OpenClaw</span></td>
-<td><span style="display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;background:#dcfce7;color:#166534">✅ 已交付</span></td>
-<td style="font-size:12px;color:#64748b">11線, 59發現(🔴27), 37交叉驗證</td>
-</tr><tr>
-<td>分析資料庫</td>
-<td style="font-family:monospace;font-size:12px;color:#64748b">06:00</td>
-<td><span style="background:#fce7f3;color:#9d174d;padding:1px 6px;border-radius:8px;font-size:10px;font-weight:700">OpenClaw</span></td>
-<td><span style="display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;background:#dcfce7;color:#166534">✅ 已交付</span></td>
-<td style="font-size:12px;color:#64748b">2026-12-07T22:00:14.437152Z (6h ago)</td>
-</tr></table></div>
-<div class="section">
-<h2>📅 每週報表（週六）</h2>
-<table><tr><th>報表</th><th>時間(TW)</th><th>負責</th><th>狀態</th><th>詳情</th></tr>
-<tr>
-<td>週報</td>
-<td style="font-family:monospace;font-size:12px;color:#64748b">週六 22:00</td>
-<td><span style="background:#fce7f3;color:#9d174d;padding:1px 6px;border-radius:8px;font-size:10px;font-weight:700">OpenClaw</span></td>
-<td><span style="display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;background:#dcfce7;color:#166534">✅ 已交付</span></td>
-<td style="font-size:12px;color:#64748b">blog/2026-12-04-weekly-report.html exists</td>
-</tr><tr>
-<td>深度文章</td>
-<td style="font-family:monospace;font-size:12px;color:#64748b">週日 00:00</td>
-<td><span style="background:#fce7f3;color:#9d174d;padding:1px 6px;border-radius:8px;font-size:10px;font-weight:700">OpenClaw</span></td>
-<td><span style="display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;background:#fef3c7;color:#92400e">🟡 過期</span></td>
-<td style="font-size:12px;color:#64748b">Cannot list blog: 401</td>
-</tr><tr>
-<td>美股深度個股報告</td>
-<td style="font-family:monospace;font-size:12px;color:#64748b">週六 18:00</td>
-<td><span style="background:#fce7f3;color:#9d174d;padding:1px 6px;border-radius:8px;font-size:10px;font-weight:700">OpenClaw</span></td>
-<td><span style="display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;background:#fef3c7;color:#92400e">🟡 過期</span></td>
-<td style="font-size:12px;color:#64748b">Cannot list reports: 401</td>
-</tr><tr>
-<td>台股深度個股報告</td>
-<td style="font-family:monospace;font-size:12px;color:#64748b">週六 18:00</td>
-<td><span style="background:#fce7f3;color:#9d174d;padding:1px 6px;border-radius:8px;font-size:10px;font-weight:700">OpenClaw</span></td>
-<td><span style="display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;background:#fef3c7;color:#92400e">🟡 過期</span></td>
-<td style="font-size:12px;color:#64748b">Cannot list tw/reports: 401</td>
-</tr><tr>
-<td>財報日曆</td>
-<td style="font-family:monospace;font-size:12px;color:#64748b">週六 18:00</td>
-<td><span style="background:#fce7f3;color:#9d174d;padding:1px 6px;border-radius:8px;font-size:10px;font-weight:700">OpenClaw</span></td>
-<td><span style="display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;background:#dcfce7;color:#166534">✅ 已交付</span></td>
-<td style="font-size:12px;color:#64748b">2026-12-06T03:06:26+08:00 (57h ago)</td>
-</tr><tr>
-<td>財報解讀</td>
-<td style="font-family:monospace;font-size:12px;color:#64748b">週六 18:00</td>
-<td><span style="background:#fce7f3;color:#9d174d;padding:1px 6px;border-radius:8px;font-size:10px;font-weight:700">OpenClaw</span></td>
-<td><span style="display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;background:#fef3c7;color:#92400e">🟡 過期</span></td>
-<td style="font-size:12px;color:#64748b">Cannot list earnings: 401</td>
-</tr></table></div>
-<div class="section">
-<h2>📅 每月報表（每月 1 日）</h2>
-<table><tr><th>報表</th><th>時間(TW)</th><th>負責</th><th>狀態</th><th>詳情</th></tr>
-<tr>
-<td>月報</td>
-<td style="font-family:monospace;font-size:12px;color:#64748b">每月1日 14:00</td>
-<td><span style="background:#fce7f3;color:#9d174d;padding:1px 6px;border-radius:8px;font-size:10px;font-weight:700">OpenClaw</span></td>
-<td><span style="display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;background:#fef3c7;color:#92400e">🟡 過期</span></td>
-<td style="font-size:12px;color:#64748b">Latest is 2026-11 (this month missing)</td>
-</tr><tr>
-<td>供需追蹤</td>
-<td style="font-family:monospace;font-size:12px;color:#64748b">每月1日 18:00</td>
-<td><span style="background:#fce7f3;color:#9d174d;padding:1px 6px;border-radius:8px;font-size:10px;font-weight:700">OpenClaw</span></td>
-<td><span style="display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;background:#dcfce7;color:#166534">✅ 已交付</span></td>
-<td style="font-size:12px;color:#64748b">File exists (no date tracking)</td>
-</tr></table></div>
+<div id="daily-section" class="section"><h2>📅 每日報表（週一至週五）</h2><div class="loading">載入中...</div></div>
+<div id="weekly-section" class="section"><h2>📅 每週報表（週六）</h2><div class="loading">載入中...</div></div>
+<div id="monthly-section" class="section"><h2>📅 每月報表（每月 1 日）</h2><div class="loading">載入中...</div></div>
+<div id="cron-section" class="section"><h2>🔧 Cron 系統狀態</h2><div class="loading">載入中...</div></div>
 
-<div class="section">
-<h2>🔧 Cron 系統狀態</h2>
-<table><tr><th>Job</th><th>排程</th><th>上次執行</th><th>下次預計</th><th>狀態</th><th>錯誤</th></tr>
-<tr>
-<td>market-monitor</td>
-<td style="font-family:monospace;font-size:11px;color:#64748b">*/15 8-23 * * 1-5</td>
-<td style="font-family:monospace;font-size:12px">2026-12-07 23:45</td>
-<td style="font-family:monospace;font-size:12px;color:#3b82f6">—</td>
-<td><span style="display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;background:#dcfce7;color:#166534">✅ 已交付</span></td>
-<td style="font-size:12px;color:#64748b">0 err</td>
-</tr><tr>
-<td>stockiq-weekly-report</td>
-<td style="font-family:monospace;font-size:11px;color:#64748b">0 14 * * 6</td>
-<td style="font-family:monospace;font-size:12px">2026-12-05 14:00</td>
-<td style="font-family:monospace;font-size:12px;color:#3b82f6">12/12 22:00 TW</td>
-<td><span style="display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;background:#dcfce7;color:#166534">✅ 已交付</span></td>
-<td style="font-size:12px;color:#64748b">0 err</td>
-</tr><tr>
-<td>stockiq-monthly-report</td>
-<td style="font-family:monospace;font-size:11px;color:#64748b">0 6 1 * *</td>
-<td style="font-family:monospace;font-size:12px">2026-12-01 06:00</td>
-<td style="font-family:monospace;font-size:12px;color:#3b82f6">01/01 14:00 TW</td>
-<td><span style="display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;background:#dcfce7;color:#166534">✅ 已交付</span></td>
-<td style="font-size:12px;color:#64748b">0 err</td>
-</tr><tr>
-<td>stockiq-market-intelligence</td>
-<td style="font-family:monospace;font-size:11px;color:#64748b">0 22 * * 1-5</td>
-<td style="font-family:monospace;font-size:12px">2026-12-07 22:00</td>
-<td style="font-family:monospace;font-size:12px;color:#3b82f6">12/09 06:00 TW</td>
-<td><span style="display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;background:#dcfce7;color:#166534">✅ 已交付</span></td>
-<td style="font-size:12px;color:#64748b">1 err</td>
-</tr><tr>
-<td>stockiq-tracking-review</td>
-<td style="font-family:monospace;font-size:11px;color:#64748b">0 8 1,15 * *</td>
-<td style="font-family:monospace;font-size:12px">2026-12-01 08:00</td>
-<td style="font-family:monospace;font-size:12px;color:#3b82f6">12/15 16:00 TW</td>
-<td><span style="display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;background:#dcfce7;color:#166534">✅ 已交付</span></td>
-<td style="font-size:12px;color:#64748b">0 err</td>
-</tr><tr>
-<td>stockiq-supply-demand-tracker</td>
-<td style="font-family:monospace;font-size:11px;color:#64748b">0 10 1 * *</td>
-<td style="font-family:monospace;font-size:12px">2026-12-01 10:00</td>
-<td style="font-family:monospace;font-size:12px;color:#3b82f6">01/01 18:00 TW</td>
-<td><span style="display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;background:#dcfce7;color:#166534">✅ 已交付</span></td>
-<td style="font-size:12px;color:#64748b">0 err</td>
-</tr><tr>
-<td>stockiq-weekly-deep-article</td>
-<td style="font-family:monospace;font-size:11px;color:#64748b">0 16 * * 6</td>
-<td style="font-family:monospace;font-size:12px">2026-12-05 16:00</td>
-<td style="font-family:monospace;font-size:12px;color:#3b82f6">12/13 00:00 TW</td>
-<td><span style="display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;background:#dcfce7;color:#166534">✅ 已交付</span></td>
-<td style="font-size:12px;color:#64748b">0 err</td>
-</tr><tr>
-<td>stockiq-deep-stock-reports</td>
-<td style="font-family:monospace;font-size:11px;color:#64748b">0 10 * * 6</td>
-<td style="font-family:monospace;font-size:12px">never</td>
-<td style="font-family:monospace;font-size:12px;color:#3b82f6">12/12 18:00 TW</td>
-<td><span style="display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;background:#dcfce7;color:#166534">✅ 已交付</span></td>
-<td style="font-size:12px;color:#64748b">0 err</td>
-</tr><tr>
-<td>stockiq-delivery-audit</td>
-<td style="font-family:monospace;font-size:11px;color:#64748b">0 17 * * *</td>
-<td style="font-family:monospace;font-size:12px">2026-12-07 17:00</td>
-<td style="font-family:monospace;font-size:12px;color:#3b82f6">12/09 01:00 TW</td>
-<td><span style="display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;background:#dcfce7;color:#166534">✅ 已交付</span></td>
-<td style="font-size:12px;color:#64748b">1 err</td>
-</tr></table>
+<p id="last-update" style="text-align:right;font-size:11px;color:#94a3b8;margin-top:8px"></p>
 </div>
+<footer>© 2026 StockIQ · 報表交付管理系統 v4 (動態)</footer>
 
-<p style="text-align:right;font-size:11px;color:#94a3b8;margin-top:8px">
-最後更新: 2026-12-08 11:57 TW · 
-<a href="/research/" style="color:#6366f1">研究中心</a> · 
-<a href="/" style="color:#6366f1">首頁</a>
-</p>
-</div>
-<footer>© 2026 StockIQ · 報表交付管理系統 v4</footer>
+<script>
+const FREQ_MAP = {
+  signals_us:'daily', signals_tw:'daily', daily_report:'daily', sector_flow:'daily',
+  market_intelligence:'daily', newsroom_reporters:'daily', analytical_db:'daily',
+  weekly_report:'weekly', deep_article:'weekly', deep_report_us:'weekly',
+  deep_report_tw:'weekly', earnings_calendar:'weekly', earnings_reports:'weekly',
+  monthly_report:'monthly', supply_demand:'monthly'
+};
+
+function statusBadge(s){
+  const m={ok:['#dcfce7','#166534','✅ 已交付'],warning:['#fef3c7','#92400e','🟡 過期'],critical:['#fef2f2','#dc2626','🔴 未交']};
+  const [bg,fg,label]=m[s]||['#f1f5f9','#64748b',s];
+  return `<span class="badge" style="background:${bg};color:${fg}">${label}</span>`;
+}
+function producerBadge(p){
+  return p==='Railway'
+    ?'<span class="producer-railway">Railway</span>'
+    :'<span class="producer-openclaw">OpenClaw</span>';
+}
+function makeTable(deliveries, keys){
+  if(!keys.length) return '<p style="color:#94a3b8;font-size:13px">無項目</p>';
+  let h='<table><tr><th>報表</th><th>時間(TW)</th><th>負責</th><th>狀態</th><th>詳情</th></tr>';
+  keys.forEach(k=>{
+    const d=deliveries[k]||{};
+    h+=`<tr><td>${d.name||k}</td><td style="font-family:monospace;font-size:12px;color:#64748b">${d.schedule||''}</td><td>${producerBadge(d.producer||'')}</td><td>${statusBadge(d.status||'unknown')}</td><td style="font-size:12px;color:#64748b">${d.detail||''}</td></tr>`;
+  });
+  return h+'</table>';
+}
+function makeCronTable(cron){
+  if(!cron||!Object.keys(cron).length) return '<p style="color:#94a3b8;font-size:13px">無資料</p>';
+  let h='<table><tr><th>Job</th><th>排程</th><th>上次執行</th><th>下次預計</th><th>狀態</th><th>錯誤</th></tr>';
+  Object.entries(cron).forEach(([name,info])=>{
+    if(typeof info!=='object') return;
+    h+=`<tr><td>${name}</td><td style="font-family:monospace;font-size:11px;color:#64748b">${info.schedule||''}</td><td style="font-family:monospace;font-size:12px">${info.lastRun||''}</td><td style="font-family:monospace;font-size:12px;color:#3b82f6">${info.nextRun||''}</td><td>${statusBadge(info.status||'')}</td><td style="font-size:12px;color:#64748b">${info.errors||0} err</td></tr>`;
+  });
+  return h+'</table>';
+}
+
+async function load(){
+  try{
+    // Add cache-busting timestamp
+    const r=await fetch('/data/delivery_status.json?t='+Date.now());
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    const data=await r.json();
+    const d=data.deliveries||{};
+    const s=data.summary||{ok:0,warning:0,critical:0};
+
+    document.getElementById('cnt-ok').textContent=s.ok||0;
+    document.getElementById('cnt-warn').textContent=s.warning||0;
+    document.getElementById('cnt-crit').textContent=s.critical||0;
+
+    const daily=[],weekly=[],monthly=[];
+    Object.keys(d).forEach(k=>{
+      const f=FREQ_MAP[k]||(d[k].schedule||'').includes('月')?'monthly':'daily';
+      if(f==='daily')daily.push(k);
+      else if(f==='weekly')weekly.push(k);
+      else monthly.push(k);
+    });
+
+    document.getElementById('daily-section').innerHTML='<h2>📅 每日報表（週一至週五）</h2>'+makeTable(d,daily);
+    document.getElementById('weekly-section').innerHTML='<h2>📅 每週報表（週六）</h2>'+makeTable(d,weekly);
+    document.getElementById('monthly-section').innerHTML='<h2>📅 每月報表（每月 1 日）</h2>'+makeTable(d,monthly);
+    document.getElementById('cron-section').innerHTML='<h2>🔧 Cron 系統狀態</h2>'+makeCronTable(data.cron_health||{});
+
+    // Show freshness of the data itself
+    const ts=data.timestamp||'';
+    const age=ts?Math.round((Date.now()-new Date(ts+'Z').getTime())/3600000):null;
+    const freshClass=age!==null&&age<26?'fresh':'stale';
+    const freshLabel=age!==null?(age<1?'剛更新':`${age}小時前更新`):'未知';
+    document.getElementById('last-update').innerHTML=
+      `資料時間: ${ts.replace('T',' ').replace('Z','')} UTC · <span class="${freshClass}">${freshLabel}</span> · `+
+      '<a href="/research/" style="color:#6366f1">研究中心</a> · <a href="/" style="color:#6366f1">首頁</a>';
+  }catch(e){
+    document.querySelectorAll('.loading').forEach(el=>{
+      el.innerHTML='<div class="error">無法載入交付狀態: '+e.message+'</div>';
+    });
+  }
+}
+load();
+// Auto-refresh every 5 minutes
+setInterval(load, 300000);
+</script>
 </body></html>
