@@ -2,5 +2,5 @@
 builder = "NIXPACKS"
 
 [deploy]
-startCommand = "if [ \"$RUN_MODE\" = 'cron' ]; then python scripts/update_data.py && python scripts/paper_trading.py && python scripts/collect_sector_flow.py && python scripts/update_briefing.py && python scripts/paper_trading_tw.py; else uvicorn api.main:app --host 0.0.0.0 --port $PORT; fi"
+startCommand = "if [ \"$RUN_MODE\" = 'cron' ]; then python scripts/preflight_check.py && python scripts/update_data.py && python scripts/paper_trading.py && python scripts/collect_sector_flow.py && python scripts/update_briefing.py && python scripts/paper_trading_tw.py; else uvicorn api.main:app --host 0.0.0.0 --port $PORT; fi"
 restartPolicyType = "ON_FAILURE"

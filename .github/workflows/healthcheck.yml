@@ -2,8 +2,10 @@ name: 🏥 StockIQ Health Check
 
 on:
   schedule:
-    # 每天 UTC 03:00 (TW 11:00) — 所有日間任務跑完後
-    - cron: '0 3 * * *'
+    # 每天 UTC 03:00 (TW 11:00) — Railway cron 應該跑完了
+    - cron: '0 3 * * 2-6'
+    # 每天 UTC 06:00 (TW 14:00) — 二次確認
+    - cron: '0 6 * * 2-6'
     # 每週六 UTC 20:00 (TW 04:00 Sun) — 週末任務跑完後
     - cron: '0 20 * * 6'
   workflow_dispatch:  # 手動觸發
