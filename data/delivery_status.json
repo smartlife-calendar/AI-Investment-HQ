@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-08T03:55:57Z",
+  "timestamp": "2026-12-08T03:57:10Z",
   "deliveries": {
     "signals_us": {
       "name": "美股訊號 + 模擬交易",
@@ -191,9 +191,5 @@
       "schedule": "0 17 * * *",
       "nextRun": "12/09 01:00 TW"
     }
-  },
-  "interlock": {
-    "pass": 0,
-    "fail": 0
   }
 }
