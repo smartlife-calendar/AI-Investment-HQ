@@ -173,26 +173,23 @@ jobs:
           echo "結果: ✅${PASS} ❌${FAIL}"
           echo "════════════════════════════════════════"
           
-          # Save for next step
+          # Save results to file (avoids special char issues in outputs)
           echo "pass=$PASS" >> $GITHUB_OUTPUT
           echo "fail=$FAIL" >> $GITHUB_OUTPUT
-          if [ -n "$ALERTS" ]; then
-            # Escape for GitHub Actions
-            ALERTS_ESCAPED=$(echo -e "$ALERTS" | sed ':a;N;$!ba;s/\n/%0A/g')
-            echo "alerts=$ALERTS_ESCAPED" >> $GITHUB_OUTPUT
-          fi
+          echo -e "$ALERTS" > /tmp/alerts.txt
 
       - name: 🚨 Create Issue on Failure
         if: steps.check.outputs.fail != '0'
         uses: actions/github-script@v7
         with:
           script: |
+            const fs = require('fs');
             const fail = '${{ steps.check.outputs.fail }}';
             const pass = '${{ steps.check.outputs.pass }}';
-            const alerts = decodeURIComponent('${{ steps.check.outputs.alerts }}').replace(/%0A/g, '\n');
+            let alerts = '';
+            try { alerts = fs.readFileSync('/tmp/alerts.txt', 'utf8').trim(); } catch(e) { alerts = 'Unable to read alerts'; }
             const today = new Date().toISOString().slice(0, 10);
             
-            // Check if issue already exists today
             const issues = await github.rest.issues.listForRepo({
               owner: context.repo.owner,
               repo: context.repo.repo,
@@ -203,14 +200,9 @@ jobs:
             
             const existingToday = issues.data.find(i => i.title.includes(today));
             
-            const body = `## 🏥 Health Check 失敗\n\n` +
-              `**時間**: ${new Date().toISOString()}\n` +
-              `**結果**: ✅${pass} ❌${fail}\n\n` +
-              `### 異常項目\n${alerts}\n\n` +
-              `---\n_自動生成 by GitHub Actions_`;
+            const body = `## 🏥 Health Check 失敗\n\n**時間**: ${new Date().toISOString()}\n**結果**: pass=${pass} fail=${fail}\n\n### 異常項目\n\`\`\`\n${alerts}\n\`\`\`\n\n---\n_自動生成 by GitHub Actions_`;
             
             if (existingToday) {
-              // Update existing
               await github.rest.issues.createComment({
                 owner: context.repo.owner,
                 repo: context.repo.repo,
@@ -218,7 +210,6 @@ jobs:
                 body: body
               });
             } else {
-              // Create new
               await github.rest.issues.create({
                 owner: context.repo.owner,
                 repo: context.repo.repo,
