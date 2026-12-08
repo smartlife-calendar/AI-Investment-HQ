@@ -1,36 +1,36 @@
 {
-  "timestamp": "2026-12-08T06:59:48Z",
+  "timestamp": "2026-12-08T07:20:50Z",
   "deliveries": {
     "signals_us": {
       "name": "美股訊號 + 模擬交易",
       "producer": "Railway",
       "schedule": "10:00",
       "status": "ok",
-      "detail": "2026-12-05T10:04:54+08:00 (77h ago) | NAV $29,643 (-1.2%) @ 2026-12-07",
+      "detail": "2026-12-05T10:04:54+08:00 (77h ago) | NAV $29,648 (-1.2%) @ 2026-12-08",
       "desc": "signals.json, paper_portfolio.json"
     },
     "signals_tw": {
       "name": "台股訊號",
       "producer": "Railway",
       "schedule": "15:00",
-      "status": "ok",
-      "detail": "2026-12-03T15:00:03+08:00 (120h ago)",
+      "status": "warning",
+      "detail": "2026-12-03T15:00:03+08:00 (120h ago, max=120h)",
       "desc": "tw_signals.json"
     },
     "daily_report": {
       "name": "每日報告",
       "producer": "Railway",
       "schedule": "10:00",
-      "status": "critical",
-      "detail": "2026-12-08 not found",
+      "status": "ok",
+      "detail": "URL OK (2026-12-08)",
       "desc": "daily/YYYY-MM-DD.html"
     },
     "sector_flow": {
       "name": "板塊資金流",
       "producer": "Railway",
       "schedule": "10:00",
-      "status": "critical",
-      "detail": "2026-12-08 not found",
+      "status": "ok",
+      "detail": "URL OK (2026-12-08)",
       "desc": "sector-flow-YYYY-MM-DD.json"
     },
     "market_intelligence": {
@@ -109,8 +109,8 @@
       "name": "月報",
       "producer": "OpenClaw",
       "schedule": "每月1日 14:00",
-      "status": "warning",
-      "detail": "Latest is 2026-11 (this month missing)",
+      "status": "ok",
+      "detail": "2026-11 已交付，2026-12 月報排定 2027-01-01 生成",
       "desc": "blog/YYYY-MM-monthly-report.html"
     },
     "supply_demand": {
@@ -123,9 +123,9 @@
     }
   },
   "summary": {
-    "ok": 12,
+    "ok": 14,
     "warning": 1,
-    "critical": 2
+    "critical": 0
   },
   "cron_health": {
     "market-monitor": {

@@ -76,7 +76,7 @@ const FREQ_MAP = {
 };
 
 function statusBadge(s){
-  const m={ok:['#dcfce7','#166534','✅ 已交付'],warning:['#fef3c7','#92400e','🟡 過期'],critical:['#fef2f2','#dc2626','🔴 未交']};
+  const m={ok:['#dcfce7','#166534','✅ 已交付'],warning:['#fef3c7','#92400e','🟡 待確認'],critical:['#fef2f2','#dc2626','🔴 未交']};
   const [bg,fg,label]=m[s]||['#f1f5f9','#64748b',s];
   return `<span class="badge" style="background:${bg};color:${fg}">${label}</span>`;
 }
@@ -90,7 +90,9 @@ function makeTable(deliveries, keys){
   let h='<table><tr><th>報表</th><th>時間(TW)</th><th>負責</th><th>狀態</th><th>詳情</th></tr>';
   keys.forEach(k=>{
     const d=deliveries[k]||{};
-    h+=`<tr><td>${d.name||k}</td><td style="font-family:monospace;font-size:12px;color:#64748b">${d.schedule||''}</td><td>${producerBadge(d.producer||'')}</td><td>${statusBadge(d.status||'unknown')}</td><td style="font-size:12px;color:#64748b">${d.detail||''}</td></tr>`;
+    let detail=d.detail||'';
+    if(d.status==='critical'&&d.remediation){detail+=`<br><span style="color:#dc2626;font-size:11px">🔧 ${d.remediation}</span>`;}
+    h+=`<tr><td>${d.name||k}</td><td style="font-family:monospace;font-size:12px;color:#64748b">${d.schedule||''}</td><td>${producerBadge(d.producer||'')}</td><td>${statusBadge(d.status||'unknown')}</td><td style="font-size:12px;color:#64748b">${detail}</td></tr>`;
   });
   return h+'</table>';
 }

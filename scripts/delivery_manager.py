@@ -329,6 +329,8 @@ def run_check(check):
             return 'critical', str(e)[:60]
 
     elif t == 'monthly_blog':
+        # 月報排程：每月1日生成上月的月報
+        # 例: 12月月報在 1/1 生成，所以 12/2-12/31 之間不算過期
         now = datetime.utcnow()
         ym = now.strftime('%Y-%m')
         path = check['pattern'].format(ym=ym)
@@ -336,18 +338,20 @@ def run_check(check):
         try:
             r = requests.get(url, timeout=10)
             if r.status_code == 200:
-                return 'ok', f'{ym} exists'
-            # If we're early in the month (1st-3rd), it's not yet late
-            if now.day <= 3:
-                return 'ok', f'{ym} pending (day {now.day})'
-            # Check last month
+                return 'ok', f'{ym} 已發布'
+            # 本月月報排 下月1日才生成 → 顯示「排定」而非「過期」
+            # 只檢查上個月的月報是否存在
             prev = (now.replace(day=1) - timedelta(days=1))
             prev_ym = prev.strftime('%Y-%m')
             path2 = check['pattern'].format(ym=prev_ym)
             r2 = requests.get(f'{SITE}/{path2}', timeout=10)
             if r2.status_code == 200:
-                return 'warning', f'Latest is {prev_ym} (this month missing)'
-            return 'critical', f'No monthly report found'
+                next_due = f'{now.year if now.month < 12 else now.year+1}-{(now.month%12)+1:02d}-01'
+                return 'ok', f'{prev_ym} 已交付，{ym} 月報排定 {next_due} 生成'
+            # 上個月月報也沒有 → 才是真的有問題
+            if now.day > 3:
+                return 'warning', f'{prev_ym} 月報缺失'
+            return 'ok', f'{prev_ym} 月報生成中 (day {now.day})'
         except Exception as e:
             return 'critical', str(e)[:60]
 
@@ -450,6 +454,27 @@ def run_check(check):
     return 'unknown', 'No check defined'
 
 
+REMEDIATION = {
+    'daily_report': '檢查 Railway stockiq-data-cron → Cron Runs 是否有紫色圓點(失敗)。如持續失敗，檢查 Variables 的 RUN_MODE=cron 是否存在。',
+    'sector_flow': '同 daily_report — 由 Railway collect_sector_flow.py 負責。',
+    'signals_us': '檢查 Railway cron 是否正常執行。如 cron 正常但 signals 未更新，檢查 update_data.py 是否有錯誤。',
+    'signals_tw': '台股訊號由 Railway 生成。確認 Railway cron 和 TW 相關步驟正常。',
+    'weekly_report': 'OpenClaw cron stockiq-weekly-report 負責。檢查 /data/.openclaw/cron/jobs.json 的 consecutiveErrors。',
+    'deep_article': 'OpenClaw cron stockiq-weekly-deep-article 負責。可手動執行 article_generator.py。',
+    'deep_report_us': 'OpenClaw cron stockiq-deep-stock-reports 負責。可手動執行 generate_stock_report.py。',
+    'deep_report_tw': '同 deep_report_us，執行 generate_tw_stock_report.py。',
+    'monthly_report': 'OpenClaw cron stockiq-monthly-report 負責（每月1日）。可手動執行 generate_monthly_report.py。',
+}
+
+def _get_remediation(key, producer):
+    """Get remediation action for a failed delivery."""
+    if key in REMEDIATION:
+        return REMEDIATION[key]
+    if producer == 'Railway':
+        return '檢查 Railway dashboard → stockiq-data-cron → Cron Runs 和 Deploy Logs。'
+    return '檢查 OpenClaw cron 狀態 (/data/.openclaw/cron/jobs.json)。'
+
+
 def run_audit():
     """Full delivery audit."""
     now = datetime.utcnow()
@@ -537,13 +562,16 @@ def run_audit():
     except Exception as e:
         print(f"⚠️ Could not push delivery.html: {e}")
 
-    # Alert summary
+    # Alert summary with remediation
     if s['critical'] > 0:
-        crits = [f"🔴 {v['name']}: {v['detail']}" 
-                for k, v in results['deliveries'].items() if v['status'] == 'critical']
-        print(f"\n🚨 嚴重問題:")
-        for c in crits:
-            print(f"  {c}")
+        print(f"\n🚨 未交項目及處置建議:")
+        for k, v in results['deliveries'].items():
+            if v['status'] == 'critical':
+                producer = v.get('producer', '')
+                action = _get_remediation(k, producer)
+                print(f"  🔴 {v['name']}: {v['detail']}")
+                print(f"     → 處置: {action}")
+                v['remediation'] = action
 
     return results
 
@@ -651,7 +679,7 @@ def push_delivery_page(results):
     def status_badge(status):
         colors = {'ok': ('#dcfce7','#166534'), 'warning': ('#fef3c7','#92400e'), 'critical': ('#fef2f2','#dc2626')}
         bg, fg = colors.get(status, ('#f1f5f9','#64748b'))
-        labels = {'ok': '✅ 已交付', 'warning': '🟡 過期', 'critical': '🔴 未交'}
+        labels = {'ok': '✅ 已交付', 'warning': '🟡 待確認', 'critical': '🔴 未交'}
         label = labels.get(status, status)
         return f'<span style="display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;background:{bg};color:{fg}">{label}</span>'
     
@@ -664,12 +692,17 @@ def push_delivery_page(results):
         rows = ''
         for k in keys:
             d = results['deliveries'].get(k, {})
+            detail = d.get('detail', '')
+            # For critical items, add remediation below detail
+            remediation = d.get('remediation', '')
+            if d.get('status') == 'critical' and remediation:
+                detail += f'<br><span style="color:#dc2626;font-size:11px">🔧 {remediation}</span>'
             rows += f'''<tr>
 <td>{d.get('name','')}</td>
 <td style="font-family:monospace;font-size:12px;color:#64748b">{d.get('schedule','')}</td>
 <td>{producer_badge(d.get('producer',''))}</td>
 <td>{status_badge(d.get('status','unknown'))}</td>
-<td style="font-size:12px;color:#64748b">{d.get('detail','')}</td>
+<td style="font-size:12px;color:#64748b">{detail}</td>
 </tr>'''
         return f'''<div class="section">
 <h2>{title}</h2>
@@ -741,7 +774,7 @@ footer{{text-align:center;padding:30px 20px;color:#94a3b8;font-size:12px}}
 
 <div class="summary">
 <div class="sc sc-ok"><div class="num">{s.get('ok',0)}</div><div class="label">✅ 準時交付</div></div>
-<div class="sc sc-warn"><div class="num">{s.get('warning',0)}</div><div class="label">🟡 過期/待確認</div></div>
+<div class="sc sc-warn"><div class="num">{s.get('warning',0)}</div><div class="label">🟡 待確認</div></div>
 <div class="sc sc-crit"><div class="num">{s.get('critical',0)}</div><div class="label">🔴 未交</div></div>
 </div>
 
