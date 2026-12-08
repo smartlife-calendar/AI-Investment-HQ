@@ -1,45 +1,61 @@
 {
-  "timestamp": "2026-12-07T05:50:44Z",
+  "timestamp": "2026-12-08T03:55:57Z",
   "deliveries": {
     "signals_us": {
       "name": "美股訊號 + 模擬交易",
       "producer": "Railway",
       "schedule": "10:00",
       "status": "warning",
-      "detail": "2026-12-05T10:04:54+08:00 (52h ago, max=48h) | 2026-10-13 (1326h ago, max=48h)",
+      "detail": "2026-12-05T10:04:54+08:00 (74h ago) | NAV $29,676 (-1.1%) @ 2026-12-04 (100h ago)",
       "desc": "signals.json, paper_portfolio.json"
     },
     "signals_tw": {
       "name": "台股訊號",
       "producer": "Railway",
       "schedule": "15:00",
-      "status": "warning",
-      "detail": "2026-12-03T15:00:03+08:00 (95h ago, max=72h)",
+      "status": "ok",
+      "detail": "2026-12-03T15:00:03+08:00 (117h ago)",
       "desc": "tw_signals.json"
     },
     "daily_report": {
       "name": "每日報告",
       "producer": "Railway",
       "schedule": "10:00",
-      "status": "ok",
-      "detail": "URL OK (2026-12-04)",
+      "status": "critical",
+      "detail": "2026-12-08 not found",
       "desc": "daily/YYYY-MM-DD.html"
     },
     "sector_flow": {
       "name": "板塊資金流",
       "producer": "Railway",
       "schedule": "10:00",
-      "status": "ok",
-      "detail": "URL OK (2026-12-04)",
+      "status": "critical",
+      "detail": "2026-12-08 not found",
       "desc": "sector-flow-YYYY-MM-DD.json"
     },
     "market_intelligence": {
       "name": "市場情報",
       "producer": "OpenClaw",
       "schedule": "06:00",
-      "status": "warning",
-      "detail": "2026-12-01T22:01:20Z (128h ago, max=48h)",
-      "desc": "newsroom_report.json"
+      "status": "ok",
+      "detail": "2026-12-07T22:01:25Z (6h ago)",
+      "desc": "newsroom_report.json + 11線記者"
+    },
+    "newsroom_reporters": {
+      "name": "記者線掃描",
+      "producer": "OpenClaw",
+      "schedule": "06:00",
+      "status": "ok",
+      "detail": "11線, 59發現(🔴27), 37交叉驗證",
+      "desc": "11線記者發現數 + 交叉驗證"
+    },
+    "analytical_db": {
+      "name": "分析資料庫",
+      "producer": "OpenClaw",
+      "schedule": "06:00",
+      "status": "ok",
+      "detail": "2026-12-07T22:00:14.437152Z (6h ago)",
+      "desc": "SPC管制圖 + FMEA風險 + 五力 + SWOT + BCG"
     },
     "weekly_report": {
       "name": "週報",
@@ -53,24 +69,24 @@
       "name": "深度文章",
       "producer": "OpenClaw",
       "schedule": "週日 00:00",
-      "status": "ok",
-      "detail": "3 articles this week",
+      "status": "warning",
+      "detail": "Cannot list blog: 401",
       "desc": "blog/ 產業分析文章"
     },
     "deep_report_us": {
       "name": "美股深度個股報告",
       "producer": "OpenClaw",
       "schedule": "週六 18:00",
-      "status": "ok",
-      "detail": "4 reports this week (latest 2026-12-06)",
+      "status": "warning",
+      "detail": "Cannot list reports: 401",
       "desc": "reports/ 深度分析"
     },
     "deep_report_tw": {
       "name": "台股深度個股報告",
       "producer": "OpenClaw",
       "schedule": "週六 18:00",
-      "status": "ok",
-      "detail": "8 reports this week (latest 2026-12-06)",
+      "status": "warning",
+      "detail": "Cannot list tw/reports: 401",
       "desc": "tw/reports/ 深度分析"
     },
     "earnings_calendar": {
@@ -78,15 +94,15 @@
       "producer": "OpenClaw",
       "schedule": "週六 18:00",
       "status": "ok",
-      "detail": "2026-12-06T03:06:26+08:00 (35h ago)",
+      "detail": "2026-12-06T03:06:26+08:00 (57h ago)",
       "desc": "earnings_roe.json"
     },
     "earnings_reports": {
       "name": "財報解讀",
       "producer": "OpenClaw",
       "schedule": "週六 18:00",
-      "status": "ok",
-      "detail": "2026Q3:94, 2026Q2:510, 2026Q1:56, 2021Q2:2",
+      "status": "warning",
+      "detail": "Cannot list earnings: 401",
       "desc": "earnings/ Q3+Q4 覆蓋率"
     },
     "monthly_report": {
@@ -107,15 +123,15 @@
     }
   },
   "summary": {
-    "ok": 9,
-    "warning": 4,
-    "critical": 0
+    "ok": 7,
+    "warning": 6,
+    "critical": 2
   },
   "cron_health": {
     "market-monitor": {
       "status": "ok",
       "errors": 0,
-      "lastRun": "2026-12-04 23:47",
+      "lastRun": "2026-12-07 23:45",
       "schedule": "*/15 8-23 * * 1-5",
       "nextRun": "—"
     },
@@ -135,10 +151,10 @@
     },
     "stockiq-market-intelligence": {
       "status": "ok",
-      "errors": 0,
-      "lastRun": "2026-12-04 22:00",
+      "errors": 1,
+      "lastRun": "2026-12-07 22:00",
       "schedule": "0 22 * * 1-5",
-      "nextRun": "12/08 06:00 TW"
+      "nextRun": "12/09 06:00 TW"
     },
     "stockiq-tracking-review": {
       "status": "ok",
@@ -170,10 +186,10 @@
     },
     "stockiq-delivery-audit": {
       "status": "ok",
-      "errors": 0,
-      "lastRun": "2026-12-06 17:00",
+      "errors": 1,
+      "lastRun": "2026-12-07 17:00",
       "schedule": "0 17 * * *",
-      "nextRun": "12/08 01:00 TW"
+      "nextRun": "12/09 01:00 TW"
     }
   },
   "interlock": {
