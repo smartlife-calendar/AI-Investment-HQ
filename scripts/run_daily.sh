@@ -93,6 +93,40 @@ done
 if [ -n "$ERRORS" ]; then
     echo "=== ⚠️ Errors ==="
     echo -e "$ERRORS"
+    HEARTBEAT_STATUS="warn"
 else
     echo "=== ✅ All done ==="
+    HEARTBEAT_STATUS="ok"
 fi
+
+# Railway Heartbeat — 寫一個 JSON 到 gh-pages，GitHub Actions 檢查它
+echo "=== Railway Heartbeat ==="
+python3 -c "
+import json, base64, urllib.request, os
+from datetime import datetime, timezone
+GH_TOKEN = os.environ.get('GH_TOKEN', '')
+if not GH_TOKEN:
+    print('⚠️ No GH_TOKEN, skip heartbeat')
+    exit(0)
+REPO = 'smartlife-calendar/AI-Investment-HQ'
+H = {'Authorization': f'token {GH_TOKEN}', 'Accept': 'application/vnd.github.v3+json', 'Content-Type': 'application/json'}
+heartbeat = {
+    'timestamp': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+    'status': '${HEARTBEAT_STATUS}',
+    'errors': '''${ERRORS}'''.strip() if '${HEARTBEAT_STATUS}' == 'warn' else '',
+    'pipeline_version': 'run_daily.sh v2',
+}
+content = base64.b64encode(json.dumps(heartbeat, indent=2).encode()).decode()
+# Get SHA
+try:
+    req = urllib.request.Request(f'https://api.github.com/repos/{REPO}/contents/data/railway_heartbeat.json?ref=gh-pages', headers=H)
+    sha = json.loads(urllib.request.urlopen(req).read()).get('sha')
+except: sha = None
+payload = {'message': '💓 Railway heartbeat', 'content': content, 'branch': 'gh-pages'}
+if sha: payload['sha'] = sha
+try:
+    urllib.request.urlopen(urllib.request.Request(f'https://api.github.com/repos/{REPO}/contents/data/railway_heartbeat.json', data=json.dumps(payload).encode(), headers=H, method='PUT'), timeout=30)
+    print('✅ Heartbeat sent')
+except Exception as e:
+    print(f'⚠️ Heartbeat failed: {e}')
+" 2>&1

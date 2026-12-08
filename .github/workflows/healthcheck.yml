@@ -161,6 +161,47 @@ jobs:
           check_json_fresh "交付狀態" "$RAW/data/delivery_status.json" "timestamp" 36
           
           echo ""
+          echo "── Railway 心跳 ──"
+          RAILWAY_HB=$(curl -s --max-time 10 "$RAW/data/railway_heartbeat.json" | python3 -c "
+          import json,sys
+          from datetime import datetime
+          try:
+            d=json.load(sys.stdin)
+            ts=d.get('timestamp','')
+            status=d.get('status','unknown')
+            clean=ts.replace('Z','')
+            dt=datetime.strptime(clean[:19],'%Y-%m-%dT%H:%M:%S')
+            age_h=(datetime.utcnow()-dt).total_seconds()/3600
+            # Railway should run every 24h; allow 26h + weekend buffer
+            max_h=26
+            d2=dt
+            from datetime import timedelta
+            while d2<datetime.utcnow():
+              if d2.weekday()>=5: max_h+=24
+              d2+=timedelta(days=1)
+            if age_h>max_h:
+              print(f'STALE|{age_h:.0f}h|status={status}|last={ts}')
+            else:
+              print(f'OK|{age_h:.0f}h|status={status}|last={ts}')
+          except Exception as e:
+            print(f'ERROR|{e}')
+          " 2>/dev/null)
+          RW_STATUS=$(echo "$RAILWAY_HB" | cut -d'|' -f1)
+          RW_DETAIL=$(echo "$RAILWAY_HB" | cut -d'|' -f2-)
+          if [ "$RW_STATUS" = "OK" ]; then
+            echo "✅ Railway 心跳 ($RW_DETAIL)"
+            PASS=$((PASS+1))
+          elif [ "$RW_STATUS" = "STALE" ]; then
+            echo "🔴 Railway 心跳 STALE ($RW_DETAIL)"
+            ALERTS="${ALERTS}\n🔴 Railway 心跳超時: ${RW_DETAIL}"
+            FAIL=$((FAIL+1))
+          else
+            echo "❌ Railway 心跳 ($RW_DETAIL)"
+            ALERTS="${ALERTS}\n❌ Railway 心跳異常: ${RW_DETAIL}"
+            FAIL=$((FAIL+1))
+          fi
+          
+          echo ""
           echo "── 週報/月報（僅週末檢查）──"
           if [ "$DOW" -ge 6 ] || [ "$DOW" -eq 1 ]; then
             # Check weekly report exists for this week's Friday
