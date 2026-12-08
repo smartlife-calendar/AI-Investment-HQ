@@ -1,0 +1,557 @@
+{
+  "generated_at": "2026-12-01T22:01:20Z",
+  "reporters": 11,
+  "total_findings": 10,
+  "high_severity": 3,
+  "medium_severity": 6,
+  "reporter_summaries": [
+    {
+      "reporter": "semiconductor",
+      "reporter_zh": "🔬 半導體線",
+      "findings": 0,
+      "high": 0,
+      "medium": 0
+    },
+    {
+      "reporter": "ai_infra",
+      "reporter_zh": "🤖 AI基建線",
+      "findings": 0,
+      "high": 0,
+      "medium": 0
+    },
+    {
+      "reporter": "energy",
+      "reporter_zh": "⚡ 能源線",
+      "findings": 0,
+      "high": 0,
+      "medium": 0
+    },
+    {
+      "reporter": "sentiment",
+      "reporter_zh": "😱 情緒線",
+      "findings": 1,
+      "high": 0,
+      "medium": 1
+    },
+    {
+      "reporter": "options_flow",
+      "reporter_zh": "📊 選擇權線",
+      "findings": 1,
+      "high": 1,
+      "medium": 0
+    },
+    {
+      "reporter": "events",
+      "reporter_zh": "📰 事件線",
+      "findings": 4,
+      "high": 2,
+      "medium": 2
+    },
+    {
+      "reporter": "news_heat",
+      "reporter_zh": "🔥 熱度線",
+      "findings": 2,
+      "high": 0,
+      "medium": 1
+    },
+    {
+      "reporter": "political",
+      "reporter_zh": "🏛️ 政治線",
+      "findings": 2,
+      "high": 0,
+      "medium": 2
+    },
+    {
+      "reporter": "taiwan",
+      "reporter_zh": "🇹🇼 台股線",
+      "findings": 0,
+      "high": 0,
+      "medium": 0
+    },
+    {
+      "reporter": "tw_institutional",
+      "reporter_zh": "🏦 法人籌碼線",
+      "findings": 0,
+      "high": 0,
+      "medium": 0
+    },
+    {
+      "reporter": "tw_supply_chain",
+      "reporter_zh": "🏭 台灣供應鏈線",
+      "findings": 0,
+      "high": 0,
+      "medium": 0
+    }
+  ],
+  "findings": [
+    {
+      "reporter": "options_flow",
+      "reporter_zh": "📊 選擇權線",
+      "severity": "high",
+      "title_zh": "8 支股票 IV 同步倒掛 — 市場定價短期風暴",
+      "detail_zh": "8 支股票的近期 IV 同時高於遠期，代表市場在定價短期重大事件：\n  • GOOG：近期 97% vs 遠期 47%（比值 2.06）\n  • NVDA：近期 142% vs 遠期 71%（比值 2.01）\n  • TSM：近期 92% vs 遠期 49%（比值 1.87）\n  • MSFT：近期 61% vs 遠期 34%（比值 1.78）\n  • AMD：近期 126% vs 遠期 73%（比值 1.72）\n  • AMZN：近期 63% vs 遠期 38%（比值 1.64）\n  • CRWV：近期 145% vs 遠期 100%（比值 1.45）\n  • META：近期 69% vs 遠期 49%（比值 1.41）\n多支同步倒掛比單支更值得警惕 — 可能是系統性事件（聯準會、地緣政治）而非個別公司問題。事件過後 IV 通常急劇回落（IV crush）。",
+      "category": "iv_inversion",
+      "tickers": [
+        "GOOG",
+        "NVDA",
+        "TSM",
+        "MSFT",
+        "AMD",
+        "AMZN",
+        "CRWV",
+        "META"
+      ],
+      "keywords": [
+        "IV",
+        "隱含波動率",
+        "倒掛",
+        "事件風險",
+        "系統性"
+      ],
+      "data": {
+        "inversions": [
+          {
+            "ticker": "GOOG",
+            "near_iv": 97,
+            "far_iv": 47,
+            "ratio": 2.06
+          },
+          {
+            "ticker": "NVDA",
+            "near_iv": 142,
+            "far_iv": 71,
+            "ratio": 2.01
+          },
+          {
+            "ticker": "TSM",
+            "near_iv": 92,
+            "far_iv": 49,
+            "ratio": 1.87
+          },
+          {
+            "ticker": "MSFT",
+            "near_iv": 61,
+            "far_iv": 34,
+            "ratio": 1.78
+          },
+          {
+            "ticker": "AMD",
+            "near_iv": 126,
+            "far_iv": 73,
+            "ratio": 1.72
+          },
+          {
+            "ticker": "AMZN",
+            "near_iv": 63,
+            "far_iv": 38,
+            "ratio": 1.64
+          },
+          {
+            "ticker": "CRWV",
+            "near_iv": 145,
+            "far_iv": 100,
+            "ratio": 1.45
+          },
+          {
+            "ticker": "META",
+            "near_iv": 69,
+            "far_iv": 49,
+            "ratio": 1.41
+          }
+        ]
+      },
+      "timestamp": "2026-12-01T22:00:25Z"
+    },
+    {
+      "reporter": "events",
+      "reporter_zh": "📰 事件線",
+      "severity": "high",
+      "title_zh": "Meta（META）新聞事件：news",
+      "detail_zh": "近 48 小時 Meta 相關重大新聞：Meta stock: Scotiabank says AI risk-reward has flipped - Investing.com。物理事件通常領先數據面反應 1-3 天。",
+      "category": "news_news",
+      "tickers": [
+        "META"
+      ],
+      "keywords": [
+        "Meta",
+        "META",
+        "news",
+        "新聞"
+      ],
+      "data": {
+        "headlines": [
+          "Meta stock: Scotiabank says AI risk-reward has flipped - Investing.com"
+        ]
+      },
+      "timestamp": "2026-12-01T22:00:38Z"
+    },
+    {
+      "reporter": "events",
+      "reporter_zh": "📰 事件線",
+      "severity": "high",
+      "title_zh": "Meta（META）新聞事件：news",
+      "detail_zh": "近 48 小時 Meta 相關重大新聞：Meta Stocks Gain 2.05% as Scotiabank Upgrade Lifts Target to $750 - TradingView。物理事件通常領先數據面反應 1-3 天。",
+      "category": "news_news",
+      "tickers": [
+        "META"
+      ],
+      "keywords": [
+        "Meta",
+        "META",
+        "news",
+        "新聞"
+      ],
+      "data": {
+        "headlines": [
+          "Meta Stocks Gain 2.05% as Scotiabank Upgrade Lifts Target to $750 - TradingView"
+        ]
+      },
+      "timestamp": "2026-12-01T22:00:38Z"
+    },
+    {
+      "reporter": "sentiment",
+      "reporter_zh": "😱 情緒線",
+      "severity": "medium",
+      "title_zh": "VIX 收斂 -7.1（19.3←26.4）— 恐慌消退",
+      "detail_zh": "VIX 從 26.4 降至 19.3（5日 -27%）。近20日高點 35.9，已從高點回落 46%。VIX 收斂 = 市場恐慌消退，但尚未回到安全區。如果 VIX 持續下行 → 風險偏好回升的買點。",
+      "category": "vix_contracting",
+      "tickers": [],
+      "keywords": [
+        "VIX",
+        "收斂",
+        "恐慌消退",
+        "風險偏好"
+      ],
+      "data": {
+        "current": 19.260000228881836,
+        "prev_5d": 26.360000610351562,
+        "change": -7.100000381469727,
+        "high_20d": 35.88999938964844
+      },
+      "timestamp": "2026-12-01T22:00:25Z"
+    },
+    {
+      "reporter": "events",
+      "reporter_zh": "📰 事件線",
+      "severity": "medium",
+      "title_zh": "超微（AMD）新聞事件：news",
+      "detail_zh": "近 48 小時 超微 相關重大新聞：AMD stock climbs on Waymo self-driving deal - Yahoo Finance；AMD's Waymo Deal Is Bigger Than It Looks - The Motley Fool。物理事件通常領先數據面反應 1-3 天。",
+      "category": "news_news",
+      "tickers": [
+        "AMD"
+      ],
+      "keywords": [
+        "超微",
+        "AMD",
+        "news",
+        "新聞"
+      ],
+      "data": {
+        "headlines": [
+          "AMD stock climbs on Waymo self-driving deal - Yahoo Finance",
+          "AMD's Waymo Deal Is Bigger Than It Looks - The Motley Fool"
+        ]
+      },
+      "timestamp": "2026-12-01T22:00:38Z"
+    },
+    {
+      "reporter": "events",
+      "reporter_zh": "📰 事件線",
+      "severity": "medium",
+      "title_zh": "Google（GOOG）新聞事件：news",
+      "detail_zh": "近 48 小時 Google 相關重大新聞：Is Google's Rally Getting Ahead of Reality? - The Globe and Mail。物理事件通常領先數據面反應 1-3 天。",
+      "category": "news_news",
+      "tickers": [
+        "GOOG"
+      ],
+      "keywords": [
+        "Google",
+        "GOOG",
+        "news",
+        "新聞"
+      ],
+      "data": {
+        "headlines": [
+          "Is Google's Rally Getting Ahead of Reality? - The Globe and Mail"
+        ]
+      },
+      "timestamp": "2026-12-01T22:00:38Z"
+    },
+    {
+      "reporter": "news_heat",
+      "reporter_zh": "🔥 熱度線",
+      "severity": "medium",
+      "title_zh": "⚠️ 降息/聯準會 一面倒看空（85/96）",
+      "detail_zh": "降息/聯準會 相關新聞 89% 看空。媒體一面倒看空 = 恐慌已充分反映 = 可能接近底部。建議：用數據驗證基本面是否真的惡化。",
+      "category": "consensus_extreme_bear",
+      "tickers": [
+        "TLT",
+        "IEF",
+        "SPY",
+        "QQQ",
+        "XLF"
+      ],
+      "keywords": [
+        "降息/聯準會",
+        "一面倒看空",
+        "底部訊號"
+      ],
+      "data": {
+        "bearish_pct": 0.89,
+        "articles": 100
+      },
+      "timestamp": "2026-12-01T22:00:58Z"
+    },
+    {
+      "reporter": "political",
+      "reporter_zh": "🏛️ 政治線",
+      "severity": "medium",
+      "title_zh": "政策動態：AI監管（100 篇）",
+      "detail_zh": "AI監管近 3 天有 100 篇相關報導。政治立場：民主黨推動。\n相關標的：NVDA, MSFT, GOOG, META, AMZN。\n樣本標題：Joint letter for rights-based AI Regulation - Open Rights Gr",
+      "category": "policy",
+      "tickers": [
+        "NVDA",
+        "MSFT",
+        "GOOG",
+        "META",
+        "AMZN"
+      ],
+      "keywords": [
+        "AI監管",
+        "民主黨推動"
+      ],
+      "data": {
+        "policy": "ai_regulation",
+        "articles": 100,
+        "party": "democrat_push",
+        "headlines": [
+          "Joint letter for rights-based AI Regulation - Open Rights Group",
+          "The FDA’s approach to regulating generative AI in radiology remains an ‘open question’ - STAT",
+          "Anthropic pauses frontier model releases, seeks AI regulation - Computerworld"
+        ]
+      },
+      "timestamp": "2026-12-01T22:01:10Z"
+    },
+    {
+      "reporter": "political",
+      "reporter_zh": "🏛️ 政治線",
+      "severity": "medium",
+      "title_zh": "政策動態：能源政策（100 篇）",
+      "detail_zh": "能源政策近 3 天有 100 篇相關報導。政治立場：兩黨分歧。\n相關標的：ENPH, FSLR, NEE, CEG。\n樣本標題：Building What’s Next - University of Delaware",
+      "category": "policy",
+      "tickers": [
+        "ENPH",
+        "FSLR",
+        "NEE",
+        "CEG"
+      ],
+      "keywords": [
+        "能源政策",
+        "兩黨分歧"
+      ],
+      "data": {
+        "policy": "energy_policy",
+        "articles": 100,
+        "party": "split",
+        "headlines": [
+          "Building What’s Next - University of Delaware",
+          "We Show Up, All Year Long - Southern Alliance for Clean Energy",
+          "Mars Signs 15-Year California Renewables Deal to Expand Clean Energy Across the Value Chain - ESG Today"
+        ]
+      },
+      "timestamp": "2026-12-01T22:01:10Z"
+    },
+    {
+      "reporter": "news_heat",
+      "reporter_zh": "🔥 熱度線",
+      "severity": "low",
+      "title_zh": "新聞熱度：AI/人工智慧 最熱（200 篇）",
+      "detail_zh": "近 48 小時新聞密度排行：\n  1. AI/人工智慧：200 篇（📉偏空，126 家媒體）\n  2. 機器人：200 篇（📈偏多，124 家媒體）\n  3. 關稅/貿易戰：168 篇（🔄分歧，128 家媒體）\n  4. 半導體：164 篇（🔄分歧，109 家媒體）\n  5. 降息/聯準會：100 篇（📉偏空，85 家媒體）\n報導密度高 = 市場關注度高，但也代表「預期」可能已經被 price in。\n當所有人都在談同一件事時，反向思考通常更有價值。",
+      "category": "news_heat",
+      "tickers": [
+        "NVDA",
+        "AMD",
+        "MSFT",
+        "GOOG",
+        "META"
+      ],
+      "keywords": [
+        "新聞熱度",
+        "媒體",
+        "AI/人工智慧"
+      ],
+      "data": {
+        "heat_map": {
+          "AI": {
+            "articles": 200,
+            "consensus": "bearish",
+            "tickers": [
+              "NVDA",
+              "AMD",
+              "MSFT",
+              "GOOG",
+              "META",
+              "AMZN",
+              "CRWV",
+              "SMCI",
+              "VRT"
+            ]
+          },
+          "robotics": {
+            "articles": 200,
+            "consensus": "bullish",
+            "tickers": [
+              "TSLA",
+              "NVDA",
+              "ISRG",
+              "ROK",
+              "ABB",
+              "FANUY"
+            ]
+          },
+          "tariff": {
+            "articles": 168,
+            "consensus": "mixed",
+            "tickers": [
+              "SPY",
+              "QQQ",
+              "EEM",
+              "FXI"
+            ]
+          },
+          "semiconductor": {
+            "articles": 164,
+            "consensus": "mixed",
+            "tickers": [
+              "TSM",
+              "INTC",
+              "NVDA",
+              "AMD",
+              "ASML",
+              "AMAT",
+              "LRCX",
+              "KLAC"
+            ]
+          },
+          "rate_cut": {
+            "articles": 100,
+            "consensus": "bearish",
+            "tickers": [
+              "TLT",
+              "IEF",
+              "SPY",
+              "QQQ",
+              "XLF"
+            ]
+          }
+        }
+      },
+      "timestamp": "2026-12-01T22:00:58Z"
+    }
+  ],
+  "cross_analysis": [
+    {
+      "type": "multi_reporter_alert",
+      "title_zh": "GOOG 被多條線同時關注（events, political, options_flow, news_heat）",
+      "detail_zh": "GOOG 在 4 個不同專線被提到：8 支股票 IV 同步倒掛 — 市場定價短期風暴; Google（GOOG）新聞事件：news; 政策動態：AI監管（100 篇）",
+      "tickers": [
+        "GOOG"
+      ],
+      "reporters": [
+        "events",
+        "political",
+        "options_flow",
+        "news_heat"
+      ],
+      "severity": "high"
+    },
+    {
+      "type": "multi_reporter_alert",
+      "title_zh": "NVDA 被多條線同時關注（political, options_flow, news_heat）",
+      "detail_zh": "NVDA 在 3 個不同專線被提到：8 支股票 IV 同步倒掛 — 市場定價短期風暴; 政策動態：AI監管（100 篇）; 新聞熱度：AI/人工智慧 最熱（200 篇）",
+      "tickers": [
+        "NVDA"
+      ],
+      "reporters": [
+        "political",
+        "options_flow",
+        "news_heat"
+      ],
+      "severity": "high"
+    },
+    {
+      "type": "multi_reporter_alert",
+      "title_zh": "MSFT 被多條線同時關注（political, options_flow, news_heat）",
+      "detail_zh": "MSFT 在 3 個不同專線被提到：8 支股票 IV 同步倒掛 — 市場定價短期風暴; 政策動態：AI監管（100 篇）; 新聞熱度：AI/人工智慧 最熱（200 篇）",
+      "tickers": [
+        "MSFT"
+      ],
+      "reporters": [
+        "political",
+        "options_flow",
+        "news_heat"
+      ],
+      "severity": "high"
+    },
+    {
+      "type": "multi_reporter_alert",
+      "title_zh": "AMD 被多條線同時關注（events, news_heat, options_flow）",
+      "detail_zh": "AMD 在 3 個不同專線被提到：8 支股票 IV 同步倒掛 — 市場定價短期風暴; 超微（AMD）新聞事件：news; 新聞熱度：AI/人工智慧 最熱（200 篇）",
+      "tickers": [
+        "AMD"
+      ],
+      "reporters": [
+        "events",
+        "news_heat",
+        "options_flow"
+      ],
+      "severity": "high"
+    },
+    {
+      "type": "multi_reporter_alert",
+      "title_zh": "AMZN 被多條線同時關注（political, options_flow）",
+      "detail_zh": "AMZN 在 2 個不同專線被提到：8 支股票 IV 同步倒掛 — 市場定價短期風暴; 政策動態：AI監管（100 篇）",
+      "tickers": [
+        "AMZN"
+      ],
+      "reporters": [
+        "political",
+        "options_flow"
+      ],
+      "severity": "high"
+    },
+    {
+      "type": "multi_reporter_alert",
+      "title_zh": "META 被多條線同時關注（events, political, options_flow, news_heat）",
+      "detail_zh": "META 在 4 個不同專線被提到：8 支股票 IV 同步倒掛 — 市場定價短期風暴; Meta（META）新聞事件：news; Meta（META）新聞事件：news",
+      "tickers": [
+        "META"
+      ],
+      "reporters": [
+        "events",
+        "political",
+        "options_flow",
+        "news_heat"
+      ],
+      "severity": "high"
+    },
+    {
+      "type": "signal_conflict",
+      "title_zh": "矛盾訊號：📊 選擇權線 vs 📰 事件線",
+      "detail_zh": "8 支股票 IV 同步倒掛 — 市場定價短期風暴 ↔ Meta（META）新聞事件：news",
+      "tickers": [
+        "META"
+      ],
+      "severity": "high"
+    },
+    {
+      "type": "signal_conflict",
+      "title_zh": "矛盾訊號：📊 選擇權線 vs 📰 事件線",
+      "detail_zh": "8 支股票 IV 同步倒掛 — 市場定價短期風暴 ↔ Meta（META）新聞事件：news",
+      "tickers": [
+        "META"
+      ],
+      "severity": "high"
+    }
+  ]
+}
