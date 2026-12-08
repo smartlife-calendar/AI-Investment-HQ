@@ -27,8 +27,8 @@ DELIVERIES = {
         'name': '美股訊號 + 模擬交易', 'producer': 'Railway',
         'schedule': '10:00', 'freq': 'daily',
         'checks': [
-            {'type': 'json_fresh', 'url': f'{RAW}/data/signals.json', 'field': 'generated_at', 'max_h': 48},
-            {'type': 'json_fresh', 'url': f'{RAW}/data/paper_portfolio.json', 'field': 'created', 'max_h': 48},
+            {'type': 'json_fresh_weekday', 'url': f'{RAW}/data/signals.json', 'field': 'generated_at', 'max_h': 48},
+            {'type': 'paper_portfolio_fresh', 'url': f'{RAW}/data/paper_portfolio.json', 'max_h': 48},
         ],
         'desc': 'signals.json, paper_portfolio.json',
     },
@@ -36,7 +36,7 @@ DELIVERIES = {
         'name': '台股訊號', 'producer': 'Railway',
         'schedule': '15:00', 'freq': 'daily',
         'checks': [
-            {'type': 'json_fresh', 'url': f'{RAW}/tw/data/tw_signals.json', 'field': 'generated_at', 'max_h': 72},
+            {'type': 'json_fresh_weekday', 'url': f'{RAW}/tw/data/tw_signals.json', 'field': 'generated_at', 'max_h': 72},
         ],
         'desc': 'tw_signals.json',
     },
@@ -60,9 +60,25 @@ DELIVERIES = {
         'name': '市場情報', 'producer': 'OpenClaw',
         'schedule': '06:00', 'freq': 'daily',
         'checks': [
-            {'type': 'json_fresh', 'url': f'{RAW}/data/newsroom_report.json', 'field': 'generated_at', 'max_h': 48},
+            {'type': 'json_fresh_weekday', 'url': f'{RAW}/data/newsroom_report.json', 'field': 'generated_at', 'max_h': 48},
         ],
-        'desc': 'newsroom_report.json',
+        'desc': 'newsroom_report.json + 11線記者',
+    },
+    'newsroom_reporters': {
+        'name': '記者線掃描', 'producer': 'OpenClaw',
+        'schedule': '06:00', 'freq': 'daily',
+        'checks': [
+            {'type': 'newsroom_reporters'},
+        ],
+        'desc': '11線記者發現數 + 交叉驗證',
+    },
+    'analytical_db': {
+        'name': '分析資料庫', 'producer': 'OpenClaw',
+        'schedule': '06:00', 'freq': 'daily',
+        'checks': [
+            {'type': 'json_fresh_weekday', 'url': f'{RAW}/data/analytical_db.json', 'field': 'generated_at', 'max_h': 48},
+        ],
+        'desc': 'SPC管制圖 + FMEA風險 + 五力 + SWOT + BCG',
     },
 
     # === 每週（OpenClaw）===
@@ -169,7 +185,89 @@ def run_check(check):
     """Run a single check, return (status, detail)."""
     t = check['type']
 
-    if t == 'json_fresh':
+    if t == 'json_fresh_weekday':
+        # Same as json_fresh but adds weekend buffer
+        # If today is Mon, last data was Fri → 48h base + 48h weekend = 96h OK
+        try:
+            r = requests.get(check['url'], timeout=15,
+                           headers=HEADERS if 'api.github' in check['url'] else {})
+            if r.status_code != 200:
+                return 'critical', f'HTTP {r.status_code}'
+            data = r.json()
+            val = data.get(check['field'], '')
+            if not val:
+                return 'warning', f'No {check["field"]} field'
+            dt = parse_date(str(val))
+            if not dt:
+                return 'warning', f'Cannot parse: {val}'
+            age_h = (datetime.utcnow() - dt).total_seconds() / 3600
+            # Add weekend buffer: count weekend days between data date and now
+            max_h = check['max_h']
+            d = dt
+            while d < datetime.utcnow():
+                if d.weekday() >= 5:  # Sat or Sun
+                    max_h += 24
+                d += timedelta(days=1)
+            if age_h > max_h:
+                return 'warning', f'{val} ({age_h:.0f}h ago, max={max_h:.0f}h)'
+            return 'ok', f'{val} ({age_h:.0f}h ago)'
+        except Exception as e:
+            return 'critical', str(e)[:60]
+
+    elif t == 'paper_portfolio_fresh':
+        # Paper portfolio uses daily_nav last entry date, not 'created'
+        try:
+            r = requests.get(check['url'], timeout=15)
+            if r.status_code != 200:
+                return 'critical', f'HTTP {r.status_code}'
+            data = r.json()
+            nav = data.get('daily_nav', [])
+            if isinstance(nav, list) and nav:
+                last_date = nav[-1].get('date', '')
+                if last_date:
+                    dt = datetime.strptime(last_date, '%Y-%m-%d')
+                    age_h = (datetime.utcnow() - dt).total_seconds() / 3600
+                    max_h = check['max_h']
+                    d = dt
+                    while d < datetime.utcnow():
+                        if d.weekday() >= 5:
+                            max_h += 24
+                        d += timedelta(days=1)
+                    nav_val = nav[-1].get('nav', 0)
+                    ret = nav[-1].get('return_pct', 0)
+                    if age_h > max_h:
+                        return 'warning', f'NAV ${nav_val:,.0f} ({ret:+.1f}%) @ {last_date} ({age_h:.0f}h ago)'
+                    return 'ok', f'NAV ${nav_val:,.0f} ({ret:+.1f}%) @ {last_date}'
+            return 'warning', 'No daily_nav data'
+        except Exception as e:
+            return 'warning', str(e)[:60]
+
+    elif t == 'newsroom_reporters':
+        # Check newsroom_report.json for reporter details
+        try:
+            r = requests.get(f'{RAW}/data/newsroom_report.json', timeout=15)
+            if r.status_code != 200:
+                return 'warning', f'HTTP {r.status_code}'
+            data = r.json()
+            reporter_count = data.get('reporter_count', 0)
+            total_findings = data.get('total_findings', 0)
+            high_severity = data.get('high_severity', 0)
+            # Cross-references
+            xrefs = sum(1 for f in data.get('findings', []) if f.get('cross_references'))
+            # Reporter breakdown
+            reporters = data.get('reporters', {})
+            ok_reporters = sum(1 for r in reporters.values() if isinstance(r, dict) and r.get('status') == 'ok')
+            err_reporters = reporter_count - ok_reporters
+            
+            if err_reporters > 0:
+                return 'warning', f'{ok_reporters}/{reporter_count}線正常, {total_findings}發現, {xrefs}交叉驗證, {err_reporters}線異常'
+            if total_findings == 0:
+                return 'warning', f'{reporter_count}線跑完但0發現'
+            return 'ok', f'{reporter_count}線, {total_findings}發現(🔴{high_severity}), {xrefs}交叉驗證'
+        except Exception as e:
+            return 'warning', str(e)[:60]
+
+    elif t == 'json_fresh':
         try:
             r = requests.get(check['url'], timeout=15, 
                            headers=HEADERS if 'api.github' in check['url'] else {})
