@@ -120,7 +120,40 @@ jobs:
           RAW="https://raw.githubusercontent.com/smartlife-calendar/AI-Investment-HQ/gh-pages"
           check_json_fresh "美股訊號" "$RAW/data/signals.json" "generated_at" 48
           check_json_fresh "台股訊號" "$RAW/tw/data/tw_signals.json" "generated_at" 72
-          check_json_fresh "模擬操作" "$RAW/data/paper_portfolio.json" "created" 48
+          # 模擬操作用 daily_nav 最後一筆的 date，不是 created（建倉日）
+          PAPER_NAV_DATE=$(curl -s "$RAW/data/paper_portfolio.json" | python3 -c "
+          import json,sys
+          from datetime import datetime,timedelta
+          d=json.load(sys.stdin)
+          nav=d.get('daily_nav',[])
+          if nav and isinstance(nav,list):
+            last=nav[-1]
+            dt=datetime.strptime(last['date'],'%Y-%m-%d')
+            age_h=(datetime.utcnow()-dt).total_seconds()/3600
+            max_h=48
+            d2=dt
+            while d2<datetime.utcnow():
+              if d2.weekday()>=5: max_h+=24
+              d2+=timedelta(days=1)
+            nav_val=last.get('nav',0)
+            ret=last.get('return_pct',0)
+            if age_h>max_h:
+              print(f'STALE|{age_h:.0f}h|NAV \${nav_val:,.0f} ({ret:+.1f}%)|{last[\"date\"]}')
+            else:
+              print(f'OK|{age_h:.0f}h|NAV \${nav_val:,.0f} ({ret:+.1f}%)|{last[\"date\"]}')
+          else:
+            print('ERROR|no daily_nav')
+          " 2>/dev/null)
+          PAPER_STATUS=$(echo "$PAPER_NAV_DATE" | cut -d'|' -f1)
+          PAPER_DETAIL=$(echo "$PAPER_NAV_DATE" | cut -d'|' -f2-)
+          if [ "$PAPER_STATUS" = "OK" ]; then
+            echo "✅ 模擬操作 ($PAPER_DETAIL)"
+            PASS=$((PASS+1))
+          else
+            echo "🟡 模擬操作 STALE ($PAPER_DETAIL)"
+            ALERTS="${ALERTS}\n🟡 模擬操作: ${PAPER_DETAIL}"
+            FAIL=$((FAIL+1))
+          fi
           check_json_fresh "市場情報" "$RAW/data/newsroom_report.json" "generated_at" 48
           check_json_fresh "分析資料庫" "$RAW/data/analytical_db.json" "generated_at" 48
           check_json_fresh "交付狀態" "$RAW/data/delivery_status.json" "timestamp" 36
