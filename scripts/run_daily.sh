@@ -41,11 +41,9 @@ python3 scripts/event_calendar.py || echo "⚠️ event_calendar.py (non-critica
 echo "=== Step 11: market_monitor.py ==="
 python3 scripts/market_monitor.py || echo "⚠️ market_monitor.py (non-critical)"
 
-echo "=== Step 12: TW — update_tw_data.py ==="
-python3 scripts/update_tw_data.py || ERRORS="${ERRORS}⚠️ update_tw_data.py\n"
-
-echo "=== Step 13: TW — paper_trading_tw.py ==="
-python3 scripts/paper_trading_tw.py || echo "⚠️ paper_trading_tw.py (non-critical)"
+# 台股步驟移到獨立 cron (07:00 UTC / 15:00 TW — 收盤後)
+# 不在這裡跑，因為 00:30 UTC = 08:30 TW 是開盤前
+echo "=== Step 12: TW — 跳過 (改由 15:00 TW 獨立 cron 執行) ==="
 
 # Saturday-only tasks
 DOW=$(date -u +%u)
