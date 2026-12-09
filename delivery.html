@@ -121,7 +121,8 @@ async function load(){
 
     const daily=[],weekly=[],monthly=[];
     Object.keys(d).forEach(k=>{
-      const f=FREQ_MAP[k]||(d[k].schedule||'').includes('月')?'monthly':'daily';
+      let f=FREQ_MAP[k];
+      if(!f){f=(d[k].schedule||'').includes('月')?'monthly':(d[k].schedule||'').includes('週')?'weekly':'daily';}
       if(f==='daily')daily.push(k);
       else if(f==='weekly')weekly.push(k);
       else monthly.push(k);
