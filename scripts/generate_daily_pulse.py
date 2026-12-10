@@ -145,6 +145,65 @@ def build_story_context(stories, findings, us_signals, tw_signals):
     }
 
 
+def load_quality_tools():
+    """Load analytical_db.json quality tool data for article context."""
+    db_path = os.path.join(DATA_DIR, 'analytical_db.json')
+    if not os.path.exists(db_path):
+        return ''
+    
+    try:
+        with open(db_path) as f:
+            db = json.load(f)
+        m = db.get('modules', {})
+        parts = []
+        
+        # SPC
+        spc = m.get('spc_baselines', {}).get('indicators', {})
+        if isinstance(spc, dict):
+            spc_lines = []
+            for key, ind in spc.items():
+                if isinstance(ind, dict) and ind.get('current') is not None:
+                    status = ind.get('status', '')
+                    interp = ind.get('interpretation', {}).get(status, '')
+                    spc_lines.append(f"  {ind.get('name', key)}: 當前={ind['current']}, 中心線={ind.get('center_line')}, UCL={ind.get('ucl')}, 狀態={interp}")
+            if spc_lines:
+                parts.append("SPC 管制圖:\n" + '\n'.join(spc_lines))
+        
+        # FMEA - top risks
+        fmea = m.get('fmea_registry', {}).get('risk_items', [])
+        if fmea:
+            top = sorted(fmea, key=lambda x: x.get('RPN', 0), reverse=True)[:5]
+            fmea_lines = []
+            for r in top:
+                fmea_lines.append(f"  {r.get('ticker','')} RPN={r.get('RPN',0)} (S{r.get('S',0)}×O{r.get('O',0)}×D{r.get('D',0)}): {r.get('failure_mode','')} | 查核: {r.get('next_checkpoint','')}")
+            parts.append("FMEA 風險矩陣 (Top 5):\n" + '\n'.join(fmea_lines))
+        
+        # Value Chain
+        vc = m.get('value_chain', {}).get('chains', {})
+        if isinstance(vc, dict):
+            for chain_name, chain in list(vc.items())[:1]:
+                links = chain.get('links', [])
+                vc_lines = [f"  {l.get('stage','')}: {', '.join(l.get('players',[]))} GM={l.get('gross_margin','')} 風險={l.get('vulnerability','')}" for l in links]
+                parts.append(f"價值鏈 ({chain.get('name','')}):\n" + '\n'.join(vc_lines))
+        
+        # BCG
+        bcg = m.get('bcg_matrix', {}).get('matrix', {})
+        if bcg:
+            bcg_lines = []
+            for cat_key in ['stars', 'cash_cows', 'question_marks', 'dogs']:
+                cat = bcg.get(cat_key, {})
+                tickers = cat.get('tickers', [])
+                if tickers:
+                    names = [f"{t['ticker']}({t.get('reason','')[:20]})" for t in tickers[:3]]
+                    bcg_lines.append(f"  {cat.get('label', cat_key)}: {', '.join(names)}")
+            if bcg_lines:
+                parts.append("BCG 矩陣:\n" + '\n'.join(bcg_lines))
+        
+        return '\n\n'.join(parts)
+    except Exception as e:
+        return f'(品質工具載入失敗: {e})'
+
+
 def generate_narrative(context, model='claude-sonnet-4-5-20241022'):
     """Use Claude to write a narrative article from the story context."""
     if not CLAUDE_API_KEY:
@@ -163,6 +222,9 @@ def generate_narrative(context, model='claude-sonnet-4-5-20241022'):
         if data.get('ticker'):
             stories_text += f"標的: {data['ticker']} 漲跌 {data.get('change', 0):+.1f}% (超額 {data.get('excess', 0):+.1f}%)\n"
     
+    # Load quality tools data
+    quality_tools_text = load_quality_tools()
+    
     # Load brand style guide
     banned = BANNED_WORDS
     try:
@@ -172,40 +234,66 @@ def generate_narrative(context, model='claude-sonnet-4-5-20241022'):
     except:
         pass
 
-    prompt = f"""你是 StockIQ 研究團隊的分析師。請根據以下今日市場情報，寫一篇 500-800 字的市場分析短文。
+    prompt = f"""你是 StockIQ 研究團隊的分析師。用品管工程師的思維拆解市場。
+請根據以下情報 + 品質工具數據，寫一篇「數據矛盾日報」。
 
 === 今日重要故事 ===
 {stories_text}
 
+=== 品質工具數據 ===
+{quality_tools_text}
+
 === 情報背景 ===
 {context['beats_summary']}
-
 {context['signal_stats']}
 共 {context['total_findings']} 條情報，{context['high_count']} 條重要。
 
-=== 寫作要求 ===
+=== 文章結構（嚴格按順序）===
 
-1. **結構**: 
-   - 開頭: 一句話點出今天最重要的事（要有觀點）
-   - 中段: 為什麼發生 → 數據佐證 → 有沒有矛盾
-   - 收尾: 該關注什麼（驗證窗口、下一個觀察點）
+1. **核心判斷**（1 句話，直接亮底牌）
 
-2. **風格**:
-   - 像在跟一個懂股票的朋友聊天，不是寫研究報告
-   - 冷靜但有觀點，可以質疑市場共識
-   - 用 StockIQ 詞彙: 供應鏈溫度、訊號強度(🔴強/🟡中/🟢弱)、信心等級(📊已驗證/🔍待驗證/💭推測)、驗證窗口、數據矛盾、交叉印證
-   - 段落短（2-4 句），用 <p> 包每段
-   - 重要數字用 <strong> 標記
+2. **📌 今天該做什麼**（3 條追蹤動作，放在綠色框裡）
+   用 <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:16px 20px;margin:16px 0"> 包裝
+   每條是具體動作（追蹤/等待/觀察），不是買賣指令
 
-3. **禁止**:
-   - 不要用: {', '.join(banned[:15])}
-   - 不要列清單式的 "半導體: xxx, AI: yyy"
-   - 不要寫 "今日大盤..." 這種流水帳開頭
-   - 不要用「首先/其次/再者/最後」
+3. **矛盾**（今天最大的數據矛盾是什麼）
 
-4. **格式**: 純 HTML 段落（<p><h2><strong> 只用這些），不要加 DOCTYPE 或 head
-5. **語言**: 繁體中文
-6. **長度**: 500-800 字（含標籤）"""
+4. **證據鏈**（不是列舉，是因果鏈）
+   - 相關的線索都放一起，展現「這張網有多密」
+   - 每個股票在網裡有什麼角色
+   - 引用品質工具：SPC 管制圖狀態、FMEA 風險項目、價值鏈毛利結構、BCG 象限
+   - 交叉印證線數要寫出來（N 條線標記）
+
+5. **兩套劇本**（if-then）
+   劇本 A: 如果 X 發生 → 什麼結果
+   劇本 B: 如果 Y 發生 → 什麼結果
+
+6. **追蹤清單 + 斷點**
+   - 信心等級: 📊已驗證 / 🔍待驗證 / 💭推測
+   - 斷點: 什麼條件下判斷失效
+   - 驗證窗口: 幾天內、什麼事件
+
+=== 品質工具使用規則 ===
+- SPC: 指標在管制圖上的位置（管制內/偏高/超出UCL），不是只報數字
+- FMEA: 引用 RPN 和失效模式，特別是查核點即將到來的風險
+- 價值鏈: 用毛利結構解釋「錢在往哪個環節流」
+- BCG: 今天漲的股票在哪個象限？市場在買明星還是問題兒童？
+
+=== 風格 ===
+- 像品管工程師在跟懂股票的朋友解釋異常報告
+- 用 StockIQ 詞彙: 供應鏈溫度、訊號強度(🔴強/🟡中/🟢弱)、管制圖、失效模式、風險優先數
+- 段落短（2-4 句），重要數字用 <strong>
+- 一篇文章一個主題（相關的都放，不相關的不放）
+
+=== 禁止 ===
+{', '.join(banned[:15])}
+不要列清單式的分類報表
+不要寫流水帳開頭
+不要用「首先/其次/再者/最後」
+
+=== 格式 ===
+純 HTML（<p><h2><strong><div><ol><li><ul>），不要 DOCTYPE/head
+繁體中文，800-1200 字"""
 
     try:
         import requests as req_lib
@@ -239,53 +327,62 @@ def generate_narrative(context, model='claude-sonnet-4-5-20241022'):
 
 
 def build_fallback_narrative(stories, context):
-    """Build a structured narrative without Claude — still tells a story, not a list."""
+    """Build a structured narrative without Claude — follows the validated structure."""
     parts = []
     
+    # 1. Core judgment
     if stories:
         s = stories[0]
         ticker = s.get('data', {}).get('ticker', '')
         change = s.get('data', {}).get('change', 0)
-        excess = s.get('data', {}).get('excess', 0)
         theme = s.get('data', {}).get('reason_theme', '')
-        headlines = s.get('data', {}).get('reason_headlines', [])
-        
-        direction = '大漲' if change > 0 else '大跌'
-        
-        parts.append(f'<p><strong>{ticker}</strong> 昨日{direction} <strong>{change:+.1f}%</strong>，')
-        if excess:
-            parts.append(f'超出板塊平均 <strong>{excess:+.1f}%</strong>。')
-        
-        if theme:
-            parts.append(f'異常偵探研判主題為<strong>{theme}</strong>。</p>')
-        else:
-            parts.append('</p>')
-        
-        if headlines:
-            parts.append('<p>相關新聞佐證：</p>')
-            parts.append('<ul>')
-            for h in headlines[:3]:
-                parts.append(f'<li>{h}</li>')
-            parts.append('</ul>')
-        
-        detail = s.get('detail', '')
-        if detail and len(detail) > 20:
-            # Clean up detail text
-            detail = detail.replace('\n', ' ').strip()
-            parts.append(f'<p>{detail}</p>')
+        parts.append(f'<p><strong>核心判斷：{s.get("title", "")}。信心等級：🔍待驗證。</strong></p>')
     
-    # Add secondary stories briefly
-    if len(stories) > 1:
-        parts.append('<h2>其他值得關注</h2>')
-        for s in stories[1:3]:
+    # 2. Key Takeaway
+    parts.append('<div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:16px 20px;margin:16px 0">')
+    parts.append('<strong style="color:#15803d;font-size:14px">📌 今天該做什麼</strong>')
+    parts.append('<ol style="margin:8px 0 0 20px;color:#374151;font-size:14px">')
+    if stories:
+        s = stories[0]
+        ticker = s.get('data', {}).get('ticker', '')
+        if ticker:
+            parts.append(f'<li>追蹤 <strong>{ticker}</strong> 後續走勢，確認異常是否持續。</li>')
+    parts.append('<li>查看 FMEA 風險矩陣中即將到期的查核點。</li>')
+    parts.append('<li>觀察交叉印證最密集的標的是否有量能配合。</li>')
+    parts.append('</ol></div>')
+    
+    # 3. Evidence chain with quality tools
+    if stories:
+        parts.append('<h2>證據鏈</h2>')
+        for s in stories[:3]:
             title = s.get('title', '')
-            detail = s.get('detail', '').split('\n')[0][:100]
-            parts.append(f'<p><strong>{title}</strong> — {detail}</p>')
+            detail = s.get('detail', '').replace('\n', ' ').strip()
+            data = s.get('data', {})
+            headlines = data.get('reason_headlines', [])
+            
+            parts.append(f'<p><strong>{title}</strong></p>')
+            if detail and len(detail) > 20:
+                parts.append(f'<p>{detail[:300]}</p>')
+            if headlines:
+                parts.append(f'<p>📰 新聞佐證：{"; ".join(h for h in headlines[:2])}</p>')
     
-    # Signal summary (brief)
+    # 4. Quality tools context
+    qt = load_quality_tools()
+    if qt:
+        parts.append('<h2>品質工具觀察</h2>')
+        # Extract key points from quality tools text
+        for line in qt.split('\n'):
+            line = line.strip()
+            if line and not line.startswith('(') and len(line) > 10:
+                parts.append(f'<p>{line}</p>')
+                if len(parts) > 20:  # Don't dump everything
+                    break
+    
+    # 5. Tracking
+    parts.append('<h2>追蹤清單</h2>')
     if context['signal_stats']:
-        parts.append(f'<h2>訊號概覽</h2>')
         parts.append(f'<p>{context["signal_stats"].strip()}</p>')
+    parts.append('<p>供應鏈溫度和信心等級需要後續驗證。斷點條件見各標的 FMEA 查核點。</p>')
     
     return '\n'.join(parts)
 
