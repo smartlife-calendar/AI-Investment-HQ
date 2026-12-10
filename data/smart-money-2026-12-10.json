@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-10",
+  "generated_at": "2026-12-10T08:36:19.055438+08:00",
+  "filter": "vol_ratio >= 2.0",
+  "count": 2,
+  "stocks": [
+    {
+      "symbol": "CHWY",
+      "name": "Chewy, Inc.",
+      "price": 26.38,
+      "change_pct": 28.25,
+      "vol_ratio": 5.9,
+      "volume": 48792912,
+      "avg_volume": 8269985
+    },
+    {
+      "symbol": "RIVN",
+      "name": "Rivian Automotive, Inc.",
+      "price": 10.81,
+      "change_pct": -8.7,
+      "vol_ratio": 2.2,
+      "volume": 59956501,
+      "avg_volume": 27252954
+    }
+  ]
+}
