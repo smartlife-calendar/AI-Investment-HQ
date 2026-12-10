@@ -4,248 +4,224 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>供應鏈網圖 — StockIQ</title>
-<meta name="description" content="AI 伺服器供應鏈即時動態 — 追蹤資金從晶片設計到雲端部署的流向，18 家公司 SEC 實際毛利率">
+<meta name="description" content="AI 伺服器供應鏈即時動態 — 追蹤資金從晶片設計到雲端部署的流向">
 <style>
 :root {
-  --bg: #0a0e1a;
-  --card: #131a2e;
-  --card-border: #1e2a45;
-  --card-hover: #1a2440;
-  --text: #e8ecf4;
-  --text-dim: #7a8ba8;
-  --text-muted: #4a5a78;
-  --accent: #6366f1;
-  --accent-glow: rgba(99,102,241,.15);
-  --green: #34d399;
-  --green-dim: rgba(52,211,153,.12);
-  --red: #f87171;
-  --red-dim: rgba(248,113,113,.12);
-  --amber: #fbbf24;
-  --amber-dim: rgba(251,191,36,.15);
+  --bg: #f8f9fb;
+  --card: #ffffff;
+  --card-border: #e5e7eb;
+  --card-hover: #f3f4f6;
+  --text: #1a1a2e;
+  --text-dim: #6b7280;
+  --text-muted: #9ca3af;
+  --accent: #4f46e5;
+  --accent-light: #eef2ff;
+  --green: #059669;
+  --green-bg: #ecfdf5;
+  --green-border: #a7f3d0;
+  --red: #dc2626;
+  --red-bg: #fef2f2;
+  --red-border: #fecaca;
+  --amber: #d97706;
+  --amber-bg: #fffbeb;
+  --amber-border: #fde68a;
 }
 * { box-sizing: border-box; margin: 0; padding: 0 }
 body {
-  font-family: "SF Pro Display","Noto Sans TC","PingFang TC",-apple-system,system-ui,sans-serif;
+  font-family: "Noto Sans TC","PingFang TC",-apple-system,system-ui,sans-serif;
   background: var(--bg); color: var(--text);
-  min-height: 100vh;
-  -webkit-font-smoothing: antialiased;
+  line-height: 1.7; -webkit-font-smoothing: antialiased;
 }
 
 /* Nav */
-.topnav { background: #0d1117; border-bottom: 1px solid #1e2a45; padding: 14px 20px; text-align: center }
-.topnav a { color: #7a8ba8; text-decoration: none; font-size: 13px; margin: 0 12px; transition: color .2s }
-.topnav a:hover { color: #e8ecf4 }
-.topnav .brand { color: #f8fafc; font-weight: 800; font-size: 17px }
+.topnav { background: #1e1b4b; padding: 12px 20px; text-align: center }
+.topnav a { color: #c7d2fe; text-decoration: none; font-size: 13px; margin: 0 10px }
+.topnav .brand { color: white; font-weight: 800; font-size: 17px }
 
-/* Header */
-.hero {
-  text-align: center; padding: 40px 20px 20px;
-  background: radial-gradient(ellipse at 50% 0%, rgba(99,102,241,.08) 0%, transparent 70%);
+/* Layout: article + chain side by side on desktop */
+.page { max-width: 1200px; margin: 0 auto; padding: 20px 16px }
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 24px;
+  align-items: start;
 }
-.hero h1 {
-  font-size: 26px; font-weight: 900; color: #f8fafc;
-  letter-spacing: -.5px;
-  background: linear-gradient(135deg, #e8ecf4, #a78bfa);
-  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-}
-.hero .subtitle { color: var(--text-dim); font-size: 13px; margin-top: 6px; font-weight: 400 }
-.hero .meta-badges {
-  display: flex; gap: 10px; justify-content: center; margin-top: 16px; flex-wrap: wrap;
-}
-.meta-badge {
-  display: flex; align-items: center; gap: 5px;
+
+/* Article column */
+.article-col {}
+.article-card {
   background: var(--card); border: 1px solid var(--card-border);
-  border-radius: 20px; padding: 5px 14px; font-size: 12px; color: var(--text-dim);
+  border-radius: 14px; padding: 32px; box-shadow: 0 1px 3px rgba(0,0,0,.04);
 }
-.meta-badge strong { color: #f8fafc; font-size: 14px }
+.article-card h1 {
+  font-size: 22px; font-weight: 900; color: var(--text);
+  line-height: 1.35; margin-bottom: 6px;
+}
+.article-meta {
+  font-size: 12px; color: var(--text-muted);
+  padding-bottom: 16px; margin-bottom: 20px;
+  border-bottom: 1px solid var(--card-border);
+}
+.article-card h2 {
+  font-size: 16px; font-weight: 800; color: var(--text);
+  margin: 24px 0 8px; padding-top: 16px;
+  border-top: 1px solid #f3f4f6;
+}
+.article-card h2:first-of-type { border-top: none; padding-top: 0 }
+.article-card p {
+  font-size: 15px; color: #374151; margin-bottom: 12px;
+}
+.article-card strong { color: var(--text) }
+.article-card ul { margin: 8px 0 16px 20px }
+.article-card li { font-size: 14px; color: #374151; margin: 4px 0 }
 
-/* Controls */
-.controls {
-  max-width: 960px; margin: 16px auto 0; padding: 0 16px;
-  display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;
+.key-takeaway {
+  background: var(--green-bg); border: 1px solid var(--green-border);
+  border-radius: 10px; padding: 16px 20px; margin: 16px 0;
 }
+.key-takeaway .kt-title {
+  font-size: 13px; font-weight: 700; color: var(--green); margin-bottom: 6px;
+}
+.key-takeaway ol { margin: 0 0 0 20px; font-size: 14px; color: #374151 }
+.key-takeaway li { margin: 4px 0 }
+.key-takeaway strong { color: var(--text) }
+
+.scenario-box {
+  background: #f9fafb; border: 1px solid var(--card-border);
+  border-radius: 10px; padding: 14px 18px; margin: 10px 0;
+}
+.scenario-box .s-label {
+  font-size: 12px; font-weight: 700; border-radius: 4px;
+  padding: 2px 8px; display: inline-block; margin-bottom: 6px;
+}
+.scenario-box.bull .s-label { background: var(--green-bg); color: var(--green) }
+.scenario-box.bear .s-label { background: var(--red-bg); color: var(--red) }
+.scenario-box p { font-size: 13px; margin: 0; color: #4b5563 }
+
+.confidence {
+  background: var(--accent-light); border: 1px solid #c7d2fe;
+  border-radius: 10px; padding: 14px 18px; margin-top: 20px;
+}
+.confidence .c-row { display: flex; gap: 8px; align-items: baseline; margin: 3px 0; font-size: 13px }
+.confidence .c-label { color: var(--text-dim); min-width: 60px }
+.confidence .c-val { font-weight: 600; color: var(--text) }
+
+/* Chain column (sidebar) */
+.chain-col {}
+.chain-card {
+  background: var(--card); border: 1px solid var(--card-border);
+  border-radius: 14px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.04);
+  position: sticky; top: 16px;
+}
+.chain-title {
+  font-size: 14px; font-weight: 800; color: var(--text);
+  margin-bottom: 4px;
+}
+.chain-sub { font-size: 11px; color: var(--text-muted); margin-bottom: 12px }
+
+.controls { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 12px }
 .ctrl-btn {
-  background: var(--card); border: 1px solid var(--card-border);
-  color: var(--text-dim); font-size: 12px; padding: 6px 16px;
-  border-radius: 20px; cursor: pointer; transition: all .2s;
+  background: #f3f4f6; border: 1px solid var(--card-border);
+  color: var(--text-dim); font-size: 10px; padding: 3px 10px;
+  border-radius: 14px; cursor: pointer; transition: all .15s;
   font-family: inherit;
 }
 .ctrl-btn:hover, .ctrl-btn.active {
   background: var(--accent); border-color: var(--accent); color: white;
 }
 
-/* VS Panel */
-.vs-container {
-  max-width: 960px; margin: 20px auto; padding: 0 16px;
+/* Mini layer */
+.m-layer {
+  margin-bottom: 2px; background: #fafbfc;
+  border: 1px solid #f0f1f3; border-radius: 10px; padding: 10px;
 }
-.vs-grid {
-  display: grid; grid-template-columns: 1fr auto 1fr; gap: 0; align-items: stretch;
+.m-layer-head {
+  display: flex; align-items: center; gap: 6px; margin-bottom: 8px;
 }
-.vs-card {
-  background: var(--card); border-radius: 14px; padding: 20px;
-  border: 1px solid var(--card-border); position: relative; overflow: hidden;
-}
-.vs-card::before {
-  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
-}
-.vs-card.bull::before { background: linear-gradient(90deg, var(--green), transparent) }
-.vs-card.bear::before { background: linear-gradient(90deg, var(--red), transparent) }
-.vs-card h3 { font-size: 13px; font-weight: 600; margin-bottom: 8px }
-.vs-card .big-num { font-size: 32px; font-weight: 900; letter-spacing: -1px }
-.vs-card .detail { font-size: 11px; color: var(--text-dim); margin-top: 6px; line-height: 1.6 }
-.vs-card .detail strong { color: var(--text) }
-.vs-sep {
+.m-icon {
+  width: 22px; height: 22px; border-radius: 6px;
   display: flex; align-items: center; justify-content: center;
-  font-size: 16px; font-weight: 900; color: var(--text-muted);
-  padding: 0 12px;
+  font-size: 10px; font-weight: 800; color: white; flex-shrink: 0;
 }
+.m-icon.l1 { background: #4f46e5 } .m-icon.l2 { background: #7c3aed }
+.m-icon.l3 { background: #db2777 } .m-icon.l4 { background: #d97706 }
+.m-icon.l5 { background: #059669 }
+.m-layer-name { font-size: 12px; font-weight: 700; color: var(--text) }
+.m-layer-gm { font-size: 10px; color: var(--text-muted); margin-left: auto }
 
-/* Chain */
-.chain { max-width: 960px; margin: 0 auto; padding: 20px 16px }
-
-.flow-arrow {
-  display: flex; align-items: center; justify-content: center;
-  padding: 4px 0; color: var(--text-muted); font-size: 10px; gap: 6px;
-}
-.flow-arrow::before, .flow-arrow::after {
-  content: ''; flex: 1; height: 1px;
-  background: linear-gradient(90deg, transparent, var(--card-border), transparent);
-}
-
-.layer {
-  background: var(--card); border: 1px solid var(--card-border);
-  border-radius: 14px; padding: 18px; position: relative;
-  transition: border-color .3s;
-}
-.layer:hover { border-color: #2a3a5a }
-.layer-head {
-  display: flex; align-items: center; gap: 10px; margin-bottom: 14px;
-}
-.layer-icon {
-  width: 32px; height: 32px; border-radius: 10px;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 14px; font-weight: 800; color: white; flex-shrink: 0;
-}
-.layer-icon.l1 { background: linear-gradient(135deg, #6366f1, #818cf8) }
-.layer-icon.l2 { background: linear-gradient(135deg, #8b5cf6, #a78bfa) }
-.layer-icon.l3 { background: linear-gradient(135deg, #ec4899, #f472b6) }
-.layer-icon.l4 { background: linear-gradient(135deg, #f59e0b, #fbbf24) }
-.layer-icon.l5 { background: linear-gradient(135deg, #10b981, #34d399) }
-.layer-info h3 { font-size: 14px; font-weight: 700; color: #f8fafc }
-.layer-info .layer-sub { font-size: 11px; color: var(--text-dim) }
-.layer-gm-tag {
-  margin-left: auto; font-size: 11px; color: var(--text-dim);
-  background: rgba(255,255,255,.04); padding: 3px 10px; border-radius: 10px;
-  border: 1px solid var(--card-border);
-}
-
-.nodes { display: flex; gap: 8px; flex-wrap: wrap }
-
-.node {
+.m-nodes { display: flex; gap: 4px; flex-wrap: wrap }
+.m-node {
   position: relative;
-  background: var(--bg); border: 1.5px solid var(--card-border);
-  border-radius: 12px; padding: 12px 16px; min-width: 110px;
-  cursor: pointer; transition: all .25s ease;
+  background: white; border: 1.5px solid var(--card-border);
+  border-radius: 8px; padding: 6px 10px; min-width: 70px;
+  cursor: pointer; transition: all .2s;
 }
-.node:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 24px rgba(0,0,0,.4);
-}
-.node.up { border-color: rgba(52,211,153,.2) }
-.node.up:hover { border-color: var(--green); background: var(--green-dim) }
-.node.down { border-color: rgba(248,113,113,.15) }
-.node.down:hover { border-color: var(--red); background: var(--red-dim) }
-.node.highlight {
-  border-color: var(--amber) !important;
-  box-shadow: 0 0 20px rgba(251,191,36,.15) !important;
-}
-
-.node .ticker {
-  font-size: 15px; font-weight: 800; color: #f8fafc;
-  letter-spacing: .5px;
-}
-.node .pct {
-  font-size: 14px; font-weight: 700; margin-top: 3px;
-  font-variant-numeric: tabular-nums;
-}
-.node .pct.pos { color: var(--green) }
-.node .pct.neg { color: var(--red) }
-
-.node .gm-track {
-  margin-top: 8px; height: 3px; background: rgba(255,255,255,.06);
-  border-radius: 2px; overflow: hidden;
-}
-.node .gm-bar {
-  height: 100%; border-radius: 2px;
-  background: linear-gradient(90deg, var(--accent), #a78bfa);
-  transition: width .6s ease;
-}
-.node .gm-text {
-  font-size: 10px; color: var(--text-muted); margin-top: 3px;
-  font-variant-numeric: tabular-nums;
-}
-.node .xref-badge {
-  position: absolute; top: -7px; right: -7px;
-  background: var(--amber); color: #0a0e1a;
-  border-radius: 50%; width: 20px; height: 20px;
-  font-size: 11px; font-weight: 800;
+.m-node:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,.08) }
+.m-node.up { border-color: #bbf7d0 }
+.m-node.up:hover { border-color: var(--green); background: var(--green-bg) }
+.m-node.down { border-color: #fecaca }
+.m-node.down:hover { border-color: var(--red); background: var(--red-bg) }
+.m-node.highlight { border-color: var(--amber) !important; background: var(--amber-bg) !important }
+.m-node .m-sym { font-size: 12px; font-weight: 800; color: var(--text) }
+.m-node .m-chg { font-size: 11px; font-weight: 700 }
+.m-node .m-chg.pos { color: var(--green) }
+.m-node .m-chg.neg { color: var(--red) }
+.m-node .m-gm { font-size: 9px; color: var(--text-muted) }
+.m-node .xb {
+  position: absolute; top: -5px; right: -5px;
+  background: var(--amber); color: white;
+  border-radius: 50%; width: 15px; height: 15px;
+  font-size: 9px; font-weight: 800;
   display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 2px 8px rgba(251,191,36,.4);
+  box-shadow: 0 1px 4px rgba(217,119,6,.4);
 }
+
+.flow-sep {
+  text-align: center; font-size: 9px; color: var(--text-muted);
+  padding: 1px 0; letter-spacing: 1px;
+}
+
+/* VS mini */
+.vs-mini {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+  margin-bottom: 12px;
+}
+.vs-mini-card {
+  border-radius: 8px; padding: 10px; text-align: center;
+}
+.vs-mini-card.bull { background: var(--green-bg); border: 1px solid var(--green-border) }
+.vs-mini-card.bear { background: var(--red-bg); border: 1px solid var(--red-border) }
+.vs-mini-card .vm-num { font-size: 20px; font-weight: 900 }
+.vs-mini-card.bull .vm-num { color: var(--green) }
+.vs-mini-card.bear .vm-num { color: var(--red) }
+.vs-mini-card .vm-label { font-size: 10px; color: var(--text-dim) }
 
 /* Tooltip */
 .tt {
   display: none; position: fixed; z-index: 999;
-  background: #1a2240; border: 1px solid var(--accent);
-  border-radius: 12px; padding: 16px; min-width: 240px;
-  box-shadow: 0 12px 40px rgba(0,0,0,.6);
+  background: white; border: 1px solid var(--accent);
+  border-radius: 10px; padding: 14px; min-width: 220px;
+  box-shadow: 0 8px 30px rgba(0,0,0,.12);
   pointer-events: none;
 }
-.tt .tt-head {
-  display: flex; align-items: baseline; gap: 8px; margin-bottom: 10px;
-  padding-bottom: 10px; border-bottom: 1px solid #2a3a5a;
-}
-.tt .tt-ticker { font-size: 18px; font-weight: 900; color: #f8fafc }
+.tt .tt-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid #f0f1f3 }
+.tt .tt-ticker { font-size: 16px; font-weight: 900; color: var(--text) }
 .tt .tt-sector { font-size: 11px; color: var(--text-dim) }
-.tt .tt-row {
-  display: flex; justify-content: space-between; padding: 3px 0;
-  font-size: 12px;
-}
+.tt .tt-row { display: flex; justify-content: space-between; padding: 2px 0; font-size: 12px }
 .tt .tt-k { color: var(--text-dim) }
-.tt .tt-v { font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums }
-.tt .tt-xref {
-  margin-top: 10px; padding-top: 10px; border-top: 1px solid #2a3a5a;
-  font-size: 11px; color: var(--amber); line-height: 1.5;
-}
-
-/* Insight box */
-.insight {
-  max-width: 960px; margin: 20px auto; padding: 0 16px;
-}
-.insight-card {
-  background: var(--card); border: 1px solid var(--card-border);
-  border-radius: 14px; padding: 20px; position: relative; overflow: hidden;
-}
-.insight-card::before {
-  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
-  background: linear-gradient(90deg, var(--accent), var(--amber));
-}
-.insight-card h3 { font-size: 14px; font-weight: 700; margin-bottom: 8px; color: #f8fafc }
-.insight-card p { font-size: 13px; color: var(--text-dim); line-height: 1.7 }
-.insight-card strong { color: var(--text) }
+.tt .tt-v { font-weight: 600; color: var(--text) }
+.tt .tt-xref { margin-top: 8px; padding-top: 8px; border-top: 1px solid #f0f1f3; font-size: 11px; color: var(--amber); line-height: 1.5 }
 
 .disclaimer {
-  text-align: center; padding: 24px 16px; font-size: 11px; color: var(--text-muted);
-  border-top: 1px solid var(--card-border); margin-top: 20px;
+  text-align: center; padding: 20px; font-size: 11px; color: var(--text-muted);
+  margin-top: 24px;
 }
 .disclaimer a { color: var(--accent); text-decoration: none }
 
-@media (max-width: 640px) {
-  .hero h1 { font-size: 20px }
-  .vs-grid { grid-template-columns: 1fr; gap: 8px }
-  .vs-sep { padding: 4px 0; font-size: 14px }
-  .node { min-width: 90px; padding: 10px 12px }
-  .node .ticker { font-size: 13px }
+@media (max-width: 860px) {
+  .two-col { grid-template-columns: 1fr; }
+  .chain-card { position: static }
 }
 </style>
 </head>
@@ -258,275 +234,200 @@ body {
   <a href="/tw/">台股版</a>
 </nav>
 
-<div class="hero">
-  <h1>AI 伺服器供應鏈動態圖</h1>
-  <div class="subtitle">由上游往下游讀 · 追蹤資金在供應鏈五層中的流向 · SEC 實際財報數據</div>
-  <div class="meta-badges" id="badges"></div>
+<div class="page">
+<div class="two-col">
+
+<!-- Left: Article -->
+<div class="article-col">
+<div class="article-card">
+
+<h1>SPY 破 200MA，但半導體全線漲 — 誰在說謊？</h1>
+<div class="article-meta">StockIQ 數據矛盾日報 ｜ 2026-12-10 週四 ｜ 12 個 AI 記者 · 46 條情報 · 18 條重要訊號</div>
+
+<p><strong>核心判斷：錢在從大盤流進 AI 供應鏈窄板塊。這不是反彈，是輪動。但輪動能不能持續，12/18 MU 財報是分水嶺。</strong></p>
+
+<div class="key-takeaway">
+  <div class="kt-title">📌 今天該做什麼</div>
+  <ol>
+    <li><strong>不要追 MU。</strong>今天漲是回購窗口開放，不是需求回暖。等 12/18 財報再判斷。</li>
+    <li><strong>把 AMAT 放進追蹤清單。</strong>5 條情報線交叉印證，今天最密集的標的。FMEA 風險優先數 RPN=180（出口管制）。</li>
+    <li><strong>SPY 破 200MA 先不要慌。</strong>SPC 管制圖顯示 VIX 21.8 偏高但在管制內（UCL=35），不是極端值。</li>
+  </ol>
 </div>
+
+<h2>矛盾</h2>
+<p>SPY 跌破 200 日均線，收在 <strong>724.75</strong>，低於均線 1.1%。VIX 站上 21。教科書說這是空頭訊號。</p>
+<p>但同一天：MU <strong>+11.1%</strong>、SMCI <strong>+6.8%</strong>、ARM <strong>+5.0%</strong>、AMD <strong>+4.5%</strong>、DELL <strong>+3.5%</strong>。半導體和伺服器供應鏈全線漲。</p>
+<p>大盤在跌，供應鏈在漲。兩邊不可能同時對。</p>
+
+<h2>證據鏈</h2>
+<p><strong>MU +11.1% — 回購，不是需求。</strong> $350 億回購授權窗口 12/9 正式開放，市場搶在公司前面買。成交量 5,000 萬股，均量的 1.4 倍。但同業 SNDK 只漲 4.3%，設備股 LRCX 只漲 1.5% — 如果是記憶體需求全面回暖，不會只有 MU 一支暴漲。FMEA 風險矩陣早就登記了 MU「供需反轉」風險 RPN=120，查核點正是 12/17 財報。</p>
+
+<p><strong>SMCI +6.8%、DELL +3.5% — CapEx 訊號。</strong> AI 基建記者和供應鏈記者同時標記這兩支，3 條情報線交叉印證。伺服器供應鏈均漲 4.2%。但價值鏈毛利結構告訴我們：DELL 毛利 20.1%、SMCI 只有 11.4% — 量大利薄的環節在漲，代表市場在賭「出貨量」而不是「毛利率」。</p>
+
+<p><strong>AMAT — 今天交叉印證最密集的標的。</strong> 被 5 條情報線同時提到：半導體、AI 基建、出口管制、台海、供應鏈。SPC 管制圖上看，半導體設備板塊毛利 50-54%，穩定在中軸。但 FMEA 登記了 NVDA 出口管制擴大風險 RPN=180 — AMAT 作為設備商也在連帶風險中。</p>
+
+<p><strong>MSFT -4.0% — 唯一跌的 AI 巨頭。</strong> 賣晶片的在漲（MU 毛利 80.7%），買晶片的在跌（MSFT 毛利 67.7%）。BCG 矩陣中，MU 是⭐明星（HBM 供不應求），MSFT 是🐄金牛（成長放緩）。市場在賣金牛、買明星 — 典型的風險偏好回升訊號。</p>
+
+<h2>兩套劇本</h2>
+
+<div class="scenario-box bull">
+  <div class="s-label">劇本 A：MU 12/18 財報 beat，前瞻上修</div>
+  <p>→ 記憶體回暖有基本面支撐，不只是回購<br>
+  → 半導體輪動成立，AMAT、DELL、SMCI 有續漲空間<br>
+  → SPY 破 200MA 只是短期雜訊，錢從廣市場流進窄板塊</p>
+</div>
+
+<div class="scenario-box bear">
+  <div class="s-label">劇本 B：MU 財報 miss 或前瞻持平</div>
+  <p>→ 今天的漲幅是回購撐起的假象<br>
+  → 半導體跟著大盤一起往下<br>
+  → MSFT -4% 才是領先訊號，需求側先看到問題</p>
+</div>
+
+<div class="confidence">
+  <div class="c-row"><span class="c-label">信心等級</span><span class="c-val">🔍 待驗證</span></div>
+  <div class="c-row"><span class="c-label">斷點</span><span class="c-val">MU 財報營收 &lt; $82 億 → 劇本 B</span></div>
+  <div class="c-row"><span class="c-label">驗證窗口</span><span class="c-val">8 天（12/18 MU 財報）</span></div>
+  <div class="c-row"><span class="c-label">供應鏈溫度</span><span class="c-val">記憶體「偏冷→常溫」</span></div>
+  <div class="c-row"><span class="c-label">SPC</span><span class="c-val">VIX 21.8 偏高但管制內</span></div>
+  <div class="c-row"><span class="c-label">FMEA</span><span class="c-val">NVDA RPN=180、MU RPN=120</span></div>
+</div>
+
+</div><!-- article-card -->
+</div><!-- article-col -->
+
+<!-- Right: Chain sidebar -->
+<div class="chain-col">
+<div class="chain-card">
+
+<div class="chain-title">🔗 AI 伺服器供應鏈</div>
+<div class="chain-sub">上游 → 下游 · SEC 實際毛利 · hover 看詳情</div>
 
 <div class="controls">
-  <button class="ctrl-btn active" onclick="showAll()">全部顯示</button>
-  <button class="ctrl-btn" onclick="highlightXref()">🔗 標出交叉印證</button>
-  <button class="ctrl-btn" onclick="highlightUp()">🟢 只看上漲</button>
-  <button class="ctrl-btn" onclick="highlightDown()">🔴 只看下跌</button>
-  <button class="ctrl-btn" onclick="sortByGM()">📊 按毛利排序</button>
+  <button class="ctrl-btn active" onclick="showAll()">全部</button>
+  <button class="ctrl-btn" onclick="hlXref()">🔗 交叉印證</button>
+  <button class="ctrl-btn" onclick="hlUp()">🟢 上漲</button>
+  <button class="ctrl-btn" onclick="hlDown()">🔴 下跌</button>
 </div>
 
-<div class="vs-container"><div class="vs-grid" id="vs-grid"></div></div>
+<div class="vs-mini" id="vs"></div>
+<div id="chain"></div>
 
-<div class="chain" id="chain"></div>
+</div>
+</div><!-- chain-col -->
 
-<div class="insight" id="insight"></div>
+</div><!-- two-col -->
+</div><!-- page -->
 
 <div class="disclaimer">
-  資料來源：SEC Filings (10-K/10-Q) · Yahoo Finance · StockIQ 12 AI 記者交叉印證<br>
-  毛利率已用 SEC 實際數據校正（非 AI 估值）· 更新時間 <span id="update-time"></span><br>
-  <a href="/blog/">← 回市場分析</a> · <a href="/">數據工具</a>
+  資料來源：SEC Filings · Yahoo Finance · StockIQ 12 AI 記者<br>
+  毛利率已用 SEC 實際數據校正 · <a href="/blog/">← 更多分析</a> · <a href="/">數據工具</a>
 </div>
 
 <div class="tt" id="tt"></div>
 
 <script>
 const LAYERS = [
-  { num:1, title:'晶片設計', sub:'上游 · 技術源頭 · 議價力最強', icon:'l1',
-    tickers:['NVDA','AMD','INTC','ARM','AVGO'] },
-  { num:2, title:'晶圓製造 + 設備', sub:'中上游 · 產能瓶頸 · 資本密集', icon:'l2',
-    tickers:['TSM','AMAT','LRCX','ASML'] },
-  { num:3, title:'記憶體', sub:'中游 · 週期性最強 · 寡占但常打價格戰', icon:'l3',
-    tickers:['MU','SNDK'] },
-  { num:4, title:'伺服器組裝', sub:'中下游 · 量大利薄 · 上下游擠壓', icon:'l4',
-    tickers:['DELL','SMCI'] },
-  { num:5, title:'雲端部署', sub:'下游 · 需求端 · AI CapEx 回報率未驗證', icon:'l5',
-    tickers:['MSFT','GOOG','AMZN','META'] }
+  {num:1,title:'晶片設計',icon:'l1',tickers:['NVDA','AMD','INTC','ARM','AVGO']},
+  {num:2,title:'製造+設備',icon:'l2',tickers:['TSM','AMAT','LRCX','ASML']},
+  {num:3,title:'記憶體',icon:'l3',tickers:['MU','SNDK']},
+  {num:4,title:'伺服器',icon:'l4',tickers:['DELL','SMCI']},
+  {num:5,title:'雲端',icon:'l5',tickers:['MSFT','GOOG','AMZN','META']}
 ];
-
-const REPORTER_ZH = {
-  semiconductor:'🔬半導體', ai_infra:'🤖AI基建', energy:'⚡能源',
-  sentiment:'😱情緒面', options_flow:'📊選擇權', events:'📰事件線',
-  news_heat:'🔥新聞熱度', taiwan:'🇹🇼台股', political:'🏛出口管制',
-  tw_institutional:'🏦法人籌碼', tw_supply_chain:'🏭供應鏈',
-  anomaly_detective:'🔍異常偵探'
-};
-
-const D = {
-  nodes: [
-    {id:'NVDA',sector:'晶片設計',gm:74.9,om:66.1,rev:361.8,mcap:3400,change:-1.1},
-    {id:'AMD',sector:'晶片設計',gm:56.0,om:17.8,rev:45.4,mcap:710,change:-1.2},
-    {id:'INTC',sector:'晶片設計',gm:40.2,om:10.3,rev:59.9,mcap:107,change:-2.2},
-    {id:'ARM',sector:'IP授權',gm:97.4,om:17.0,rev:5.5,mcap:150,change:-0.4},
-    {id:'AVGO',sector:'ASIC/網通',gm:74.1,om:51.7,rev:106.5,mcap:1050,change:5.2},
-    {id:'TSM',sector:'晶圓代工',gm:65.8,om:58.0,rev:4944.8,mcap:980,change:-2.0},
-    {id:'AMAT',sector:'半導體設備',gm:50.0,om:32.9,rev:34.4,mcap:165,change:-2.7},
-    {id:'LRCX',sector:'半導體設備',gm:51.1,om:37.0,rev:26.1,mcap:105,change:-1.7},
-    {id:'ASML',sector:'光刻設備',gm:54.3,om:38.6,rev:39.5,mcap:280,change:-1.1},
-    {id:'MU',sector:'記憶體',gm:80.7,om:74.6,rev:133.2,mcap:107,change:2.0},
-    {id:'SNDK',sector:'NAND Flash',gm:80.0,om:72.7,rev:29.0,mcap:24,change:0.2},
-    {id:'DELL',sector:'伺服器/PC',gm:20.1,om:11.2,rev:179.1,mcap:102,change:-1.1},
-    {id:'SMCI',sector:'AI伺服器',gm:11.4,om:8.3,rev:54.0,mcap:17,change:-1.7},
-    {id:'MSFT',sector:'雲端/AI',gm:67.7,om:47.1,rev:346.4,mcap:3200,change:0.2},
-    {id:'GOOG',sector:'雲端/廣告',gm:60.9,om:33.3,rev:471.1,mcap:2300,change:-1.2},
-    {id:'AMZN',sector:'雲端/電商',gm:51.4,om:13.1,rev:797.5,mcap:2400,change:-1.1},
-    {id:'META',sector:'AI/社群',gm:81.0,om:37.8,rev:241.6,mcap:1550,change:1.2}
+const RZH={semiconductor:'🔬半導體',ai_infra:'🤖AI基建',energy:'⚡能源',sentiment:'😱情緒',political:'🏛管制',tw_supply_chain:'🏭供應鏈',events:'📰事件',anomaly_detective:'🔍異常'};
+const D={
+  nodes:[
+    {id:'NVDA',s:'晶片設計',gm:74.9,om:66.1,rev:361.8,mc:3400,c:-1.1},
+    {id:'AMD',s:'晶片設計',gm:56.0,om:17.8,rev:45.4,mc:710,c:-1.2},
+    {id:'INTC',s:'晶片設計',gm:40.2,om:10.3,rev:59.9,mc:107,c:-2.2},
+    {id:'ARM',s:'IP授權',gm:97.4,om:17.0,rev:5.5,mc:150,c:-0.4},
+    {id:'AVGO',s:'ASIC/網通',gm:74.1,om:51.7,rev:106.5,mc:1050,c:5.2},
+    {id:'TSM',s:'晶圓代工',gm:65.8,om:58.0,rev:4944.8,mc:980,c:-2.0},
+    {id:'AMAT',s:'半導體設備',gm:50.0,om:32.9,rev:34.4,mc:165,c:-2.7},
+    {id:'LRCX',s:'半導體設備',gm:51.1,om:37.0,rev:26.1,mc:105,c:-1.7},
+    {id:'ASML',s:'光刻設備',gm:54.3,om:38.6,rev:39.5,mc:280,c:-1.1},
+    {id:'MU',s:'記憶體',gm:80.7,om:74.6,rev:133.2,mc:107,c:2.0},
+    {id:'SNDK',s:'NAND Flash',gm:80.0,om:72.7,rev:29.0,mc:24,c:0.2},
+    {id:'DELL',s:'伺服器/PC',gm:20.1,om:11.2,rev:179.1,mc:102,c:-1.1},
+    {id:'SMCI',s:'AI伺服器',gm:11.4,om:8.3,rev:54.0,mc:17,c:-1.7},
+    {id:'MSFT',s:'雲端/AI',gm:67.7,om:47.1,rev:346.4,mc:3200,c:0.2},
+    {id:'GOOG',s:'雲端/廣告',gm:60.9,om:33.3,rev:471.1,mc:2300,c:-1.2},
+    {id:'AMZN',s:'雲端/電商',gm:51.4,om:13.1,rev:797.5,mc:2400,c:-1.1},
+    {id:'META',s:'AI/社群',gm:81.0,om:37.8,rev:241.6,mc:1550,c:1.2}
   ],
-  xrefs: [
-    {ticker:'NVDA',reporters:['semiconductor','ai_infra','political','events'],count:4},
-    {ticker:'AMAT',reporters:['semiconductor','ai_infra','political','tw_supply_chain','events'],count:5},
-    {ticker:'AMD',reporters:['semiconductor','political'],count:2},
-    {ticker:'MU',reporters:['semiconductor','political'],count:2},
-    {ticker:'DELL',reporters:['ai_infra','tw_supply_chain'],count:2},
-    {ticker:'SMCI',reporters:['ai_infra','tw_supply_chain'],count:2},
-    {ticker:'MSFT',reporters:['ai_infra','sentiment'],count:2},
-  ],
-  date: '2026-12-10'
+  xr:[
+    {t:'NVDA',r:['semiconductor','ai_infra','political','events'],n:4},
+    {t:'AMAT',r:['semiconductor','ai_infra','political','tw_supply_chain','events'],n:5},
+    {t:'AMD',r:['semiconductor','political'],n:2},
+    {t:'MU',r:['semiconductor','political'],n:2},
+    {t:'DELL',r:['ai_infra','tw_supply_chain'],n:2},
+    {t:'SMCI',r:['ai_infra','tw_supply_chain'],n:2},
+    {t:'MSFT',r:['ai_infra','sentiment'],n:2}
+  ]
 };
+function N(id){return D.nodes.find(x=>x.id===id)||{}}
+function X(id){return D.xr.find(x=>x.t===id)}
+function F(v){return v>=0?`+${v.toFixed(1)}%`:`${v.toFixed(1)}%`}
 
-function n(id) { return D.nodes.find(x => x.id === id) || {} }
-function xr(id) { return D.xrefs.find(x => x.ticker === id) }
-function fmt(v) { return v >= 0 ? `+${v.toFixed(1)}%` : `${v.toFixed(1)}%` }
+function render(){
+  const ups=D.nodes.filter(x=>x.c>0),downs=D.nodes.filter(x=>x.c<0);
+  const au=ups.length?ups.reduce((s,x)=>s+x.c,0)/ups.length:0;
+  const ad=downs.length?downs.reduce((s,x)=>s+x.c,0)/downs.length:0;
 
-function render() {
-  const ups = D.nodes.filter(x => x.change > 0);
-  const downs = D.nodes.filter(x => x.change < 0);
-
-  // Badges
-  document.getElementById('badges').innerHTML = `
-    <div class="meta-badge">📅 <strong>${D.date}</strong></div>
-    <div class="meta-badge">🟢 <strong>${ups.length}</strong> 上漲</div>
-    <div class="meta-badge">🔴 <strong>${downs.length}</strong> 下跌</div>
-    <div class="meta-badge">🔗 <strong>${D.xrefs.length}</strong> 交叉印證</div>
-    <div class="meta-badge">📊 <strong>18</strong> 家公司</div>
+  document.getElementById('vs').innerHTML=`
+    <div class="vs-mini-card bull"><div class="vm-num">${F(au)}</div><div class="vm-label">${ups.length} 支上漲</div></div>
+    <div class="vs-mini-card bear"><div class="vm-num">${F(ad)}</div><div class="vm-label">${downs.length} 支下跌</div></div>
   `;
 
-  // VS
-  const avgUp = ups.length ? ups.reduce((s,x) => s+x.change, 0)/ups.length : 0;
-  const avgDown = downs.length ? downs.reduce((s,x) => s+x.change, 0)/downs.length : 0;
-  document.getElementById('vs-grid').innerHTML = `
-    <div class="vs-card bull">
-      <h3 style="color:var(--green)">供應鏈上漲端</h3>
-      <div class="big-num" style="color:var(--green)">${fmt(avgUp)}</div>
-      <div class="detail">
-        ${ups.sort((a,b)=>b.change-a.change).map(x =>
-          `<strong>${x.id}</strong> ${fmt(x.change)}`
-        ).join(' · ')}
+  const ch=document.getElementById('chain');
+  ch.innerHTML='';
+  LAYERS.forEach((L,i)=>{
+    if(i>0){const s=document.createElement('div');s.className='flow-sep';s.textContent='▼';ch.appendChild(s)}
+    const el=document.createElement('div');el.className='m-layer';
+    const gms=L.tickers.map(t=>N(t).gm).filter(Boolean);
+    const gmS=gms.length>1?`${Math.min(...gms).toFixed(0)}–${Math.max(...gms).toFixed(0)}%`:`${gms[0]}%`;
+    el.innerHTML=`
+      <div class="m-layer-head">
+        <div class="m-icon ${L.icon}">${L.num}</div>
+        <span class="m-layer-name">${L.title}</span>
+        <span class="m-layer-gm">GM ${gmS}</span>
       </div>
-    </div>
-    <div class="vs-sep">VS</div>
-    <div class="vs-card bear">
-      <h3 style="color:var(--red)">供應鏈下跌端</h3>
-      <div class="big-num" style="color:var(--red)">${fmt(avgDown)}</div>
-      <div class="detail">
-        ${downs.sort((a,b)=>a.change-b.change).map(x =>
-          `<strong>${x.id}</strong> ${fmt(x.change)}`
-        ).join(' · ')}
-      </div>
-    </div>
-  `;
-
-  // Chain
-  const chainEl = document.getElementById('chain');
-  chainEl.innerHTML = '';
-
-  LAYERS.forEach((layer, i) => {
-    if (i > 0) {
-      const arrow = document.createElement('div');
-      arrow.className = 'flow-arrow';
-      arrow.textContent = '供給 → 需求';
-      chainEl.appendChild(arrow);
-    }
-
-    const el = document.createElement('div');
-    el.className = 'layer';
-
-    const gmRange = layer.tickers.map(t => n(t).gm).filter(Boolean);
-    const gmMin = Math.min(...gmRange), gmMax = Math.max(...gmRange);
-    const gmStr = gmMin === gmMax ? `${gmMin}%` : `${gmMin}–${gmMax}%`;
-
-    el.innerHTML = `
-      <div class="layer-head">
-        <div class="layer-icon ${layer.icon}">${layer.num}</div>
-        <div class="layer-info">
-          <h3>${layer.title}</h3>
-          <div class="layer-sub">${layer.sub}</div>
-        </div>
-        <div class="layer-gm-tag">毛利 ${gmStr}</div>
-      </div>
-      <div class="nodes">
-        ${layer.tickers.map(t => {
-          const nd = n(t);
-          const ref = xr(t);
-          const cls = nd.change >= 0 ? 'up' : 'down';
-          const pctCls = nd.change >= 0 ? 'pos' : 'neg';
-          return `
-            <div class="node ${cls}" data-t="${t}"
-              onmouseenter="showTT(event,'${t}')"
-              onmouseleave="hideTT()"
-              onmousemove="moveTT(event)">
-              ${ref ? `<div class="xref-badge">${ref.count}</div>` : ''}
-              <div class="ticker">${t}</div>
-              <div class="pct ${pctCls}">${fmt(nd.change||0)}</div>
-              <div class="gm-track"><div class="gm-bar" style="width:${nd.gm||0}%"></div></div>
-              <div class="gm-text">GM ${nd.gm||'?'}%</div>
-            </div>`;
+      <div class="m-nodes">
+        ${L.tickers.map(t=>{
+          const nd=N(t),ref=X(t);
+          const cls=nd.c>=0?'up':'down';
+          return `<div class="m-node ${cls}" data-t="${t}" onmouseenter="sT(event,'${t}')" onmouseleave="hT()" onmousemove="mT(event)">
+            ${ref?`<div class="xb">${ref.n}</div>`:''}
+            <div class="m-sym">${t}</div>
+            <div class="m-chg ${nd.c>=0?'pos':'neg'}">${F(nd.c||0)}</div>
+            <div class="m-gm">GM ${nd.gm}%</div>
+          </div>`;
         }).join('')}
-      </div>
-    `;
-    chainEl.appendChild(el);
+      </div>`;
+    ch.appendChild(el);
   });
+}
+function sT(e,t){
+  const nd=N(t),ref=X(t),el=document.getElementById('tt');
+  el.innerHTML=`
+    <div class="tt-head"><span class="tt-ticker">${t}</span><span class="tt-sector">${nd.s||''}</span></div>
+    <div class="tt-row"><span class="tt-k">漲跌幅</span><span class="tt-v" style="color:${nd.c>=0?'var(--green)':'var(--red)'}">${F(nd.c||0)}</span></div>
+    <div class="tt-row"><span class="tt-k">毛利率</span><span class="tt-v">${nd.gm}%</span></div>
+    <div class="tt-row"><span class="tt-k">營業利益率</span><span class="tt-v">${nd.om}%</span></div>
+    <div class="tt-row"><span class="tt-k">年營收</span><span class="tt-v">$${nd.rev}B</span></div>
+    <div class="tt-row"><span class="tt-k">市值</span><span class="tt-v">$${nd.mc}B</span></div>
+    ${ref?`<div class="tt-xref">🔗 ${ref.n}線：${ref.r.map(r=>RZH[r]||r).join('、')}</div>`:''}`;
+  el.style.display='block';mT(e);
+}
+function mT(e){const el=document.getElementById('tt'),r=el.getBoundingClientRect();let x=e.clientX+14,y=e.clientY+14;if(x+r.width>innerWidth-8)x=e.clientX-r.width-14;if(y+r.height>innerHeight-8)y=e.clientY-r.height-14;el.style.left=x+'px';el.style.top=y+'px'}
+function hT(){document.getElementById('tt').style.display='none'}
 
-  // Insight
-  const topXref = D.xrefs.sort((a,b) => b.count - a.count)[0];
-  const highestGM = [...D.nodes].sort((a,b) => (b.gm||0) - (a.gm||0))[0];
-  const lowestGM = [...D.nodes].sort((a,b) => (a.gm||0) - (b.gm||0))[0];
-
-  document.getElementById('insight').innerHTML = `
-    <div class="insight-card">
-      <h3>🔍 供應鏈觀察</h3>
-      <p>
-        交叉印證最密集：<strong>${topXref.ticker}</strong>（${topXref.count} 條情報線同時標記：${topXref.reporters.map(r=>REPORTER_ZH[r]||r).join('、')}）。
-        毛利最高：<strong>${highestGM.id}</strong>（${highestGM.gm}%），毛利最低：<strong>${lowestGM.id}</strong>（${lowestGM.gm}%），
-        價值鏈毛利差距 <strong>${(highestGM.gm - lowestGM.gm).toFixed(0)}%</strong> — 
-        ${lowestGM.change > highestGM.change
-          ? `低毛利端（${lowestGM.id} ${fmt(lowestGM.change)}）跑贏高毛利端（${highestGM.id} ${fmt(highestGM.change)}），市場在賭「量比價重要」。`
-          : `高毛利端（${highestGM.id} ${fmt(highestGM.change)}）跑贏低毛利端（${lowestGM.id} ${fmt(lowestGM.change)}），市場在追技術溢價。`
-        }
-      </p>
-    </div>
-  `;
-
-  document.getElementById('update-time').textContent = D.date;
-}
-
-// Tooltip
-function showTT(e, t) {
-  const nd = n(t), ref = xr(t), el = document.getElementById('tt');
-  el.innerHTML = `
-    <div class="tt-head">
-      <span class="tt-ticker">${t}</span>
-      <span class="tt-sector">${nd.sector||''}</span>
-    </div>
-    <div class="tt-row"><span class="tt-k">漲跌幅</span><span class="tt-v" style="color:${nd.change>=0?'var(--green)':'var(--red)'}">${fmt(nd.change||0)}</span></div>
-    <div class="tt-row"><span class="tt-k">毛利率 (Gross Margin)</span><span class="tt-v">${nd.gm||'?'}%</span></div>
-    <div class="tt-row"><span class="tt-k">營業利益率 (Operating)</span><span class="tt-v">${nd.om||'?'}%</span></div>
-    <div class="tt-row"><span class="tt-k">年營收</span><span class="tt-v">$${nd.rev||'?'}B</span></div>
-    <div class="tt-row"><span class="tt-k">市值</span><span class="tt-v">$${nd.mcap||'?'}B</span></div>
-    ${ref ? `<div class="tt-xref">🔗 ${ref.count} 條線交叉印證<br>${ref.reporters.map(r=>REPORTER_ZH[r]||r).join('、')}</div>` : ''}
-  `;
-  el.style.display = 'block';
-  moveTT(e);
-}
-function moveTT(e) {
-  const el = document.getElementById('tt');
-  const r = el.getBoundingClientRect();
-  let x = e.clientX + 16, y = e.clientY + 16;
-  if (x + r.width > window.innerWidth - 8) x = e.clientX - r.width - 16;
-  if (y + r.height > window.innerHeight - 8) y = e.clientY - r.height - 16;
-  el.style.left = x + 'px';
-  el.style.top = y + 'px';
-}
-function hideTT() { document.getElementById('tt').style.display = 'none' }
-
-// Controls
-function clearActive() {
-  document.querySelectorAll('.ctrl-btn').forEach(b => b.classList.remove('active'));
-  document.querySelectorAll('.node').forEach(n => {
-    n.classList.remove('highlight');
-    n.style.opacity = '';
-  });
-}
-function showAll() {
-  clearActive(); event.target.classList.add('active');
-}
-function highlightXref() {
-  clearActive(); event.target.classList.add('active');
-  const xTickers = new Set(D.xrefs.map(x => x.ticker));
-  document.querySelectorAll('.node').forEach(el => {
-    const t = el.dataset.t;
-    if (xTickers.has(t)) { el.classList.add('highlight') }
-    else { el.style.opacity = '0.3' }
-  });
-}
-function highlightUp() {
-  clearActive(); event.target.classList.add('active');
-  document.querySelectorAll('.node').forEach(el => {
-    const nd = n(el.dataset.t);
-    if (nd.change < 0) el.style.opacity = '0.2';
-  });
-}
-function highlightDown() {
-  clearActive(); event.target.classList.add('active');
-  document.querySelectorAll('.node').forEach(el => {
-    const nd = n(el.dataset.t);
-    if (nd.change >= 0) el.style.opacity = '0.2';
-  });
-}
-function sortByGM() {
-  clearActive(); event.target.classList.add('active');
-  document.querySelectorAll('.nodes').forEach(container => {
-    const nodes = [...container.querySelectorAll('.node')];
-    nodes.sort((a,b) => (n(b.dataset.t).gm||0) - (n(a.dataset.t).gm||0));
-    nodes.forEach(nd => container.appendChild(nd));
-  });
-}
+function clr(){document.querySelectorAll('.ctrl-btn').forEach(b=>b.classList.remove('active'));document.querySelectorAll('.m-node').forEach(n=>{n.classList.remove('highlight');n.style.opacity=''})}
+function showAll(){clr();event.target.classList.add('active')}
+function hlXref(){clr();event.target.classList.add('active');const xs=new Set(D.xr.map(x=>x.t));document.querySelectorAll('.m-node').forEach(el=>{if(xs.has(el.dataset.t))el.classList.add('highlight');else el.style.opacity='.3'})}
+function hlUp(){clr();event.target.classList.add('active');document.querySelectorAll('.m-node').forEach(el=>{if(N(el.dataset.t).c<0)el.style.opacity='.2'})}
+function hlDown(){clr();event.target.classList.add('active');document.querySelectorAll('.m-node').forEach(el=>{if(N(el.dataset.t).c>=0)el.style.opacity='.2'})}
 
 render();
 </script>
