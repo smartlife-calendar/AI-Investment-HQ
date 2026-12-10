@@ -272,11 +272,24 @@
         </div>
     </div>
 
-    <div id="twLinkSection" class="max-w-5xl mx-auto px-4" style="margin-top:8px">
-        <a href="/tw/" style="display:block;text-decoration:none;margin-bottom:12px">
+    <!-- Latest Articles Section (above data tools) -->
+    <div id="latestArticles" class="max-w-5xl mx-auto px-4" style="margin-top:12px">
+        <div style="background:white;border-radius:14px;padding:16px 20px;box-shadow:0 1px 3px rgba(0,0,0,0.08);border:1px solid #e2e8f0">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+                <h2 style="font-size:16px;font-weight:800;color:#1e1b4b;margin:0">📡 最新市場分析</h2>
+                <a href="/blog/" style="font-size:12px;color:#6366f1;text-decoration:none;font-weight:600">查看全部 →</a>
+            </div>
+            <div id="latestArticlesList" style="display:grid;gap:10px">
+                <div style="color:#94a3b8;text-align:center;font-size:13px;padding:12px">載入中...</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="max-w-5xl mx-auto px-4" style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+        <a href="/tw/" style="flex:1;min-width:200px;text-decoration:none">
             <div style="background:linear-gradient(135deg,#1e40af,#7c3aed);border-radius:12px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center">
-                <div><span style="font-size:15px;font-weight:700;color:white">🇹🇼 台股版 StockIQ</span>
-                <span style="font-size:12px;color:rgba(255,255,255,.8);margin-left:8px">1,969 支 · 三大法人 · 期貨籌碼</span></div>
+                <div><span style="font-size:15px;font-weight:700;color:white">🇹🇼 台股版</span>
+                <span style="font-size:12px;color:rgba(255,255,255,.8);margin-left:8px">1,969 支 · 三大法人</span></div>
                 <span style="color:white;font-size:16px">→</span>
             </div>
         </a>
@@ -305,7 +318,7 @@
 
     <!-- SEO Content Block - Visible to search crawlers -->
     <div id="seo-content" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="true">
-        <h1 style="display:flex;justify-content:space-between;align-items:center">StockIQ.TW - AI 美股交易分析<span style="font-size:12px;font-weight:400;opacity:.5;font-family:monospace">stockiq.tw</span></h1>
+        <h2 style="display:flex;justify-content:space-between;align-items:center">StockIQ.TW - AI 美股交易分析<span style="font-size:12px;font-weight:400;opacity:.5;font-family:monospace">stockiq.tw</span></h2>
         <h2>7大分析框架深度解析美股個股</h2>
         <p>StockIQ 是台灣最完整的 AI 股票分析工具，提供7大專業投資框架：財務結構分析、技術面分析（RSI/MACD/布林通道）、Piotroski F-Score 財務健康量化、Peter Lynch GARP 成長股評估、Cathie Wood 破壞性創新模型、Howard Marks 宏觀週期分析、供應鏈結構分析。</p>
         <h3>主要功能</h3>
@@ -2439,6 +2452,7 @@ async function loadSmartBacktest() {
             if (typeof renderWatchList === 'function') renderWatchList();
             if (typeof showTab === 'function') showTab('today');
             if (typeof loadBullBearIndicator === 'function') loadBullBearIndicator();
+            if (typeof loadLatestArticles === 'function') loadLatestArticles();
             // loadEarningsCalendar removed from auto-init (hidden tab)
         }, 100);
 
@@ -2974,6 +2988,35 @@ async function loadSmartBacktest() {
             }
         }
 
+        // ── Latest Articles Loader ──
+        async function loadLatestArticles() {
+            const container = document.getElementById('latestArticlesList');
+            if (!container) return;
+            try {
+                const resp = await fetch('/blog/articles.json?t=' + Date.now());
+                if (!resp.ok) throw new Error('no articles.json');
+                const articles = await resp.json();
+                if (!articles.length) throw new Error('empty');
+                const items = articles.slice(0, 5);
+                container.innerHTML = items.map(a => {
+                    const dateObj = new Date(a.date + 'T00:00:00');
+                    const weekdays = ['日','一','二','三','四','五','六'];
+                    const wd = '週' + weekdays[dateObj.getDay()];
+                    const typeIcon = a.type === 'pulse' ? '📡' : a.type === 'deep' ? '🔬' : '📝';
+                    const typeName = a.type === 'pulse' ? '市場脈搏' : a.type === 'deep' ? '深度分析' : '分析文章';
+                    return '<a href="/blog/' + a.file + '" style="display:block;text-decoration:none;padding:10px 12px;border-radius:8px;border:1px solid #f1f5f9;transition:background .15s"'
+                        + ' onmouseover="this.style.background=\'#f8fafc\'" onmouseout="this.style.background=\'white\'">'
+                        + '<div style="display:flex;justify-content:space-between;align-items:flex-start">'
+                        + '<div style="flex:1"><span style="font-size:14px;font-weight:700;color:#1e293b">' + typeIcon + ' ' + a.title + '</span>'
+                        + '<div style="font-size:11px;color:#94a3b8;margin-top:3px">' + a.date + ' ' + wd + ' · ' + typeName + (a.highlights ? ' · ' + a.highlights : '') + '</div></div>'
+                        + '</div></a>';
+                }).join('');
+            } catch (e) {
+                // Fallback: show link to blog
+                container.innerHTML = '<a href="/blog/" style="display:block;text-align:center;padding:16px;color:#6366f1;text-decoration:none;font-size:13px">📝 查看市場分析文章 →</a>';
+            }
+        }
+
     </script>
 
         <!-- Google AdSense Banner -->
@@ -2998,7 +3041,7 @@ async function loadSmartBacktest() {
         <noscript>
 <div style="max-width:900px;margin:0 auto;padding:20px;font-family:sans-serif;color:#333">
 
-<h1 style="color:#4f46e5">StockIQ.TW — AI 美股多框架深度分析平台</h1>
+<h2 style="color:#4f46e5">StockIQ.TW — AI 美股多框架深度分析平台</h2>
 <p>StockIQ 是專為台灣投資人設計的 AI 股票分析工具，提供業界最完整的多框架分析方法，讓您不需要看財報、不需要自己算指標，只要輸入股票代號，就能獲得專業級的深度分析報告與投資評級。</p>
 
 <h2>🔬 七大分析框架</h2>
@@ -3273,7 +3316,7 @@ async function loadSmartBacktest() {
 
         <div id="guideSection" style="display:none;max-width:900px;margin:0 auto;padding:20px">
             <div style="background:linear-gradient(135deg,#1e1b4b,#1e3a5f);padding:24px;border-radius:16px;color:white;margin-bottom:20px">
-                <h1 style="margin:0;font-size:22px">📖 StockIQ 學習中心</h1>
+                <h2 style="margin:0;font-size:22px">📖 StockIQ 學習中心</h2>
                 <p style="margin:8px 0 0;color:#818cf8;font-size:13px">投資教學資源與所有指標的計算方式、判讀標準與操作建議</p>
             </div>
 
