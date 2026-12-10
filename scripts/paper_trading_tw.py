@@ -37,17 +37,100 @@ TW_TZ = timezone(timedelta(hours=8))
 INITIAL_CAPITAL = 1_000_000  # NT$1,000,000
 MAX_POSITIONS = 10
 MAX_POSITION_PCT = 0.10
-STOP_LOSS_PCT = -0.08
-TAKE_PROFIT_T1 = 0.15  # +15% sell half
-TAKE_PROFIT_T2 = 0.25  # +25% trailing stop
-TRAILING_STOP_FROM_PEAK = 0.15
+STOP_LOSS_PCT = -0.12       # 放寬: -8% → -12% (台股波動大，-8%太容易被洗)
+TAKE_PROFIT_T1 = 0.10       # 降低: +15% → +10% (先求勝場)
+TAKE_PROFIT_T2 = 0.20       # 降低: +25% → +20%
+TRAILING_STOP_FROM_PEAK = 0.12  # 收緊追蹤: 15% → 12%
 COOLDOWN_DAYS = 5
 MIN_SCORE = 7
 MIN_VOLUME = 500_000  # 最低成交量 50 萬股
+# 時間衰減 (同美股)
+TIME_DECAY_START_DAYS = 20
+TIME_DECAY_STEP_DAYS = 10
+TIME_DECAY_RATE = 0.25
+MAX_HOLD_DAYS = 45           # 台股45天強制平倉 (比美股60天短)
+STALE_LOSS_DAYS = 25         # 25天仍虧損 → 平倉止血
+STALE_LOSS_THRESHOLD = -0.03 # 25天後仍虧超過-3%
 MIN_INST_CONSEC = 2   # 外資或投信連續買超至少 2 日
 
 # Weekday bias (台股: 週三最強 = 美股 Tue lag 1 day)
 WEEKDAY_BIAS = {0: 1.00, 1: 1.10, 2: 1.15, 3: 0.90, 4: 0.85}  # Mon-Fri
+
+# ── 跨市場關聯 ──
+US_SIGNALS_URL = "https://stockiq.tw/data/signals.json"
+US_PORTFOLIO_URL = "https://stockiq.tw/data/paper_portfolio.json"
+US_MARKET_CONTEXT_URL = "https://stockiq.tw/data/market_context.json"
+
+
+def get_us_market_pulse():
+    """
+    讀取美股前一天狀態，回傳跨市場訊號：
+    - us_regime: BULL/NEUTRAL/BEAR
+    - us_vix: VIX level
+    - us_fear_greed: CNN Fear & Greed
+    - us_pnl_1d: 美股模擬操作前一天損益%
+    - position_mult: 根據美股狀態調整台股倉位的乘數
+    - allow_new_entries: 是否允許新開倉
+    """
+    pulse = {
+        "us_regime": "NEUTRAL", "us_vix": 20, "us_fear_greed": 50,
+        "us_pnl_1d": 0, "position_mult": 1.0, "allow_new_entries": True,
+        "us_sp500_change": 0, "summary": ""
+    }
+    
+    try:
+        # 1. Market context (VIX, F&G, regime)
+        req = urllib.request.Request(US_MARKET_CONTEXT_URL, headers={"User-Agent": "StockIQ-TW"})
+        data = json.loads(urllib.request.urlopen(req, timeout=10).read())
+        pulse["us_vix"] = data.get("vix", {}).get("value", 20)
+        pulse["us_fear_greed"] = data.get("fear_greed", {}).get("value", 50)
+        pulse["us_regime"] = data.get("composite", {}).get("regime", "NEUTRAL")
+        
+        # 2. US portfolio NAV trend
+        req2 = urllib.request.Request(US_PORTFOLIO_URL, headers={"User-Agent": "StockIQ-TW"})
+        us_port = json.loads(urllib.request.urlopen(req2, timeout=10).read())
+        nav_hist = us_port.get("daily_nav", [])
+        if len(nav_hist) >= 2:
+            prev = nav_hist[-2].get("nav", 0)
+            curr = nav_hist[-1].get("nav", 0)
+            if prev > 0:
+                pulse["us_pnl_1d"] = round((curr / prev - 1) * 100, 2)
+        
+        # 3. S&P 500 change
+        req3 = urllib.request.Request("https://stockiq.tw/data/indices.json", headers={"User-Agent": "StockIQ-TW"})
+        indices = json.loads(urllib.request.urlopen(req3, timeout=10).read())
+        for idx in (indices if isinstance(indices, list) else indices.get("data", [])):
+            if isinstance(idx, dict) and idx.get("symbol") == "^GSPC":
+                pulse["us_sp500_change"] = idx.get("change_pct", 0)
+        
+        # 4. 決策邏輯
+        vix = pulse["us_vix"]
+        fg = pulse["us_fear_greed"]
+        sp_chg = pulse["us_sp500_change"]
+        
+        # VIX > 30 或 S&P 跌超過 2% → 減半倉位
+        if vix > 30 or sp_chg < -2:
+            pulse["position_mult"] = 0.5
+            pulse["summary"] = f"⚠️ 美股風險升高 VIX={vix:.0f} S&P={sp_chg:+.1f}% → 台股減半倉位"
+        # VIX > 25 或 S&P 跌超過 1% → 縮 70%
+        elif vix > 25 or sp_chg < -1:
+            pulse["position_mult"] = 0.7
+            pulse["summary"] = f"🟡 美股偏弱 VIX={vix:.0f} S&P={sp_chg:+.1f}% → 台股倉位×0.7"
+        # Extreme fear + 大跌 → 暫停開倉
+        elif fg < 20 and sp_chg < -1.5:
+            pulse["allow_new_entries"] = False
+            pulse["summary"] = f"🔴 美股極度恐慌 F&G={fg:.0f} S&P={sp_chg:+.1f}% → 台股暫停開倉"
+        # 美股強勢 → 台股加碼
+        elif vix < 15 and fg > 70:
+            pulse["position_mult"] = 1.15
+            pulse["summary"] = f"🟢 美股強勢 VIX={vix:.0f} F&G={fg:.0f} → 台股倉位×1.15"
+        else:
+            pulse["summary"] = f"美股中性 VIX={vix:.0f} F&G={fg:.0f} S&P={sp_chg:+.1f}%"
+            
+    except Exception as e:
+        pulse["summary"] = f"⚠️ 無法讀取美股狀態: {e}"
+    
+    return pulse
 
 
 def gh_get(path):
@@ -187,6 +270,10 @@ def run():
     buys = [s for s in signals if s.get("action") == "BUY" and s.get("score", 0) >= MIN_SCORE]
     print(f"  📊 訊號: {len(signals)} 總共, {len(buys)} BUY (score≥{MIN_SCORE})")
 
+    # ── 跨市場脈搏：讀取美股前一天狀態 ──
+    us_pulse = get_us_market_pulse()
+    print(f"  🌐 {us_pulse['summary']}")
+
     # ── Step 1: Check existing positions ──
     print(f"\n  💼 持倉: {len(positions)} 檔, 現金: NT${cash:,.0f}")
     positions_to_close = []
@@ -226,13 +313,33 @@ def run():
         verify_str = f"YF {code} {latest_date}: O={verify.get('open')} H={verify.get('high')} L={verify.get('low')} C={verify.get('close')}"
 
         sell_reason = None
+        
+        # 計算持有天數
+        entry_date = pos.get("entry_date", today_str)
+        hold_days = (now - datetime.strptime(entry_date, "%Y-%m-%d").replace(tzinfo=TW_TZ)).days
 
-        # Stop loss check
-        if pnl_pct <= STOP_LOSS_PCT:
+        # 時間衰減目標價
+        decayed_t1 = TAKE_PROFIT_T1
+        if hold_days >= TIME_DECAY_START_DAYS:
+            decay_steps = (hold_days - TIME_DECAY_START_DAYS) // TIME_DECAY_STEP_DAYS + 1
+            for _ in range(decay_steps):
+                decayed_t1 *= (1 - TIME_DECAY_RATE)
+            decayed_t1 = max(decayed_t1, 0.03)  # 最低 +3%
+
+        # 1. 超過 MAX_HOLD_DAYS → 強制平倉
+        if hold_days >= MAX_HOLD_DAYS:
+            sell_reason = f"持倉超過{MAX_HOLD_DAYS}天強制平倉 (hold={hold_days}d, pnl={pnl_pct*100:+.1f}%)"
+        
+        # 2. STALE_LOSS: 持有超過 N 天仍虧損 → 止血
+        elif hold_days >= STALE_LOSS_DAYS and pnl_pct < STALE_LOSS_THRESHOLD:
+            sell_reason = f"持倉{hold_days}天仍虧{pnl_pct*100:.1f}%，止血出場"
+
+        # 3. Stop loss check
+        elif pnl_pct <= STOP_LOSS_PCT:
             sell_reason = f"停損 ({pnl_pct*100:+.1f}%)"
 
-        # T1: Take profit at +15% — sell half
-        elif pnl_pct >= TAKE_PROFIT_T1 and not pos.get("t1_sold"):
+        # T1: Take profit — sell half (用衰減後的目標)
+        elif pnl_pct >= decayed_t1 and not pos.get("t1_sold"):
             half = shares // 2
             if half > 0:
                 sell_shares = half
@@ -358,9 +465,17 @@ def run():
     weekday = now.weekday()
     weekday_mult = WEEKDAY_BIAS.get(weekday, 1.0)
 
+    # 跨市場過濾：美股狀態影響台股開倉
+    us_allow = us_pulse["allow_new_entries"]
+    if not us_allow:
+        print(f"  🚫 美股極度恐慌，今日暫停台股開倉")
+    else:
+        # 美股影響台股倉位大小
+        weekday_mult *= us_pulse["position_mult"]
+
     # Filter and rank buy candidates
     candidates = []
-    for s in buys:
+    for s in (buys if us_allow else []):
         code = s["code"]
         if code in held_codes or code in pending_codes or code in cooldown_codes:
             continue

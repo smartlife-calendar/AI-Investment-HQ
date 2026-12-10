@@ -42,8 +42,56 @@ TAKE_PROFIT_T1 = 0.15
 TAKE_PROFIT_T2 = 0.25
 TRAILING_STOP_FROM_PEAK = 0.15
 COOLDOWN_DAYS = 5
+
+# ── Time Decay (時間衰減) ──
+# 持倉超過一定天數後，逐步降低目標價，避免死抱
+TIME_DECAY_START_DAYS = 20       # 20天後開始衰減
+TIME_DECAY_STEP_DAYS = 10       # 每10天衰減一次
+TIME_DECAY_RATE = 0.25          # 每次把「剩餘目標空間」縮小25%
+MAX_HOLD_DAYS = 60              # 60天強制平倉（不管賺賠）
+STALE_LOSS_DAYS = 30            # 持30天仍虧損 → 平倉止血
+STALE_LOSS_THRESHOLD = -0.02    # 30天後仍虧超過-2% → 認賠
 MIN_MCAP_B = 2.0
 MIN_SCORE = 7
+
+TW_PORTFOLIO_URL = "https://stockiq.tw/tw/data/paper_portfolio.json"
+TW_SIGNALS_URL = "https://stockiq.tw/tw/data/tw_signals.json"
+
+
+def get_tw_market_pulse():
+    """讀取台股當天狀態，回傳跨市場訊號給美股參考。"""
+    pulse = {"tw_pnl_pct": 0, "tw_taiex_change": 0, "summary": "", "position_mult": 1.0}
+    try:
+        req = urllib.request.Request(TW_SIGNALS_URL, headers={"User-Agent": "StockIQ-US"})
+        tw_data = json.loads(urllib.request.urlopen(req, timeout=10).read())
+        
+        # TAIEX change from TW signals
+        market_info = tw_data.get("market", {})
+        taiex_chg = market_info.get("change_pct", 0)
+        pulse["tw_taiex_change"] = taiex_chg
+        
+        # TW portfolio status
+        try:
+            req2 = urllib.request.Request(TW_PORTFOLIO_URL, headers={"User-Agent": "StockIQ-US"})
+            tw_port = json.loads(urllib.request.urlopen(req2, timeout=10).read())
+            pulse["tw_pnl_pct"] = tw_port.get("pnl_pct", 0)
+        except:
+            pass
+        
+        # 台股大跌 → 美股可能受影響（亞洲領先指標）
+        if taiex_chg < -2:
+            pulse["position_mult"] = 0.8
+            pulse["summary"] = f"⚠️ 台股大跌 加權={taiex_chg:+.1f}% → 美股倉位×0.8"
+        elif taiex_chg < -1:
+            pulse["summary"] = f"🟡 台股偏弱 加權={taiex_chg:+.1f}%"
+        elif taiex_chg > 2:
+            pulse["position_mult"] = 1.1
+            pulse["summary"] = f"🟢 台股強勢 加權={taiex_chg:+.1f}% → 美股倉位×1.1"
+        else:
+            pulse["summary"] = f"台股中性 加權={taiex_chg:+.1f}%"
+    except Exception as e:
+        pulse["summary"] = f"⚠️ 無法讀取台股: {e}"
+    return pulse
 
 
 def gh_get(path):
@@ -229,6 +277,11 @@ def run():
     regime = signals.get("market_regime", {}).get("regime", "NEUTRAL")
     sig_map = {s["symbol"]: s for s in signals.get("signals", [])}
     
+    # 跨市場脈搏：讀取台股狀態
+    tw_pulse = get_tw_market_pulse()
+    if tw_pulse["summary"]:
+        print(f"  🌏 {tw_pulse['summary']}")
+    
     # Check event-driven risk
     event_max_pct, event_max_new, event_reason = get_event_risk(today)
     if event_reason:
@@ -302,6 +355,33 @@ def run():
             if low <= trailing_stop:
                 exit_reason = f"追蹤停損 peak=${peak:.2f}"
                 exit_price = round(trailing_stop, 2)
+        
+        # ── Time Decay: 時間衰減機制 ──
+        hold_days = (datetime.strptime(today, "%Y-%m-%d") - datetime.strptime(pos["entry_date"], "%Y-%m-%d")).days
+        
+        # 1. 超過 MAX_HOLD_DAYS → 強制平倉
+        if hold_days >= MAX_HOLD_DAYS and not exit_reason:
+            exit_reason = f"持倉到期 {hold_days}天"
+            exit_price = price
+        
+        # 2. 持倉超過 STALE_LOSS_DAYS 仍虧損 → 止血
+        if hold_days >= STALE_LOSS_DAYS and ret < STALE_LOSS_THRESHOLD and not exit_reason:
+            exit_reason = f"長期虧損 {hold_days}天 {ret*100:+.1f}%"
+            exit_price = price
+        
+        # 3. 目標價衰減：每 STEP 天把目標往現價靠近
+        if hold_days >= TIME_DECAY_START_DAYS and not pos.get("t1_hit"):
+            decay_steps = (hold_days - TIME_DECAY_START_DAYS) // TIME_DECAY_STEP_DAYS
+            if decay_steps > 0:
+                original_t1 = entry_price * (1 + TAKE_PROFIT_T1)
+                gap = original_t1 - entry_price
+                decayed_gap = gap * ((1 - TIME_DECAY_RATE) ** decay_steps)
+                new_t1 = round(entry_price + decayed_gap, 2)
+                if new_t1 != pos.get("target_1"):
+                    pos["target_1"] = new_t1
+                    pos["target_1_decayed"] = True
+                    pos["decay_steps"] = decay_steps
+                    print(f"    ⏳ {sym} T1衰減: ${original_t1:.2f} → ${new_t1:.2f} (持{hold_days}天, 衰減{decay_steps}次)")
         
         # Signal lost (bearish reversal)
         if action in ("SELL", "AVOID") and not exit_reason:
