@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>供應鏈網圖 — StockIQ</title>
+<meta name="description" content="AI 伺服器供應鏈即時動態圖 — 從晶片設計到雲端部署，追蹤資金在供應鏈中的流向">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans TC","PingFang TC",-apple-system,sans-serif;background:#0f172a;color:#e2e8f0;overflow-x:hidden}
+.topnav{background:#1e1b4b;padding:12px 20px;text-align:center}
+.topnav a{color:#c7d2fe;text-decoration:none;font-size:13px;margin:0 10px}
+.topnav .brand{color:white;font-weight:800;font-size:17px}
+.header{text-align:center;padding:24px 16px 8px}
+.header h1{font-size:20px;font-weight:900;color:#f8fafc}
+.header .sub{color:#94a3b8;font-size:13px;margin-top:4px}
+.header .badges{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.badge{background:#1e293b;border:1px solid #334155;border-radius:20px;padding:4px 14px;font-size:12px;color:#cbd5e1}
+.badge em{font-style:normal;font-weight:700;color:#f8fafc}
+
+.chain{max-width:1000px;margin:0 auto;padding:20px 12px}
+.layer{position:relative;margin:0 0 4px;padding:16px;background:#1e293b;border-radius:12px;border:1px solid #334155}
+.layer-header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.layer-num{background:#6366f1;color:white;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0}
+.layer-title{font-size:14px;font-weight:700;color:#e2e8f0}
+.layer-gm{font-size:11px;color:#94a3b8;margin-left:auto;background:#0f172a;padding:2px 10px;border-radius:12px}
+.nodes{display:flex;gap:8px;flex-wrap:wrap}
+.node{position:relative;background:#0f172a;border:2px solid #334155;border-radius:10px;padding:10px 14px;min-width:100px;cursor:pointer;transition:all .2s}
+.node:hover{border-color:#6366f1;transform:translateY(-2px);box-shadow:0 4px 12px rgba(99,102,241,.3)}
+.node.up{border-color:#22c55e30}
+.node.up:hover{border-color:#22c55e}
+.node.down{border-color:#ef444430}
+.node.down:hover{border-color:#ef4444}
+.node .sym{font-size:15px;font-weight:800;color:#f8fafc}
+.node .chg{font-size:13px;font-weight:700;margin-top:2px}
+.node .chg.pos{color:#4ade80}
+.node .chg.neg{color:#f87171}
+.node .gm-bar{margin-top:6px;height:4px;background:#334155;border-radius:2px;overflow:hidden}
+.node .gm-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,#6366f1,#a78bfa)}
+.node .gm-label{font-size:10px;color:#94a3b8;margin-top:2px}
+.node .xref{position:absolute;top:-6px;right:-6px;background:#f59e0b;color:#0f172a;border-radius:50%;width:18px;height:18px;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center}
+
+.connector{text-align:center;padding:2px 0;position:relative}
+.connector::before{content:'';display:block;width:2px;height:16px;background:linear-gradient(#6366f1,#6366f180);margin:0 auto}
+.connector .arrow{color:#6366f1;font-size:11px}
+
+.tooltip{display:none;position:fixed;background:#1e293b;border:1px solid #6366f1;border-radius:10px;padding:14px;font-size:12px;color:#e2e8f0;z-index:100;max-width:280px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.tooltip .tt-sym{font-size:16px;font-weight:800;color:#f8fafc}
+.tooltip .tt-row{display:flex;justify-content:space-between;margin-top:4px}
+.tooltip .tt-label{color:#94a3b8}
+.tooltip .tt-val{font-weight:700}
+.tooltip .tt-reporters{margin-top:8px;padding-top:8px;border-top:1px solid #334155;font-size:11px;color:#a78bfa}
+
+.legend{max-width:1000px;margin:12px auto;padding:0 12px;display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.legend-item{display:flex;align-items:center;gap:4px;font-size:11px;color:#94a3b8}
+.legend-dot{width:10px;height:10px;border-radius:50%}
+
+.vs-box{max-width:1000px;margin:16px auto;padding:0 12px}
+.vs-inner{display:flex;gap:12px;align-items:stretch}
+.vs-panel{flex:1;background:#1e293b;border-radius:12px;padding:16px;border:1px solid #334155}
+.vs-panel h3{font-size:14px;font-weight:800;margin-bottom:8px}
+.vs-panel .val{font-size:28px;font-weight:900}
+.vs-panel .label{font-size:11px;color:#94a3b8;margin-top:2px}
+.vs-sep{display:flex;align-items:center;font-size:20px;font-weight:900;color:#6366f1}
+
+.disclaimer{text-align:center;padding:20px;font-size:11px;color:#64748b}
+@media(max-width:640px){.vs-inner{flex-direction:column}.vs-sep{justify-content:center;padding:4px 0}}
+</style>
+</head>
+<body>
+<nav class="topnav">
+<a href="/" class="brand">📊 StockIQ</a>
+<a href="/blog/">市場分析</a>
+<a href="/research/">研究中心</a>
+<a href="/">數據工具</a>
+<a href="/tw/">台股版</a>
+</nav>
+
+<div class="header">
+<h1>🔗 AI 伺服器供應鏈動態圖</h1>
+<div class="sub">由上游往下游讀 — 追蹤資金在供應鏈中的流向</div>
+<div class="badges" id="badges"></div>
+</div>
+
+<div class="vs-box" id="vs-box"></div>
+
+<div class="legend">
+<div class="legend-item"><div class="legend-dot" style="background:#4ade80"></div>上漲</div>
+<div class="legend-item"><div class="legend-dot" style="background:#f87171"></div>下跌</div>
+<div class="legend-item"><div class="legend-dot" style="background:#f59e0b"></div>交叉印證 (2+線)</div>
+<div class="legend-item"><span style="background:linear-gradient(90deg,#6366f1,#a78bfa);width:40px;height:4px;border-radius:2px;display:block"></span>毛利率</div>
+</div>
+
+<div class="chain" id="chain"></div>
+
+<div class="disclaimer">
+資料來源：SEC Filings · Yahoo Finance · StockIQ 12 AI 記者<br>
+數據每日自動更新 · 毛利率來自最新季度財報（已校正）
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script>
+const LAYERS = [
+  {
+    num: 1, title: '晶片設計', subtitle: '上游 · 技術源頭',
+    gm_range: '40-97%',
+    tickers: ['NVDA','AMD','INTC','ARM','AVGO']
+  },
+  {
+    num: 2, title: '晶圓製造 + 設備', subtitle: '中上游 · 產能瓶頸',
+    gm_range: '50-66%',
+    tickers: ['TSM','AMAT','LRCX','ASML']
+  },
+  {
+    num: 3, title: '記憶體', subtitle: '中游 · 週期性最強',
+    gm_range: '80-81%',
+    tickers: ['MU','SNDK']
+  },
+  {
+    num: 4, title: '伺服器組裝', subtitle: '中下游 · 量大利薄',
+    gm_range: '11-20%',
+    tickers: ['DELL','SMCI']
+  },
+  {
+    num: 5, title: '雲端部署', subtitle: '下游 · 需求端',
+    gm_range: '51-81%',
+    tickers: ['MSFT','GOOG','AMZN','META']
+  }
+];
+
+// Will be populated from JSON
+let DATA = {};
+
+async function loadData() {
+  try {
+    const r = await fetch('/data/supply_chain_viz.json');
+    DATA = await r.json();
+  } catch(e) {
+    // Fallback: use embedded data
+    DATA = EMBEDDED_DATA;
+  }
+  render();
+}
+
+// Embedded fallback data (from calibrated_baselines.json)
+const EMBEDDED_DATA = {
+  nodes: [
+    {id:'NVDA',sector:'晶片設計',gm:74.9,om:66.1,rev:361.8,mcap:null,change:-1.1},
+    {id:'AMD',sector:'晶片設計',gm:56.0,om:17.8,rev:45.4,mcap:null,change:-1.2},
+    {id:'INTC',sector:'晶片設計',gm:40.2,om:10.3,rev:59.9,mcap:null,change:-2.2},
+    {id:'ARM',sector:'晶片設計',gm:97.4,om:17.0,rev:5.5,mcap:null,change:-0.4},
+    {id:'AVGO',sector:'ASIC/網通',gm:74.1,om:51.7,rev:106.5,mcap:null,change:5.2},
+    {id:'TSM',sector:'晶圓製造',gm:65.8,om:58.0,rev:4944.8,mcap:null,change:-2.0},
+    {id:'AMAT',sector:'半導體設備',gm:50.0,om:32.9,rev:34.4,mcap:null,change:-2.7},
+    {id:'LRCX',sector:'半導體設備',gm:51.1,om:37.0,rev:26.1,mcap:null,change:-1.7},
+    {id:'ASML',sector:'半導體設備',gm:54.3,om:38.6,rev:39.5,mcap:null,change:-1.1},
+    {id:'MU',sector:'記憶體',gm:80.7,om:74.6,rev:133.2,mcap:null,change:2.0},
+    {id:'SNDK',sector:'記憶體',gm:80.0,om:72.7,rev:29.0,mcap:null,change:0.2},
+    {id:'DELL',sector:'伺服器組裝',gm:20.1,om:11.2,rev:179.1,mcap:null,change:-1.1},
+    {id:'SMCI',sector:'伺服器組裝',gm:11.4,om:8.3,rev:54.0,mcap:null,change:-1.7},
+    {id:'MSFT',sector:'雲端部署',gm:67.7,om:47.1,rev:346.4,mcap:null,change:0.2},
+    {id:'GOOG',sector:'雲端部署',gm:60.9,om:33.3,rev:471.1,mcap:null,change:-1.2},
+    {id:'AMZN',sector:'雲端部署',gm:51.4,om:13.1,rev:797.5,mcap:null,change:-1.1},
+    {id:'META',sector:'雲端部署',gm:81.0,om:37.8,rev:241.6,mcap:null,change:1.2}
+  ],
+  cross_refs: [
+    {ticker:'AMD',reporters:['semiconductor','political'],count:2},
+    {ticker:'MU',reporters:['semiconductor','political'],count:2},
+    {ticker:'AMAT',reporters:['ai_infra','semiconductor','political'],count:3},
+    {ticker:'DELL',reporters:['ai_infra','tw_supply_chain'],count:2},
+    {ticker:'SMCI',reporters:['ai_infra','tw_supply_chain'],count:2},
+    {ticker:'MSFT',reporters:['ai_infra','sentiment'],count:2},
+    {ticker:'NVDA',reporters:['semiconductor','ai_infra','political','events'],count:4}
+  ],
+  date: '2026-12-10'
+};
+
+const REPORTER_NAMES = {
+  semiconductor:'🔬半導體',ai_infra:'🤖AI基建',energy:'⚡能源',
+  sentiment:'😱情緒',options_flow:'📊選擇權',events:'📰事件',
+  news_heat:'🔥熱度',taiwan:'🇹🇼台股',political:'🏛政策',
+  tw_institutional:'🏦法人',tw_supply_chain:'🏭供應鏈',
+  anomaly_detective:'🔍異常偵探'
+};
+
+function getNode(id) {
+  return (DATA.nodes || EMBEDDED_DATA.nodes).find(n => n.id === id) || {};
+}
+
+function getXref(id) {
+  return (DATA.cross_refs || EMBEDDED_DATA.cross_refs).find(x => x.ticker === id);
+}
+
+function render() {
+  const nodes = DATA.nodes || EMBEDDED_DATA.nodes;
+  const xrefs = DATA.cross_refs || EMBEDDED_DATA.cross_refs;
+
+  // Badges
+  const badgesEl = document.getElementById('badges');
+  const totalUp = nodes.filter(n => n.change > 0).length;
+  const totalDown = nodes.filter(n => n.change < 0).length;
+  const xrefCount = xrefs.length;
+  badgesEl.innerHTML = `
+    <span class="badge">📅 <em>${DATA.date || '2026-12-10'}</em></span>
+    <span class="badge">🟢 <em>${totalUp}</em> 上漲</span>
+    <span class="badge">🔴 <em>${totalDown}</em> 下跌</span>
+    <span class="badge">🔗 <em>${xrefCount}</em> 交叉印證</span>
+  `;
+
+  // VS box
+  const avgUp = nodes.filter(n=>n.change>0).reduce((s,n)=>s+n.change,0) / (totalUp||1);
+  const avgDown = nodes.filter(n=>n.change<0).reduce((s,n)=>s+n.change,0) / (totalDown||1);
+  document.getElementById('vs-box').innerHTML = `
+    <div class="vs-inner">
+      <div class="vs-panel">
+        <h3 style="color:#4ade80">📈 供應鏈上漲端</h3>
+        <div class="val" style="color:#4ade80">+${avgUp.toFixed(1)}%</div>
+        <div class="label">${totalUp} 支平均漲幅</div>
+        <div style="margin-top:8px;font-size:12px;color:#94a3b8">
+          ${nodes.filter(n=>n.change>0).sort((a,b)=>b.change-a.change).map(n=>`<span style="color:#4ade80;font-weight:700">${n.id}</span> +${n.change}%`).join(' · ')}
+        </div>
+      </div>
+      <div class="vs-sep">VS</div>
+      <div class="vs-panel">
+        <h3 style="color:#f87171">📉 供應鏈下跌端</h3>
+        <div class="val" style="color:#f87171">${avgDown.toFixed(1)}%</div>
+        <div class="label">${totalDown} 支平均跌幅</div>
+        <div style="margin-top:8px;font-size:12px;color:#94a3b8">
+          ${nodes.filter(n=>n.change<0).sort((a,b)=>a.change-b.change).map(n=>`<span style="color:#f87171;font-weight:700">${n.id}</span> ${n.change}%`).join(' · ')}
+        </div>
+      </div>
+    </div>
+  `;
+
+  // Layers
+  const chainEl = document.getElementById('chain');
+  chainEl.innerHTML = '';
+
+  LAYERS.forEach((layer, i) => {
+    if (i > 0) {
+      const conn = document.createElement('div');
+      conn.className = 'connector';
+      conn.innerHTML = '<span class="arrow">▼ 供給 → 需求</span>';
+      chainEl.appendChild(conn);
+    }
+
+    const layerEl = document.createElement('div');
+    layerEl.className = 'layer';
+    
+    const nodesHtml = layer.tickers.map(t => {
+      const n = getNode(t);
+      const xr = getXref(t);
+      const isUp = (n.change || 0) > 0;
+      const cls = isUp ? 'up' : 'down';
+      const chgCls = isUp ? 'pos' : 'neg';
+      const gmPct = Math.min((n.gm || 0), 100);
+      const xrefBadge = xr ? `<div class="xref">${xr.count}</div>` : '';
+      
+      return `<div class="node ${cls}" data-ticker="${t}"
+        onmouseenter="showTooltip(event,'${t}')"
+        onmouseleave="hideTooltip()">
+        ${xrefBadge}
+        <div class="sym">${t}</div>
+        <div class="chg ${chgCls}">${(n.change||0) >= 0 ? '+' : ''}${(n.change||0).toFixed(1)}%</div>
+        <div class="gm-bar"><div class="gm-fill" style="width:${gmPct}%"></div></div>
+        <div class="gm-label">GM ${n.gm || '?'}%</div>
+      </div>`;
+    }).join('');
+
+    layerEl.innerHTML = `
+      <div class="layer-header">
+        <div class="layer-num">${layer.num}</div>
+        <div>
+          <div class="layer-title">${layer.title}</div>
+          <div style="font-size:11px;color:#94a3b8">${layer.subtitle}</div>
+        </div>
+        <div class="layer-gm">毛利 ${layer.gm_range}</div>
+      </div>
+      <div class="nodes">${nodesHtml}</div>
+    `;
+    
+    chainEl.appendChild(layerEl);
+  });
+}
+
+function showTooltip(e, ticker) {
+  const n = getNode(ticker);
+  const xr = getXref(ticker);
+  const tt = document.getElementById('tooltip');
+  
+  let reportersHtml = '';
+  if (xr) {
+    const names = xr.reporters.map(r => REPORTER_NAMES[r] || r).join('、');
+    reportersHtml = `<div class="tt-reporters">🔗 ${xr.count} 條線交叉印證：${names}</div>`;
+  }
+
+  tt.innerHTML = `
+    <div class="tt-sym">${ticker}</div>
+    <div class="tt-row"><span class="tt-label">漲跌幅</span><span class="tt-val" style="color:${(n.change||0)>=0?'#4ade80':'#f87171'}">${(n.change||0)>=0?'+':''}${(n.change||0).toFixed(1)}%</span></div>
+    <div class="tt-row"><span class="tt-label">毛利率</span><span class="tt-val">${n.gm||'?'}%</span></div>
+    <div class="tt-row"><span class="tt-label">營業利益率</span><span class="tt-val">${n.om||'?'}%</span></div>
+    <div class="tt-row"><span class="tt-label">年營收</span><span class="tt-val">$${n.rev||'?'}B</span></div>
+    <div class="tt-row"><span class="tt-label">板塊</span><span class="tt-val">${n.sector||''}</span></div>
+    ${reportersHtml}
+  `;
+  
+  tt.style.display = 'block';
+  const rect = tt.getBoundingClientRect();
+  let x = e.clientX + 12;
+  let y = e.clientY + 12;
+  if (x + rect.width > window.innerWidth) x = e.clientX - rect.width - 12;
+  if (y + rect.height > window.innerHeight) y = e.clientY - rect.height - 12;
+  tt.style.left = x + 'px';
+  tt.style.top = y + 'px';
+}
+
+function hideTooltip() {
+  document.getElementById('tooltip').style.display = 'none';
+}
+
+// Use embedded data directly (GitHub Pages serves from root, not /data/)
+DATA = EMBEDDED_DATA;
+render();
+</script>
+</body>
+</html>
