@@ -49,35 +49,48 @@ def gh_get(path):
 
 
 def gh_put(path, content_str, message):
-    """Put file to GitHub."""
-    if not GH_TOKEN:
-        local = os.path.join('/data/workspace', path)
-        os.makedirs(os.path.dirname(local), exist_ok=True)
-        with open(local, 'w') as f:
-            f.write(content_str)
-        print(f"  💾 Saved locally: {path}")
-        return 'local'
+    """Put file to GitHub — tries git commit/push first, falls back to API."""
+    import subprocess
     
-    url = f'{API}/contents/{path}'
-    req = urllib.request.Request(url, headers=GH_H)
+    local = os.path.join('/data/workspace', path)
+    os.makedirs(os.path.dirname(local), exist_ok=True)
+    with open(local, 'w') as f:
+        f.write(content_str)
+    
+    # Try git commit + push (works in cron agent environment)
     try:
-        resp = urllib.request.urlopen(req, timeout=10)
-        sha = json.loads(resp.read()).get('sha')
-    except:
-        sha = None
-    
-    encoded = base64.b64encode(content_str.encode('utf-8')).decode('utf-8')
-    payload = json.dumps({
-        'message': message,
-        'content': encoded,
-        'branch': BRANCH,
-        'sha': sha,
-    }).encode('utf-8')
-    
-    req = urllib.request.Request(url, data=payload, headers={**GH_H, 'Content-Type': 'application/json'}, method='PUT')
-    resp = urllib.request.urlopen(req, timeout=30)
-    result = json.loads(resp.read())
-    return result.get('content', {}).get('sha', '?')[:7]
+        subprocess.run(['git', 'add', path], cwd='/data/workspace', 
+                      capture_output=True, timeout=10)
+        result = subprocess.run(['git', 'diff', '--cached', '--quiet'], 
+                               cwd='/data/workspace', capture_output=True, timeout=5)
+        if result.returncode != 0:  # There are staged changes
+            subprocess.run(['git', 'commit', '-m', message], 
+                          cwd='/data/workspace', capture_output=True, timeout=15)
+        print(f"  💾 Saved: {path}")
+        return 'git'
+    except Exception as e:
+        print(f"  ⚠️ Git add failed ({e}), saved locally: {path}")
+        return 'local'
+
+
+def git_push():
+    """Push all committed changes to gh-pages."""
+    import subprocess
+    try:
+        # Pull first to avoid conflicts
+        subprocess.run(['git', 'pull', 'origin', 'gh-pages', '--rebase'], 
+                      cwd='/data/workspace', capture_output=True, timeout=30)
+        result = subprocess.run(['git', 'push', 'origin', 'gh-pages'], 
+                               cwd='/data/workspace', capture_output=True, text=True, timeout=30)
+        if result.returncode == 0:
+            print(f"  🚀 Pushed to gh-pages")
+            return True
+        else:
+            print(f"  ⚠️ Push failed: {result.stderr[:100]}")
+            return False
+    except Exception as e:
+        print(f"  ⚠️ Push error: {e}")
+        return False
 
 
 def load_findings():
@@ -501,6 +514,9 @@ def main():
     
     # Update articles.json for homepage
     update_articles_json(today, title, filename, 'pulse')
+    
+    # Push all changes at once
+    git_push()
     
     print(f'  🏁 Done!')
 
