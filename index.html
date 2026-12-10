@@ -2995,8 +2995,14 @@ async function loadSmartBacktest() {
             try {
                 const resp = await fetch('/blog/articles.json?t=' + Date.now());
                 if (!resp.ok) throw new Error('no articles.json');
-                const articles = await resp.json();
-                if (!articles.length) throw new Error('empty');
+                const allArticles = await resp.json();
+                if (!allArticles.length) throw new Error('empty');
+                // Homepage: only show pulse + deep + original articles (not weekly/教學)
+                const skipKeywords = ['入門','教學','新手','比較','怎麼看','什麼是','績效報告','週報'];
+                const articles = allArticles.filter(a => {
+                    if (a.type === 'weekly') return false;
+                    return !skipKeywords.some(kw => (a.title || '').includes(kw));
+                });
                 const items = articles.slice(0, 5);
                 container.innerHTML = items.map(a => {
                     let wd = '';
