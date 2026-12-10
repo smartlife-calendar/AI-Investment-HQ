@@ -1,18 +1,18 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-09T22:00:13.962905Z",
+  "generated_at": "2026-12-10T22:00:02.498636Z",
   "description": "StockIQ 分析資料庫 — 品管×商業分析框架的系統化應用",
   "modules": {
     "spc_baselines": {
       "description": "SPC管制圖基線：超出UCL/LCL = 異常訊號，需啟動8D分析",
-      "updated_at": "2026-12-09T22:00:13.962926Z",
+      "updated_at": "2026-12-10T22:00:02.498663Z",
       "indicators": {
         "VIX": {
           "name": "恐慌指數",
           "center_line": 20.0,
           "ucl": 35.0,
           "lcl": 12.0,
-          "current": 21.8,
+          "current": 20.7,
           "status": "above_center",
           "interpretation": {
             "above_ucl": "🔴 極度恐慌 — 市場定價系統性風險",
@@ -95,7 +95,7 @@
     },
     "fmea_registry": {
       "description": "FMEA風險清冊：RPN = 嚴重度(S) × 發生度(O) × 偵測度(D)，1-10分，越高越要優先處理",
-      "updated_at": "2026-12-09T22:00:13.971142Z",
+      "updated_at": "2026-12-10T22:00:02.505114Z",
       "risk_items": [
         {
           "ticker": "NVDA",
@@ -227,7 +227,7 @@
     },
     "five_forces": {
       "description": "波特五力分析：1=很弱 5=很強。分數越高=該力量對產業利潤的壓力越大",
-      "updated_at": "2026-12-09T22:00:13.971168Z",
+      "updated_at": "2026-12-10T22:00:02.505152Z",
       "industries": {
         "AI_GPU": {
           "name": "AI 加速器（GPU/ASIC）",
@@ -377,7 +377,7 @@
     },
     "value_chain": {
       "description": "供應鏈價值圖：誰賺最多、誰最脆弱、利潤如何分配",
-      "updated_at": "2026-12-10T14:30:00Z",
+      "updated_at": "2026-12-10T22:00:02.505161Z",
       "chains": {
         "AI_server": {
           "name": "AI 伺服器供應鏈",
@@ -389,20 +389,18 @@
                 "AMD",
                 "INTC"
               ],
-              "gross_margin": "40-75%",
+              "gross_margin": "60-75%",
               "value_capture": "最高",
-              "vulnerability": "出口管制+治理風險",
-              "gross_margin_source": "SEC filings via yfinance, 2026-12-10"
+              "vulnerability": "出口管制+治理風險"
             },
             {
               "stage": "晶圓製造",
               "players": [
                 "TSM"
               ],
-              "gross_margin": "66%",
+              "gross_margin": "55%",
               "value_capture": "高",
-              "vulnerability": "地緣政治（台海）",
-              "gross_margin_source": "SEC filings via yfinance, 2026-12-10"
+              "vulnerability": "地緣政治（台海）"
             },
             {
               "stage": "記憶體",
@@ -411,10 +409,9 @@
                 "SK Hynix",
                 "Samsung"
               ],
-              "gross_margin": "80-81%",
+              "gross_margin": "30-50%",
               "value_capture": "中",
-              "vulnerability": "週期性+產能過剩風險",
-              "gross_margin_source": "SEC filings via yfinance, 2026-12-10"
+              "vulnerability": "週期性+產能過剩風險"
             },
             {
               "stage": "封測/CoWoS",
@@ -447,10 +444,9 @@
                 "DELL",
                 "SMCI"
               ],
-              "gross_margin": "11-20%",
+              "gross_margin": "3-7%",
               "value_capture": "最低",
-              "vulnerability": "上下游擠壓+IOR新規",
-              "gross_margin_source": "SEC filings via yfinance, 2026-12-10"
+              "vulnerability": "上下游擠壓+IOR新規"
             },
             {
               "stage": "雲端部署",
@@ -460,10 +456,9 @@
                 "AMZN",
                 "META"
               ],
-              "gross_margin": "51-81%",
+              "gross_margin": "60%+",
               "value_capture": "最高",
-              "vulnerability": "AI CapEx回報率未驗證",
-              "gross_margin_source": "SEC filings via yfinance, 2026-12-10"
+              "vulnerability": "AI CapEx回報率未驗證"
             }
           ],
           "bottlenecks": [
@@ -517,12 +512,11 @@
           ],
           "key_insight": "資料中心須自付輸電+發電成本（川普簽HR.2347），設備商訂單延伸到2027+"
         }
-      },
-      "calibration_source": "SEC filings via yfinance"
+      }
     },
     "sector_baselines": {
       "description": "板塊分層基線：用層別法拆解，不被整體平均數騙",
-      "updated_at": "2026-12-09T22:00:13.972433Z",
+      "updated_at": "2026-12-10T22:00:02.506561Z",
       "sectors": {
         "AI晶片": {
           "tickers": [
@@ -533,11 +527,7 @@
               "return_5d": 0.0309,
               "return_20d": -0.2957,
               "pct_from_high": -0.371,
-              "rsi_14": 41.0,
-              "gross_margin": 74.9,
-              "operating_margin": 66.1,
-              "revenue_B": 361.8,
-              "market_cap_B": 3189.3
+              "rsi_14": 41.0
             },
             {
               "ticker": "AMD",
@@ -546,11 +536,7 @@
               "return_5d": -0.1322,
               "return_20d": -0.2505,
               "pct_from_high": -0.3463,
-              "rsi_14": 49.1,
-              "gross_margin": 56.0,
-              "operating_margin": 17.8,
-              "revenue_B": 45.4,
-              "market_cap_B": 716.9
+              "rsi_14": 49.1
             },
             {
               "ticker": "AVGO",
@@ -559,11 +545,7 @@
               "return_5d": -0.099,
               "return_20d": -0.0947,
               "pct_from_high": -0.2685,
-              "rsi_14": 56.5,
-              "gross_margin": 74.1,
-              "operating_margin": 51.7,
-              "revenue_B": 106.5,
-              "market_cap_B": 1582.8
+              "rsi_14": 56.5
             },
             {
               "ticker": "QCOM",
@@ -590,11 +572,7 @@
               "return_5d": 0.0302,
               "return_20d": -0.3766,
               "pct_from_high": -0.5494,
-              "rsi_14": 53.5,
-              "gross_margin": 40.2,
-              "operating_margin": 10.3,
-              "revenue_B": 59.9,
-              "market_cap_B": 300.1
+              "rsi_14": 53.5
             }
           ],
           "stats": {
@@ -614,11 +592,7 @@
               "return_5d": -0.063,
               "return_20d": -0.3075,
               "pct_from_high": -0.4104,
-              "rsi_14": 49.2,
-              "gross_margin": 80.7,
-              "operating_margin": 74.6,
-              "revenue_B": 133.2,
-              "market_cap_B": 844.8
+              "rsi_14": 49.2
             },
             {
               "ticker": "SNDK",
@@ -627,11 +601,7 @@
               "return_5d": NaN,
               "return_20d": NaN,
               "pct_from_high": NaN,
-              "rsi_14": 30.3,
-              "gross_margin": 80.0,
-              "operating_margin": 72.7,
-              "revenue_B": 29.0,
-              "market_cap_B": 106.1
+              "rsi_14": 30.3
             }
           ],
           "stats": {
@@ -651,11 +621,7 @@
               "return_5d": -0.0498,
               "return_20d": -0.2351,
               "pct_from_high": -0.411,
-              "rsi_14": 50.0,
-              "gross_margin": 50.0,
-              "operating_margin": 32.9,
-              "revenue_B": 34.4,
-              "market_cap_B": 253.1
+              "rsi_14": 50.0
             },
             {
               "ticker": "LRCX",
@@ -664,11 +630,7 @@
               "return_5d": -0.054,
               "return_20d": -0.2425,
               "pct_from_high": -0.4455,
-              "rsi_14": 49.4,
-              "gross_margin": 51.1,
-              "operating_margin": 37.0,
-              "revenue_B": 26.1,
-              "market_cap_B": 235.4
+              "rsi_14": 49.4
             },
             {
               "ticker": "ASML",
@@ -677,11 +639,7 @@
               "return_5d": -0.0224,
               "return_20d": -0.2088,
               "pct_from_high": -0.295,
-              "rsi_14": 43.5,
-              "gross_margin": 54.3,
-              "operating_margin": 38.6,
-              "revenue_B": 39.5,
-              "market_cap_B": 500.4
+              "rsi_14": 43.5
             }
           ],
           "stats": {
@@ -701,11 +659,7 @@
               "return_5d": -0.0109,
               "return_20d": -0.0685,
               "pct_from_high": -0.1115,
-              "rsi_14": 32.8,
-              "gross_margin": 67.7,
-              "operating_margin": 47.1,
-              "revenue_B": 346.4,
-              "market_cap_B": 3390.8
+              "rsi_14": 32.8
             },
             {
               "ticker": "GOOG",
@@ -714,11 +668,7 @@
               "return_5d": 0.0052,
               "return_20d": -0.035,
               "pct_from_high": -0.2737,
-              "rsi_14": 42.9,
-              "gross_margin": 60.9,
-              "operating_margin": 33.3,
-              "revenue_B": 471.1,
-              "market_cap_B": 3377.8
+              "rsi_14": 42.9
             },
             {
               "ticker": "AMZN",
@@ -727,11 +677,7 @@
               "return_5d": -0.0126,
               "return_20d": 0.0424,
               "pct_from_high": -0.1053,
-              "rsi_14": 47.8,
-              "gross_margin": 51.4,
-              "operating_margin": 13.1,
-              "revenue_B": 797.5,
-              "market_cap_B": 2760.1
+              "rsi_14": 47.8
             },
             {
               "ticker": "META",
@@ -740,11 +686,7 @@
               "return_5d": 0.0549,
               "return_20d": 0.0071,
               "pct_from_high": -0.1911,
-              "rsi_14": 55.0,
-              "gross_margin": 81.0,
-              "operating_margin": 37.8,
-              "revenue_B": 241.6,
-              "market_cap_B": 1686.1
+              "rsi_14": 55.0
             },
             {
               "ticker": "AAPL",
@@ -773,11 +715,7 @@
               "return_5d": 0.0141,
               "return_20d": -0.3334,
               "pct_from_high": -0.4606,
-              "rsi_14": 50.7,
-              "gross_margin": 20.1,
-              "operating_margin": 11.2,
-              "revenue_B": 179.1,
-              "market_cap_B": 257.0
+              "rsi_14": 50.7
             },
             {
               "ticker": "SMCI",
@@ -786,11 +724,7 @@
               "return_5d": -0.0034,
               "return_20d": -0.3099,
               "pct_from_high": -0.4713,
-              "rsi_14": 39.1,
-              "gross_margin": 11.4,
-              "operating_margin": 8.3,
-              "revenue_B": 54.0,
-              "market_cap_B": 15.4
+              "rsi_14": 39.1
             }
           ],
           "stats": {
@@ -857,11 +791,7 @@
               "return_5d": -0.1079,
               "return_20d": -0.1683,
               "pct_from_high": -0.2211,
-              "rsi_14": 51.5,
-              "gross_margin": 75.4,
-              "operating_margin": -1.3,
-              "revenue_B": 5.7,
-              "market_cap_B": 256.4
+              "rsi_14": 51.5
             },
             {
               "ticker": "PANW",
@@ -932,7 +862,7 @@
     },
     "swot": {
       "description": "SWOT + TOWS策略矩陣：SO(用優勢抓機會)/WO(改弱點抓機會)/ST(用優勢防威脅)/WT(改弱點防威脅)",
-      "updated_at": "2026-12-09T22:00:13.972512Z",
+      "updated_at": "2026-12-10T22:00:02.506634Z",
       "companies": {
         "NVDA": {
           "strengths": [
@@ -1028,7 +958,7 @@
     },
     "bcg_matrix": {
       "description": "BCG矩陣：按成長性和市場地位分類。明星(加碼)/金牛(收割)/問題兒童(觀察)/瘦狗(減碼)",
-      "updated_at": "2026-12-09T22:00:13.974878Z",
+      "updated_at": "2026-12-10T22:00:02.509349Z",
       "matrix": {
         "stars": {
           "label": "⭐ 明星（高成長+高市佔）",
