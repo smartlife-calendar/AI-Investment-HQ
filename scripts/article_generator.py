@@ -171,7 +171,7 @@ StockIQ 有自己的聲音，不抄襲任何人
 
 
 def wrap_article(content, title, date_str):
-    """Wrap article content in full HTML page."""
+    """Wrap article content in full HTML page with professional light theme."""
     slug = re.sub(r'[^\w\s-]', '', title.lower()).strip().replace(' ', '-')[:50]
     
     return f'''<!DOCTYPE html>
@@ -184,45 +184,66 @@ def wrap_article(content, title, date_str):
 <link rel="canonical" href="https://stockiq.tw/blog/{date_str}-daily-intelligence.html">
 <meta property="og:title" content="{title}">
 <meta property="og:type" content="article">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5306345121020754" crossorigin="anonymous"></script>
 <script type="application/ld+json">
 {{
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "{title}",
   "datePublished": "{date_str}",
-  "author": {{"@type": "Organization", "name": "StockIQ 研究團隊"}},
-  "publisher": {{"@type": "Organization", "name": "StockIQ"}}
+  "author": {{"@type": "Organization", "name": "StockIQ Research"}},
+  "publisher": {{"@type": "Organization", "name": "StockIQ", "url": "https://stockiq.tw"}}
 }}
 </script>
 <style>
-body{{font-family:-apple-system,BlinkMacSystemFont,sans-serif;max-width:800px;margin:0 auto;padding:20px;color:#1e293b;line-height:1.8}}
-.nav{{background:#1e1b4b;padding:12px 20px;text-align:center;margin:-20px -20px 20px}}
-.nav a{{color:#a5b4fc;text-decoration:none;font-size:13px;margin:0 12px}}
-.nav .brand{{color:white;font-weight:800;font-size:18px;margin-right:20px}}
-h1{{font-size:24px;font-weight:900;margin:20px 0 8px}}
-h2{{font-size:18px;margin:24px 0 8px;color:#1e1b4b}}
-h3{{font-size:15px;margin:16px 0 6px}}
-p{{margin:8px 0}}
-blockquote{{border-left:4px solid #6366f1;padding:8px 16px;margin:12px 0;background:#f8fafc;color:#475569}}
-ul,ol{{padding-left:24px}}
-li{{margin:4px 0}}
-.meta{{color:#64748b;font-size:13px}}
-.disclaimer{{background:#fef3c7;padding:12px;border-radius:8px;font-size:12px;margin:20px 0;color:#92400e}}
+*{{box-sizing:border-box;margin:0;padding:0}}
+body{{font-family:"Noto Sans TC","PingFang TC",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f8f9fa;color:#1a1a2e;line-height:1.8;font-size:16px}}
+.topnav{{background:#1e1b4b;padding:12px 20px;text-align:center}}
+.topnav a{{color:#c7d2fe;text-decoration:none;font-size:13px;margin:0 10px}}
+.topnav .brand{{color:white;font-weight:800;font-size:17px}}
+.wrap{{max-width:780px;margin:0 auto;padding:24px 16px}}
+article{{background:white;padding:32px 28px;border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,.06)}}
+h1{{font-size:24px;font-weight:900;color:#1a1a2e;line-height:1.4;margin:0 0 8px}}
+.meta{{color:#6b7280;font-size:13px;margin:0 0 24px;padding:0 0 16px;border-bottom:1px solid #e5e7eb}}
+h2{{font-size:19px;font-weight:800;color:#1e1b4b;margin:32px 0 12px;padding:0 0 6px;border-bottom:2px solid #e2e8f0}}
+h3{{font-size:16px;font-weight:700;color:#334155;margin:20px 0 8px}}
+p{{margin:0 0 14px;color:#374151}}
+strong{{color:#1e1b4b}}
+hr{{border:none;border-top:1px solid #e5e7eb;margin:28px 0}}
+.table-wrap{{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:16px -4px;border-radius:8px;border:1px solid #e2e8f0}}
+table{{border-collapse:collapse;width:100%;min-width:400px;font-size:13px}}
+th{{background:#f1f5f9;color:#1e293b;font-weight:700;padding:10px 12px;text-align:left;border-bottom:2px solid #e2e8f0;white-space:nowrap}}
+td{{padding:10px 12px;border-bottom:1px solid #f1f5f9;vertical-align:top}}
+blockquote{{border-left:3px solid #6366f1;padding:12px 16px;margin:16px 0;background:#f8fafc;color:#475569;border-radius:0 6px 6px 0}}
+ul,ol{{margin:12px 0 12px 24px}}
+li{{margin:4px 0;color:#374151}}
+.disclaimer{{background:#f8fafc;border:1px solid #e5e7eb;padding:12px 16px;border-radius:8px;font-size:12px;margin:28px 0 0;color:#6b7280;text-align:center}}
+.footer-nav{{text-align:center;padding:20px 0;font-size:13px}}
+.footer-nav a{{color:#6366f1;margin:0 10px;text-decoration:none}}
+@media(max-width:640px){{article{{padding:20px 16px}}h1{{font-size:20px}}.wrap{{padding:12px 8px}}}}
 </style>
 </head>
 <body>
-<nav class="nav">
+<nav class="topnav">
 <a href="/" class="brand">📊 StockIQ</a>
-<a href="/research/">研究中心</a>
-<a href="/intelligence.html">市場情報</a>
 <a href="/blog/">市場分析</a>
-<a href="/about.html">關於</a>
+<a href="/research/">研究中心</a>
+<a href="/">數據工具</a>
+<a href="/tw/">台股版</a>
 </nav>
+<div class="wrap">
+<article>
 <h1>{title}</h1>
-<p class="meta">📅 {date_str} · StockIQ 研究團隊</p>
+<div class="meta">StockIQ Research ｜ {date_str}</div>
 {content}
-<div class="disclaimer">⚠️ 本文由 StockIQ 研究團隊撰寫，僅供參考，不構成投資建議。投資有風險，請自行評估。</div>
-<p style="text-align:center;margin:20px 0"><a href="/blog/" style="color:#6366f1">← 更多分析文章</a></p>
+<div class="disclaimer">⚠️ 本文由 StockIQ 研究團隊撰寫，僅供研究參考，不構成投資建議。</div>
+</article>
+<ins class="adsbygoogle" style="display:block;margin:20px 0" data-ad-client="ca-pub-5306345121020754" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({{}});</script>
+<div class="footer-nav">
+<a href="/blog/">← 更多分析</a><a href="/">數據工具</a><a href="/tw/">台股版</a>
+</div>
+</div>
 </body>
 </html>'''
 

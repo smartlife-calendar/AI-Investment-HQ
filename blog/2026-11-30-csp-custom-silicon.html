@@ -1,389 +1,83 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>為什麼科技巨頭都在自己做晶片？CSP 自研晶片完整地圖 | StockIQ 深度研究</title>
-  <meta name="description" content="Google TPU、Amazon Trainium、Microsoft Maia、Meta MTIA — 四大雲端巨頭的自研晶片策略全解析，以及對 NVDA、AVGO、TSMC 的投資影響">
-  <meta property="og:title" content="為什麼科技巨頭都在自己做晶片？CSP 自研晶片完整地圖">
-  <meta property="og:description" content="Google TPU、Amazon Trainium、Microsoft Maia、Meta MTIA — 四大雲端巨頭的自研晶片策略全解析，以及對 NVDA、AVGO、TSMC 的投資影響">
-  <meta property="og:type" content="article">
-  <meta property="og:url" content="https://stockiq.tw/blog/2026-11-30-csp-custom-silicon.html">
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://stockiq.tw/blog/2026-11-30-csp-custom-silicon.html">
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5306345121020754" crossorigin="anonymous"></script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "為什麼科技巨頭都在自己做晶片？CSP 自研晶片完整地圖",
-    "description": "Google TPU、Amazon Trainium、Microsoft Maia、Meta MTIA — 四大雲端巨頭的自研晶片策略全解析，以及對 NVDA、AVGO、TSMC 的投資影響",
-    "datePublished": "2026-11-30",
-    "author": {"@type": "Organization", "name": "StockIQ Research"},
-    "publisher": {"@type": "Organization", "name": "StockIQ", "url": "https://stockiq.tw"}
-  }
-  </script>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f5f5f5; color: #333; line-height: 1.8; }
-    .nav { background: #1a1a2e; padding: 12px 20px; text-align: center; }
-    .nav a { color: #fff; text-decoration: none; margin: 0 15px; font-size: 14px; }
-    .nav a:hover { color: #e94560; }
-    .container { max-width: 800px; margin: 0 auto; padding: 20px; }
-    article { background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); margin-top: 20px; }
-    h1 { font-size: 24px; color: #1a1a2e; margin-bottom: 10px; line-height: 1.4; }
-    h2 { font-size: 20px; color: #2c3e50; margin-top: 32px; margin-bottom: 12px; border-left: 4px solid #e94560; padding-left: 12px; }
-    h3 { font-size: 16px; color: #34495e; margin-top: 20px; margin-bottom: 8px; }
-    p { margin-bottom: 16px; }
-    .meta { color: #999; font-size: 13px; margin-bottom: 20px; }
-    .data-box { background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 6px; padding: 16px; margin: 16px 0; }
-    .insight { background: #eafaf1; padding: 15px; border-left: 4px solid #27ae60; margin: 16px 0; border-radius: 4px; }
-    .warning { background: #fff3cd; padding: 15px; border-left: 4px solid #ffc107; margin: 16px 0; border-radius: 4px; }
-    table { border-collapse: collapse; width: 100%; margin: 12px 0; }
-    th { background: #e2e8f0; color: #1e293b; font-weight: 700; padding: 8px; border: 1px solid #ddd; text-align: left; }
-    td { padding: 8px; border: 1px solid #ddd; }
-    ul, ol { margin: 12px 0 12px 24px; }
-    li { margin-bottom: 6px; }
-    strong { color: #2c3e50; }
-    .footer { text-align: center; padding: 30px; color: #999; font-size: 12px; }
-    .footer a { color: #e94560; }
-    @media (max-width: 600px) {
-      .container { padding: 10px; }
-      article { padding: 16px; }
-      h1 { font-size: 20px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>為什麼科技巨頭都在自己做晶片？CSP 自研晶片完整地圖 — StockIQ</title>
+<meta name="description" content="Google TPU、Amazon Trainium、Microsoft Maia、Meta MTIA — 四大雲端巨頭的自研晶片策略全解析，以及對 NVDA、AVGO、TSMC 的投資影響">
+<meta property="og:title" content="為什麼科技巨頭都在自己做晶片？CSP 自研晶片完整地圖">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://stockiq.tw/blog/2026-11-30-csp-custom-silicon.html">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5306345121020754" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "為什麼科技巨頭都在自己做晶片？CSP 自研晶片完整地圖",
+  "datePublished": "2026-11-30",
+  "author": {"@type": "Organization", "name": "StockIQ Research"},
+  "publisher": {"@type": "Organization", "name": "StockIQ", "url": "https://stockiq.tw"}
+}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans TC","PingFang TC",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f8f9fa;color:#1a1a2e;line-height:1.8;font-size:16px}
+.topnav{background:#1e1b4b;padding:12px 20px;text-align:center}
+.topnav a{color:#c7d2fe;text-decoration:none;font-size:13px;margin:0 10px}
+.topnav a:hover{color:white}
+.topnav .brand{color:white;font-weight:800;font-size:17px}
+.topnav .active{color:white;border-bottom:2px solid #818cf8;padding-bottom:2px}
+.wrap{max-width:780px;margin:0 auto;padding:24px 16px}
+article{background:white;padding:32px 28px;border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+h1{font-size:24px;font-weight:900;color:#1a1a2e;line-height:1.4;margin:0 0 8px}
+.meta{color:#6b7280;font-size:13px;margin:0 0 24px;padding:0 0 16px;border-bottom:1px solid #e5e7eb}
+.tag{display:inline-block;background:#ede9fe;color:#5b21b6;padding:3px 10px;border-radius:12px;font-size:12px;font-weight:600;margin:0 0 12px}
+h2{font-size:19px;font-weight:800;color:#1e1b4b;margin:32px 0 12px;padding:0 0 6px;border-bottom:2px solid #e2e8f0}
+h3{font-size:16px;font-weight:700;color:#334155;margin:20px 0 8px}
+p{margin:0 0 14px;color:#374151}
+strong{color:#1e1b4b}
+hr{border:none;border-top:1px solid #e5e7eb;margin:28px 0}
+
+/* 表格 — 手機友善 */
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:16px -4px;border-radius:8px;border:1px solid #e2e8f0}
+table{border-collapse:collapse;width:100%;min-width:500px;font-size:13px}
+th{background:#f1f5f9;color:#1e293b;font-weight:700;padding:10px 12px;text-align:left;border-bottom:2px solid #e2e8f0;white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid #f1f5f9;vertical-align:top}
+tr:hover{background:#fafbfc}
+
+.chip-label{display:inline-block;background:#ede9fe;color:#5b21b6;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:600;margin:2px 0}
+.data-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:16px;margin:16px 0}
+.box-title{font-weight:700;font-size:14px;color:#334155;margin:0 0 10px}
+.insight{background:#f0fdf4;border-left:3px solid #22c55e;padding:14px 16px;margin:16px 0;border-radius:0 6px 6px 0;font-size:14px}
+.insight-title{font-weight:700;color:#15803d;margin:0 0 4px;font-size:13px}
+.warning{background:#fffbeb;border-left:3px solid #f59e0b;padding:14px 16px;margin:16px 0;border-radius:0 6px 6px 0;font-size:14px}
+ul,ol{margin:12px 0 12px 24px}
+li{margin:4px 0;color:#374151}
+.disclaimer{background:#f8fafc;border:1px solid #e5e7eb;padding:12px 16px;border-radius:8px;font-size:12px;margin:28px 0 0;color:#6b7280;text-align:center}
+.footer-nav{text-align:center;padding:20px 0;font-size:13px}
+.footer-nav a{color:#6366f1;margin:0 10px;text-decoration:none}
+@media(max-width:640px){
+  article{padding:20px 16px}
+  h1{font-size:20px}
+  .wrap{padding:12px 8px}
+}
+</style>
 </head>
 <body>
-  <div class="nav">
-    <a href="/">🇺🇸 美股</a>
-    <a href="/tw/">🇹🇼 台股</a>
-    <a href="/blog/">📝 研究</a>
-    <a href="/blog/2026-11-30-csp-custom-silicon.html" style="color:#e94560;">📖 本文</a>
-  </div>
-  <div class="container">
-    <article>
-      <h1>為什麼科技巨頭都在自己做晶片？CSP 自研晶片完整地圖</h1>
-      <div class="meta">StockIQ Research | 2026-11-30 | 產業分析</div>
-      <!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CSP 自研晶片供應鏈地圖 — StockIQ 產業分析</title>
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+<nav class="topnav">
+<a href="/" class="brand">📊 StockIQ</a>
+<a href="/blog/">市場分析</a>
+<a href="/research/">研究中心</a>
+<a href="/">數據工具</a>
+<a href="/tw/">台股版</a>
+</nav>
+<div class="wrap">
+<article>
+<div class="tag">產業地圖 · 半導體 / 雲端運算</div>
+<h1>為什麼科技巨頭都在自己做晶片？CSP 自研晶片完整地圖</h1>
+<div class="meta">StockIQ 產業分析 ｜ 2026-11-30 ｜ 分析師：StockIQ Research Team</div>
 
-    body {
-      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
-      background: #0d1117;
-      color: #e6edf3;
-      line-height: 1.8;
-      font-size: 16px;
-    }
-
-    .container {
-      max-width: 860px;
-      margin: 0 auto;
-      padding: 48px 24px 80px;
-    }
-
-    /* ── 標籤 ── */
-    .tag {
-      display: inline-block;
-      background: #1f6feb22;
-      border: 1px solid #1f6feb66;
-      color: #58a6ff;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      padding: 3px 10px;
-      border-radius: 20px;
-      margin-bottom: 16px;
-      text-transform: uppercase;
-    }
-
-    /* ── 大標題 ── */
-    .hero-title {
-      font-size: clamp(22px, 4vw, 34px);
-      font-weight: 800;
-      line-height: 1.35;
-      background: linear-gradient(120deg, #58a6ff, #bc8cff, #39d353);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      margin-bottom: 12px;
-    }
-
-    .hero-meta {
-      font-size: 13px;
-      color: #8b949e;
-      margin-bottom: 36px;
-      border-bottom: 1px solid #21262d;
-      padding-bottom: 20px;
-    }
-
-    /* ── 段落標題 ── */
-    h2 {
-      font-size: 20px;
-      font-weight: 700;
-      color: #f0f6fc;
-      margin: 48px 0 16px;
-      padding-left: 14px;
-      border-left: 4px solid #1f6feb;
-    }
-
-    h3 {
-      font-size: 16px;
-      font-weight: 700;
-      color: #cdd9e5;
-      margin: 28px 0 10px;
-    }
-
-    p {
-      color: #cdd9e5;
-      margin-bottom: 14px;
-    }
-
-    ul, ol {
-      padding-left: 22px;
-      margin-bottom: 14px;
-    }
-
-    li {
-      color: #cdd9e5;
-      margin-bottom: 6px;
-    }
-
-    strong {
-      color: #f0f6fc;
-      font-weight: 600;
-    }
-
-    /* ── 資料框 ── */
-    .data-box {
-      background: #161b22;
-      border: 1px solid #30363d;
-      border-radius: 12px;
-      padding: 20px 24px;
-      margin: 20px 0;
-    }
-
-    .data-box .box-title {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: #8b949e;
-      margin-bottom: 14px;
-    }
-
-    .data-box table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 14px;
-    }
-
-    .data-box table th {
-      text-align: left;
-      color: #8b949e;
-      font-weight: 600;
-      font-size: 12px;
-      padding: 6px 10px 6px 0;
-      border-bottom: 1px solid #21262d;
-    }
-
-    .data-box table td {
-      padding: 8px 10px 8px 0;
-      color: #cdd9e5;
-      border-bottom: 1px solid #21262d;
-      vertical-align: top;
-    }
-
-    .data-box table tr:last-child td {
-      border-bottom: none;
-    }
-
-    .chip-label {
-      display: inline-block;
-      background: #1f6feb22;
-      border: 1px solid #1f6feb55;
-      color: #58a6ff;
-      font-size: 12px;
-      padding: 2px 8px;
-      border-radius: 6px;
-      margin: 2px 2px 2px 0;
-      white-space: nowrap;
-    }
-
-    .chip-label.green  { background: #23863622; border-color: #23863655; color: #3fb950; }
-    .chip-label.purple { background: #8957e522; border-color: #8957e555; color: #bc8cff; }
-    .chip-label.orange { background: #d2992222; border-color: #d2992255; color: #f0883e; }
-    .chip-label.red    { background: #da363322; border-color: #da363355; color: #f85149; }
-
-    /* ── 觀察框 ── */
-    .insight {
-      background: linear-gradient(135deg, #1f2d1f, #161b22);
-      border: 1px solid #3fb95044;
-      border-left: 4px solid #3fb950;
-      border-radius: 10px;
-      padding: 18px 22px;
-      margin: 20px 0;
-      font-size: 14px;
-      color: #cdd9e5;
-    }
-
-    .insight .insight-title {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #3fb950;
-      margin-bottom: 8px;
-    }
-
-    /* ── 瓶頸卡片 ── */
-    .bottleneck-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 14px;
-      margin: 20px 0;
-    }
-
-    .bottleneck-card {
-      background: #161b22;
-      border: 1px solid #30363d;
-      border-radius: 10px;
-      padding: 16px 18px;
-    }
-
-    .bottleneck-card .severity {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-
-    .severity.critical { color: #f85149; }
-    .severity.high     { color: #f0883e; }
-    .severity.medium   { color: #e3b341; }
-
-    .bottleneck-card .bc-name {
-      font-size: 15px;
-      font-weight: 700;
-      color: #f0f6fc;
-      margin-bottom: 8px;
-    }
-
-    .bottleneck-card p {
-      font-size: 13px;
-      color: #8b949e;
-      margin: 0;
-    }
-
-    /* ── 競爭格局比較 ── */
-    .vs-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin: 20px 0;
-    }
-
-    @media (max-width: 600px) {
-      .vs-grid { grid-template-columns: 1fr; }
-    }
-
-    .vs-card {
-      background: #161b22;
-      border: 1px solid #30363d;
-      border-radius: 10px;
-      padding: 18px 20px;
-    }
-
-    .vs-card .vs-title {
-      font-size: 14px;
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
-
-    .vs-card.nvda .vs-title { color: #76d9a2; }
-    .vs-card.csp  .vs-title { color: #58a6ff; }
-
-    .vs-card ul {
-      padding-left: 18px;
-      margin: 0;
-    }
-
-    .vs-card li {
-      font-size: 13px;
-      color: #8b949e;
-      margin-bottom: 6px;
-    }
-
-    /* ── 訊號追蹤 ── */
-    .signal-list {
-      list-style: none;
-      padding: 0;
-    }
-
-    .signal-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      padding: 10px 0;
-      border-bottom: 1px solid #21262d;
-      font-size: 14px;
-    }
-
-    .signal-list li:last-child { border-bottom: none; }
-
-    .signal-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #58a6ff;
-      margin-top: 7px;
-      flex-shrink: 0;
-    }
-
-    .signal-dot.green  { background: #3fb950; }
-    .signal-dot.orange { background: #f0883e; }
-    .signal-dot.purple { background: #bc8cff; }
-
-    /* ── 免責聲明 ── */
-    .disclaimer {
-      margin-top: 56px;
-      padding: 18px 22px;
-      background: #161b22;
-      border: 1px solid #30363d;
-      border-radius: 10px;
-      font-size: 12px;
-      color: #6e7681;
-      line-height: 1.7;
-    }
-
-    .disclaimer strong { color: #8b949e; }
-
-    /* ── Divider ── */
-    .divider {
-      border: none;
-      border-top: 1px solid #21262d;
-      margin: 40px 0;
-    }
-  </style>
-</head>
-<body>
-  <div class="container">
-
-    <!-- 標題區 -->
-    <div class="tag">產業地圖 · 半導體 / 雲端運算</div>
-    <h1 class="hero-title">為什麼科技巨頭都在自己做晶片？<br>CSP 自研晶片完整地圖</h1>
-    <p class="hero-meta">
-      StockIQ 產業分析 ｜ 資料更新：2026-11-29 ｜ 分析師：StockIQ Research Team
-    </p>
-
-    <!-- 導言 -->
+<!-- 導言 -->
     <p>
       過去十年，NVIDIA 幾乎壟斷了 AI 加速晶片市場。H100、H200、Blackwell——每一代 GPU 問世，雲端服務供應商（CSP）便競相搶購，以至於交貨期長達一年、價格節節攀升。然而，就在這波 AI 軍備競賽的高峰，Google、Amazon、Microsoft、Meta 四大科技巨頭悄悄走上了同一條路：<strong>自己設計晶片</strong>。
     </p>
@@ -391,7 +85,7 @@
       這不是偶然的技術實驗，而是一場涉及數百億美元採購、供應鏈主導權與 AI 競爭制高點的戰略佈局。本文將完整拆解四大 CSP 的自研晶片版圖、共同的供應鏈瓶頸，以及這場競爭對 NVIDIA 長期護城河的真實挑戰。
     </p>
 
-    <hr class="divider" />
+    <hr>
 
     <!-- 第一節：為什麼要自研 -->
     <h2>一、為什麼要自己做晶片？三個核心動機</h2>
@@ -418,14 +112,14 @@
       目前 CSP 的主流策略是「<strong>NVIDIA GPU 做訓練 + 自研 ASIC 做推理</strong>」的雙軌並行模式。訓練需要大規模通用算力與 CUDA 生態系，短期內難以取代；推理則是高度重複、工作負載固定，是自研 ASIC 效益最高的戰場。
     </div>
 
-    <hr class="divider" />
+    <hr>
 
     <!-- 第二節：四大 CSP 晶片地圖 -->
     <h2>二、四大 CSP 自研晶片完整地圖</h2>
 
     <div class="data-box">
       <div class="box-title">📊 CSP 自研晶片一覽表</div>
-      <table>
+      <div class="table-wrap"><table>
         <thead>
           <tr>
             <th>CSP</th>
@@ -451,8 +145,8 @@
           <tr>
             <td><strong>Amazon</strong></td>
             <td>
-              <span class="chip-label green">Trainium 2</span>
-              <span class="chip-label green">Inferentia 2</span>
+              <span class="chip-label">Trainium 2</span>
+              <span class="chip-label">Inferentia 2</span>
             </td>
             <td>Annapurna Labs（AWS 子公司）</td>
             <td>TSMC</td>
@@ -462,8 +156,8 @@
           <tr>
             <td><strong>Microsoft</strong></td>
             <td>
-              <span class="chip-label purple">Maia 100</span>
-              <span class="chip-label purple">Cobalt (ARM CPU)</span>
+              <span class="chip-label">Maia 100</span>
+              <span class="chip-label">Cobalt (ARM CPU)</span>
             </td>
             <td>內部 + 外部夥伴</td>
             <td>TSMC</td>
@@ -473,7 +167,7 @@
           <tr>
             <td><strong>Meta</strong></td>
             <td>
-              <span class="chip-label orange">MTIA v2</span>
+              <span class="chip-label">MTIA v2</span>
             </td>
             <td>內部設計</td>
             <td>TSMC</td>
@@ -481,7 +175,7 @@
             <td>推理（推薦 / 排序 / 內容理解）</td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
     </div>
 
     <!-- Google -->
@@ -525,7 +219,7 @@
       Meta 的策略非常明確：<strong>訓練繼續用 NVIDIA GPU，推理用自研 MTIA 取代</strong>。由於 Meta 每天需要處理數十億用戶的個性化推薦請求，即使推理效率提升 20–30%，換算成每年的算力成本節省也極為可觀。
     </p>
 
-    <hr class="divider" />
+    <hr>
 
     <!-- 第三節：共同瓶頸 -->
     <h2>三、所有人都卡在這三個瓶頸</h2>
@@ -534,16 +228,20 @@
       儘管四大 CSP 各自走不同的設計路線，但它們在供應鏈上高度匯聚到相同的幾個節點。這些共同瓶頸，同時也是投資人最需要追蹤的結構性機會與風險。
     </p>
 
-    <div class="bottleneck-grid">
-      <div class="bott
-    </article>
-    <ins class="adsbygoogle" style="display:block;margin:20px 0" data-ad-client="ca-pub-5306345121020754" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
-    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-  </div>
-  <div class="footer">
-    <a href="/blog/">← 返回研究列表</a> | 
-    <a href="/">StockIQ 首頁</a><br>
-    © 2026 StockIQ Research. 僅供研究參考，不構成投資建議。
-  </div>
+    
+
+<div class="disclaimer">⚠️ 本文由 StockIQ 研究團隊撰寫，僅供研究參考，不構成投資建議。所有數據來自公開來源。</div>
+</article>
+
+<ins class="adsbygoogle" style="display:block;margin:20px 0" data-ad-client="ca-pub-5306345121020754" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+
+<div class="footer-nav">
+<a href="/blog/">← 更多分析</a>
+<a href="/">數據工具</a>
+<a href="/tw/">台股版</a>
+<br><span style="color:#9ca3af;font-size:11px">© 2026 StockIQ Research</span>
+</div>
+</div>
 </body>
 </html>
