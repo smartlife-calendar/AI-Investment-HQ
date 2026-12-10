@@ -2999,11 +2999,16 @@ async function loadSmartBacktest() {
                 if (!articles.length) throw new Error('empty');
                 const items = articles.slice(0, 5);
                 container.innerHTML = items.map(a => {
-                    const dateObj = new Date(a.date + 'T00:00:00');
-                    const weekdays = ['日','一','二','三','四','五','六'];
-                    const wd = '週' + weekdays[dateObj.getDay()];
-                    const typeIcon = a.type === 'pulse' ? '📡' : a.type === 'deep' ? '🔬' : '📝';
-                    const typeName = a.type === 'pulse' ? '市場脈搏' : a.type === 'deep' ? '深度分析' : '分析文章';
+                    let wd = '';
+                    if (a.date && a.date.length >= 10) {
+                        const dateObj = new Date(a.date + 'T00:00:00');
+                        if (!isNaN(dateObj.getTime())) {
+                            const weekdays = ['日','一','二','三','四','五','六'];
+                            wd = '週' + weekdays[dateObj.getDay()];
+                        }
+                    }
+                    const typeIcon = a.type === 'pulse' ? '📡' : a.type === 'deep' ? '🔬' : a.type === 'weekly' ? '📋' : '📝';
+                    const typeName = a.type === 'pulse' ? '市場脈搏' : a.type === 'deep' ? '深度分析' : a.type === 'weekly' ? '週報' : '分析文章';
                     return '<a href="/blog/' + a.file + '" style="display:block;text-decoration:none;padding:10px 12px;border-radius:8px;border:1px solid #f1f5f9;transition:background .15s"'
                         + ' onmouseover="this.style.background=\'#f8fafc\'" onmouseout="this.style.background=\'white\'">'
                         + '<div style="display:flex;justify-content:space-between;align-items:flex-start">'
