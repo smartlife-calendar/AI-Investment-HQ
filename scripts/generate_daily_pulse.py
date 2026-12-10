@@ -17,6 +17,12 @@ from datetime import datetime, timezone, timedelta
 from collections import defaultdict
 
 CLAUDE_API_KEY = os.environ.get('CLAUDE_API_KEY', '')
+if not CLAUDE_API_KEY:
+    # Fallback: read from secrets file
+    _key_path = '/data/.openclaw/secrets/claude_api_key'
+    if os.path.exists(_key_path):
+        with open(_key_path) as _f:
+            CLAUDE_API_KEY = _f.read().strip()
 REPO = 'smartlife-calendar/AI-Investment-HQ'
 BRANCH = 'gh-pages'
 DATA_DIR = '/data/workspace/data'
