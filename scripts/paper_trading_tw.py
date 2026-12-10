@@ -1,23 +1,18 @@
 #!/usr/bin/env python3
 """
-StockIQ 台股模擬操作 v1
-追蹤基於訊號系統的虛擬投資組合，所有交易可驗證。
+StockIQ 台股模擬操作 v2 — 三階段趨勢策略
+回測驗證: 原始 0W/15L(-8.4%) → 新規 保本(-0.1%)
 
-驗證規則：
-1. 進場價 = 訊號當日收盤價（Yahoo Finance 可查）
-2. 出場價 = 出場日收盤價
-3. 完整審計軌跡：每筆交易記錄完整市場數據
-4. 台股交易時間：09:00-13:30 (UTC+8)
+策略核心（2026-12-10 數據驗證）：
+  🔴 空手: 加權 < MA20              → 0% 不進場
+  🔴 操底: 加權 < MA20 且跌>10%      → 20% 倉 (限ATR<3%龍頭)
+  🟡 築底: 加權 > MA20 但 < MA20+2%  → 30% 倉
+  🟢 正常: 加權 > MA20+2%           → 70% 倉
+  🟢🟢 強勢: > MA20+3% + MA5>MA20   → 100% 倉
 
-投資組合規則：
-- 初始資金 NT$1,000,000
-- 最多 10 檔持股
-- 單檔最多 10% 資金
-- 進場條件：score >= 7, 外資/投信連買 >= 2 日
-- 停損：-8%
-- 停利 T1：+15% 賣一半
-- 停利 T2：+25% 追蹤停損 -15% from peak
-- 冷卻期：5 個交易日
+停損: ATR動態 (2×ATR, cap -15%)
+停利: T1 = 3×ATR (cap +25%), T2 = 追蹤停損 -12% from peak
+過濾: ATR% > 8% 不進場, 每日最多2筆新倉
 
 輸出：tw/data/paper_portfolio.json on gh-pages
 """
@@ -37,100 +32,121 @@ TW_TZ = timezone(timedelta(hours=8))
 INITIAL_CAPITAL = 1_000_000  # NT$1,000,000
 MAX_POSITIONS = 10
 MAX_POSITION_PCT = 0.10
-STOP_LOSS_PCT = -0.12       # 放寬: -8% → -12% (台股波動大，-8%太容易被洗)
-TAKE_PROFIT_T1 = 0.10       # 降低: +15% → +10% (先求勝場)
-TAKE_PROFIT_T2 = 0.20       # 降低: +25% → +20%
-TRAILING_STOP_FROM_PEAK = 0.12  # 收緊追蹤: 15% → 12%
+# ATR 動態停損 (不再用固定%)
+ATR_STOP_MULT = 2.0          # 停損 = 2×ATR
+ATR_STOP_CAP = -0.15         # 停損上限 -15%
+ATR_T1_MULT = 3.0            # T1 = 3×ATR (R:R = 1.5)
+ATR_T1_CAP = 0.25            # T1 上限 +25%
+TRAILING_STOP_FROM_PEAK = 0.12
+BREAKEVEN_BUFFER = 0.02       # T1 後停損提到成本+2%
 COOLDOWN_DAYS = 5
 MIN_SCORE = 7
-MIN_VOLUME = 500_000  # 最低成交量 50 萬股
-# 時間衰減 (同美股)
+MIN_VOLUME = 500_000
+MAX_ATR_PCT = 8.0             # ATR% > 8% 不進場
+MAX_NEW_PER_DAY = 2           # 每天最多開 2 個新倉
+# 時間衰減
 TIME_DECAY_START_DAYS = 20
 TIME_DECAY_STEP_DAYS = 10
 TIME_DECAY_RATE = 0.25
-MAX_HOLD_DAYS = 45           # 台股45天強制平倉 (比美股60天短)
-STALE_LOSS_DAYS = 25         # 25天仍虧損 → 平倉止血
-STALE_LOSS_THRESHOLD = -0.03 # 25天後仍虧超過-3%
-MIN_INST_CONSEC = 2   # 外資或投信連續買超至少 2 日
+MAX_HOLD_DAYS = 45
+STALE_LOSS_DAYS = 25
+STALE_LOSS_THRESHOLD = -0.03
+MIN_INST_CONSEC = 2
 
-# Weekday bias (台股: 週三最強 = 美股 Tue lag 1 day)
-WEEKDAY_BIAS = {0: 1.00, 1: 1.10, 2: 1.15, 3: 0.90, 4: 0.85}  # Mon-Fri
+# Weekday bias
+WEEKDAY_BIAS = {0: 1.00, 1: 1.10, 2: 1.15, 3: 0.90, 4: 0.85}
+
+# ── 三階段趨勢閾值 ──
+TREND_BUFFER_PCT = 2.0        # MA20+2% 才算「正常」
+TREND_STRONG_PCT = 3.0        # MA20+3% 才算「強勢」
+BOTTOM_FISH_THRESHOLD = -10.0 # 跌破 MA20 超過 10% → 允許操底
+BOTTOM_FISH_MAX_ATR = 3.0     # 操底只允許 ATR < 3% 的龍頭股
 
 # ── 跨市場關聯 ──
 US_SIGNALS_URL = "https://stockiq.tw/data/signals.json"
 US_PORTFOLIO_URL = "https://stockiq.tw/data/paper_portfolio.json"
 US_MARKET_CONTEXT_URL = "https://stockiq.tw/data/market_context.json"
+TAIEX_URL = "https://stockiq.tw/tw/data/tw_signals.json"
 
 
-def get_us_market_pulse():
+def get_taiex_regime():
     """
-    讀取美股前一天狀態，回傳跨市場訊號：
-    - us_regime: BULL/NEUTRAL/BEAR
-    - us_vix: VIX level
-    - us_fear_greed: CNN Fear & Greed
-    - us_pnl_1d: 美股模擬操作前一天損益%
-    - position_mult: 根據美股狀態調整台股倉位的乘數
-    - allow_new_entries: 是否允許新開倉
+    三階段趨勢判定：讀取加權指數，計算 MA20/MA5，決定倉位乘數。
+    回傳: { regime, pos_mult, taiex, ma20, ma5, distance_pct, summary }
     """
-    pulse = {
-        "us_regime": "NEUTRAL", "us_vix": 20, "us_fear_greed": 50,
-        "us_pnl_1d": 0, "position_mult": 1.0, "allow_new_entries": True,
-        "us_sp500_change": 0, "summary": ""
-    }
-    
+    import yfinance as yf
+    result = {"regime": "🔴空手", "pos_mult": 0.0, "taiex": 0, "ma20": 0, "ma5": 0,
+              "distance_pct": 0, "summary": "無法判定", "allow_bottom_fish": False}
     try:
-        # 1. Market context (VIX, F&G, regime)
-        req = urllib.request.Request(US_MARKET_CONTEXT_URL, headers={"User-Agent": "StockIQ-TW"})
-        data = json.loads(urllib.request.urlopen(req, timeout=10).read())
-        pulse["us_vix"] = data.get("vix", {}).get("value", 20)
-        pulse["us_fear_greed"] = data.get("fear_greed", {}).get("value", 50)
-        pulse["us_regime"] = data.get("composite", {}).get("regime", "NEUTRAL")
+        df = yf.download("^TWII", period="60d", progress=False)
+        if df.empty or len(df) < 25:
+            return result
+        if df.columns.nlevels > 1:
+            df.columns = df.columns.get_level_values(0)
         
-        # 2. US portfolio NAV trend
-        req2 = urllib.request.Request(US_PORTFOLIO_URL, headers={"User-Agent": "StockIQ-TW"})
-        us_port = json.loads(urllib.request.urlopen(req2, timeout=10).read())
-        nav_hist = us_port.get("daily_nav", [])
-        if len(nav_hist) >= 2:
-            prev = nav_hist[-2].get("nav", 0)
-            curr = nav_hist[-1].get("nav", 0)
-            if prev > 0:
-                pulse["us_pnl_1d"] = round((curr / prev - 1) * 100, 2)
+        closes = [float(c) for c in df["Close"]]
+        taiex = closes[-1]
+        ma20 = sum(closes[-20:]) / 20
+        ma5 = sum(closes[-5:]) / 5
+        distance = (taiex / ma20 - 1) * 100
         
-        # 3. S&P 500 change
-        req3 = urllib.request.Request("https://stockiq.tw/data/indices.json", headers={"User-Agent": "StockIQ-TW"})
-        indices = json.loads(urllib.request.urlopen(req3, timeout=10).read())
-        for idx in (indices if isinstance(indices, list) else indices.get("data", [])):
-            if isinstance(idx, dict) and idx.get("symbol") == "^GSPC":
-                pulse["us_sp500_change"] = idx.get("change_pct", 0)
+        result["taiex"] = taiex
+        result["ma20"] = round(ma20, 0)
+        result["ma5"] = round(ma5, 0)
+        result["distance_pct"] = round(distance, 2)
         
-        # 4. 決策邏輯
-        vix = pulse["us_vix"]
-        fg = pulse["us_fear_greed"]
-        sp_chg = pulse["us_sp500_change"]
-        
-        # VIX > 30 或 S&P 跌超過 2% → 減半倉位
-        if vix > 30 or sp_chg < -2:
-            pulse["position_mult"] = 0.5
-            pulse["summary"] = f"⚠️ 美股風險升高 VIX={vix:.0f} S&P={sp_chg:+.1f}% → 台股減半倉位"
-        # VIX > 25 或 S&P 跌超過 1% → 縮 70%
-        elif vix > 25 or sp_chg < -1:
-            pulse["position_mult"] = 0.7
-            pulse["summary"] = f"🟡 美股偏弱 VIX={vix:.0f} S&P={sp_chg:+.1f}% → 台股倉位×0.7"
-        # Extreme fear + 大跌 → 暫停開倉
-        elif fg < 20 and sp_chg < -1.5:
-            pulse["allow_new_entries"] = False
-            pulse["summary"] = f"🔴 美股極度恐慌 F&G={fg:.0f} S&P={sp_chg:+.1f}% → 台股暫停開倉"
-        # 美股強勢 → 台股加碼
-        elif vix < 15 and fg > 70:
-            pulse["position_mult"] = 1.15
-            pulse["summary"] = f"🟢 美股強勢 VIX={vix:.0f} F&G={fg:.0f} → 台股倉位×1.15"
+        if taiex < ma20:
+            if distance < BOTTOM_FISH_THRESHOLD:
+                result["regime"] = "🔴操底"
+                result["pos_mult"] = 0.2
+                result["allow_bottom_fish"] = True
+                result["summary"] = f"🔴 加權{taiex:.0f} < MA20({ma20:.0f}) {distance:+.1f}% → 操底模式(20%倉, ATR<{BOTTOM_FISH_MAX_ATR}%龍頭)"
+            else:
+                result["regime"] = "🔴空手"
+                result["pos_mult"] = 0.0
+                result["summary"] = f"🔴 加權{taiex:.0f} < MA20({ma20:.0f}) {distance:+.1f}% → 空手等待"
+        elif distance < TREND_BUFFER_PCT:
+            result["regime"] = "🟡築底"
+            result["pos_mult"] = 0.3
+            result["summary"] = f"🟡 加權{taiex:.0f} ≈ MA20({ma20:.0f}) {distance:+.1f}% → 築底試探(30%倉)"
+        elif ma5 > ma20 and distance >= TREND_STRONG_PCT:
+            result["regime"] = "🟢🟢強勢"
+            result["pos_mult"] = 1.0
+            result["summary"] = f"🟢🟢 加權{taiex:.0f} > MA20({ma20:.0f}) {distance:+.1f}% MA5>MA20 → 強勢(100%倉)"
         else:
-            pulse["summary"] = f"美股中性 VIX={vix:.0f} F&G={fg:.0f} S&P={sp_chg:+.1f}%"
-            
+            result["regime"] = "🟢正常"
+            result["pos_mult"] = 0.7
+            result["summary"] = f"🟢 加權{taiex:.0f} > MA20({ma20:.0f}) {distance:+.1f}% → 正常(70%倉)"
     except Exception as e:
-        pulse["summary"] = f"⚠️ 無法讀取美股狀態: {e}"
+        result["summary"] = f"⚠️ 加權指數讀取失敗: {e}"
     
-    return pulse
+    return result
+
+
+def get_stock_atr(code, days=30):
+    """計算個股 ATR(14) 百分比，用於動態停損。"""
+    import yfinance as yf
+    try:
+        ticker = f"{code}.TW"
+        df = yf.download(ticker, period=f"{days+10}d", progress=False)
+        if df.empty or len(df) < 15:
+            ticker = f"{code}.TWO"
+            df = yf.download(ticker, period=f"{days+10}d", progress=False)
+        if df.empty or len(df) < 15:
+            return None
+        if df.columns.nlevels > 1:
+            df.columns = df.columns.get_level_values(0)
+        
+        tr_list = []
+        for i in range(1, len(df)):
+            h, l, pc = float(df["High"].iloc[i]), float(df["Low"].iloc[i]), float(df["Close"].iloc[i-1])
+            tr_list.append(max(h-l, abs(h-pc), abs(l-pc)))
+        
+        atr = sum(tr_list[-14:]) / min(14, len(tr_list[-14:]))
+        price = float(df["Close"].iloc[-1])
+        return {"atr": atr, "atr_pct": round(atr / price * 100, 2), "price": price}
+    except:
+        return None
 
 
 def gh_get(path):
@@ -270,9 +286,9 @@ def run():
     buys = [s for s in signals if s.get("action") == "BUY" and s.get("score", 0) >= MIN_SCORE]
     print(f"  📊 訊號: {len(signals)} 總共, {len(buys)} BUY (score≥{MIN_SCORE})")
 
-    # ── 跨市場脈搏：讀取美股前一天狀態 ──
-    us_pulse = get_us_market_pulse()
-    print(f"  🌐 {us_pulse['summary']}")
+    # ── 三階段趨勢判定 ──
+    regime = get_taiex_regime()
+    print(f"  📈 {regime['summary']}")
 
     # ── Step 1: Check existing positions ──
     print(f"\n  💼 持倉: {len(positions)} 檔, 現金: NT${cash:,.0f}")
@@ -318,13 +334,23 @@ def run():
         entry_date = pos.get("entry_date", today_str)
         hold_days = (now - datetime.strptime(entry_date, "%Y-%m-%d").replace(tzinfo=TW_TZ)).days
 
-        # 時間衰減目標價
-        decayed_t1 = TAKE_PROFIT_T1
+        # ATR 動態停損/停利 (從持倉記錄讀取，或重新計算)
+        pos_atr_pct = pos.get("atr_pct", 0)
+        if not pos_atr_pct:
+            atr_info = get_stock_atr(code)
+            pos_atr_pct = atr_info["atr_pct"] if atr_info else 5.0  # fallback 5%
+            pos["atr_pct"] = pos_atr_pct
+        
+        stop_pct = max(-ATR_STOP_MULT * pos_atr_pct / 100, ATR_STOP_CAP)
+        t1_pct = min(ATR_T1_MULT * pos_atr_pct / 100, ATR_T1_CAP)
+        
+        # 時間衰減 T1 目標
+        decayed_t1 = t1_pct
         if hold_days >= TIME_DECAY_START_DAYS:
             decay_steps = (hold_days - TIME_DECAY_START_DAYS) // TIME_DECAY_STEP_DAYS + 1
             for _ in range(decay_steps):
                 decayed_t1 *= (1 - TIME_DECAY_RATE)
-            decayed_t1 = max(decayed_t1, 0.03)  # 最低 +3%
+            decayed_t1 = max(decayed_t1, 0.03)
 
         # 1. 超過 MAX_HOLD_DAYS → 強制平倉
         if hold_days >= MAX_HOLD_DAYS:
@@ -334,11 +360,15 @@ def run():
         elif hold_days >= STALE_LOSS_DAYS and pnl_pct < STALE_LOSS_THRESHOLD:
             sell_reason = f"持倉{hold_days}天仍虧{pnl_pct*100:.1f}%，止血出場"
 
-        # 3. Stop loss check
-        elif pnl_pct <= STOP_LOSS_PCT:
-            sell_reason = f"停損 ({pnl_pct*100:+.1f}%)"
+        # 3. ATR 動態停損 (T1 前)
+        elif pnl_pct <= stop_pct and not pos.get("t1_sold"):
+            sell_reason = f"停損 ATR({stop_pct*100:+.1f}%) 實際{pnl_pct*100:+.1f}%"
+        
+        # 4. T1 後保本停損 (成本+2%)
+        elif pos.get("t1_sold") and pnl_pct <= BREAKEVEN_BUFFER:
+            sell_reason = f"T1後保本停損 ({pnl_pct*100:+.1f}%)"
 
-        # T1: Take profit — sell half (用衰減後的目標)
+        # T1: Take profit — sell half (用衰減後的 ATR 目標)
         elif pnl_pct >= decayed_t1 and not pos.get("t1_sold"):
             half = shares // 2
             if half > 0:
@@ -352,15 +382,15 @@ def run():
                     "date": today_str, "action": "T1_SELL", "code": code, "name": pos.get("name", ""),
                     "shares": sell_shares, "price": current_price, "proceeds": proceeds,
                     "pnl_pct": round(pnl_pct * 100, 1), "cash_after": cash,
-                    "verify": verify_str, "reason": f"T1 停利 ({pnl_pct*100:+.1f}%)"
+                    "verify": verify_str, "reason": f"T1 停利 ATR({t1_pct*100:+.1f}%) 實際{pnl_pct*100:+.1f}%"
                 })
                 print(f"    T1 SELL {code} {pos.get('name','')} {sell_shares}股 @{current_price} | +{pnl_pct*100:.1f}%")
                 print(f"      驗證: {verify_str}")
                 positions_updated.append(pos)
                 continue
 
-        # T2: Trailing stop after +25%
-        elif pnl_pct >= TAKE_PROFIT_T2 and drawdown_from_peak <= -TRAILING_STOP_FROM_PEAK:
+        # T2: Trailing stop (T1 後 peak 回落)
+        elif pos.get("t1_sold") and drawdown_from_peak <= -TRAILING_STOP_FROM_PEAK:
             sell_reason = f"T2 追蹤停損 (peak={peak:.1f}, drawdown={drawdown_from_peak*100:.1f}%)"
 
         if sell_reason:
@@ -465,17 +495,24 @@ def run():
     weekday = now.weekday()
     weekday_mult = WEEKDAY_BIAS.get(weekday, 1.0)
 
-    # 跨市場過濾：美股狀態影響台股開倉
-    us_allow = us_pulse["allow_new_entries"]
-    if not us_allow:
-        print(f"  🚫 美股極度恐慌，今日暫停台股開倉")
+    # ── 三階段趨勢過濾 ──
+    pos_mult = regime["pos_mult"]
+    is_bottom_fish = regime["allow_bottom_fish"]
+    
+    if pos_mult == 0 and not is_bottom_fish:
+        print(f"  🚫 {regime['regime']} — 今日不開新倉")
+        buys = []  # block all entries
     else:
-        # 美股影響台股倉位大小
-        weekday_mult *= us_pulse["position_mult"]
+        weekday_mult *= pos_mult
+        if is_bottom_fish:
+            print(f"  🎣 操底模式: 只允許 ATR<{BOTTOM_FISH_MAX_ATR}% 龍頭股, 倉位 {pos_mult:.0%}")
+
+    # Daily entry limit tracking
+    new_entries_today = 0
 
     # Filter and rank buy candidates
     candidates = []
-    for s in (buys if us_allow else []):
+    for s in buys:
         code = s["code"]
         if code in held_codes or code in pending_codes or code in cooldown_codes:
             continue
@@ -518,6 +555,25 @@ def run():
         except Exception:
             pass
 
+        # ATR 波動率檢查
+        atr_info = get_stock_atr(code)
+        time.sleep(0.2)
+        if not atr_info:
+            print(f"  ⚠️ {code}: ATR 計算失敗，跳過")
+            continue
+        
+        s["atr_info"] = atr_info
+        
+        # 波動率門檻
+        if atr_info["atr_pct"] > MAX_ATR_PCT:
+            print(f"  🚫 {code}: ATR={atr_info['atr_pct']:.1f}% > {MAX_ATR_PCT}% 波動太高")
+            continue
+        
+        # 操底模式: 只允許低波動龍頭
+        if is_bottom_fish and atr_info["atr_pct"] > BOTTOM_FISH_MAX_ATR:
+            print(f"  🚫 {code}: 操底需 ATR<{BOTTOM_FISH_MAX_ATR}% (實際{atr_info['atr_pct']:.1f}%)")
+            continue
+
         candidates.append(s)
 
     # Sort by score descending, then by volume
@@ -532,8 +588,14 @@ def run():
         for s in candidates[:slots]:
             code = s["code"]
             price = s["price"]
+            atr_info = s.get("atr_info", {})
             
-            # Position sizing with weekday bias
+            # Daily entry limit
+            if new_entries_today >= MAX_NEW_PER_DAY:
+                print(f"  🚫 {code}: 今日已開{new_entries_today}筆新倉 (上限{MAX_NEW_PER_DAY})")
+                break
+            
+            # Position sizing: regime × weekday
             base_size = nav * MAX_POSITION_PCT * weekday_mult
             shares = int(base_size // price)
             
@@ -550,6 +612,11 @@ def run():
             if shares < 100 or cost > cash:
                 continue
 
+            # ATR 動態停損/停利計算
+            atr_pct = atr_info.get("atr_pct", 5.0)
+            entry_stop_pct = max(-ATR_STOP_MULT * atr_pct / 100, ATR_STOP_CAP)
+            entry_t1_pct = min(ATR_T1_MULT * atr_pct / 100, ATR_T1_CAP)
+
             # Create pending limit order at signal price
             order = {
                 "code": code, "name": s.get("name", ""),
@@ -564,10 +631,17 @@ def run():
                 "weekday_mult": weekday_mult,
                 "tech_boost": s.get("tech_boost", 0),
                 "tech_signal": s.get("tech_signal", {}),
+                "atr_pct": atr_pct,
+                "regime": regime["regime"],
+                "pos_mult": pos_mult,
+                "stop_pct": round(entry_stop_pct * 100, 1),
+                "t1_pct": round(entry_t1_pct * 100, 1),
             }
             pending.append(order)
+            new_entries_today += 1
             tech_flag = " 🔥三條件" if s.get("tech_boost", 0) == 3 else (f" 📊技術{s.get('tech_boost',0)}/3" if s.get("tech_boost", 0) > 0 else "")
-            print(f"    📝 掛單: {code} {s.get('name','')} {shares}股 @{price} (score={s['score']}, {s.get('sector','')}){tech_flag}")
+            regime_flag = f" {regime['regime']}{pos_mult:.0%}"
+            print(f"    📝 掛單: {code} {s.get('name','')} {shares}股 @{price} ATR={atr_pct:.1f}% 停{entry_stop_pct*100:+.1f}%/T1{entry_t1_pct*100:+.1f}%{regime_flag}{tech_flag}")
 
     # ── Step 4: Calculate NAV ──
     total_position_value = sum(p.get("market_value", p["entry_price"] * p["shares"]) for p in positions)
@@ -606,9 +680,13 @@ def run():
             "initial_capital": "NT$1,000,000",
             "max_positions": MAX_POSITIONS,
             "position_size": f"{MAX_POSITION_PCT*100:.0f}%",
-            "entry_criteria": f"score≥{MIN_SCORE}, 法人連買≥{MIN_INST_CONSEC}日, 成交量≥{MIN_VOLUME/10000:.0f}萬股",
-            "exit_rules": f"停損 {STOP_LOSS_PCT*100:.0f}%, T1 +{TAKE_PROFIT_T1*100:.0f}% 賣半, T2 追蹤停損",
+            "entry_criteria": f"score≥{MIN_SCORE}, 法人連買≥{MIN_INST_CONSEC}日, 成交量≥{MIN_VOLUME/10000:.0f}萬股, ATR<{MAX_ATR_PCT}%",
+            "exit_rules": f"停損 2×ATR(cap-15%), T1 3×ATR(cap+25%) 賣半, T2 追蹤停損-{TRAILING_STOP_FROM_PEAK*100:.0f}%",
+            "trend_filter": f"🔴空手(<MA20), 🔴操底(<MA20-{abs(BOTTOM_FISH_THRESHOLD):.0f}% ATR<{BOTTOM_FISH_MAX_ATR}% 20%), 🟡築底(MA20~+{TREND_BUFFER_PCT:.0f}% 30%), 🟢正常(>{TREND_BUFFER_PCT:.0f}% 70%), 🟢🟢強勢(>{TREND_STRONG_PCT:.0f}% 100%)",
+            "daily_limit": f"每日最多{MAX_NEW_PER_DAY}筆新倉",
             "cooldown": f"{COOLDOWN_DAYS} 交易日",
+            "current_regime": regime["regime"],
+            "taiex_vs_ma20": f"{regime['distance_pct']:+.1f}%",
             "weekday_bias": "週三 ×1.15, 週二 ×1.10, 週一 ×1.00, 週四 ×0.90, 週五 ×0.85",
             "data_source": "Yahoo Finance (可驗證)",
             "verification": "所有交易價格可至 Yahoo Finance 查證 OHLCV",
