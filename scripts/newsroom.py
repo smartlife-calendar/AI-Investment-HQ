@@ -134,6 +134,7 @@ def run_newsroom():
         ('reporters.options_flow',  'OptionsFlowReporter',   '選擇權線'),
         ('reporters.tw_institutional','TWInstitutionalReporter','法人籌碼線'),
         ('reporters.tw_supply_chain','TWSupplyChainReporter', '供應鏈線'),
+        ('reporters.anomaly_detective','AnomalyDetective',   '異常偵探'),
     ]
 
     reporters = []
