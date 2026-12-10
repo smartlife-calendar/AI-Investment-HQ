@@ -54,6 +54,45 @@ STALE_LOSS_THRESHOLD = -0.02    # 30天後仍虧超過-2% → 認賠
 MIN_MCAP_B = 2.0
 MIN_SCORE = 7
 
+TW_PORTFOLIO_URL = "https://stockiq.tw/tw/data/paper_portfolio.json"
+TW_SIGNALS_URL = "https://stockiq.tw/tw/data/tw_signals.json"
+
+
+def get_tw_market_pulse():
+    """讀取台股當天狀態，回傳跨市場訊號給美股參考。"""
+    pulse = {"tw_pnl_pct": 0, "tw_taiex_change": 0, "summary": "", "position_mult": 1.0}
+    try:
+        req = urllib.request.Request(TW_SIGNALS_URL, headers={"User-Agent": "StockIQ-US"})
+        tw_data = json.loads(urllib.request.urlopen(req, timeout=10).read())
+        
+        # TAIEX change from TW signals
+        market_info = tw_data.get("market", {})
+        taiex_chg = market_info.get("change_pct", 0)
+        pulse["tw_taiex_change"] = taiex_chg
+        
+        # TW portfolio status
+        try:
+            req2 = urllib.request.Request(TW_PORTFOLIO_URL, headers={"User-Agent": "StockIQ-US"})
+            tw_port = json.loads(urllib.request.urlopen(req2, timeout=10).read())
+            pulse["tw_pnl_pct"] = tw_port.get("pnl_pct", 0)
+        except:
+            pass
+        
+        # 台股大跌 → 美股可能受影響（亞洲領先指標）
+        if taiex_chg < -2:
+            pulse["position_mult"] = 0.8
+            pulse["summary"] = f"⚠️ 台股大跌 加權={taiex_chg:+.1f}% → 美股倉位×0.8"
+        elif taiex_chg < -1:
+            pulse["summary"] = f"🟡 台股偏弱 加權={taiex_chg:+.1f}%"
+        elif taiex_chg > 2:
+            pulse["position_mult"] = 1.1
+            pulse["summary"] = f"🟢 台股強勢 加權={taiex_chg:+.1f}% → 美股倉位×1.1"
+        else:
+            pulse["summary"] = f"台股中性 加權={taiex_chg:+.1f}%"
+    except Exception as e:
+        pulse["summary"] = f"⚠️ 無法讀取台股: {e}"
+    return pulse
+
 
 def gh_get(path):
     try:
@@ -237,6 +276,11 @@ def run():
     
     regime = signals.get("market_regime", {}).get("regime", "NEUTRAL")
     sig_map = {s["symbol"]: s for s in signals.get("signals", [])}
+    
+    # 跨市場脈搏：讀取台股狀態
+    tw_pulse = get_tw_market_pulse()
+    if tw_pulse["summary"]:
+        print(f"  🌏 {tw_pulse['summary']}")
     
     # Check event-driven risk
     event_max_pct, event_max_new, event_reason = get_event_risk(today)
