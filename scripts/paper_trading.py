@@ -33,29 +33,90 @@ API = f"https://api.github.com/repos/{REPO}"
 GH_H = {"Authorization": f"token {GH_TOKEN}", "Accept": "application/vnd.github.v3+json"}
 YF_H = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
 
-# ── Config ──
+# ── Config v2 (三階段趨勢策略 2026-12-10) ──
 INITIAL_CAPITAL = 30000
 MAX_POSITIONS = 10
 MAX_POSITION_PCT = 0.10
-STOP_LOSS_DEFAULT = -0.08
-TAKE_PROFIT_T1 = 0.15
-TAKE_PROFIT_T2 = 0.25
-TRAILING_STOP_FROM_PEAK = 0.15
+# ATR 動態停損
+ATR_STOP_MULT = 2.0
+ATR_STOP_CAP = -0.15
+ATR_T1_MULT = 3.0
+ATR_T1_CAP = 0.25
+TRAILING_STOP_FROM_PEAK = 0.12
+BREAKEVEN_BUFFER = 0.02
 COOLDOWN_DAYS = 5
+MAX_ATR_PCT = 8.0
+MAX_NEW_PER_DAY = 2
+MIN_PRICE = 10.0
 
-# ── Time Decay (時間衰減) ──
-# 持倉超過一定天數後，逐步降低目標價，避免死抱
-TIME_DECAY_START_DAYS = 20       # 20天後開始衰減
-TIME_DECAY_STEP_DAYS = 10       # 每10天衰減一次
-TIME_DECAY_RATE = 0.25          # 每次把「剩餘目標空間」縮小25%
-MAX_HOLD_DAYS = 60              # 60天強制平倉（不管賺賠）
-STALE_LOSS_DAYS = 30            # 持30天仍虧損 → 平倉止血
-STALE_LOSS_THRESHOLD = -0.02    # 30天後仍虧超過-2% → 認賠
+# Time Decay
+TIME_DECAY_START_DAYS = 20
+TIME_DECAY_STEP_DAYS = 10
+TIME_DECAY_RATE = 0.25
+MAX_HOLD_DAYS = 60
+STALE_LOSS_DAYS = 30
+STALE_LOSS_THRESHOLD = -0.02
 MIN_MCAP_B = 2.0
 MIN_SCORE = 7
 
+# 三階段趨勢閾值
+TREND_BUFFER_PCT = 2.0
+TREND_STRONG_PCT = 3.0
+BOTTOM_FISH_THRESHOLD = -10.0
+BOTTOM_FISH_MAX_ATR = 3.0
+
 TW_PORTFOLIO_URL = "https://stockiq.tw/tw/data/paper_portfolio.json"
 TW_SIGNALS_URL = "https://stockiq.tw/tw/data/tw_signals.json"
+
+
+def get_sp500_regime():
+    """三階段趨勢判定：S&P500 vs MA20。"""
+    import yfinance as yf
+    result = {"regime": "🔴空手", "pos_mult": 0.0, "sp500": 0, "ma20": 0, "ma5": 0,
+              "distance_pct": 0, "summary": "無法判定", "allow_bottom_fish": False}
+    try:
+        df = yf.download("^GSPC", period="60d", progress=False)
+        if df.empty or len(df) < 25: return result
+        if df.columns.nlevels > 1: df.columns = df.columns.get_level_values(0)
+        closes = [float(c) for c in df["Close"]]
+        sp = closes[-1]; ma20 = sum(closes[-20:]) / 20; ma5 = sum(closes[-5:]) / 5
+        distance = (sp / ma20 - 1) * 100
+        result.update({"sp500": sp, "ma20": round(ma20), "ma5": round(ma5), "distance_pct": round(distance, 2)})
+        if sp < ma20:
+            if distance < BOTTOM_FISH_THRESHOLD:
+                result.update({"regime": "🔴操底", "pos_mult": 0.2, "allow_bottom_fish": True,
+                    "summary": f"🔴 S&P{sp:.0f} < MA20({ma20:.0f}) {distance:+.1f}% → 操底(20%, ATR<{BOTTOM_FISH_MAX_ATR}%)"})
+            else:
+                result.update({"regime": "🔴空手", "pos_mult": 0.0,
+                    "summary": f"🔴 S&P{sp:.0f} < MA20({ma20:.0f}) {distance:+.1f}% → 空手"})
+        elif distance < TREND_BUFFER_PCT:
+            result.update({"regime": "🟡築底", "pos_mult": 0.3,
+                "summary": f"🟡 S&P{sp:.0f} ≈ MA20({ma20:.0f}) {distance:+.1f}% → 築底(30%)"})
+        elif ma5 > ma20 and distance >= TREND_STRONG_PCT:
+            result.update({"regime": "🟢🟢強勢", "pos_mult": 1.0,
+                "summary": f"🟢🟢 S&P{sp:.0f} > MA20({ma20:.0f}) {distance:+.1f}% → 強勢(100%)"})
+        else:
+            result.update({"regime": "🟢正常", "pos_mult": 0.7,
+                "summary": f"🟢 S&P{sp:.0f} > MA20({ma20:.0f}) {distance:+.1f}% → 正常(70%)"})
+    except Exception as e:
+        result["summary"] = f"⚠️ S&P500 讀取失敗: {e}"
+    return result
+
+
+def get_stock_atr_us(ticker, days=30):
+    """計算美股 ATR(14)%。"""
+    import yfinance as yf
+    try:
+        df = yf.download(ticker, period=f"{days+10}d", progress=False)
+        if df.empty or len(df) < 15: return None
+        if df.columns.nlevels > 1: df.columns = df.columns.get_level_values(0)
+        tr = []
+        for i in range(1, len(df)):
+            h, l, pc = float(df["High"].iloc[i]), float(df["Low"].iloc[i]), float(df["Close"].iloc[i-1])
+            tr.append(max(h-l, abs(h-pc), abs(l-pc)))
+        atr = sum(tr[-14:]) / min(14, len(tr[-14:]))
+        return {"atr": atr, "atr_pct": round(atr / float(df["Close"].iloc[-1]) * 100, 2)}
+    except: return None
 
 
 def get_tw_market_pulse():
@@ -274,8 +335,12 @@ def run():
         print("  ❌ Cannot load signals")
         return
     
-    regime = signals.get("market_regime", {}).get("regime", "NEUTRAL")
+    old_regime = signals.get("market_regime", {}).get("regime", "NEUTRAL")
     sig_map = {s["symbol"]: s for s in signals.get("signals", [])}
+    
+    # ── 三階段趨勢判定 ──
+    sp_regime = get_sp500_regime()
+    print(f"  📈 {sp_regime['summary']}")
     
     # 跨市場脈搏：讀取台股狀態
     tw_pulse = get_tw_market_pulse()
@@ -492,13 +557,33 @@ def run():
             continue
         if len(positions) >= MAX_POSITIONS:
             break
-        if new_entries_today >= event_max_new:
-            print(f"  ⏸️ 達到事件限制: 今日最多 {event_max_new} 筆新建倉")
+        if new_entries_today >= min(event_max_new, MAX_NEW_PER_DAY):
+            print(f"  ⏸️ 達到每日新倉上限 ({MAX_NEW_PER_DAY})")
             break
-        if regime == "BEAR":
+        
+        # 三階段趨勢過濾
+        sp_pos_mult = sp_regime["pos_mult"]
+        is_bottom = sp_regime["allow_bottom_fish"]
+        
+        if sp_pos_mult == 0 and not is_bottom:
+            continue  # 🔴空手
+        
+        # 股價門檻
+        entry_price_check = s.get("entry_price", 0)
+        if entry_price_check < MIN_PRICE:
             continue
-        if regime == "CAUTION" and s.get("score", 0) < 8:
-            continue
+        
+        # ATR 波動率檢查
+        atr_info = get_stock_atr_us(sym)
+        time.sleep(0.2)
+        if atr_info:
+            if atr_info["atr_pct"] > MAX_ATR_PCT:
+                print(f"  🚫 {sym}: ATR={atr_info['atr_pct']:.1f}% > {MAX_ATR_PCT}% 波動太高")
+                continue
+            if is_bottom and atr_info["atr_pct"] > BOTTOM_FISH_MAX_ATR:
+                print(f"  🚫 {sym}: 操底需ATR<{BOTTOM_FISH_MAX_ATR}% (實際{atr_info['atr_pct']:.1f}%)")
+                continue
+            s["atr_info"] = atr_info
         
         # Phase filter: Phase 2+ only
         phase = s.get("phase", 0)
