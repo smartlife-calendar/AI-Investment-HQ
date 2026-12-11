@@ -1,12 +1,12 @@
 {
-  "timestamp": "2026-12-09T23:03:43Z",
+  "timestamp": "2026-12-11T05:26:59Z",
   "deliveries": {
     "signals_us": {
       "name": "美股訊號 + 模擬交易",
       "producer": "Railway",
       "schedule": "10:00",
       "status": "ok",
-      "detail": "2026-12-09T08:35:53+08:00 (22h ago) | NAV $29,652 (-1.2%) @ 2026-12-08",
+      "detail": "2026-12-10T08:36:28+08:00 (16h ago) | NAV $29,616 (-1.3%) @ 2026-12-09",
       "desc": "signals.json, paper_portfolio.json"
     },
     "signals_tw": {
@@ -14,7 +14,7 @@
       "producer": "Railway",
       "schedule": "15:00",
       "status": "ok",
-      "detail": "2026-12-09T08:38:11+08:00 (22h ago)",
+      "detail": "2026-12-10T07:06:54+08:00 (18h ago)",
       "desc": "tw_signals.json"
     },
     "daily_report": {
@@ -22,7 +22,7 @@
       "producer": "Railway",
       "schedule": "10:00",
       "status": "ok",
-      "detail": "URL OK (2026-12-09)",
+      "detail": "URL OK (2026-12-10)",
       "desc": "daily/YYYY-MM-DD.html"
     },
     "sector_flow": {
@@ -30,7 +30,7 @@
       "producer": "Railway",
       "schedule": "10:00",
       "status": "ok",
-      "detail": "URL OK (2026-12-09)",
+      "detail": "URL OK (2026-12-10)",
       "desc": "sector-flow-YYYY-MM-DD.json"
     },
     "market_intelligence": {
@@ -38,7 +38,7 @@
       "producer": "OpenClaw",
       "schedule": "06:00",
       "status": "ok",
-      "detail": "2026-12-09T22:01:23Z (1h ago)",
+      "detail": "2026-12-09T22:01:23Z (19h ago)",
       "desc": "newsroom_report.json + 11線記者"
     },
     "newsroom_reporters": {
@@ -54,7 +54,7 @@
       "producer": "OpenClaw",
       "schedule": "06:00",
       "status": "ok",
-      "detail": "2026-12-09T22:00:13.962905Z (1h ago)",
+      "detail": "2026-12-09T22:00:13.962905Z (19h ago)",
       "desc": "SPC管制圖 + FMEA風險 + 五力 + SWOT + BCG"
     },
     "weekly_report": {
@@ -78,7 +78,7 @@
       "producer": "OpenClaw",
       "schedule": "週六 18:00",
       "status": "ok",
-      "detail": "Latest: 2026-12-06 (3d ago, 1 dates this week)",
+      "detail": "Latest: 2026-12-06 (4d ago, 1 dates this week)",
       "desc": "reports/ 深度分析"
     },
     "deep_report_tw": {
@@ -86,7 +86,7 @@
       "producer": "OpenClaw",
       "schedule": "週六 18:00",
       "status": "ok",
-      "detail": "Latest: 2026-12-06 (3d ago, 1 dates this week)",
+      "detail": "Latest: 2026-12-06 (4d ago, 1 dates this week)",
       "desc": "tw/reports/ 深度分析"
     },
     "earnings_calendar": {
@@ -94,7 +94,7 @@
       "producer": "OpenClaw",
       "schedule": "週六 18:00",
       "status": "ok",
-      "detail": "2026-12-06T03:06:26+08:00 (100h ago)",
+      "detail": "2026-12-06T03:06:26+08:00 (118h ago)",
       "desc": "earnings_roe.json"
     },
     "earnings_reports": {
@@ -120,6 +120,14 @@
       "status": "ok",
       "detail": "File exists (no date tracking)",
       "desc": "supply_demand_tracker.json"
+    },
+    "daily_pulse": {
+      "name": "每日市場脈搏",
+      "producer": "OpenClaw",
+      "schedule": "10:30 TW",
+      "status": "ok",
+      "detail": "2026-12-11 02:31 UTC (3篇: 政策衝擊 + DC CapEx + AI應用)",
+      "desc": "supply-chain-MMDD.html + 專題報導"
     }
   },
   "summary": {
@@ -129,16 +137,17 @@
   },
   "cron_health": {
     "stockiq-tw-daily": {
-      "status": "critical",
-      "errors": 92,
-      "lastRun": "2026-12-04 07:00",
+      "status": "warning",
+      "errors": 0,
+      "lastRun": "2026-12-11 02:30",
       "schedule": "0 7 * * 1-5",
-      "nextRun": "12/10 15:00 TW"
+      "nextRun": "12/11 15:00 TW",
+      "note": "手動修正 12/10 數據。Yahoo Finance rate limit 是根因，已加 local write fallback。"
     },
     "market-monitor": {
-      "status": "ok",
-      "errors": 0,
-      "lastRun": "2026-12-09 23:00",
+      "status": "critical",
+      "errors": 12,
+      "lastRun": "2026-12-10 16:45",
       "schedule": "*/15 8-23 * * 1-5",
       "nextRun": "—"
     },
@@ -196,7 +205,15 @@
       "errors": 3,
       "lastRun": "2026-12-09 17:00",
       "schedule": "0 17 * * *",
-      "nextRun": "12/11 01:00 TW"
+      "nextRun": "12/12 01:00 TW"
+    },
+    "stockiq-daily-pulse": {
+      "status": "ok",
+      "errors": 0,
+      "lastRun": "2026-12-11 02:31",
+      "schedule": "30 2 * * 2-6",
+      "nextRun": "12/11 10:30 TW",
+      "note": "第一次自動執行完成，品質待改善"
     }
   },
   "interlock": {
