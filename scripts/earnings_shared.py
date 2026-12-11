@@ -5,7 +5,7 @@ Contains SCAN_TICKERS and generate_earnings_report()
 """
 import json
 import yfinance as yf
-from datetime import datetime
+from datetime import datetime, timezone, timedelta
 
 SCAN_TICKERS = [
     # S&P 500 Top 50 (by market cap)
@@ -68,6 +68,108 @@ SCAN_TICKERS = [
     "SOXX","ARKK","WCLD","BOTZ","UFO","ICLN","XLK","XLF","XLE",
 ]
 
+def interpret_earnings(symbol):
+    """Interpret a stock's earnings data from yfinance. Returns dict with key metrics."""
+    import yfinance as yf_ie
+    t = yf_ie.Ticker(symbol)
+    info = t.info or {}
+    
+    result = {
+        'symbol': symbol,
+        'price': info.get('currentPrice') or info.get('regularMarketPrice', '?'),
+        'mcap_b': round(info.get('marketCap', 0) / 1e9, 1) if info.get('marketCap') else '?',
+        'fwd_pe': info.get('forwardPE'),
+        'peg': info.get('pegRatio', '?'),
+        'rev_growth_yoy': round(info.get('revenueGrowth', 0) * 100, 1) if info.get('revenueGrowth') else '?',
+        'recommendation': info.get('recommendationKey', '?'),
+        'n_analysts': info.get('numberOfAnalystOpinions', '?'),
+        'target_mean': info.get('targetMeanPrice'),
+        'verdict': '',
+        'findings': [],
+        'risk_flags': [],
+        'rev_quarterly': [],
+        'gm_quarterly': [],
+        'gm_change_2q': 0,
+        'capex_quarterly': [],
+        'capex_qoq': None,
+    }
+    
+    # Get quarterly financials
+    try:
+        qf = t.quarterly_financials
+        if qf is not None and not qf.empty:
+            rev_cols = qf.columns[:8]
+            for col in reversed(list(rev_cols)):
+                rev = qf.loc['Total Revenue', col] if 'Total Revenue' in qf.index else None
+                if rev:
+                    result['rev_quarterly'].append({"val_b": round(rev / 1e9, 2)})
+            
+            # Gross margin
+            for col in reversed(list(rev_cols)):
+                rev = qf.loc['Total Revenue', col] if 'Total Revenue' in qf.index else None
+                gp = qf.loc['Gross Profit', col] if 'Gross Profit' in qf.index else None
+                if rev and gp and rev > 0:
+                    result['gm_quarterly'].append({"val": round(gp / rev * 100, 1)})
+            
+            if len(result['gm_quarterly']) >= 2:
+                result['gm_change_2q'] = result['gm_quarterly'][-1]['val'] - result['gm_quarterly'][-2]['val']
+    except:
+        pass
+    
+    # Get cash flow for capex
+    try:
+        qcf = t.quarterly_cashflow
+        if qcf is not None and not qcf.empty:
+            capex_row = 'Capital Expenditure' if 'Capital Expenditure' in qcf.index else None
+            if capex_row:
+                for col in reversed(list(qcf.columns[:8])):
+                    val = qcf.loc[capex_row, col]
+                    import math
+                    if val and not (isinstance(val, float) and (math.isnan(val) or math.isinf(val))):
+                        result["capex_quarterly"].append({"val_b": round(abs(val) / 1e9, 2)})
+                
+                if len(result['capex_quarterly']) >= 2 and result['capex_quarterly'][-2]['val_b'] > 0:
+                    result['capex_qoq'] = (result['capex_quarterly'][-1]['val_b'] / result['capex_quarterly'][-2]['val_b'] - 1) * 100
+    except:
+        pass
+    
+    # Generate findings and risk flags
+    rev_g = info.get('revenueGrowth', 0)
+    earn_g = info.get('earningsGrowth', 0)
+    gm = info.get('grossMargins', 0)
+    om = info.get('operatingMargins', 0)
+    
+    if rev_g and rev_g > 0.2:
+        result['findings'].append(f'營收年增 {rev_g*100:.0f}% — 高成長')
+    if earn_g and earn_g > 0.3:
+        result['findings'].append(f'盈餘年增 {earn_g*100:.0f}%')
+    if gm and gm > 0.6:
+        result['findings'].append(f'毛利率 {gm*100:.1f}% — 高毛利')
+    if info.get('returnOnEquity') and info['returnOnEquity'] > 0.2:
+        result['findings'].append(f'ROE {info["returnOnEquity"]*100:.0f}%')
+    
+    if rev_g and rev_g < -0.05:
+        result['risk_flags'].append(f'營收年減 {abs(rev_g)*100:.0f}%')
+    if om and om < 0:
+        result['risk_flags'].append(f'營業利益率為負 {om*100:.1f}%')
+    if info.get('debtToEquity') and info['debtToEquity'] > 200:
+        result['risk_flags'].append(f'負債比偏高 {info["debtToEquity"]:.0f}%')
+    if info.get('forwardPE') and info['forwardPE'] > 60:
+        result['risk_flags'].append(f'FwdPE {info["forwardPE"]:.0f}x — 估值偏高')
+    
+    # Verdict
+    good = len(result['findings'])
+    bad = len(result['risk_flags'])
+    if good > bad:
+        result['verdict'] = '📈 正面'
+    elif bad > good:
+        result['verdict'] = '📉 警示'
+    else:
+        result['verdict'] = '📊 中性'
+    
+    return result
+
+
 def generate_earnings_report(symbol, quarter_label=None):
     """Generate a full earnings report HTML page for a stock, including correlation analysis."""
     import yfinance as yf_er
@@ -80,7 +182,7 @@ def generate_earnings_report(symbol, quarter_label=None):
     interp = interpret_earnings(symbol)
     
     # Build correlation impact
-    corr = EARNINGS_CORRELATION.get(symbol, {})
+    corr = globals().get('EARNINGS_CORRELATION', {}).get(symbol, {})
     corr_analysis = []
     
     # Determine if earnings were good/bad/neutral
