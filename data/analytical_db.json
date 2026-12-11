@@ -1,18 +1,18 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-10T22:00:02.498636Z",
+  "generated_at": "2026-12-11T22:00:02.920434Z",
   "description": "StockIQ 分析資料庫 — 品管×商業分析框架的系統化應用",
   "modules": {
     "spc_baselines": {
       "description": "SPC管制圖基線：超出UCL/LCL = 異常訊號，需啟動8D分析",
-      "updated_at": "2026-12-10T22:00:02.498663Z",
+      "updated_at": "2026-12-11T22:00:02.920470Z",
       "indicators": {
         "VIX": {
           "name": "恐慌指數",
           "center_line": 20.0,
           "ucl": 35.0,
           "lcl": 12.0,
-          "current": 20.7,
+          "current": 26.2,
           "status": "above_center",
           "interpretation": {
             "above_ucl": "🔴 極度恐慌 — 市場定價系統性風險",
@@ -95,7 +95,7 @@
     },
     "fmea_registry": {
       "description": "FMEA風險清冊：RPN = 嚴重度(S) × 發生度(O) × 偵測度(D)，1-10分，越高越要優先處理",
-      "updated_at": "2026-12-10T22:00:02.505114Z",
+      "updated_at": "2026-12-11T22:00:02.929389Z",
       "risk_items": [
         {
           "ticker": "NVDA",
@@ -227,7 +227,7 @@
     },
     "five_forces": {
       "description": "波特五力分析：1=很弱 5=很強。分數越高=該力量對產業利潤的壓力越大",
-      "updated_at": "2026-12-10T22:00:02.505152Z",
+      "updated_at": "2026-12-11T22:00:02.929435Z",
       "industries": {
         "AI_GPU": {
           "name": "AI 加速器（GPU/ASIC）",
@@ -377,7 +377,7 @@
     },
     "value_chain": {
       "description": "供應鏈價值圖：誰賺最多、誰最脆弱、利潤如何分配",
-      "updated_at": "2026-12-10T22:00:02.505161Z",
+      "updated_at": "2026-12-11T22:00:02.929446Z",
       "chains": {
         "AI_server": {
           "name": "AI 伺服器供應鏈",
@@ -516,7 +516,7 @@
     },
     "sector_baselines": {
       "description": "板塊分層基線：用層別法拆解，不被整體平均數騙",
-      "updated_at": "2026-12-10T22:00:02.506561Z",
+      "updated_at": "2026-12-11T22:00:02.936006Z",
       "sectors": {
         "AI晶片": {
           "tickers": [
@@ -862,7 +862,7 @@
     },
     "swot": {
       "description": "SWOT + TOWS策略矩陣：SO(用優勢抓機會)/WO(改弱點抓機會)/ST(用優勢防威脅)/WT(改弱點防威脅)",
-      "updated_at": "2026-12-10T22:00:02.506634Z",
+      "updated_at": "2026-12-11T22:00:02.936114Z",
       "companies": {
         "NVDA": {
           "strengths": [
@@ -958,7 +958,7 @@
     },
     "bcg_matrix": {
       "description": "BCG矩陣：按成長性和市場地位分類。明星(加碼)/金牛(收割)/問題兒童(觀察)/瘦狗(減碼)",
-      "updated_at": "2026-12-10T22:00:02.509349Z",
+      "updated_at": "2026-12-11T22:00:02.939557Z",
       "matrix": {
         "stars": {
           "label": "⭐ 明星（高成長+高市佔）",
