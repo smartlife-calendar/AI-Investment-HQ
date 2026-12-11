@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-11",
+  "generated_at": "2026-12-11T08:35:48.055509+08:00",
+  "filter": "vol_ratio >= 2.0",
+  "count": 2,
+  "stocks": [
+    {
+      "symbol": "NIO",
+      "name": "NIO Inc.",
+      "price": 2.48,
+      "change_pct": 7.36,
+      "vol_ratio": 2.6,
+      "volume": 101516018,
+      "avg_volume": 39044622
+    },
+    {
+      "symbol": "LYG",
+      "name": "Lloyds Banking Group Plc",
+      "price": 4.72,
+      "change_pct": -4.65,
+      "vol_ratio": 2.1,
+      "volume": 44958706,
+      "avg_volume": 21408907
+    }
+  ]
+}
