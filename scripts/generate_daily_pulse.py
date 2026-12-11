@@ -512,6 +512,31 @@ def update_articles_json(date_str, title, filename, article_type='pulse'):
     
     gh_put('blog/articles.json', json.dumps(articles, ensure_ascii=False, indent=2),
            f'articles.json: {date_str}')
+    
+    # Update sitemap
+    update_sitemap(date_str, filename)
+
+
+def update_sitemap(date_str, filename):
+    """Add new article to sitemap.xml."""
+    sitemap_path = '/data/workspace/sitemap.xml'
+    try:
+        with open(sitemap_path, 'r') as f:
+            content = f.read()
+        
+        url = f'https://stockiq.tw/blog/{filename}'
+        if url in content:
+            print(f'  📍 Already in sitemap: {filename}')
+            return
+        
+        new_entry = f'  <url><loc>{url}</loc><lastmod>{date_str}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>'
+        content = content.replace('</urlset>', new_entry + '\n</urlset>')
+        
+        with open(sitemap_path, 'w') as f:
+            f.write(content)
+        print(f'  📍 Sitemap updated: {filename}')
+    except Exception as e:
+        print(f'  ⚠️ Sitemap update failed: {e}')
 
 
 def main():
