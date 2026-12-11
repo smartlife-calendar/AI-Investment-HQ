@@ -1,55 +1,294 @@
 {
   "generated_at": "2026-12-11T03:20:00Z",
-  "last_updated": "2026-12-11",
-  
+  "last_updated": "2026-12-11T05:50:00Z",
   "capex_landscape": {
-    "summary": "2027 hyperscaler AI capex 預估 $1.2 兆，但裂痕已出現",
+    "summary": "2027 hyperscaler AI capex 預估 $1.2 兆，但 Nscale 停工揭開融資裂痕",
     "bull_signals": [
-      {"source": "Goldman Sachs", "data": "Hyperscaler AI capex 2027 預估 $1.2T (+50% YoY)"},
-      {"source": "I/O Fund", "data": "AI capex 累計將突破 $1T"},
-      {"source": "Apollo", "data": "AI capex 增速是 2000s 房地產泡沫的 2 倍"}
+      {
+        "source": "Goldman Sachs",
+        "data": "Hyperscaler AI capex 2027 預估 $1.2T (+50% YoY)"
+      },
+      {
+        "source": "I/O Fund",
+        "data": "AI capex 累計將突破 $1T"
+      },
+      {
+        "source": "Apollo",
+        "data": "AI capex 增速是 2000s 房地產泡沫的 2 倍"
+      },
+      {
+        "source": "AVGO FY2026 Q4",
+        "data": "FY2027 AI 營收目標上修 $1,150B→$1,250B，5家前沿模型客戶全在手"
+      }
     ],
     "bear_signals": [
-      {"source": "Bloomberg", "data": "Neocloud 支出預估砍 40%"},
-      {"source": "CNBC", "data": "Google/MSFT 推遲提高 capex 預估"},
-      {"source": "Gartner", "data": "AI datacenter capex 不可持續，$3.5T 減記風險"},
-      {"source": "Apollo/Slok", "data": "Fed 在打錯仗，AI capex 有冷卻跡象"}
+      {
+        "source": "Bloomberg",
+        "data": "Neocloud 支出預估砍 40%"
+      },
+      {
+        "source": "CNBC",
+        "data": "Google/MSFT 推遲提高 capex 預估"
+      },
+      {
+        "source": "Gartner",
+        "data": "AI datacenter capex 不可持續，$3.5T 減記風險"
+      },
+      {
+        "source": "Apollo/Slok",
+        "data": "Fed 在打錯仗，AI capex 有冷卻跡象"
+      },
+      {
+        "source": "Nscale 停工",
+        "data": "Monarch 園區因融資困難暫停施工，$300B 資金缺口",
+        "date": "2026-12-10"
+      },
+      {
+        "source": "MimiVsJames 分析",
+        "data": "未來2年受融資影響 AI DC capex: $1,093-1,124B，涉及 15.68 GW"
+      }
     ],
-    "implication": "Bull 看總量，Bear 看邊際變化。Goldman 的 $1.2T 是 total 預估，但 Google/MSFT 推遲增加 capex 是邊際信號。"
+    "implication": "定價邏輯已改變: 從「AI 需求有多大」→「財務結構能不能撐得住」。Backlog 品質被質疑。"
   },
-
+  "at_risk_projects": {
+    "summary": "融資環境惡化下可能受影響的 AI DC 項目",
+    "total_capex_at_risk_b": "1,093-1,124",
+    "total_capacity_at_risk_gw": 15.68,
+    "projects": [
+      {
+        "operator": "Nscale",
+        "site": "Monarch, West Virginia",
+        "investment_b": 690,
+        "capacity_gw": 6.5,
+        "status": "停工中",
+        "detail": "ANT $446B 六年合約，2月前需完成融資否則 ANT 可終止。NVDA 擔保談判拖延。IPO 延後、凍結招聘、延遲付款。",
+        "chips": "NVIDIA Vera Rubin (下一代)",
+        "power": "表後發電 (CAT 2GW 天然氣機組)",
+        "phase1_mw": 460
+      },
+      {
+        "operator": "SB Energy (軟銀)",
+        "site": "PORTS-Pike, Ohio",
+        "investment_b": 1760,
+        "capacity_gw": 8.0,
+        "status": "規劃中",
+        "detail": "軟銀支持的美國能源與 DC 基建公司"
+      },
+      {
+        "operator": "IREN",
+        "investment_b": 150,
+        "status": "監控中"
+      },
+      {
+        "operator": "CORZ",
+        "investment_b": 44,
+        "capacity_gw": 0.53,
+        "status": "監控中"
+      },
+      {
+        "operator": "APLD",
+        "investment_b": "33-39",
+        "capacity_gw": 0.30,
+        "status": "監控中"
+      },
+      {
+        "operator": "FRMI",
+        "investment_b": "20-30",
+        "status": "監控中"
+      }
+    ],
+    "not_included": "ORCL, CRWV, NBIS, Lambda — 避免重複計算",
+    "implication": "即使工程只延後 6-12 個月 → 整個供應鏈 2027-2028 營收/獲利下修"
+  },
+  "financing_risk_chain": {
+    "summary": "AI 信用風險傳導路徑: Fed升息 → 融資成本 → Neocloud停工 → 設備商backlog → 晶片商表外擔保",
+    "fed_policy": {
+      "current_rate": "4.00-4.25%",
+      "dot_plot_2027": "中位數 4.6% (9人2碼, 8人3碼, 只差1人)",
+      "long_run_rate": "3.2% → 3.4% (地板墊高)",
+      "warsh_stance": "金融條件「稱不上緊」，不會因股市下跌停止升息",
+      "scenarios": {
+        "A_2hikes": {"probability_pct": 50, "terminal_rate": "4.50-4.75%"},
+        "B_3hikes": {"probability_pct": 30, "terminal_rate": "5.00%"},
+        "C_credit_crisis_stop": {"probability_pct": 20, "note": "信用危機迫使提前停"}
+      }
+    },
+    "avgo_residual_guarantees": {
+      "current_b": 15,
+      "projected_fy2027_end_b": 500,
+      "growth": "1年內 33x",
+      "deals": [
+        {
+          "lenders": "Apollo, Blackstone",
+          "amount_b": 350,
+          "avgo_guarantee_b": 290,
+          "client": "Anthropic"
+        },
+        {
+          "lenders": "BofA, Citi, MS, Blackstone",
+          "amount_b": 630,
+          "avgo_guarantee_b": 435,
+          "client": "Anthropic",
+          "structure": "SPV 買 AVGO 設備 → 租給 ANT → AVGO 擔保殘值",
+          "delivery": "2027 年開始交付"
+        }
+      ],
+      "wrong_way_risk": "AI 需求弱時觸發 → XPU 客製化轉手困難 → AVGO 自身訂單也弱",
+      "vs_debt": "$500B 接近 AVGO 總債務規模",
+      "cfo_claim": "Broadcom is neither a lender nor a borrower",
+      "hock_tan": "稱擔保為客戶的 crutches (拐杖)，期待客戶長大後擺脫"
+    },
+    "nvda_off_balance": {
+      "total_b": "6,000+",
+      "note": "NVDA 表外融資已超 $6,000B，如 neocloud 無法轉售產能 → NVDA 承諾買下"
+    },
+    "cat_dual_exposure": {
+      "order_exposure_b": 14,
+      "pct_of_backlog": 1.8,
+      "total_backlog_b": 781,
+      "credit_exposure": "CAT Financial 設備融資 — 同時是供應商和債權人",
+      "equipment": "2GW 快速反應天然氣發電機組，2026/9-2027/8 交貨",
+      "note": "部分設備已運到工地"
+    },
+    "contagion_path": [
+      "Fed 升息 → 資金成本↑",
+      "Neocloud 融資困難 (CCC 利差 1,100-1,200bp)",
+      "工程停工/延遲 (Nscale, 可能 NBIS)",
+      "設備商 backlog 品質↓ (CAT, GEV, VRT, BE)",
+      "晶片商表外擔保 (AVGO $500B, NVDA $6,000B+)",
+      "供應鏈 2027-2028 營收/獲利下修"
+    ],
+    "directly_impacted_tickers": ["CAT", "GEV", "VRT", "BE", "NVDA", "CRWV", "NBIS", "IREN", "AVGO"]
+  },
+  "avgo_financials": {
+    "fy2026_q4": {
+      "revenue_b": 354,
+      "revenue_yoy_pct": 97,
+      "ai_revenue_b": 223,
+      "ai_yoy_pct": 245,
+      "fcf_rate_pct": 37.7,
+      "fcf_rate_prev_pct": 46.2,
+      "ar_days": 51,
+      "ar_days_prev": 42,
+      "gross_margin_pct": 72.6,
+      "gross_margin_trend": "77.9→72.6→Q1 71%"
+    },
+    "fy2027_guidance": {
+      "ai_revenue_target_b": 1250,
+      "q1_revenue_b": 387,
+      "q1_ai_revenue_b": 260,
+      "q1_gross_margin_pct": 71,
+      "q1_op_margin_pct": 66
+    },
+    "fy2028": {
+      "target_b": 2300,
+      "mgmt_stance": "動能持續但不願上修",
+      "market_belief": "市場不信 — PE 只 16x",
+      "implied_growth_pct": 84,
+      "note": "需要再加速 (季增率 18.5% vs FY27 的 12.4%)"
+    },
+    "valuation": {
+      "price_as_of": "2026-12-08",
+      "price": 312.04,
+      "safety_margin_range": "$260-290",
+      "fair_value_range": "$290-390",
+      "implied": "折現率 10%, FY2028 達標, 之後 3-4% 成長"
+    },
+    "supply_chain_signals": {
+      "bottlenecks": ["晶圓", "記憶體", "載板"],
+      "scale_up_timing": "2027H2 開始，2028 確定成長",
+      "intra_rack": "仍以銅為主 (CPO 偏保守)",
+      "xpu_vs_gpu": "分化而非取代，5家客戶各需客製"
+    }
+  },
+  "monitoring_indicators": {
+    "inflation": {
+      "metric": "核心 PCE 月增率",
+      "threshold": "連2月 ≤0.2% = 政策轉折信號",
+      "current": "CPI 11月核心月增 0.2% (改善), 年增 2.9% (新高)",
+      "next_data": "12/23 PCE"
+    },
+    "labor": {
+      "metric": "失業率",
+      "threshold": ">4.3% = 劇本C (信用危機停)",
+      "current": "4.0%",
+      "warsh_focus": "初領失業金4週均線 (191,750 = 1969年來最低)"
+    },
+    "credit": {
+      "metric": "CCC 級公司債利差",
+      "current_bp": "1,100-1,200",
+      "status": "已進入困境區間 (>1,000bp)",
+      "note": "整體高收益債仍平靜 — 壓力集中在最弱企業"
+    },
+    "treasury": {
+      "metric": "10Y 殖利率",
+      "threshold": ">5.3% = 新問題",
+      "current": "~4.92%",
+      "curve": "2Y-10Y 利差 ~16bp (持續趨平)"
+    },
+    "recession_sectors": {
+      "metric": "銀行+原物料板塊",
+      "note": "持續破低 = 市場交易衰退預期",
+      "12_10": "原物料 -3.9%, 工業 -3.6%, 銀行 -3.0%"
+    },
+    "worst_case_drawdown": {
+      "model": "2018年溫和升息週期",
+      "avg_drawdown_pct": 20,
+      "spy_target": 6255,
+      "qqq_target": 580,
+      "remaining_downside_spy_pct": 11.2,
+      "remaining_downside_qqq_pct": 8.2
+    }
+  },
   "power_infrastructure": {
     "summary": "電力是 datacenter 最大瓶頸，北美 pipeline 7,481 MW 創紀錄",
     "us": {
       "pipeline_mw": 7481,
       "note": "6 個月 supply — 創紀錄但來不及",
-      "nuclear_restart": {"capacity_gw": 2.25, "backers": ["Microsoft", "Google"], "note": "3 座核電廠重啟"},
-      "google_constellation": {"capacity_gw": 3.6, "type": "電力合約"},
-      "southern_electric": {"pipeline_gw": 17, "note": "AI 電力需求進入 utility 財務模型"}
+      "nuclear_restart": {
+        "capacity_gw": 2.25,
+        "backers": ["Microsoft", "Google"],
+        "note": "3 座核電廠重啟"
+      },
+      "google_constellation": {
+        "capacity_gw": 3.6,
+        "type": "電力合約"
+      },
+      "southern_electric": {
+        "pipeline_gw": 17,
+        "note": "AI 電力需求進入 utility 財務模型"
+      },
+      "behind_the_meter": {
+        "example": "Nscale Monarch — 自建天然氣發電 (CAT 2GW)",
+        "risk": "不經電網 → 完全依賴項目融資"
+      }
     },
     "bottleneck": "The grid will fall short of AI power needs — Utility Dive",
-    "implication": "電力瓶頸 = 有錢蓋不完 = CEG/VST 等能源股受惠但也有過度樂觀風險"
+    "implication": "電力瓶頸 = 有錢蓋不完 = CEG/VST 受惠但 backlog 品質風險上升"
   },
-
   "global_expansion": {
     "summary": "Sovereign AI 推動全球擴張，但多數還在紙上",
     "regions": [
-      {"region": "日本", "data": "村田 $12.6B datacenter 投資", "stage": "談判中"},
-      {"region": "以色列", "data": "加速 datacenter 建設，目標 AI 超級大國", "stage": "建設中"},
-      {"region": "希臘", "data": "雅典 datacenter boom，居民反對", "stage": "建設中"},
+      {"region": "日本", "data": "村田 $12.6B DC 投資 + SB Energy 軟銀", "stage": "建設中"},
+      {"region": "以色列", "data": "加速 DC 建設", "stage": "建設中"},
+      {"region": "希臘", "data": "雅典 DC boom，居民反對", "stage": "建設中"},
       {"region": "沙烏地/UAE", "data": "Sovereign AI 投資", "stage": "規劃中"},
       {"region": "印度", "data": "GW 級公告多但實際運營落差大", "stage": "公告 >> 實際"},
-      {"region": "東南亞", "data": "馬來西亞/印尼 datacenter 熱潮", "stage": "建設中"}
-    ],
-    "market_size": {"2032_forecast_b": 84.52, "cagr_pct": 25.8},
-    "implication": "全球擴張利好設備商 (AMAT/LRCX) 和 IP 授權 (ARM)，但多數 sovereign AI 項目時程不確定"
+      {"region": "東南亞", "data": "馬來西亞/印尼 DC 熱潮", "stage": "建設中"}
+    ]
   },
-
   "ai_application_revenue": {
-    "summary": "AI 應用進入 ROI 驗證期，Anthropic 爆炸成長 vs OpenAI 落後目標",
+    "summary": "AI 應用進入 ROI 驗證期。CapEx 回收需 $200B+/年，目前 ~$150B",
+    "capex_payback": {
+      "annual_depreciation_b": 240,
+      "revenue_needed_b": "200+",
+      "current_estimate_b": 150,
+      "gap_b": 50,
+      "goldman_question": "高盛: 需 $3,000B AI 營收支撐 2026-2027 capex"
+    },
     "frontier_labs": [
-      {"company": "Anthropic", "arr_b": 65, "as_of": "2026-07", "trend": "爆炸性成長"},
-      {"company": "OpenAI", "note": "ARR 比投資人預估低 $20B", "trend": "落後目標"}
+      {"company": "Anthropic", "arr_b": 65, "as_of": "2026-07", "trend": "爆炸性成長", "note": "已上市。Nscale 和 SPV 融資的算力客戶"},
+      {"company": "OpenAI", "note": "ARR 比目標低 $20B, year-end push 衝刺中", "trend": "落後目標"}
     ],
     "ai_native_apps": [
       {"company": "Canva", "users_m": 260, "revenue_b": 3.5},
@@ -57,27 +296,55 @@
       {"company": "Cursor/Windsurf", "category": "AI coding", "note": "快速成長"}
     ],
     "enterprise_ai": {
-      "gartner": "Agentic AI 將吃掉 $234B SaaS 支出 (到2030)",
-      "mckinsey": "企業 AI 採用走向 ROI 階段",
-      "bcg": "Agentic AI value formula 已定義",
-      "disruption": "SaaSpocalypse 論述: AI agent 擠壓 SaaS 毛利和成長"
+      "gartner_agentic_b": 234,
+      "gartner_target_year": 2030,
+      "annual_shift_b": 58,
+      "note": "不是新增市場，是替代傳統 SaaS"
     },
-    "implication": "AI 應用營收是 capex 能否回收的關鍵。Anthropic $65B ARR 證明需求端不是問題，但 OpenAI 落後 = 不是所有人都能贏。"
+    "margin_inversion": {
+      "frontier_labs": "50-60%",
+      "ai_native_saas": "60-70%",
+      "traditional_saas": "70-80%",
+      "note": "毛利最高的成長最慢，倒掛結構"
+    },
+    "sp500_ai_disclosure": {
+      "can_describe_ai_impact_pct": 13,
+      "can_quantify_ai_profit_pct": 3,
+      "source": "Goldman/高盛 Q3 法說會統計"
+    }
   },
-
   "neocloud_ecosystem": {
-    "players": ["CoreWeave", "Nebius", "Lambda", "Crusoe", "Groq"],
-    "risk": "Gartner 警告 neocloud capex 不可持續，Bloomberg 砍預估 40%",
-    "implication": "Neocloud 是 NVDA GPU 最大買家之一。如果 neocloud 冷卻 → NVDA 訂單受影響"
+    "players": ["CoreWeave", "Nebius", "Lambda", "Crusoe", "Groq", "Nscale", "IREN", "APLD", "CORZ"],
+    "risk": "高度依賴舉債和募資。客戶簽多年租約但蓋廠和買 GPU 要先付。融資困難 → 停工",
+    "nscale_detail": "IPO延後、凍結招聘、延遲付款、放棄 Anyscale $16.5B 收購",
+    "nbis_risk": "傳聞賓州 AI 據點也在延遲",
+    "business_model_weakness": "資本需求大 + 客戶長租約 + 先付後收 + 高度依賴外部融資"
   },
-
   "supply_chain_impact": {
-    "layer_1_design": "出口管制 + capex 冷卻 = NVDA 雙重壓力。ARM IP 受惠全球 sovereign AI",
-    "layer_2_foundry_equipment": "AMAT/LRCX 設備需求長期看好（全球擴張），但短期受管制影響。TSM 11月營收 YoY+63.5%",
-    "layer_3_memory": "HBM 供不應求支撐 MU。但如果 capex 冷卻 → HBM 需求也會放緩",
-    "layer_4_server": "關稅直接打 DELL/SMCI。電力瓶頸限制 server 出貨天花板",
+    "layer_1_design": "出口管制 + capex 冷卻 = NVDA 雙重壓力。AVGO XPU 客製化成長但殘值擔保風險。ARM IP 受惠全球 sovereign AI",
+    "layer_2_foundry_equipment": "AMAT/LRCX 設備需求長期看好但短期受管制。載板被 AVGO 列為供應瓶頸（與晶圓/記憶體並列）",
+    "layer_3_memory": "HBM 供不應求支撐 MU。AVGO XPU 記憶體含量持續上升 → 壓毛利。HBM4 仍靠其他來源驗證",
+    "layer_4_server": "關稅直接打 DELL/SMCI。電力瓶頸限制出貨天花板。CAT 發電設備 = 新供應鏈環節",
     "layer_5_cloud": "MSFT/GOOG/AMZN 推遲 capex → 他們自己看到了什麼？",
-    "energy": "CEG/VST 受惠電力需求。核電重啟是 2-3 年時程",
-    "key_question": "capex 增速放緩但絕對值還在漲 — 市場在定價的是加速還是減速？"
-  }
+    "energy_power": "CEG/VST/CAT/GEV/BE — backlog 品質被質疑。CAT 是供應商也是債權人",
+    "key_question": "2028 是 AI 高原期? NVDA 和 AVGO 都對 2028 保守。大叔考慮 2027Q1 移倉到非AI/AI應用"
+  },
+  "latest_dc_stocks": [
+    {"ticker": "CEG", "desc": "核電(Constellation)", "price": 233.16, "change_pct": -3.78, "vol_ratio": 1.4},
+    {"ticker": "VST", "desc": "電力(Vistra)", "price": 131.62, "change_pct": -3.96, "vol_ratio": 1.2},
+    {"ticker": "EQIX", "desc": "Datacenter REIT", "price": 978.38, "change_pct": -3.66, "vol_ratio": 0.7},
+    {"ticker": "DLR", "desc": "Datacenter REIT", "price": 161.8, "change_pct": -5.14, "vol_ratio": 1.3},
+    {"ticker": "VRT", "desc": "冷卻/電力管理(Vertiv)", "price": 170.46, "change_pct": -7.87, "vol_ratio": 1.0},
+    {"ticker": "CAT", "desc": "天然氣發電設備+融資", "note": "Nscale 雙重曝險: 訂單+債權"},
+    {"ticker": "GEV", "desc": "電力設備", "note": "Neocloud backlog 品質風險"},
+    {"ticker": "BE", "desc": "燃料電池/微電網", "note": "季報承認 neocloud 信用風險"}
+  ],
+  "latest_ai_stocks": [
+    {"ticker": "CRM", "desc": "Salesforce(Agentforce)", "price": 169.42, "change_pct": -3.06, "vol_ratio": 1.4},
+    {"ticker": "NOW", "desc": "ServiceNow(AI)", "price": 79.95, "change_pct": -4.8, "vol_ratio": 1.2},
+    {"ticker": "PLTR", "desc": "Palantir(AI平台)", "price": 180.87, "change_pct": -4.0, "vol_ratio": 1.1},
+    {"ticker": "SNOW", "desc": "Snowflake(AI數據)", "price": 279.39, "change_pct": -4.4, "vol_ratio": 1.2},
+    {"ticker": "DDOG", "desc": "Datadog(監控)", "price": 174.41, "change_pct": -5.64, "vol_ratio": 0.9}
+  ],
+  "last_price_update": "2026-12-11T03:23:30Z"
 }

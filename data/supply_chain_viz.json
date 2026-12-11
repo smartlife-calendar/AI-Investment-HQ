@@ -173,5 +173,200 @@
   ],
   "cross_refs": [],
   "date": "2026-12-10",
-  "spy_change": 0
+  "spy_change": 0,
+  "fmea": [
+    {
+      "id": "F001",
+      "failure_mode": "Neocloud 融資斷裂",
+      "severity": 9,
+      "occurrence": 6,
+      "detection": 4,
+      "rpn": 216,
+      "status": "部分觸發",
+      "detail": "Nscale Monarch 已停工。SB Energy $1,760B 規模待觀察。15.68 GW 容量受影響。",
+      "trigger": "Nscale 2月前未完成 $300B 融資 → ANT 終止 $446B 合約",
+      "affected": [
+        "CRWV",
+        "NBIS",
+        "IREN",
+        "APLD",
+        "CORZ",
+        "CAT",
+        "GEV",
+        "VRT"
+      ],
+      "prev_rpn": 200,
+      "change": "O 從 5→6 (Nscale 停工 = 已發生), RPN 200→216"
+    },
+    {
+      "id": "F002",
+      "failure_mode": "NVDA 出口管制擴大",
+      "severity": 9,
+      "occurrence": 5,
+      "detection": 4,
+      "rpn": 180,
+      "status": "監控中",
+      "detail": "晶片出口管制擴大至更多國家/型號。NVDA 延遲提交季報，揭露資訊揭露控制無效。",
+      "trigger": "新管制規則涵蓋更多 AI 晶片型號或國家",
+      "affected": [
+        "NVDA",
+        "AMD",
+        "AVGO",
+        "TSM",
+        "ASML"
+      ]
+    },
+    {
+      "id": "F003",
+      "failure_mode": "Fed 升息超預期 (3碼)",
+      "severity": 8,
+      "occurrence": 5,
+      "detection": 3,
+      "rpn": 120,
+      "status": "監控中 — 只差1人",
+      "detail": "點陣圖: 8人3碼 vs 9人2碼。長期利率 3.4% (地板墊高)。核心PCE年增2.9%。",
+      "trigger": "核心 PCE 月增回到 0.3% / 失業率維持 ≤4.0%",
+      "affected": [
+        "全市場",
+        "高槓桿AI基建",
+        "neocloud"
+      ],
+      "monitoring": "12/23 PCE, 1/26 FOMC"
+    },
+    {
+      "id": "F004",
+      "failure_mode": "Fed 升息已確認 (第2碼)",
+      "severity": 7,
+      "occurrence": 10,
+      "detection": 1,
+      "rpn": 70,
+      "status": "已發生",
+      "detail": "12/9 升息至 4.00-4.25%。12:0 全票。Warsh: 金融條件稱不上緊。",
+      "affected": [
+        "利率敏感股",
+        "neocloud",
+        "房地產"
+      ]
+    },
+    {
+      "id": "F005",
+      "failure_mode": "AVGO 殘值擔保觸發 (錯向風險)",
+      "severity": 8,
+      "occurrence": 3,
+      "detection": 5,
+      "rpn": 120,
+      "status": "新增 — 曝險快速增長",
+      "detail": "1年內 $15B→$500B。SPV 買 XPU 設備租給 ANT。XPU 客製化轉手困難。接近 AVGO 總債務規模。",
+      "trigger": "ANT 付不出租金 + XPU 二手市場崩盤 → AVGO 被迫買回",
+      "affected": [
+        "AVGO"
+      ],
+      "wrong_way": "AI 需求弱時觸發 → AVGO 自己訂單也弱 → 雙重打擊",
+      "scenario_loss": {
+        "mild_5pct": "$25B",
+        "moderate_15pct": "$75B",
+        "severe_30pct": "$150B (= FY2026 半年+ FCF)"
+      }
+    },
+    {
+      "id": "F006",
+      "failure_mode": "CAT Backlog 信用風險",
+      "severity": 6,
+      "occurrence": 4,
+      "detection": 5,
+      "rpn": 120,
+      "status": "新增 — Nscale 曝險已確認",
+      "detail": "CAT 是 Monarch 天然氣發電設備供應商 + CAT Financial 是債權人。訂單 $14B/$781B (1.8%)。部分設備已交付。",
+      "trigger": "Nscale 無法付款 → CAT Financial 應收帳款提列準備",
+      "affected": [
+        "CAT"
+      ],
+      "contagion": "骨牌效應擴散到 GEV, VRT, BE — backlog 品質全面被質疑"
+    },
+    {
+      "id": "F007",
+      "failure_mode": "NVDA 表外融資風險",
+      "severity": 8,
+      "occurrence": 3,
+      "detection": 6,
+      "rpn": 144,
+      "status": "新增 — 規模已超 $6,000B",
+      "detail": "NVDA 替 neocloud 提供擔保/融資。如果 neocloud 無法轉售產能 → NVDA 承諾買下。",
+      "trigger": "多個 neocloud 同時無法履約",
+      "affected": [
+        "NVDA"
+      ]
+    },
+    {
+      "id": "F008",
+      "failure_mode": "AI CapEx 回收不足",
+      "severity": 8,
+      "occurrence": 4,
+      "detection": 6,
+      "rpn": 192,
+      "status": "監控中 — 缺口 ~$50B/年",
+      "detail": "$1.2T capex ÷ 5年 = $240B/年折舊。需 AI 應用層 >$200B/年營收。目前 ~$150B。Goldman: 需 $3,000B 總營收。",
+      "trigger": "2027 Q2 — Anthropic 未破 $100B + OpenAI 未追上目標",
+      "affected": [
+        "全 AI 供應鏈"
+      ],
+      "monitoring": "AVGO FY2027 Q1 (3月), AI 應用股季報"
+    },
+    {
+      "id": "F009",
+      "failure_mode": "2028 AI 高原期",
+      "severity": 7,
+      "occurrence": 4,
+      "detection": 7,
+      "rpn": 196,
+      "status": "新增 — NVDA+AVGO 均保守",
+      "detail": "AVGO FY2028 $2,300B 不願上修 (隱含成長率從翻倍降至84%)。市場 PE 只 16x = 不信 2028。大叔考慮 2027Q1 移倉。",
+      "trigger": "2027 Q1 財報 2028 展望仍不透明",
+      "affected": [
+        "NVDA",
+        "AVGO",
+        "TSM",
+        "AI基建股"
+      ],
+      "hedge": "移倉到非AI或AI應用股"
+    },
+    {
+      "id": "F010",
+      "failure_mode": "信用危機系統性蔓延",
+      "severity": 10,
+      "occurrence": 2,
+      "detection": 4,
+      "rpn": 80,
+      "status": "尾部風險 — Mimi/大叔均提及",
+      "detail": "CCC利差 1,100-1,200bp (困境區間)。若擴散到高收益債 → 劇本C。可能觸發 Fed 提前轉向。",
+      "trigger": "多個 neocloud 連鎖違約 / 高收益債利差全面擴大",
+      "affected": [
+        "全市場"
+      ],
+      "monitoring": "CCC利差, HY利差, 銀行+原物料板塊是否持續破低",
+      "worst_case": "2018模式: SPY→6255(-11.2%), QQQ→580(-8.2%)"
+    }
+  ],
+  "fmea_updated": "2026-12-11T05:50:00Z",
+  "fmea_summary": {
+    "total_items": 10,
+    "triggered": 2,
+    "top3_rpn": [
+      {
+        "id": "F001",
+        "name": "Neocloud融資斷裂",
+        "rpn": 216
+      },
+      {
+        "id": "F009",
+        "name": "2028 AI高原期",
+        "rpn": 196
+      },
+      {
+        "id": "F008",
+        "name": "AI CapEx回收不足",
+        "rpn": 192
+      }
+    ]
+  }
 }
