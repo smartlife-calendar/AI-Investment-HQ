@@ -211,6 +211,61 @@ def run_newsroom():
         'findings': all_findings,
     }
 
+    # ── Price verification: cross-check with yfinance ──
+    print(f"\n  🔍 價格交叉驗證 (yfinance)...")
+    try:
+        import yfinance as yf
+        import warnings
+        warnings.filterwarnings("ignore")
+        
+        # Collect unique tickers from findings
+        supply_chain_tickers = [
+            'SPY','QQQ','NVDA','AMD','INTC','ARM','AVGO','TSM','AMAT','LRCX','ASML',
+            'MU','SNDK','DELL','SMCI','MSFT','GOOG','AMZN','META','^VIX'
+        ]
+        data = yf.download(supply_chain_tickers, period='3d', progress=False)
+        close = data['Close']
+        
+        verified = {}
+        for t in supply_chain_tickers:
+            col = t
+            try:
+                vals = close[col].dropna()
+                if len(vals) >= 2:
+                    price = float(vals.iloc[-1])
+                    prev = float(vals.iloc[-2])
+                    chg = round((price/prev - 1) * 100, 2)
+                    verified[t.replace('^','')] = {
+                        'price': round(price, 2),
+                        'prev': round(prev, 2),
+                        'change_pct': chg
+                    }
+            except: pass
+        
+        # Inject verified prices into findings
+        corrections = 0
+        for f in all_findings:
+            fd = f.get('data', {})
+            ticker = fd.get('ticker', fd.get('symbol', ''))
+            if ticker in verified:
+                v = verified[ticker]
+                old_chg = fd.get('change_pct', fd.get('pct_change'))
+                if old_chg is not None:
+                    try:
+                        if abs(float(old_chg) - v['change_pct']) > 1.0:
+                            corrections += 1
+                            fd['change_pct_unverified'] = old_chg
+                    except: pass
+                fd['change_pct'] = v['change_pct']
+                fd['price'] = v['price']
+                fd['price_verified'] = True
+        
+        # Store verified prices in report
+        report['verified_prices'] = verified
+        print(f"  ✅ {len(verified)} 支驗證完成, {corrections} 修正")
+    except Exception as e:
+        print(f"  ⚠️ 價格驗證失敗: {e}")
+
     # Save locally
     os.makedirs('/data/workspace/data', exist_ok=True)
     with open('/data/workspace/data/newsroom_report.json', 'w') as f:

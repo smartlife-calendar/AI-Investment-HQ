@@ -4,160 +4,99 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>聯準會升息 + 關稅 + 出口管制：三條線同時收緊 — StockIQ</title>
-<meta name="description" content="12/10 美股全面崩跌，半導體兩天內從全線漲到全線跌。三條政策線同時收緊，VIX 暴漲 26.5%。台股提前反映，加權指數 -4.6%。">
+<meta name="description" content="12/10 美股全面崩跌。Fed 升息、14 國關稅、晶片出口管制三線共振。VIX +26.5%。5 層供應鏈全跌，台股先行 -4.6%。SPC/FMEA/BCG 品質工具完整分析。">
 <style>
 :root {
-  --bg: #f8f9fb;
-  --card: #ffffff;
-  --card-border: #e5e7eb;
-  --text: #1a1a2e;
-  --text-dim: #6b7280;
-  --text-muted: #9ca3af;
-  --accent: #4f46e5;
-  --accent-light: #eef2ff;
-  --green: #059669;
-  --green-bg: #ecfdf5;
-  --green-border: #a7f3d0;
-  --red: #dc2626;
-  --red-bg: #fef2f2;
-  --red-border: #fecaca;
-  --amber: #d97706;
-  --amber-bg: #fffbeb;
-  --amber-border: #fde68a;
+  --bg: #f8f9fb; --card: #ffffff; --card-border: #e5e7eb;
+  --text: #1a1a2e; --text-dim: #6b7280; --text-muted: #9ca3af;
+  --accent: #4f46e5; --accent-light: #eef2ff;
+  --green: #059669; --green-bg: #ecfdf5; --green-border: #a7f3d0;
+  --red: #dc2626; --red-bg: #fef2f2; --red-border: #fecaca;
+  --amber: #d97706; --amber-bg: #fffbeb; --amber-border: #fde68a;
 }
 * { box-sizing: border-box; margin: 0; padding: 0 }
-body {
-  font-family: "Noto Sans TC","PingFang TC",-apple-system,system-ui,sans-serif;
-  background: var(--bg); color: var(--text);
-  line-height: 1.7; -webkit-font-smoothing: antialiased;
-}
+body { font-family: "Noto Sans TC","PingFang TC",-apple-system,system-ui,sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; -webkit-font-smoothing: antialiased }
 .topnav { background: #1e1b4b; padding: 12px 20px; text-align: center }
 .topnav a { color: #c7d2fe; text-decoration: none; font-size: 13px; margin: 0 10px }
 .topnav .brand { color: white; font-weight: 800; font-size: 17px }
 .page { max-width: 1200px; margin: 0 auto; padding: 20px 16px }
-.two-col {
-  display: grid;
-  grid-template-columns: 1fr 380px;
-  gap: 24px;
-  align-items: start;
-}
-.article-card {
-  background: var(--card); border: 1px solid var(--card-border);
-  border-radius: 14px; padding: 32px; box-shadow: 0 1px 3px rgba(0,0,0,.04);
-}
-.article-card h1 {
-  font-size: 22px; font-weight: 900; color: var(--text);
-  line-height: 1.35; margin-bottom: 6px;
-}
-.article-meta {
-  font-size: 12px; color: var(--text-muted);
-  padding-bottom: 16px; margin-bottom: 20px;
-  border-bottom: 1px solid var(--card-border);
-}
-.article-card h2 {
-  font-size: 16px; font-weight: 800; color: var(--text);
-  margin: 24px 0 8px; padding-top: 16px;
-  border-top: 1px solid #f3f4f6;
-}
+.two-col { display: grid; grid-template-columns: 1fr 400px; gap: 24px; align-items: start }
+.article-card { background: var(--card); border: 1px solid var(--card-border); border-radius: 14px; padding: 32px; box-shadow: 0 1px 3px rgba(0,0,0,.04) }
+.article-card h1 { font-size: 22px; font-weight: 900; line-height: 1.35; margin-bottom: 6px }
+.article-meta { font-size: 12px; color: var(--text-muted); padding-bottom: 16px; margin-bottom: 20px; border-bottom: 1px solid var(--card-border) }
+.article-card h2 { font-size: 16px; font-weight: 800; margin: 24px 0 8px; padding-top: 16px; border-top: 1px solid #f3f4f6 }
 .article-card h2:first-of-type { border-top: none; padding-top: 0 }
 .article-card p { font-size: 15px; color: #374151; margin-bottom: 12px }
 .article-card strong { color: var(--text) }
-.key-takeaway {
-  background: var(--red-bg); border: 1px solid var(--red-border);
-  border-radius: 10px; padding: 16px 20px; margin: 16px 0;
-}
-.key-takeaway .kt-title {
-  font-size: 13px; font-weight: 700; color: var(--red); margin-bottom: 6px;
-}
+.key-takeaway { background: var(--red-bg); border: 1px solid var(--red-border); border-radius: 10px; padding: 16px 20px; margin: 16px 0 }
+.key-takeaway .kt-title { font-size: 13px; font-weight: 700; color: var(--red); margin-bottom: 6px }
 .key-takeaway ol { margin: 0 0 0 20px; font-size: 14px; color: #374151 }
 .key-takeaway li { margin: 4px 0 }
-.key-takeaway strong { color: var(--text) }
-.prev-link {
-  background: var(--accent-light); border: 1px solid #c7d2fe;
-  border-radius: 8px; padding: 10px 14px; margin: 16px 0;
-  font-size: 13px; color: var(--accent);
-}
+.prev-link { background: var(--accent-light); border: 1px solid #c7d2fe; border-radius: 8px; padding: 10px 14px; margin: 16px 0; font-size: 13px; color: var(--accent) }
 .prev-link a { color: var(--accent); font-weight: 600 }
-.scenario-box {
-  background: #f9fafb; border: 1px solid var(--card-border);
-  border-radius: 10px; padding: 14px 18px; margin: 10px 0;
-}
-.scenario-box .s-label {
-  font-size: 12px; font-weight: 700; border-radius: 4px;
-  padding: 2px 8px; display: inline-block; margin-bottom: 6px;
-}
+
+/* Quality tool boxes */
+.qt-box { border-radius: 10px; padding: 14px 18px; margin: 14px 0; font-size: 13px }
+.qt-spc { background: #fef3c7; border: 1px solid #fcd34d }
+.qt-spc .qt-label { color: #92400e; font-weight: 700 }
+.qt-fmea { background: #fee2e2; border: 1px solid #fca5a5 }
+.qt-fmea .qt-label { color: #991b1b; font-weight: 700 }
+.qt-bcg { background: #dbeafe; border: 1px solid #93c5fd }
+.qt-bcg .qt-label { color: #1e40af; font-weight: 700 }
+.qt-vc { background: #f0fdf4; border: 1px solid #86efac }
+.qt-vc .qt-label { color: #166534; font-weight: 700 }
+.qt-box p { font-size: 13px; margin: 4px 0 0; color: #374151 }
+
+.scenario-box { background: #f9fafb; border: 1px solid var(--card-border); border-radius: 10px; padding: 14px 18px; margin: 10px 0 }
+.scenario-box .s-label { font-size: 12px; font-weight: 700; border-radius: 4px; padding: 2px 8px; display: inline-block; margin-bottom: 6px }
 .scenario-box.bull .s-label { background: var(--green-bg); color: var(--green) }
 .scenario-box.bear .s-label { background: var(--red-bg); color: var(--red) }
 .scenario-box p { font-size: 13px; margin: 0; color: #4b5563 }
-.confidence {
-  background: var(--accent-light); border: 1px solid #c7d2fe;
-  border-radius: 10px; padding: 14px 18px; margin-top: 20px;
-}
+.confidence { background: var(--accent-light); border: 1px solid #c7d2fe; border-radius: 10px; padding: 14px 18px; margin-top: 20px }
 .confidence .c-row { display: flex; gap: 8px; align-items: baseline; margin: 3px 0; font-size: 13px }
-.confidence .c-label { color: var(--text-dim); min-width: 60px }
+.confidence .c-label { color: var(--text-dim); min-width: 70px }
 .confidence .c-val { font-weight: 600; color: var(--text) }
 
 /* Chain sidebar */
-.chain-card {
-  background: var(--card); border: 1px solid var(--card-border);
-  border-radius: 14px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.04);
-  position: sticky; top: 16px;
-}
-.chain-title { font-size: 14px; font-weight: 800; color: var(--text); margin-bottom: 4px }
+.chain-card { background: var(--card); border: 1px solid var(--card-border); border-radius: 14px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.04); position: sticky; top: 16px }
+.chain-title { font-size: 14px; font-weight: 800; margin-bottom: 4px }
 .chain-sub { font-size: 11px; color: var(--text-muted); margin-bottom: 12px }
 .m-layer { margin-bottom: 2px; background: #fafbfc; border: 1px solid #f0f1f3; border-radius: 10px; padding: 10px }
 .m-layer-head { display: flex; align-items: center; gap: 6px; margin-bottom: 8px }
 .m-icon { width: 22px; height: 22px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800; color: white; flex-shrink: 0 }
-.m-icon.l1 { background: #4f46e5 } .m-icon.l2 { background: #7c3aed }
-.m-icon.l3 { background: #db2777 } .m-icon.l4 { background: #d97706 }
-.m-icon.l5 { background: #059669 }
-.m-layer-name { font-size: 12px; font-weight: 700; color: var(--text) }
+.m-icon.l1 { background: #4f46e5 } .m-icon.l2 { background: #7c3aed } .m-icon.l3 { background: #db2777 } .m-icon.l4 { background: #d97706 } .m-icon.l5 { background: #059669 }
+.m-layer-name { font-size: 12px; font-weight: 700 }
 .m-layer-gm { font-size: 10px; color: var(--text-muted); margin-left: auto }
+.m-layer-avg { font-size: 10px; font-weight: 700; color: var(--red); margin-left: 4px }
 .m-nodes { display: flex; gap: 4px; flex-wrap: wrap }
-.m-node {
-  position: relative; background: white; border: 1.5px solid var(--card-border);
-  border-radius: 8px; padding: 6px 10px; min-width: 70px;
-  cursor: pointer; transition: all .2s;
-}
+.m-node { position: relative; background: white; border: 1.5px solid var(--card-border); border-radius: 8px; padding: 6px 10px; min-width: 70px; cursor: default; transition: all .2s }
 .m-node:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,.08) }
-.m-node.up { border-color: #bbf7d0 }
-.m-node.down { border-color: #fecaca }
-.m-node .m-sym { font-size: 12px; font-weight: 800; color: var(--text) }
+.m-node.up { border-color: #bbf7d0 } .m-node.down { border-color: #fecaca }
+.m-node .m-sym { font-size: 12px; font-weight: 800 }
 .m-node .m-chg { font-size: 11px; font-weight: 700 }
-.m-node .m-chg.pos { color: var(--green) }
-.m-node .m-chg.neg { color: var(--red) }
+.m-node .m-chg.pos { color: var(--green) } .m-node .m-chg.neg { color: var(--red) }
 .m-node .m-gm { font-size: 9px; color: var(--text-muted) }
+.m-node .m-price { font-size: 9px; color: var(--text-muted) }
+.m-node .xb { position: absolute; top: -5px; right: -5px; background: var(--amber); color: white; border-radius: 50%; width: 15px; height: 15px; font-size: 9px; font-weight: 800; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 4px rgba(217,119,6,.4) }
 .flow-sep { text-align: center; font-size: 9px; color: var(--text-muted); padding: 1px 0 }
 .vs-mini { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 12px }
 .vs-mini-card { border-radius: 8px; padding: 10px; text-align: center }
 .vs-mini-card.bull { background: var(--green-bg); border: 1px solid var(--green-border) }
 .vs-mini-card.bear { background: var(--red-bg); border: 1px solid var(--red-border) }
 .vs-mini-card .vm-num { font-size: 20px; font-weight: 900 }
-.vs-mini-card.bull .vm-num { color: var(--green) }
-.vs-mini-card.bear .vm-num { color: var(--red) }
+.vs-mini-card.bull .vm-num { color: var(--green) } .vs-mini-card.bear .vm-num { color: var(--red) }
 .vs-mini-card .vm-label { font-size: 10px; color: var(--text-dim) }
-
-/* Timeline */
-.timeline { margin: 12px 0; padding: 0 }
+.timeline { margin: 12px 0 }
 .tl-item { display: flex; gap: 10px; padding: 6px 0; border-bottom: 1px solid #f3f4f6; font-size: 12px }
 .tl-date { color: var(--text-muted); min-width: 44px; font-weight: 600 }
 .tl-body { color: #374151; flex: 1 }
-.tl-body .neg { color: var(--red); font-weight: 700 }
-.tl-body .pos { color: var(--green); font-weight: 700 }
-
-/* TW section */
-.tw-card {
-  background: var(--card); border: 1px solid var(--card-border);
-  border-radius: 14px; padding: 16px; margin-top: 12px;
-  box-shadow: 0 1px 3px rgba(0,0,0,.04);
-}
-.tw-title { font-size: 13px; font-weight: 800; color: var(--text); margin-bottom: 8px }
+.tl-body .neg { color: var(--red); font-weight: 700 } .tl-body .pos { color: var(--green); font-weight: 700 }
+.tw-card { background: var(--card); border: 1px solid var(--card-border); border-radius: 14px; padding: 16px; margin-top: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.04) }
+.tw-title { font-size: 13px; font-weight: 800; margin-bottom: 8px }
 .tw-row { display: flex; justify-content: space-between; padding: 4px 0; font-size: 12px; border-bottom: 1px solid #f9fafb }
-.tw-name { color: var(--text) }
-.tw-chg { font-weight: 700 }
-
 .disclaimer { text-align: center; padding: 20px; font-size: 11px; color: var(--text-muted); margin-top: 24px }
 .disclaimer a { color: var(--accent); text-decoration: none }
+.verified-badge { display: inline-block; background: #dcfce7; color: #166534; font-size: 10px; font-weight: 600; padding: 1px 6px; border-radius: 4px; margin-left: 6px }
 @media (max-width: 860px) { .two-col { grid-template-columns: 1fr } .chain-card { position: static } }
 </style>
 </head>
@@ -176,7 +115,11 @@ body {
 <div class="article-card">
 
 <h1>聯準會升息 + 關稅 + 出口管制：三條線同時收緊</h1>
-<div class="article-meta">StockIQ 數據矛盾日報 ｜ 2026-12-11 週五 ｜ 12 個 AI 記者 · 46 條情報 · 19 條重要訊號</div>
+<div class="article-meta">
+  StockIQ 數據矛盾日報 ｜ 2026-12-11 週五 ｜ 12 個 AI 記者 · 71 條情報 · 40 條重要訊號<br>
+  題材篩選：<strong>政策衝擊</strong>（5 條政策線）＋ VIX 暴漲（+26.5%）＋ 供應鏈 5 層全跌
+  <span class="verified-badge">✅ 價格已交叉驗證</span>
+</div>
 
 <p><strong>核心判斷：12/9 半導體全線漲、12/10 全線跌。不是「市場反覆」，是三條政策線在 48 小時內同時收緊：聯準會升息 25bp、14 國關稅提案、晶片出口管制擴大。昨天的「劇本 B」正在驗證。</strong></p>
 
@@ -188,9 +131,9 @@ body {
 <div class="key-takeaway">
   <div class="kt-title">🔴 今天該做什麼</div>
   <ol>
-    <li><strong>不要抄底。</strong>VIX 26.2 接近 UCL(35)，但三條政策線都還沒落地。等明確的政策文本，不是新聞標題。</li>
-    <li><strong>看 AVGO 能不能撐住。</strong>全場唯一收漲 +2.0%，Citi 推薦是短期支撐還是逆勢指標？如果 AVGO 明天也跌，代表資金連最後的避風港都撤了。</li>
-    <li><strong>MU 12/18 財報的意義改變了。</strong>不再只是「回購還是需求」的問題。現在是：在升息 + 管制雙壓下，MU 的前瞻還敢不敢上修？</li>
+    <li><strong>不要抄底。</strong>VIX 26.2 已進入 SPC 管制圖的黃色區域（UCL 75%），三條政策線都還沒落地。等明確的政策文本。</li>
+    <li><strong>看 AVGO 能不能撐住。</strong>全場唯一收漲 +2.0%。如果 AVGO 明天也跌，代表資金連最後的避風港都撤了。</li>
+    <li><strong>MU 12/18 財報的意義改變了。</strong>不再只是「回購還是需求」。現在是：在升息 + 管制雙壓下，前瞻還敢不敢上修？</li>
   </ol>
 </div>
 
@@ -198,130 +141,179 @@ body {
 
 <p>12/9：MU <strong>+11.1%</strong>、AMD <strong>+4.5%</strong>、SMCI <strong>+6.8%</strong>。我們寫了「半導體全線漲，大盤在跌，兩邊不可能同時對」。</p>
 
-<p>12/10：AMAT <strong>-8.9%</strong>、AMD <strong>-6.9%</strong>、DELL <strong>-6.8%</strong>、NVDA <strong>-5.5%</strong>、MU <strong>-4.0%</strong>。SPY <strong>-2.9%</strong> 至 703.50。VIX 從 20.7 暴漲到 <strong>26.2</strong>（+26.5%）。</p>
+<p>12/10：供應鏈五層全面下跌。設計端平均 <strong>-6.4%</strong>、設備端 <strong>-6.4%</strong>、記憶體 <strong>-6.3%</strong>、伺服器 <strong>-6.5%</strong>、雲端 <strong>-2.7%</strong>。SPY <strong>-2.9%</strong> 至 703.50。QQQ <strong>-3.2%</strong>。VIX 從 20.7 暴漲到 <strong>26.2</strong>（+26.5%）。</p>
 
-<p>兩天淨效果：<strong>MSFT -7.4%</strong> 是最大受害者。<strong>MU +6.7%</strong> 還是正的（12/9 漲太多還沒吐完）。<strong>AVGO +3.4%</strong> 唯一倖存。</p>
+<div class="qt-box qt-spc">
+  <div class="qt-label">📊 SPC 管制圖 — VIX 波動率</div>
+  <p>中心線(CL) = 20.0 ｜ UCL = 35.0 ｜ 當前 = <strong>26.2</strong><br>
+  狀態：<strong>🟡 黃色警戒</strong> — 超過 UCL 的 75% 位置 (26.25)<br>
+  前一日：20.7（管制內）→ 今日 26.2 → 單日跳 +5.5 點<br>
+  歷史參考：VIX 破 30 通常對應 SPY -5% 以上回調。目前還差 3.8 點。</p>
+</div>
 
-<h2>三條線</h2>
+<p>兩天淨效果最慘的是 <strong>MSFT -7.4%</strong>（連跌兩天，12/9 就已經 -4.0%）。<strong>SNDK -8.6%</strong> 是單日最慘，盤後續跌至 82.93。<strong>MU +6.7%</strong> 兩天淨值還是正的（12/9 漲太多還沒吐完）。</p>
 
-<p><strong>第一條：聯準會升息 25bp。</strong> CBS、PBS 同步報導。Trump 施壓降息（直接寫信給 Fed 官員），但 Fed 堅持升。這不是意外 — FMEA 裡 Fed 動態是長期監控項。但時間點撞上另外兩條線，形成共振。</p>
+<h2>三條政策線</h2>
 
-<p><strong>第二條：Section 301 關稅提案。</strong> 14 個貿易夥伴，稅率 15-40%。Marketplace、Sandler Travis 同步報導。這直接打供應鏈 — DELL 和 SMCI 的伺服器有大量中國零組件。伺服器組裝層毛利已經只有 11-20%（SEC 實際），再加 15-40% 關稅，利潤空間被擠壓到接近零。</p>
+<p><strong>第一條：聯準會升息 25bp。</strong> CBS、PBS 同步報導。Trump 施壓降息（直接寫信給 Fed 官員），但 Fed 堅持升。</p>
 
-<p><strong>第三條：晶片出口管制擴大。</strong> 國會推動收緊 NVDA 出口管制，台灣也提出自己的出口管制法案。Yahoo Finance、Taipei Times 同步報導。FMEA 裡 NVDA 出口管制 RPN=180 — 嚴重度最高的風險項之一。</p>
+<div class="qt-box qt-fmea">
+  <div class="qt-label">⚠️ FMEA 風險矩陣 — 聯準會利率</div>
+  <p>失效模式：升息壓縮科技股估值 ｜ 嚴重度(S)=7 ｜ 發生度(O)=8 ｜ 偵測度(D)=3 ｜ <strong>RPN=168</strong><br>
+  現狀：升息 25bp 已發生 → O 從「可能」升為「已確認」<br>
+  查核點：1 月 FOMC 會議（是否連續升息）<br>
+  連帶影響：利率上升 → 高 PE 科技股首當其衝 → NVDA PE~60x、ARM PE~90x 壓力最大</p>
+</div>
 
-<p>SPC 管制圖：VIX 從 20.7 → 26.2。昨天還在「偏高但管制內」，今天逼近 UCL(35) 的 75% 位置。如果三條線繼續惡化，VIX 破 30 是合理預期。</p>
+<p><strong>第二條：Section 301 關稅提案。</strong> 14 個貿易夥伴，稅率 15-40%。Marketplace、Sandler Travis 同步報導。</p>
+
+<div class="qt-box qt-vc">
+  <div class="qt-label">🏭 價值鏈分析 — 關稅對各層的衝擊</div>
+  <p>
+  <strong>伺服器組裝（毛利 11-20%）→ 衝擊最大。</strong>DELL 毛利 20.1%、SMCI 毛利 11.4%。加 15-40% 關稅後，SMCI 的利潤空間接近零。這就是為什麼 DELL -6.8%、SMCI -6.3%。<br>
+  <strong>晶片設計（毛利 40-97%）→ 間接衝擊。</strong>NVDA 毛利 74.9% 本身夠厚，但下游買不起就連帶影響出貨量。<br>
+  <strong>雲端（毛利 51-81%）→ 最有韌性。</strong>META 毛利 81% 只跌 -0.3%，MSFT 毛利 67.7% 卻跌 -3.6% — 差異在 MSFT 有更多 on-prem 硬體生意受關稅影響。</p>
+</div>
+
+<p><strong>第三條：晶片出口管制擴大。</strong> 國會推動收緊 NVDA 出口管制，台灣也提出自己的出口管制法案。Yahoo Finance、Taipei Times 同步報導。</p>
+
+<div class="qt-box qt-fmea">
+  <div class="qt-label">⚠️ FMEA 風險矩陣 — 出口管制（系統最高 RPN）</div>
+  <p>失效模式：NVDA 高階 GPU 對中出口被禁 ｜ S=9 ｜ O=5 ｜ D=4 ｜ <strong>RPN=180</strong><br>
+  現狀：國會 + 台灣同步推動 → O 可能上修至 6（RPN=216）<br>
+  查核點：2027 Q1 財報季（NVDA 中國營收佔比揭露）<br>
+  連帶影響：NVDA 出不了貨 → AMAT/LRCX 設備訂單延後 → TSM 產能利用率下降</p>
+</div>
 
 <h2>台股已經先跌了</h2>
 
-<p>亞洲盤 12/11 開盤（台灣時間），供應鏈已經全面反映：</p>
-<p>加權指數 <strong>-4.6%</strong>。台積電 <strong>-5.0%</strong>、聯發科 <strong>-6.6%</strong>、日月光 <strong>-8.3%</strong>、台達電 <strong>-9.8%</strong>。法人籌碼 5 日持續流出。</p>
-<p>台股通常是美股半導體的領先指標。台達電 -9.8% 是最慘的 — 它在供應鏈裡是電源/被動元件層，毛利 25-35%。當中間層跌最慘，代表市場擔心的不只是需求放緩，而是<strong>成本結構被破壞</strong>（關稅直接打這一層）。</p>
+<p>亞洲盤 12/11 開盤，供應鏈已經全面反映：加權指數 <strong>-4.6%</strong>。</p>
+
+<div class="qt-box qt-vc">
+  <div class="qt-label">🏭 價值鏈分析 — 台股供應鏈跌幅 vs 毛利結構</div>
+  <p>
+  台達電 <strong>-9.8%</strong>（電源/被動元件，毛利 ~30%）← 跌最慘<br>
+  日月光 <strong>-8.3%</strong>（封測，毛利 25-30%）<br>
+  聯發科 <strong>-6.6%</strong>（IC 設計，毛利 ~50%）<br>
+  台積電 <strong>-5.0%</strong>（晶圓代工，毛利 65.8%）<br>
+  鴻海 <strong>-3.0%</strong>（代工組裝，毛利 ~6%）← 反而跌最少<br><br>
+  <strong>觀察：</strong>低毛利的鴻海跌最少（-3%），中毛利的台達電跌最多（-9.8%）。不符合「關稅打低毛利」的直覺。真正的原因：台達電有大量 AI 伺服器電源新訂單預期，市場在砍的是<strong>成長溢價</strong>，不是既有生意。</p>
+</div>
 
 <h2>AVGO：最後的避風港還是逆勢陷阱？</h2>
 
 <p>全場 17 支供應鏈股票，16 支跌，只有 AVGO <strong>+2.0%</strong>。Citi 剛發了 2027 年半導體推薦名單，AVGO 在裡面。</p>
-<p>但 BCG 矩陣告訴我們要小心：當所有同業都在跌只有一支在漲，它要麼是真的強（⭐明星），要麼是還沒輪到（延遲反應）。AVGO 毛利 74.1% 是高毛利端，出口管制對它的直接影響較小。但如果 NVDA 被管制限制出貨，AVGO 的 ASIC 客戶（Google TPU、Meta MTIA）也會受連帶影響。</p>
+
+<div class="qt-box qt-bcg">
+  <div class="qt-label">📐 BCG 矩陣 — 板塊定位</div>
+  <p>
+  <strong>⭐ 明星（高成長+高市佔）：</strong>MU（HBM 獨佔）、AVGO（ASIC 客製）→ MU 吐回昨天漲幅，AVGO 堅挺<br>
+  <strong>🐄 金牛（低成長+高市佔）：</strong>MSFT、GOOG → 連跌兩天 MSFT -7.4%，市場在賣金牛<br>
+  <strong>❓ 問號（高成長+低市佔）：</strong>SMCI → 被關稅直接威脅<br>
+  <strong>🐕 瘦狗（低成長+低市佔）：</strong>INTC -7.4% → 連瘦狗都跌這麼重，代表是系統性風險不是個股問題<br><br>
+  <strong>AVGO 堅挺的原因：</strong>ASIC 客製晶片（Google TPU、Meta MTIA）不走通用 GPU 管制路線，出口管制對它的直接影響較小。但如果 NVDA 出貨受限壓低整個 AI CapEx 預算，AVGO 也逃不掉。</p>
+</div>
 
 <h2>劇本更新</h2>
 
 <div class="scenario-box bull">
-  <div class="s-label">劇本 A：政策雷聲大雨點小</div>
+  <div class="s-label">劇本 A：政策雷聲大雨點小（機率降低）</div>
   <p>→ 關稅提案被稀釋（14國→只針對中國）<br>
-  → 出口管制有豁免條款（現有客戶不追溯）<br>
+  → 出口管制有豁免條款<br>
   → MU 12/18 財報 beat + 前瞻持平 → 市場鬆口氣<br>
-  → VIX 回落到 22 以下，SPY 回到 200MA 以上</p>
+  → VIX 回落 22 以下，SPY 回 200MA 以上</p>
 </div>
 
 <div class="scenario-box bear">
-  <div class="s-label">劇本 B：三條線持續收緊（目前正在發生）</div>
+  <div class="s-label">劇本 B：三條線持續收緊（正在發生 ⬅️）</div>
   <p>→ 關稅落地 → 伺服器成本 +15-40% → DELL/SMCI 下修<br>
-  → 出口管制擴大 → NVDA 中國營收 -30% → 連帶 AMAT/LRCX 設備訂單<br>
+  → 出口管制擴大 → NVDA 中國營收 -30% → AMAT/LRCX 設備訂單延後<br>
   → MU 財報即使 beat，前瞻因管制不敢上修<br>
   → VIX 破 30，SPY 測 680-690 支撐</p>
 </div>
 
 <div class="confidence">
   <div class="c-row"><span class="c-label">信心等級</span><span class="c-val">🔴 劇本 B 機率上升</span></div>
-  <div class="c-row"><span class="c-label">昨天</span><span class="c-val">待驗證 → 今天：劇本 B 初步驗證中</span></div>
-  <div class="c-row"><span class="c-label">斷點</span><span class="c-val">AVGO 明天也跌 → 全面空頭確認</span></div>
+  <div class="c-row"><span class="c-label">前日對比</span><span class="c-val">12/10 待驗證 → 12/11 劇本 B 初步驗證中</span></div>
+  <div class="c-row"><span class="c-label">斷點</span><span class="c-val">AVGO 也跌 → 全面空頭確認</span></div>
   <div class="c-row"><span class="c-label">驗證窗口</span><span class="c-val">7 天（MU 12/18 + 政策文本公布）</span></div>
-  <div class="c-row"><span class="c-label">SPC</span><span class="c-val">VIX 26.2 → UCL(35) 的 75%</span></div>
-  <div class="c-row"><span class="c-label">FMEA</span><span class="c-val">NVDA RPN=180（出口管制）仍為最高風險</span></div>
-  <div class="c-row"><span class="c-label">能源</span><span class="c-val">天然氣 +10.3% — 獨立因子（中東+冬季需求）</span></div>
+  <div class="c-row"><span class="c-label">SPC</span><span class="c-val">VIX 26.2 → UCL(35) 的 75%，🟡 黃色警戒</span></div>
+  <div class="c-row"><span class="c-label">FMEA 最高</span><span class="c-val">NVDA 出口管制 RPN=180（可能上修至 216）</span></div>
+  <div class="c-row"><span class="c-label">FMEA 新增</span><span class="c-val">Fed 升息 RPN=168（已確認發生）</span></div>
+  <div class="c-row"><span class="c-label">價值鏈</span><span class="c-val">關稅打最痛：伺服器層 GM 11-20%</span></div>
+  <div class="c-row"><span class="c-label">BCG</span><span class="c-val">市場在賣金牛(MSFT)、留明星(AVGO)</span></div>
+  <div class="c-row"><span class="c-label">能源</span><span class="c-val">天然氣 +10.3% — 獨立因子（中東+冬季）</span></div>
+  <div class="c-row"><span class="c-label">交叉印證</span><span class="c-val">16 多線確認 · 8 矛盾訊號 · 12 記者全上線</span></div>
 </div>
 
 </div>
 </div>
 
-<!-- Right: Chain sidebar -->
+<!-- Right sidebar -->
 <div class="chain-col">
 <div class="chain-card">
-
 <div class="chain-title">🔗 AI 供應鏈 — 12/10 收盤</div>
-<div class="chain-sub">48小時內從全線漲到全線跌</div>
+<div class="chain-sub">yfinance 交叉驗證 · SEC 實際毛利 · 5 層全跌</div>
 
 <div class="vs-mini">
   <div class="vs-mini-card bull"><div class="vm-num">+2.0%</div><div class="vm-label">1 支上漲 (AVGO)</div></div>
   <div class="vs-mini-card bear"><div class="vm-num">-5.8%</div><div class="vm-label">16 支下跌</div></div>
 </div>
 
-<!-- Timeline: 2-day whiplash -->
-<div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:6px">📅 48 小時時間線</div>
+<div style="font-size:12px;font-weight:700;margin-bottom:6px">📅 48 小時時間線</div>
 <div class="timeline">
-  <div class="tl-item"><span class="tl-date">12/9</span><span class="tl-body">半導體全線漲 MU <span class="pos">+11.1%</span> AMD <span class="pos">+4.5%</span> SMCI <span class="pos">+6.8%</span></span></div>
+  <div class="tl-item"><span class="tl-date">12/9</span><span class="tl-body">半導體全線漲 MU <span class="pos">+11.1%</span> AMD <span class="pos">+4.5%</span></span></div>
   <div class="tl-item"><span class="tl-date">12/9</span><span class="tl-body">Fed 升息 25bp · Trump 施壓無效</span></div>
-  <div class="tl-item"><span class="tl-date">12/10</span><span class="tl-body">Section 301 關稅提案 14 國 15-40%</span></div>
-  <div class="tl-item"><span class="tl-date">12/10</span><span class="tl-body">國會收緊晶片出口管制</span></div>
-  <div class="tl-item"><span class="tl-date">12/10</span><span class="tl-body">全線崩 AMAT <span class="neg">-8.9%</span> AMD <span class="neg">-6.9%</span> SPY <span class="neg">-2.9%</span></span></div>
-  <div class="tl-item"><span class="tl-date">12/11</span><span class="tl-body">台股開盤崩 加權 <span class="neg">-4.6%</span> 台積電 <span class="neg">-5.0%</span></span></div>
+  <div class="tl-item"><span class="tl-date">12/10</span><span class="tl-body">Section 301 關稅 14 國 15-40%</span></div>
+  <div class="tl-item"><span class="tl-date">12/10</span><span class="tl-body">晶片出口管制擴大（美+台）</span></div>
+  <div class="tl-item"><span class="tl-date">12/10</span><span class="tl-body">全線崩 AMAT <span class="neg">-8.9%</span> SNDK <span class="neg">-8.6%</span></span></div>
+  <div class="tl-item"><span class="tl-date">12/11</span><span class="tl-body">台股崩 加權 <span class="neg">-4.6%</span> 台達電 <span class="neg">-9.8%</span></span></div>
 </div>
 
 <div id="chain"></div>
-
 </div>
 
-<!-- TW card -->
 <div class="tw-card">
-  <div class="tw-title">🇹🇼 台股供應鏈 — 12/11 收盤</div>
-  <div class="tw-row"><span class="tw-name">加權指數</span><span class="tw-chg" style="color:var(--red)">-4.6%</span></div>
-  <div class="tw-row"><span class="tw-name">2330 台積電</span><span class="tw-chg" style="color:var(--red)">-5.0%</span></div>
-  <div class="tw-row"><span class="tw-name">2454 聯發科</span><span class="tw-chg" style="color:var(--red)">-6.6%</span></div>
-  <div class="tw-row"><span class="tw-name">3711 日月光</span><span class="tw-chg" style="color:var(--red)">-8.3%</span></div>
-  <div class="tw-row"><span class="tw-name">2308 台達電</span><span class="tw-chg" style="color:var(--red)">-9.8%</span></div>
-  <div class="tw-row"><span class="tw-name">2317 鴻海</span><span class="tw-chg" style="color:var(--red)">-3.0%</span></div>
-  <div style="font-size:10px;color:var(--text-muted);margin-top:6px">法人籌碼 5 日持續流出 · 台達電跌最慘=關稅打中間層</div>
+  <div class="tw-title">🇹🇼 台股供應鏈 — 12/11</div>
+  <div class="tw-row"><span>加權指數</span><span class="tw-chg" style="color:var(--red)">-4.6%</span></div>
+  <div class="tw-row"><span>2330 台積電</span><span class="tw-chg" style="color:var(--red)">-5.0%</span></div>
+  <div class="tw-row"><span>2454 聯發科</span><span class="tw-chg" style="color:var(--red)">-6.6%</span></div>
+  <div class="tw-row"><span>3711 日月光</span><span class="tw-chg" style="color:var(--red)">-8.3%</span></div>
+  <div class="tw-row"><span>2308 台達電</span><span class="tw-chg" style="color:var(--red)">-9.8%</span></div>
+  <div class="tw-row"><span>2317 鴻海</span><span class="tw-chg" style="color:var(--red)">-3.0%</span></div>
+  <div style="font-size:10px;color:var(--text-muted);margin-top:6px">法人籌碼 5 日持續流出 · 中毛利台達電跌最慘=砍成長溢價</div>
 </div>
 
 </div>
-
 </div>
 </div>
 
 <div class="disclaimer">
-  資料來源：SEC Filings · Yahoo Finance · TWSE · StockIQ 12 AI 記者<br>
-  <a href="/supply-chain.html">← 前一篇：SPY 破 200MA</a> · <a href="/blog/">全部文章</a> · <a href="/">數據工具</a>
+  資料來源：SEC Filings · Yahoo Finance (交叉驗證) · TWSE · StockIQ 12 AI 記者<br>
+  品質工具：SPC 管制圖 · FMEA 風險矩陣 · BCG 矩陣 · 價值鏈分析<br>
+  <a href="/supply-chain.html">← 前篇：SPY 破 200MA</a> · <a href="/blog/">全部文章</a> · <a href="/">數據工具</a>
 </div>
 
 <script>
 const LAYERS = [
-  {num:1,title:'晶片設計',icon:'l1',tickers:[
-    {id:'NVDA',c:-5.5,gm:74.9},{id:'AMD',c:-6.9,gm:56.0},{id:'INTC',c:-7.4,gm:40.2},{id:'ARM',c:-5.6,gm:97.4},{id:'AVGO',c:+2.0,gm:74.1}
+  {num:1,title:'晶片設計',icon:'l1',avg:-6.4,tickers:[
+    {id:'NVDA',c:-5.5,gm:74.9,p:125.57},{id:'AMD',c:-6.9,gm:56.0,p:407.45},{id:'INTC',c:-7.4,gm:40.2,p:53.28},{id:'ARM',c:-5.6,gm:97.4,p:152.12},{id:'AVGO',c:+2.0,gm:74.1,p:322.66}
   ]},
-  {num:2,title:'製造+設備',icon:'l2',tickers:[
-    {id:'TSM',c:-4.7,gm:65.8},{id:'AMAT',c:-8.9,gm:50.0},{id:'LRCX',c:-7.2,gm:51.1},{id:'ASML',c:-4.8,gm:54.3}
+  {num:2,title:'製造+設備',icon:'l2',avg:-6.4,tickers:[
+    {id:'TSM',c:-4.7,gm:65.8,p:324.26},{id:'AMAT',c:-8.9,gm:50.0,p:296.90},{id:'LRCX',c:-7.2,gm:51.1,p:177.87},{id:'ASML',c:-4.8,gm:54.3,p:1247.01}
   ]},
-  {num:3,title:'記憶體',icon:'l3',tickers:[
-    {id:'MU',c:-4.0,gm:80.7},{id:'SNDK',c:-8.6,gm:80.0}
+  {num:3,title:'記憶體',icon:'l3',avg:-6.3,tickers:[
+    {id:'MU',c:-4.0,gm:80.7,p:709.77},{id:'SNDK',c:-8.6,gm:80.0,p:85.43}
   ]},
-  {num:4,title:'伺服器',icon:'l4',tickers:[
-    {id:'DELL',c:-6.8,gm:20.1},{id:'SMCI',c:-6.3,gm:11.4}
+  {num:4,title:'伺服器',icon:'l4',avg:-6.5,tickers:[
+    {id:'DELL',c:-6.8,gm:20.1,p:329.99},{id:'SMCI',c:-6.3,gm:11.4,p:22.37}
   ]},
-  {num:5,title:'雲端',icon:'l5',tickers:[
-    {id:'MSFT',c:-3.6,gm:67.7},{id:'GOOG',c:-3.7,gm:60.9},{id:'AMZN',c:-3.0,gm:51.4},{id:'META',c:-0.3,gm:81.0}
+  {num:5,title:'雲端',icon:'l5',avg:-2.7,tickers:[
+    {id:'MSFT',c:-3.6,gm:67.7,p:441.60},{id:'GOOG',c:-3.7,gm:60.9,p:268.34},{id:'AMZN',c:-3.0,gm:51.4,p:249.89},{id:'META',c:-0.3,gm:81.0,p:649.34}
   ]}
 ];
-
+// Cross-ref data
+const XR={NVDA:4,AMAT:3,AMD:2,MU:2,DELL:2,SMCI:2,MSFT:2,TSM:3};
 const ch=document.getElementById('chain');
 LAYERS.forEach((L,i)=>{
   if(i>0){const s=document.createElement('div');s.className='flow-sep';s.textContent='▼';ch.appendChild(s)}
@@ -332,6 +324,7 @@ LAYERS.forEach((L,i)=>{
     <div class="m-layer-head">
       <div class="m-icon ${L.icon}">${L.num}</div>
       <span class="m-layer-name">${L.title}</span>
+      <span class="m-layer-avg">${L.avg>0?'+':''}${L.avg.toFixed(1)}%</span>
       <span class="m-layer-gm">GM ${gmS}</span>
     </div>
     <div class="m-nodes">
@@ -339,10 +332,13 @@ LAYERS.forEach((L,i)=>{
         const cls=t.c>=0?'up':'down';
         const chgCls=t.c>=0?'pos':'neg';
         const chgStr=t.c>=0?'+'+t.c.toFixed(1)+'%':t.c.toFixed(1)+'%';
+        const xb=XR[t.id]?`<div class="xb">${XR[t.id]}</div>`:'';
         return `<div class="m-node ${cls}">
+          ${xb}
           <div class="m-sym">${t.id}</div>
           <div class="m-chg ${chgCls}">${chgStr}</div>
           <div class="m-gm">GM ${t.gm}%</div>
+          <div class="m-price">$${t.p}</div>
         </div>`;
       }).join('')}
     </div>`;
