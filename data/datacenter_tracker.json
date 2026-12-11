@@ -1,0 +1,83 @@
+{
+  "generated_at": "2026-12-11T03:20:00Z",
+  "last_updated": "2026-12-11",
+  
+  "capex_landscape": {
+    "summary": "2027 hyperscaler AI capex 預估 $1.2 兆，但裂痕已出現",
+    "bull_signals": [
+      {"source": "Goldman Sachs", "data": "Hyperscaler AI capex 2027 預估 $1.2T (+50% YoY)"},
+      {"source": "I/O Fund", "data": "AI capex 累計將突破 $1T"},
+      {"source": "Apollo", "data": "AI capex 增速是 2000s 房地產泡沫的 2 倍"}
+    ],
+    "bear_signals": [
+      {"source": "Bloomberg", "data": "Neocloud 支出預估砍 40%"},
+      {"source": "CNBC", "data": "Google/MSFT 推遲提高 capex 預估"},
+      {"source": "Gartner", "data": "AI datacenter capex 不可持續，$3.5T 減記風險"},
+      {"source": "Apollo/Slok", "data": "Fed 在打錯仗，AI capex 有冷卻跡象"}
+    ],
+    "implication": "Bull 看總量，Bear 看邊際變化。Goldman 的 $1.2T 是 total 預估，但 Google/MSFT 推遲增加 capex 是邊際信號。"
+  },
+
+  "power_infrastructure": {
+    "summary": "電力是 datacenter 最大瓶頸，北美 pipeline 7,481 MW 創紀錄",
+    "us": {
+      "pipeline_mw": 7481,
+      "note": "6 個月 supply — 創紀錄但來不及",
+      "nuclear_restart": {"capacity_gw": 2.25, "backers": ["Microsoft", "Google"], "note": "3 座核電廠重啟"},
+      "google_constellation": {"capacity_gw": 3.6, "type": "電力合約"},
+      "southern_electric": {"pipeline_gw": 17, "note": "AI 電力需求進入 utility 財務模型"}
+    },
+    "bottleneck": "The grid will fall short of AI power needs — Utility Dive",
+    "implication": "電力瓶頸 = 有錢蓋不完 = CEG/VST 等能源股受惠但也有過度樂觀風險"
+  },
+
+  "global_expansion": {
+    "summary": "Sovereign AI 推動全球擴張，但多數還在紙上",
+    "regions": [
+      {"region": "日本", "data": "村田 $12.6B datacenter 投資", "stage": "談判中"},
+      {"region": "以色列", "data": "加速 datacenter 建設，目標 AI 超級大國", "stage": "建設中"},
+      {"region": "希臘", "data": "雅典 datacenter boom，居民反對", "stage": "建設中"},
+      {"region": "沙烏地/UAE", "data": "Sovereign AI 投資", "stage": "規劃中"},
+      {"region": "印度", "data": "GW 級公告多但實際運營落差大", "stage": "公告 >> 實際"},
+      {"region": "東南亞", "data": "馬來西亞/印尼 datacenter 熱潮", "stage": "建設中"}
+    ],
+    "market_size": {"2032_forecast_b": 84.52, "cagr_pct": 25.8},
+    "implication": "全球擴張利好設備商 (AMAT/LRCX) 和 IP 授權 (ARM)，但多數 sovereign AI 項目時程不確定"
+  },
+
+  "ai_application_revenue": {
+    "summary": "AI 應用進入 ROI 驗證期，Anthropic 爆炸成長 vs OpenAI 落後目標",
+    "frontier_labs": [
+      {"company": "Anthropic", "arr_b": 65, "as_of": "2026-07", "trend": "爆炸性成長"},
+      {"company": "OpenAI", "note": "ARR 比投資人預估低 $20B", "trend": "落後目標"}
+    ],
+    "ai_native_apps": [
+      {"company": "Canva", "users_m": 260, "revenue_b": 3.5},
+      {"company": "Lovable", "arr_m": 600, "category": "AI coding"},
+      {"company": "Cursor/Windsurf", "category": "AI coding", "note": "快速成長"}
+    ],
+    "enterprise_ai": {
+      "gartner": "Agentic AI 將吃掉 $234B SaaS 支出 (到2030)",
+      "mckinsey": "企業 AI 採用走向 ROI 階段",
+      "bcg": "Agentic AI value formula 已定義",
+      "disruption": "SaaSpocalypse 論述: AI agent 擠壓 SaaS 毛利和成長"
+    },
+    "implication": "AI 應用營收是 capex 能否回收的關鍵。Anthropic $65B ARR 證明需求端不是問題，但 OpenAI 落後 = 不是所有人都能贏。"
+  },
+
+  "neocloud_ecosystem": {
+    "players": ["CoreWeave", "Nebius", "Lambda", "Crusoe", "Groq"],
+    "risk": "Gartner 警告 neocloud capex 不可持續，Bloomberg 砍預估 40%",
+    "implication": "Neocloud 是 NVDA GPU 最大買家之一。如果 neocloud 冷卻 → NVDA 訂單受影響"
+  },
+
+  "supply_chain_impact": {
+    "layer_1_design": "出口管制 + capex 冷卻 = NVDA 雙重壓力。ARM IP 受惠全球 sovereign AI",
+    "layer_2_foundry_equipment": "AMAT/LRCX 設備需求長期看好（全球擴張），但短期受管制影響。TSM 11月營收 YoY+63.5%",
+    "layer_3_memory": "HBM 供不應求支撐 MU。但如果 capex 冷卻 → HBM 需求也會放緩",
+    "layer_4_server": "關稅直接打 DELL/SMCI。電力瓶頸限制 server 出貨天花板",
+    "layer_5_cloud": "MSFT/GOOG/AMZN 推遲 capex → 他們自己看到了什麼？",
+    "energy": "CEG/VST 受惠電力需求。核電重啟是 2-3 年時程",
+    "key_question": "capex 增速放緩但絕對值還在漲 — 市場在定價的是加速還是減速？"
+  }
+}
