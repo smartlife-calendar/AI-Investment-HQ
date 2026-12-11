@@ -2703,8 +2703,19 @@ def run():
     json.loads(tw_json)  # validate: if browser can't parse it, don't push it
     if "NaN" in tw_json or "Infinity" in tw_json:
         raise ValueError(f"❌ JSON contains NaN/Infinity — aborting push")
-    sha = gh_put("tw/data/tw_signals.json", tw_json, f"TW signals {tw.strftime('%Y/%m/%d')}")
-    print(f"  ✅ tw/data/tw_signals.json → {sha}")
+    # Always write locally first
+    local_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), "tw", "data", "tw_signals.json")
+    os.makedirs(os.path.dirname(local_path), exist_ok=True)
+    with open(local_path, "w") as f:
+        f.write(tw_json)
+    print(f"  ✅ Local: {local_path} ({len(tw_json)//1024}KB)")
+    
+    # Try GitHub API push (may fail without GH_TOKEN)
+    try:
+        sha = gh_put("tw/data/tw_signals.json", tw_json, f"TW signals {tw.strftime('%Y/%m/%d')}")
+        print(f"  ✅ GitHub API: tw/data/tw_signals.json → {sha}")
+    except Exception as e:
+        print(f"  ⚠️ GitHub API failed ({e}), use git push instead")
     
     return output
 
