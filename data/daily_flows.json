@@ -1,119 +1,119 @@
 {
-  "date": "2026-12-10",
-  "generated_at": "2026-12-10T08:31:43.875320+00:00",
+  "date": "2026-12-11",
+  "generated_at": "2026-12-11T08:31:35.903288+00:00",
   "sectors": [
     {
-      "etf": "XLB",
-      "name": "原材料 Materials",
-      "price": 51.78,
-      "daily_chg": 1.27,
-      "vol_ratio": 1.0,
-      "flow": "🟢 流入",
-      "mcap_b": 45,
-      "dollar_flow_b": 0.6
-    },
-    {
-      "etf": "XLI",
-      "name": "工業 Industrial",
-      "price": 168.58,
-      "daily_chg": 1.09,
-      "vol_ratio": 1.19,
-      "flow": "🟢 流入",
-      "mcap_b": 145,
-      "dollar_flow_b": 1.7
-    },
-    {
-      "etf": "XLK",
-      "name": "科技 Tech",
-      "price": 160.87,
-      "daily_chg": 0.83,
-      "vol_ratio": 1.02,
-      "flow": "🟢 流入",
-      "mcap_b": 680,
-      "dollar_flow_b": 2.0
-    },
-    {
-      "etf": "XLRE",
-      "name": "房地產 RE",
-      "price": 44.2,
-      "daily_chg": 0.29,
-      "vol_ratio": 1.2,
-      "flow": "⚪ 持平",
-      "mcap_b": 35,
-      "dollar_flow_b": 0.3
-    },
-    {
-      "etf": "XLE",
-      "name": "能源 Energy",
-      "price": 62.82,
-      "daily_chg": 0.26,
-      "vol_ratio": 1.05,
-      "flow": "⚪ 持平",
-      "mcap_b": 90,
-      "dollar_flow_b": 1.5
-    },
-    {
-      "etf": "XLU",
-      "name": "公用事業 Utilities",
-      "price": 43.72,
-      "daily_chg": 0.0,
-      "vol_ratio": 0.98,
-      "flow": "⚪ 持平",
-      "mcap_b": 65,
-      "dollar_flow_b": 0
-    },
-    {
-      "etf": "XLF",
-      "name": "金融 Finance",
-      "price": 56.2,
-      "daily_chg": -0.3,
-      "vol_ratio": 1.19,
-      "flow": "⚪ 持平",
-      "mcap_b": 165,
-      "dollar_flow_b": -2.4
+      "etf": "XLP",
+      "name": "必需消費 Staples",
+      "price": 89.91,
+      "daily_chg": -1.62,
+      "vol_ratio": 1.49,
+      "flow": "🔴 流出",
+      "mcap_b": 85,
+      "dollar_flow_b": -2.0
     },
     {
       "etf": "XLC",
       "name": "通訊 Comm",
-      "price": 111.34,
-      "daily_chg": -0.38,
-      "vol_ratio": 1.04,
+      "price": 109.53,
+      "daily_chg": -1.63,
+      "vol_ratio": 0.97,
       "flow": "🔴 流出",
       "mcap_b": 130,
       "dollar_flow_b": -0.7
     },
     {
-      "etf": "XLY",
-      "name": "非必需消費 Cyclical",
-      "price": 116.71,
-      "daily_chg": -0.41,
-      "vol_ratio": 1.03,
+      "etf": "XLE",
+      "name": "能源 Energy",
+      "price": 61.79,
+      "daily_chg": -1.64,
+      "vol_ratio": 1.27,
       "flow": "🔴 流出",
-      "mcap_b": 185,
-      "dollar_flow_b": -0.9
+      "mcap_b": 90,
+      "dollar_flow_b": -1.9
     },
     {
-      "etf": "XLP",
-      "name": "必需消費 Staples",
-      "price": 91.39,
-      "daily_chg": -0.64,
-      "vol_ratio": 1.13,
+      "etf": "XLRE",
+      "name": "房地產 RE",
+      "price": 43.37,
+      "daily_chg": -1.88,
+      "vol_ratio": 1.17,
       "flow": "🔴 流出",
-      "mcap_b": 85,
-      "dollar_flow_b": -1.4
+      "mcap_b": 35,
+      "dollar_flow_b": -0.4
+    },
+    {
+      "etf": "XLU",
+      "name": "公用事業 Utilities",
+      "price": 42.88,
+      "daily_chg": -1.92,
+      "vol_ratio": 1.12,
+      "flow": "🔴 流出",
+      "mcap_b": 65,
+      "dollar_flow_b": -1.1
+    },
+    {
+      "etf": "XLY",
+      "name": "非必需消費 Cyclical",
+      "price": 114.36,
+      "daily_chg": -2.01,
+      "vol_ratio": 1.08,
+      "flow": "🔴 流出",
+      "mcap_b": 185,
+      "dollar_flow_b": -1.0
     },
     {
       "etf": "XLV",
       "name": "醫療 Health",
-      "price": 183.81,
-      "daily_chg": -0.7,
-      "vol_ratio": 0.94,
+      "price": 179.64,
+      "daily_chg": -2.27,
+      "vol_ratio": 0.91,
       "flow": "🔴 流出",
       "mcap_b": 195,
-      "dollar_flow_b": -1.8
+      "dollar_flow_b": -1.7
+    },
+    {
+      "etf": "XLF",
+      "name": "金融 Finance",
+      "price": 54.67,
+      "daily_chg": -2.72,
+      "vol_ratio": 1.31,
+      "flow": "🔴 流出",
+      "mcap_b": 165,
+      "dollar_flow_b": -2.8
+    },
+    {
+      "etf": "XLI",
+      "name": "工業 Industrial",
+      "price": 162.46,
+      "daily_chg": -3.63,
+      "vol_ratio": 1.45,
+      "flow": "🔴 流出",
+      "mcap_b": 145,
+      "dollar_flow_b": -2.3
+    },
+    {
+      "etf": "XLB",
+      "name": "原材料 Materials",
+      "price": 49.75,
+      "daily_chg": -3.92,
+      "vol_ratio": 1.44,
+      "flow": "🔴 流出",
+      "mcap_b": 45,
+      "dollar_flow_b": -1.0
+    },
+    {
+      "etf": "XLK",
+      "name": "科技 Tech",
+      "price": 154.2,
+      "daily_chg": -4.15,
+      "vol_ratio": 1.36,
+      "flow": "🔴 流出",
+      "mcap_b": 680,
+      "dollar_flow_b": -2.7
     }
   ],
-  "net_flow_b": -1.1,
-  "total_in_b": 6.1,
-  "total_out_b": -7.2
+  "net_flow_b": -17.6,
+  "total_in_b": 0,
+  "total_out_b": -17.6
 }
