@@ -1,0 +1,75 @@
+{
+  "selected": {
+    "type": "policy_shock",
+    "priority": 1,
+    "title_seed": "政策衝擊",
+    "evidence": [
+      "[政治] 對中制裁動態",
+      "關稅貿易 最新動態",
+      "[政治] 關稅政策動態",
+      "[政治] 晶片出口管制動態",
+      "[政治] 聯準會利率動態"
+    ],
+    "reason": "5 條政策線同時動"
+  },
+  "secondary": [
+    {
+      "type": "contradiction",
+      "priority": 2,
+      "title_seed": "數據矛盾",
+      "evidence": [
+        "4 contradictions"
+      ],
+      "reason": "1 條矛盾"
+    },
+    {
+      "type": "vix_spike",
+      "priority": 3,
+      "title_seed": "VIX 暴漲",
+      "evidence": [
+        "VIX 26.23 (+26.5%)"
+      ],
+      "reason": "VIX 單日變化 26.5% 超過 15% 閾值"
+    }
+  ],
+  "title_suggestion": "政策衝擊 + 數據矛盾",
+  "total_candidates": 3,
+  "skip_tickers": [],
+  "vix": 26.23,
+  "vix_change": 26.5,
+  "layers_moving": {},
+  "timestamp": "2026-12-11T03:00:04.057672+00:00",
+  "all_candidates": [
+    {
+      "type": "policy_shock",
+      "priority": 1,
+      "title_seed": "政策衝擊",
+      "evidence": [
+        "[政治] 對中制裁動態",
+        "關稅貿易 最新動態",
+        "[政治] 關稅政策動態",
+        "[政治] 晶片出口管制動態",
+        "[政治] 聯準會利率動態"
+      ],
+      "reason": "5 條政策線同時動"
+    },
+    {
+      "type": "contradiction",
+      "priority": 2,
+      "title_seed": "數據矛盾",
+      "evidence": [
+        "4 contradictions"
+      ],
+      "reason": "1 條矛盾"
+    },
+    {
+      "type": "vix_spike",
+      "priority": 3,
+      "title_seed": "VIX 暴漲",
+      "evidence": [
+        "VIX 26.23 (+26.5%)"
+      ],
+      "reason": "VIX 單日變化 26.5% 超過 15% 閾值"
+    }
+  ]
+}
