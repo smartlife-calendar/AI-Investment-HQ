@@ -1,0 +1,219 @@
+{
+  "version": "1.0",
+  "updated": "2026-12-12",
+  "title": "StockIQ 日報/專題文章生成 SOP",
+  "description": "品質工程驅動的市場分析文章標準作業程序",
+
+  "article_structure": {
+    "required_sections": [
+      {
+        "order": 1,
+        "name": "核心判斷",
+        "description": "一段話總結：發生了什麼 + 為什麼重要 + 數據矛盾在哪",
+        "rules": [
+          "必須包含具體數字（漲跌幅、RPN、價格）",
+          "必須指出矛盾（X漲但Y跌 / 數據A vs 數據B）",
+          "不超過 3 句話"
+        ]
+      },
+      {
+        "order": 2,
+        "name": "追蹤重點",
+        "description": "3 個最重要的事情讓讀者知道接下來該看什麼",
+        "format": "key-takeaway 框",
+        "rules": [
+          "每個重點 = 動詞開頭（看/盯/注意）",
+          "每個重點 = 具體日期或條件",
+          "排序：最近的 deadline 排第一"
+        ]
+      },
+      {
+        "order": 3,
+        "name": "分析段落",
+        "description": "依主題展開分析，每段配一個品質工具",
+        "rules": [
+          "每段必須有數據支撐（SEC、yfinance、新聞來源）",
+          "每段至少配一個品質工具（SPC/FMEA/BCG/價值鏈）",
+          "字數 = 涉及節點數 × 因果深度",
+          "最少 2 段，最多 5 段"
+        ]
+      },
+      {
+        "order": 4,
+        "name": "品質工具",
+        "description": "SPC、FMEA、BCG、價值鏈 — 至少用 3 種",
+        "tools": {
+          "SPC": {
+            "when": "有時間序列數據（VIX、營收趨勢、價格）",
+            "format": "qt-spc 框",
+            "must_include": ["管制線位置", "趨勢判斷", "異常信號"]
+          },
+          "FMEA": {
+            "when": "有風險需要量化",
+            "format": "qt-fmea 框",
+            "must_include": ["失效模式", "S×O×D", "RPN", "查核點"],
+            "NEW_must_include": ["投資人行動 (qt-action 框)", "停損條件", "對沖方式"]
+          },
+          "BCG": {
+            "when": "需要比較多個標的/公司的定位",
+            "format": "qt-bcg 框",
+            "must_include": ["四象限定位", "每個象限至少 1 個例子"]
+          },
+          "ValueChain": {
+            "when": "分析供應鏈上下游",
+            "format": "qt-vc 框",
+            "must_include": ["至少 3 層", "每層毛利率", "瓶頸位置"]
+          }
+        }
+      },
+      {
+        "order": 5,
+        "name": "投資人行動",
+        "description": "每個 FMEA 後面必須跟一個投資人行動框",
+        "format": "qt-action 框",
+        "must_include": [
+          "持有 X → 該怎麼做",
+          "停損條件（具體價格或百分比）",
+          "對沖方式",
+          "現在該做什麼（等/減碼/加碼/不動）"
+        ],
+        "rules": [
+          "FMEA 和投資人行動必須成對出現",
+          "不給「買」或「賣」的直接建議",
+          "用「考慮減碼」「可持有」「不建議加碼」等措辭",
+          "停損條件必須具體（價格/百分比/指標）"
+        ]
+      },
+      {
+        "order": 6,
+        "name": "劇本",
+        "description": "Bull/Bear 兩個劇本",
+        "format": "scenario-box",
+        "rules": [
+          "Bull 和 Bear 必須成對",
+          "每個劇本 3-4 個具體條件（用 → 連結因果）",
+          "標明哪個劇本「正在發生」"
+        ]
+      },
+      {
+        "order": 7,
+        "name": "投資人 SOP",
+        "description": "文末操作框架 + 本週/下週關鍵節點",
+        "must_include": [
+          "RPN 操作框架（>200/150-200/100-150/<100 四級）",
+          "近期關鍵節點（日期 + 事件 + bull/bear 操作）",
+          "免責聲明"
+        ]
+      },
+      {
+        "order": 8,
+        "name": "信心等級",
+        "description": "文末信心卡，彙整所有品質工具結論",
+        "format": "confidence 框",
+        "must_include": [
+          "信心等級（高確認/待驗證/高風險）",
+          "每個品質工具的結論（一行）",
+          "驗證窗口（下一個數據點的日期）"
+        ]
+      }
+    ],
+
+    "sidebar": {
+      "description": "右側供應鏈互動圖",
+      "must_include": [
+        "涉及的所有股票節點",
+        "分層（設計→代工→記憶體→伺服器→雲端）",
+        "每個節點：代號+漲跌幅+價格或毛利",
+        "層與層之間的箭頭（資金/資訊流向）"
+      ]
+    }
+  },
+
+  "rpn_action_framework": {
+    "description": "根據 RPN 分數的投資人操作框架",
+    "levels": [
+      {
+        "rpn_range": ">200",
+        "color": "紅色",
+        "action": "減少集中曝險",
+        "detail": "不要同時持有多支暴露在同一風險的股票。設定停損。考慮對沖。"
+      },
+      {
+        "rpn_range": "150-200",
+        "color": "橙色",
+        "action": "設停損 + 理解風險",
+        "detail": "不必恐慌賣出，但設定明確的停損條件。每次該風險事件發生時重新評估。"
+      },
+      {
+        "rpn_range": "100-150",
+        "color": "黃色",
+        "action": "檢查敏感度 + 分散",
+        "detail": "評估你的持股對該風險的敏感度。如果集中度太高，考慮分散。"
+      },
+      {
+        "rpn_range": "<100",
+        "color": "灰色",
+        "action": "長期觀察 + 保留現金",
+        "detail": "不影響短期操作。保留現金等待驗證事件。"
+      }
+    ]
+  },
+
+  "banned_phrases": [
+    "建議買入",
+    "建議賣出",
+    "強烈推薦",
+    "必買",
+    "必賣",
+    "保證獲利",
+    "穩賺不賠"
+  ],
+
+  "allowed_phrases": [
+    "考慮減碼",
+    "可持有",
+    "不建議加碼",
+    "等待驗證再決定",
+    "設定停損條件",
+    "評估風險暴露",
+    "檢查集中度"
+  ],
+
+  "topic_selection_rules": [
+    "1. 政策衝擊 (Fed/關稅/管制)",
+    "2. 數據矛盾（A漲但B跌）",
+    "3. VIX 單日漲幅 >15%",
+    "4. 供應鏈連鎖反應（3+ 層同方向）",
+    "5. 交叉引用密度 >4 條",
+    "6. 異常個股 >15%（24hr dedup）",
+    "7. 台股領先指標 >3%"
+  ],
+
+  "word_count_formula": "字數 = 涉及節點數 × 因果深度",
+  "word_count_examples": {
+    "policy_shock_17_nodes": "~1200字",
+    "dc_capex_10_nodes_deep": "~2500字",
+    "ai_app_5_nodes_medium": "~2000字"
+  },
+
+  "post_publish_checklist": [
+    "☐ 文章 HTML 推送到 gh-pages",
+    "☐ blog/articles.json 更新",
+    "☐ blog/index.html 更新（如果手動發布）",
+    "☐ sitemap.xml 更新",
+    "☐ followup_tracker.json 更新（新增驗證節點）",
+    "☐ FMEA 矩陣更新（如果有新風險或 RPN 變化）",
+    "☐ delivery_status.json 標記已交付"
+  ],
+
+  "quality_gates": {
+    "before_publish": [
+      "每個數字都有來源（SEC/yfinance/新聞）？",
+      "FMEA 和投資人行動成對出現？",
+      "停損條件具體（價格/百分比/指標）？",
+      "沒有使用 banned_phrases？",
+      "sidebar 包含所有涉及股票？",
+      "免責聲明在文末？"
+    ]
+  }
+}
