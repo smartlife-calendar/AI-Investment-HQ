@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-12",
+  "generated_at": "2026-12-12T08:37:17.374568+08:00",
+  "filter": "vol_ratio >= 2.0",
+  "count": 4,
+  "stocks": [
+    {
+      "symbol": "SHOP",
+      "name": "Shopify Inc.",
+      "price": 161.28,
+      "change_pct": 10.31,
+      "vol_ratio": 9.9,
+      "volume": 87476610,
+      "avg_volume": 8836021
+    },
+    {
+      "symbol": "HBAN",
+      "name": "Huntington Bancshares Incorpora",
+      "price": 12.64,
+      "change_pct": -6.65,
+      "vol_ratio": 4.8,
+      "volume": 117399618,
+      "avg_volume": 24458253
+    },
+    {
+      "symbol": "SPCX",
+      "name": "Space Exploration Technologies ",
+      "price": 144.76,
+      "change_pct": 3.98,
+      "vol_ratio": 2.2,
+      "volume": 219468697,
+      "avg_volume": 99758498
+    },
+    {
+      "symbol": "AVGO",
+      "name": "Broadcom Inc.",
+      "price": 350.8,
+      "change_pct": 8.72,
+      "vol_ratio": 2.2,
+      "volume": 58049413,
+      "avg_volume": 26386096
+    }
+  ]
+}
