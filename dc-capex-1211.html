@@ -26,6 +26,11 @@ body{font-family:"Noto Sans TC","PingFang TC",-apple-system,sans-serif;backgroun
 .qt-box{border-radius:10px;padding:14px 18px;margin:14px 0;font-size:13px}
 .qt-spc{background:#fef3c7;border:1px solid #fcd34d}.qt-spc .qt-label{color:#92400e;font-weight:700}
 .qt-fmea{background:#fee2e2;border:1px solid #fca5a5}.qt-fmea .qt-label{color:#991b1b;font-weight:700}
+.qt-action{background:#f0fdf4;border:1px solid #86efac;border-radius:10px;padding:14px 18px;margin:14px 0;font-size:13px}
+.qt-action .qt-label{color:#166534;font-weight:700}
+.qt-action ul{margin:6px 0 0 16px;padding:0}.qt-action li{margin:4px 0;color:#374151}
+.qt-action .stop{color:#dc2626;font-weight:600;margin-top:8px}
+.qt-action .hedge{color:#2563eb;font-weight:600;margin-top:4px}
 .qt-bcg{background:#dbeafe;border:1px solid #93c5fd}.qt-bcg .qt-label{color:#1e40af;font-weight:700}
 .qt-vc{background:#f0fdf4;border:1px solid #86efac}.qt-vc .qt-label{color:#166534;font-weight:700}
 .qt-box p{font-size:13px;margin:4px 0 0;color:#374151}
@@ -127,6 +132,17 @@ body{font-family:"Noto Sans TC","PingFang TC",-apple-system,sans-serif;backgroun
   連帶影響：電力不足 → 伺服器出貨有天花板 → DELL/SMCI 營收天花板 → NVDA GPU 裝不進去</p>
 </div>
 
+<div class="qt-box qt-action">
+  <div class="qt-label">🎯 投資人行動 — 電力瓶頸</div>
+  <ul>
+    <li><strong>持有 CEG/VST</strong> → 電力需求長期看好，但短期 backlog 品質被質疑，設停損</li>
+    <li><strong>持有 VRT</strong> → 跌幅最大(-7.9%)，冷卻需求仍在但新建容量被砍 → 等反彈再評估</li>
+    <li><strong>持有 DLR/EQIX</strong> → REIT 在升息環境受壓，但長期受惠 DC 擴張 → 可持有但不加碼</li>
+  </ul>
+  <div class="stop">🛑 停損: 電力股跌破 50MA → 減碼 50%</div>
+  <div class="hedge">🛡️ 對沖: 不要同時重倉 CEG + VST + VRT (都暴露在同一風險)</div>
+</div>
+
 <p>這解釋了為什麼 CEG -3.8%、VST -4.0%。核電和電力股理論上受惠 AI 需求，但市場在問：「<strong>需求到底有多真？</strong>」當 Google/MSFT 自己推遲 capex，電力股的「AI 受惠」敘事就被質疑。</p>
 
 <h2>Datacenter 基建股：VRT 是領先指標</h2>
@@ -183,6 +199,18 @@ body{font-family:"Noto Sans TC","PingFang TC",-apple-system,sans-serif;backgroun
   <strong>Goldman 的 $1.2T 預估是否包含 neocloud 被砍的 40%？</strong>這是關鍵問題。</p>
 </div>
 
+<div class="qt-box qt-action">
+  <div class="qt-label">🎯 投資人行動 — Neocloud 信用風險</div>
+  <ul>
+    <li><strong>持有 CRWV/NBIS/IREN</strong> → 高風險，融資環境惡化中，考慮減碼至倉位 &lt;3%</li>
+    <li><strong>持有 CAT</strong> → AI 曝險只佔 backlog 1.8%，核心業務不受影響，但情緒會拖累</li>
+    <li><strong>持有 NVDA</strong> → 表外融資 $6,000B+ 是隱藏風險，但 GPU 需求仍強。不加碼但可持有</li>
+    <li><strong>Nscale 2月融資是關鍵</strong> → 在結果出來前不要抄底 neocloud</li>
+  </ul>
+  <div class="stop">🛑 停損: Neocloud 個股跌破 20MA + 量放大 → 減碼 50%</div>
+  <div class="hedge">🛡️ 對沖: 買入 SOXS 或 VIX call 對沖半導體曝險</div>
+</div>
+
 <h2>劇本</h2>
 
 <div class="scenario-box bull">
@@ -210,6 +238,30 @@ body{font-family:"Noto Sans TC","PingFang TC",-apple-system,sans-serif;backgroun
   <div class="c-row"><span class="c-label">BCG</span><span class="c-val">US 金牛飽和、日本/UAE 明星在建、印度問號</span></div>
   <div class="c-row"><span class="c-label">關鍵數字</span><span class="c-val">$1.2T Goldman vs $3.5T Gartner 減記</span></div>
   <div class="c-row"><span class="c-label">驗證窗口</span><span class="c-val">Google/MSFT 下季 capex guidance（~45天）</span></div>
+</div>
+
+<h2>投資人 SOP</h2>
+
+<div class="qt-box qt-action">
+  <div class="qt-label">📋 根據 RPN 的操作框架</div>
+  <ul>
+    <li><strong>RPN &gt; 200（紅色）</strong>→ 減少該風險的集中曝險。不要同時持有多支暴露在同一風險的股票</li>
+    <li><strong>RPN 150-200（橙色）</strong>→ 設定停損條件。理解風險但不必恐慌賣出</li>
+    <li><strong>RPN 100-150（黃色）</strong>→ 檢查你的持股對該風險的敏感度，考慮分散</li>
+    <li><strong>RPN &lt; 100（灰色）</strong>→ 長期觀察，保留現金等待驗證</li>
+  </ul>
+</div>
+
+<div class="qt-box qt-action">
+  <div class="qt-label">📋 下週關鍵節點 (12/15-12/23)</div>
+  <ul>
+    <li><strong>12/18 MU 財報</strong> → Beat: 半導體可加碼 / Miss: 設 -5% 停損</li>
+    <li><strong>12/18 BOJ 升息</strong> → 日圓走強可能引發套利交易平倉，短期波動</li>
+    <li><strong>12/19 四巫日</strong> → 選擇權到期，波動放大，不建議當天操作</li>
+    <li><strong>12/20 觀察 SPY 6,910</strong> → 守住=雙底 / 破=新低目標 6,255</li>
+    <li><strong>12/23 核心 PCE</strong> → ≤0.2% 加碼 / ≥0.3% 減碼增加現金至 25%</li>
+  </ul>
+  <p style="margin-top:8px;font-size:12px;color:#64748b">⚠️ 以上為品質工程分析框架的應用，非個別投資建議。每個人的風險承受度、資金規模、持有成本不同。</p>
 </div>
 
 </div>
