@@ -1197,7 +1197,10 @@
                 }
                 loadSmartMoney();
             }
-            if (tabName === 'research') { loadResearchTab(); }
+            if (tabName === 'research') { 
+                var rf = document.getElementById('researchFrame');
+                if (rf && !rf.src.includes('/research/')) rf.src = '/research/';
+            }
             if (tabName === 'tools') { loadToolsTab(); }
             if (tabName === 'paper') { loadPaperTab(); }
             if (tabName === 'news') loadNewsIntel(); loadNewsSection();
@@ -3175,11 +3178,7 @@ async function loadSmartBacktest() {
         
         <!-- Research Reports Section -->
         <div id="researchSection" style="display:none" class="max-w-5xl mx-auto mt-4 px-4">
-            <div style="margin-bottom:16px">
-                <h2 style="font-size:20px;font-weight:800;margin:0 0 4px">🔬 研究報告</h2>
-                <p style="font-size:12px;color:#64748b;margin:0">AI 驅動的深度分析 — SEC 年報解讀、個股深度報告、AI 分析師觀點</p>
-            </div>
-            <div id="researchContent"><p style="color:#94a3b8;text-align:center;padding:24px">⏳ 載入中...</p></div>
+            <iframe id="researchFrame" src="" style="width:100%;border:none;min-height:80vh;border-radius:12px" onload="this.style.height=this.contentWindow.document.body.scrollHeight+'px'"></iframe>
         </div>
 
         <!-- Tools Section -->

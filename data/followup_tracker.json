@@ -1,0 +1,202 @@
+{
+  "generated_at": "2026-12-12T00:03:52Z",
+  "description": "文章中提及的後續追蹤節點 — 自動彙整自 FMEA、日報、專題",
+  "nodes": [
+    {
+      "id": "FU001",
+      "source": "supply-chain-1211.html",
+      "topic": "MU 12/18 財報",
+      "ticker": "MU",
+      "deadline": "2026-12-18",
+      "status": "pending",
+      "what_to_watch": "MU Q2 財報 beat/miss + 前瞻指引 → 判斷 HBM 需求是否持續",
+      "scenarios": {
+        "bull": "Beat + 前瞻持平 → 市場鬆口氣，VIX 回落",
+        "bear": "Miss 或下修前瞻 → 半導體鏈全面下修"
+      },
+      "priority": "high"
+    },
+    {
+      "id": "FU002",
+      "source": "FMEA F001",
+      "topic": "Nscale 融資期限",
+      "ticker": "N/A (Nscale)",
+      "deadline": "2027-02-28",
+      "status": "critical",
+      "what_to_watch": "Nscale 2月前完成 $300B 融資？NVDA 擔保是否到位？",
+      "scenarios": {
+        "bull": "融資完成 → 復工 → ANT $446B 合約保住",
+        "bear": "融資失敗 → ANT 終止合約 → Neocloud 信心崩盤"
+      },
+      "affected": [
+        "NVDA",
+        "CAT",
+        "GEV",
+        "VRT"
+      ],
+      "priority": "critical"
+    },
+    {
+      "id": "FU003",
+      "source": "ai-app-1211.html",
+      "topic": "CRM Agentforce 下季財報",
+      "ticker": "CRM",
+      "deadline": "2027-02-20",
+      "status": "pending",
+      "what_to_watch": "CRM 下季財報 Agentforce 採用數據 → 驗證 Agentic AI 是否不只概念",
+      "scenarios": {
+        "bull": "Agentforce 強勁採用 → AI 應用板塊重估",
+        "bear": "採用低於預期 → Gartner $234B SaaS 顛覆太樂觀"
+      },
+      "priority": "high"
+    },
+    {
+      "id": "FU004",
+      "source": "FMEA F008",
+      "topic": "Anthropic 年營收是否破 $100B",
+      "ticker": "N/A (Anthropic)",
+      "deadline": "2027-06-30",
+      "status": "pending",
+      "what_to_watch": "Anthropic ARR 是否從 $65B 突破 $100B → CapEx 回收缺口是否縮小",
+      "scenarios": {
+        "bull": "破 $100B → AI 應用層總營收接近 $200B → capex 可回收",
+        "bear": "成長放緩 → 缺口持續 → Gartner 減記預言成真"
+      },
+      "priority": "medium"
+    },
+    {
+      "id": "FU005",
+      "source": "FMEA F003 + 大叔美股筆記",
+      "topic": "1月 FOMC 是否升息",
+      "ticker": "SPY",
+      "deadline": "2027-01-27",
+      "status": "pending",
+      "what_to_watch": "1/26-27 FOMC → 是否連續升息（市場預期 ~80%）",
+      "scenarios": {
+        "bull": "暫停升息 → VIX 回落 → 風險資產反彈",
+        "bear": "升息 + 鷹派聲明 → 連3碼路徑確認 → 信用壓力加劇"
+      },
+      "monitoring": "12/23 PCE 是月增 ≤0.2% 的關鍵數據",
+      "priority": "high"
+    },
+    {
+      "id": "FU006",
+      "source": "dc-capex-1211.html + 大叔",
+      "topic": "AVGO FY2027 Q1 財報",
+      "ticker": "AVGO",
+      "deadline": "2027-03-03",
+      "status": "pending",
+      "what_to_watch": "應收帳款天數回落？FCF率回>40%？殘值擔保走向？FY2028透明度？",
+      "scenarios": {
+        "bull": "AR天數回落 + FCF回>40% → Q4只是時點問題",
+        "bear": "AR繼續拉長 + FCF率<38% → 新常態 → 倍數下修"
+      },
+      "priority": "high"
+    },
+    {
+      "id": "FU007",
+      "source": "supply-chain-1211.html",
+      "topic": "12/23 核心 PCE 數據",
+      "ticker": "SPY",
+      "deadline": "2026-12-23",
+      "status": "pending",
+      "what_to_watch": "核心 PCE 月增率 — 是否確認 CPI 的 0.2% 降溫信號",
+      "scenarios": {
+        "bull": "PCE月增 ≤0.2% → 通膨降溫確認 → 劇本A(再升2碼)機率↑",
+        "bear": "PCE月增 ≥0.3% → 通膨黏性 → 劇本B(3碼)機率↑"
+      },
+      "priority": "high"
+    },
+    {
+      "id": "FU008",
+      "source": "supply-chain-1211.html",
+      "topic": "SPY 是否守住 11/20 低點 6,910",
+      "ticker": "SPY",
+      "deadline": "2026-12-20",
+      "status": "pending",
+      "what_to_watch": "SPY 目前 7,046 離 6,910 只差 2%。如果破 → 正式二次探底",
+      "scenarios": {
+        "bull": "守住 → 雙底確認 → 年底反彈",
+        "bear": "破 6,910 → 新低 → 2018模式 目標 6,255"
+      },
+      "priority": "high"
+    },
+    {
+      "id": "FU009",
+      "source": "dc-capex-1211.html",
+      "topic": "日本央行 12/18 是否升息至 1.5%",
+      "ticker": "USD/JPY",
+      "deadline": "2026-12-18",
+      "status": "pending",
+      "what_to_watch": "BOJ 升息 + 匯市干預 → 亞洲貨幣和亞股喘息空間？日圓升值 → 套利交易平倉風險",
+      "priority": "medium"
+    },
+    {
+      "id": "FU010",
+      "source": "FMEA F009",
+      "topic": "2028 AI 高原期驗證",
+      "ticker": "NVDA",
+      "deadline": "2027-03-31",
+      "status": "pending",
+      "what_to_watch": "NVDA + AVGO Q1 財報 → 2028展望是否更透明。大叔考慮 2027Q1 移倉到非AI/AI應用",
+      "priority": "medium"
+    }
+  ],
+  "timeline_view": [
+    {
+      "date": "2026-12-18",
+      "items": [
+        "FU001 MU財報",
+        "FU009 BOJ升息"
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "items": [
+        "FU008 SPY守6910"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "items": [
+        "FU007 核心PCE"
+      ]
+    },
+    {
+      "date": "2027-01-27",
+      "items": [
+        "FU005 FOMC"
+      ]
+    },
+    {
+      "date": "2027-02-20",
+      "items": [
+        "FU003 CRM財報"
+      ]
+    },
+    {
+      "date": "2027-02-28",
+      "items": [
+        "FU002 Nscale融資"
+      ]
+    },
+    {
+      "date": "2027-03-03",
+      "items": [
+        "FU006 AVGO財報"
+      ]
+    },
+    {
+      "date": "2027-03-31",
+      "items": [
+        "FU010 2028驗證"
+      ]
+    },
+    {
+      "date": "2027-06-30",
+      "items": [
+        "FU004 ANT $100B"
+      ]
+    }
+  ]
+}

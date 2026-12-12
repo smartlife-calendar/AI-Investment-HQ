@@ -149,7 +149,7 @@ a{color:#6366f1;text-decoration:none}
     .then(r=>r.json())
     .then(data=>{
         const container = document.getElementById('events-container');
-        const events = (data.events||data||[]).filter(e=>{
+        const events = (data.timeline||data.events||[]).filter(e=>{
             const ed = e.date || e.start_date;
             return ed && new Date(ed+'T00:00:00') >= new Date(new Date(Date.now()-7*86400000).toISOString().slice(0,10)+'T00:00:00');
         });
