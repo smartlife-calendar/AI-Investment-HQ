@@ -14,7 +14,12 @@
         "bull": "Beat + 前瞻持平 → 市場鬆口氣，VIX 回落",
         "bear": "Miss 或下修前瞻 → 半導體鏈全面下修"
       },
-      "priority": "high"
+      "priority": "high",
+      "investor_action": {
+        "if_bull": "持有半導體 → 加碼或持有。MU beat + HBM 需求確認 → NVDA/AVGO 連動漲",
+        "if_bear": "持有半導體 → 設 -5% 停損。MU miss → 整個記憶體鏈下修 (MU/SNDK/WDC)",
+        "position": "不要在財報前加碼，等結果出來再動"
+      }
     },
     {
       "id": "FU002",
@@ -34,7 +39,12 @@
         "GEV",
         "VRT"
       ],
-      "priority": "critical"
+      "priority": "critical",
+      "investor_action": {
+        "if_bull": "持有 AI 基建 → 可以安心持有。Nscale 復工 = neocloud 信心回復",
+        "if_bear": "持有 CRWV/NBIS/IREN → 立即減碼。CAT/GEV/VRT → 設停損",
+        "position": "2月前不要抄底 neocloud"
+      }
     },
     {
       "id": "FU003",
@@ -48,7 +58,12 @@
         "bull": "Agentforce 強勁採用 → AI 應用板塊重估",
         "bear": "採用低於預期 → Gartner $234B SaaS 顛覆太樂觀"
       },
-      "priority": "high"
+      "priority": "high",
+      "investor_action": {
+        "if_bull": "持有 CRM → 加碼。Agentforce 成功 = AI 應用板塊重估",
+        "if_bear": "持有 AI 應用股 → 減碼高估值的 (PLTR PS 40x 最脆弱)",
+        "position": "CRM 是 AI 應用的風向標，結果影響整個 SaaS 板塊"
+      }
     },
     {
       "id": "FU004",
@@ -62,7 +77,12 @@
         "bull": "破 $100B → AI 應用層總營收接近 $200B → capex 可回收",
         "bear": "成長放緩 → 缺口持續 → Gartner 減記預言成真"
       },
-      "priority": "medium"
+      "priority": "medium",
+      "investor_action": {
+        "if_bull": "AI 應用層營收夠 → capex 回收有望",
+        "if_bear": "AI 應用層成長不如預期 → 長線看空 AI 基建",
+        "position": "長期觀察，不影響短期操作"
+      }
     },
     {
       "id": "FU005",
@@ -77,7 +97,12 @@
         "bear": "升息 + 鷹派聲明 → 連3碼路徑確認 → 信用壓力加劇"
       },
       "monitoring": "12/23 PCE 是月增 ≤0.2% 的關鍵數據",
-      "priority": "high"
+      "priority": "high",
+      "investor_action": {
+        "if_bull": "暫停升息 → 加碼被壓的成長股 (SNOW, DDOG, NOW)",
+        "if_bear": "連升 → 減碼利率敏感股，增加短債 (SHV)",
+        "position": "在 FOMC 前不要重倉成長股"
+      }
     },
     {
       "id": "FU006",
@@ -91,7 +116,12 @@
         "bull": "AR天數回落 + FCF回>40% → Q4只是時點問題",
         "bear": "AR繼續拉長 + FCF率<38% → 新常態 → 倍數下修"
       },
-      "priority": "high"
+      "priority": "high",
+      "investor_action": {
+        "if_bull": "持有 AVGO → 安心持有。FCF 回 >40% = Q4 只是時點問題",
+        "if_bear": "持有 AVGO → 減碼至倉位 <5%。FCF 持續低 = 商業模式在變",
+        "position": "等 3/3 財報再決定，不要在結果前大幅調整"
+      }
     },
     {
       "id": "FU007",
@@ -105,7 +135,12 @@
         "bull": "PCE月增 ≤0.2% → 通膨降溫確認 → 劇本A(再升2碼)機率↑",
         "bear": "PCE月增 ≥0.3% → 通膨黏性 → 劇本B(3碼)機率↑"
       },
-      "priority": "high"
+      "priority": "high",
+      "investor_action": {
+        "if_bull": "PCE ≤0.2% → 通膨降溫確認，加碼被超賣的成長股",
+        "if_bear": "PCE ≥0.3% → 減碼，增加現金部位至 25%+",
+        "position": "12/23 是年底前最重要的數據，不要在之前重倉"
+      }
     },
     {
       "id": "FU008",
@@ -119,7 +154,12 @@
         "bull": "守住 → 雙底確認 → 年底反彈",
         "bear": "破 6,910 → 新低 → 2018模式 目標 6,255"
       },
-      "priority": "high"
+      "priority": "high",
+      "investor_action": {
+        "if_bull": "守住 6,910 → 雙底確認，年底反彈可加碼",
+        "if_bear": "破 6,910 → 減碼至防禦水位，目標 6,255 (-11.2%)",
+        "position": "觀察 11/20 低點能否守住，破了就是新趨勢"
+      }
     },
     {
       "id": "FU009",
@@ -129,7 +169,12 @@
       "deadline": "2026-12-18",
       "status": "pending",
       "what_to_watch": "BOJ 升息 + 匯市干預 → 亞洲貨幣和亞股喘息空間？日圓升值 → 套利交易平倉風險",
-      "priority": "medium"
+      "priority": "medium",
+      "investor_action": {
+        "if_bull": "BOJ 升息 + 日圓走強 → 亞股有喘息空間",
+        "if_bear": "日圓快速升值 → 套利交易平倉 → 短期全球波動加劇",
+        "position": "持有亞股/日股 → 注意匯率風險"
+      }
     },
     {
       "id": "FU010",
@@ -139,7 +184,12 @@
       "deadline": "2027-03-31",
       "status": "pending",
       "what_to_watch": "NVDA + AVGO Q1 財報 → 2028展望是否更透明。大叔考慮 2027Q1 移倉到非AI/AI應用",
-      "priority": "medium"
+      "priority": "medium",
+      "investor_action": {
+        "if_bull": "2028 展望明朗 → AI 基建持有不動",
+        "if_bear": "2028 仍不透明 → 慢慢降低 AI基建 比重，移向 AI應用/防禦",
+        "position": "大叔建議 2027Q1 開始調整，我們也應該在 Q1 財報後評估"
+      }
     }
   ],
   "timeline_view": [

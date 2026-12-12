@@ -196,7 +196,18 @@
         "VRT"
       ],
       "prev_rpn": 200,
-      "change": "O 從 5→6 (Nscale 停工 = 已發生), RPN 200→216"
+      "change": "O 從 5→6 (Nscale 停工 = 已發生), RPN 200→216",
+      "recommended_action": {
+        "action": "減少 Neocloud 相關持股集中度",
+        "detail": [
+          "持有 CRWV/NBIS/IREN → 檢查融資狀態，考慮減碼至倉位 <3%",
+          "持有 CAT/GEV/VRT → 區分 AI backlog 佔比，>20% 的要設停損",
+          "持有 NVDA → 表外融資 $6,000B+ 是隱藏風險，但核心業務仍強，不必恐慌賣",
+          "未持有 → 不要抄底 neocloud，等 Nscale 2月融資結果"
+        ],
+        "stop_loss": "個股跌破 20MA + 量放大 → 減碼 50%",
+        "hedge": "買入 SOXS 或 VIX call 對沖半導體曝險"
+      }
     },
     {
       "id": "F002",
@@ -214,7 +225,17 @@
         "AVGO",
         "TSM",
         "ASML"
-      ]
+      ],
+      "recommended_action": {
+        "action": "評估出口管制對持股的實際營收影響",
+        "detail": [
+          "持有 NVDA → 中國營收佔比已降，新管制邊際影響遞減，但要盯季報揭露",
+          "持有 AMD/AVGO → 受影響較小但情緒面會被拖累",
+          "持有 ASML → 設備管制是獨立風險，DUV 出口已受限"
+        ],
+        "stop_loss": "新管制公告當天跌 >5% + 量 >2x → 觀察3天再決定",
+        "hedge": "分散到非中國曝險的半導體 (TXN, MCHP)"
+      }
     },
     {
       "id": "F003",
@@ -231,7 +252,18 @@
         "高槓桿AI基建",
         "neocloud"
       ],
-      "monitoring": "12/23 PCE, 1/26 FOMC"
+      "monitoring": "12/23 PCE, 1/26 FOMC",
+      "recommended_action": {
+        "action": "檢查持股對利率敏感度",
+        "detail": [
+          "高槓桿成長股 (PLTR, SNOW, DDOG) → 升息3碼會壓估值，考慮減碼",
+          "浮動利率負債高的公司 → 查 10-K 負債結構",
+          "現金流充足的公司 (AAPL, MSFT, GOOG) → 影響較小",
+          "短債 ETF (SHV, BIL) → 升息環境下的避風港"
+        ],
+        "stop_loss": "10Y 殖利率突破 5.3% → 全面減倉成長股",
+        "hedge": "增加短期公債部位，鎖定 4%+ 收益"
+      }
     },
     {
       "id": "F004",
@@ -246,7 +278,17 @@
         "利率敏感股",
         "neocloud",
         "房地產"
-      ]
+      ],
+      "recommended_action": {
+        "action": "長期追蹤，目前不需調整",
+        "detail": [
+          "Anthropic $65B → $100B 是 2027 中才會驗證",
+          "現階段: 確認 AI 應用股是否有 Anthropic/OpenAI 客戶",
+          "有直接合作的 (雲端三巨頭) → 受惠但已 price in"
+        ],
+        "stop_loss": "N/A (長期觀察)",
+        "hedge": "N/A"
+      }
     },
     {
       "id": "F005",
@@ -266,6 +308,17 @@
         "mild_5pct": "$25B",
         "moderate_15pct": "$75B",
         "severe_30pct": "$150B (= FY2026 半年+ FCF)"
+      },
+      "recommended_action": {
+        "action": "持有 AVGO 的投資人要盯現金流品質",
+        "detail": [
+          "持有 AVGO → 核心業務仍強，但 FCF 率 37.7% 是警訊",
+          "下季財報 (3/3) 是關鍵: AR天數回落 → 安心；繼續拉長 → 考慮減碼",
+          "殘值擔保 $500B 是或有負債，不是實際損失，但錯向風險要理解",
+          "安全邊際區 $260-290 (大叔估算)，現價 $312 偏貴"
+        ],
+        "stop_loss": "AVGO 跌破 $280 → 重新評估",
+        "hedge": "配對: 長 AVGO + 短 CRWV (隔離 neocloud 風險)"
       }
     },
     {
@@ -281,7 +334,17 @@
       "affected": [
         "CAT"
       ],
-      "contagion": "骨牌效應擴散到 GEV, VRT, BE — backlog 品質全面被質疑"
+      "contagion": "骨牌效應擴散到 GEV, VRT, BE — backlog 品質全面被質疑",
+      "recommended_action": {
+        "action": "持有 CAT 的投資人要分清 AI vs 傳統業務",
+        "detail": [
+          "AI 相關 backlog 只佔 1.8% ($14B/$781B)，核心建設/礦業業務不受影響",
+          "但市場情緒會因為 Nscale 新聞過度反應 → 波動機會",
+          "下季財報盯: Cat Financial 應收帳款有無提列準備"
+        ],
+        "stop_loss": "CAT 跌破 $280 (約 -15% from recent) → 減碼",
+        "hedge": "無需特別對沖，AI 曝險佔比低"
+      }
     },
     {
       "id": "F007",
@@ -295,7 +358,18 @@
       "trigger": "多個 neocloud 同時無法履約",
       "affected": [
         "NVDA"
-      ]
+      ],
+      "recommended_action": {
+        "action": "持有 NVDA 的投資人要理解表外風險",
+        "detail": [
+          "表外融資 $6,000B+ 但核心業務 GPU 需求仍強 (FY2027 AI $1,250B 目標)",
+          "風險是多個 neocloud 同時違約 → 低機率但高影響",
+          "季報有揭露表外承諾 → 每季追蹤變化",
+          "不是賣出理由，但不應再加碼直到 2月 Nscale 結果出來"
+        ],
+        "stop_loss": "NVDA 跌破 $100 (約 -20%) → 減碼一半",
+        "hedge": "不要同時持有 NVDA + neocloud 股票 (風險重疊)"
+      }
     },
     {
       "id": "F008",
@@ -310,7 +384,18 @@
       "affected": [
         "全 AI 供應鏈"
       ],
-      "monitoring": "AVGO FY2027 Q1 (3月), AI 應用股季報"
+      "monitoring": "AVGO FY2027 Q1 (3月), AI 應用股季報",
+      "recommended_action": {
+        "action": "評估 AI 供應鏈持股的 capex 回收風險",
+        "detail": [
+          "缺口 ~$50B/年 → 要靠企業 AI 採用填補",
+          "AI 受惠股分兩層: 賣鏟子的 (NVDA/AVGO/TSM) vs 用鏟子的 (CRM/NOW/DDOG)",
+          "賣鏟子的短期受惠但長期要看需求 → 配置不超過組合 30%",
+          "用鏟子的更看個別公司 AI 轉型成效 → 選股重於選板塊"
+        ],
+        "stop_loss": "AI 板塊整體再跌 10% → 減至 20%",
+        "hedge": "配置非 AI 防禦股 (XLV, XLP) 佔組合 20%+"
+      }
     },
     {
       "id": "F009",
@@ -328,7 +413,18 @@
         "TSM",
         "AI基建股"
       ],
-      "hedge": "移倉到非AI或AI應用股"
+      "hedge": "移倉到非AI或AI應用股",
+      "recommended_action": {
+        "action": "考慮 2027Q1 移倉到 AI 應用或非 AI",
+        "detail": [
+          "NVDA + AVGO 都對 2028 保守 → 2028 可能是高原期",
+          "如果 Q1 財報 2028 展望仍不透明 → 慢慢降低 AI 基建比重",
+          "移往: AI 應用 (CRM Agentforce), 非 AI 防禦 (醫療/必需消費)",
+          "不是全部賣掉，是調整比例: AI基建 40%→25%, AI應用 15%→25%"
+        ],
+        "stop_loss": "整體 AI 持倉虧損 >15% → 加速移倉",
+        "hedge": "逐步建立非 AI 部位，不要一次大換倉"
+      }
     },
     {
       "id": "F010",
@@ -344,10 +440,22 @@
         "全市場"
       ],
       "monitoring": "CCC利差, HY利差, 銀行+原物料板塊是否持續破低",
-      "worst_case": "2018模式: SPY→6255(-11.2%), QQQ→580(-8.2%)"
+      "worst_case": "2018模式: SPY→6255(-11.2%), QQQ→580(-8.2%)",
+      "recommended_action": {
+        "action": "保留現金等待信用事件",
+        "detail": [
+          "CCC 利差已 1,100-1,200bp (困境區間) → 最弱企業已出問題",
+          "如果擴散到高收益債 → 全市場系統性風險",
+          "現金 or 短債是最好的防禦",
+          "最壞: SPY → 6,255 (-11.2%), QQQ → 580 (-8.2%)",
+          "大叔建議: 子彈分3批，不要一次打完"
+        ],
+        "stop_loss": "HY 利差突破 500bp → 全面防禦模式",
+        "hedge": "現金 20%+ / TLT 少量 (避險功能但不追) / 黃金等確認底部"
+      }
     }
   ],
-  "fmea_updated": "2026-12-11T05:50:00Z",
+  "fmea_updated": "2026-12-12T00:26:00Z",
   "fmea_summary": {
     "total_items": 10,
     "triggered": 2,
