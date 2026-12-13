@@ -1,9 +1,8 @@
 {
-  "version": "1.0",
-  "updated": "2026-12-12",
+  "version": "2.0",
+  "updated": "2026-12-13",
   "title": "StockIQ 日報/專題文章生成 SOP",
   "description": "品質工程驅動的市場分析文章標準作業程序",
-
   "article_structure": {
     "required_sections": [
       {
@@ -46,23 +45,43 @@
           "SPC": {
             "when": "有時間序列數據（VIX、營收趨勢、價格）",
             "format": "qt-spc 框",
-            "must_include": ["管制線位置", "趨勢判斷", "異常信號"]
+            "must_include": [
+              "管制線位置",
+              "趨勢判斷",
+              "異常信號"
+            ]
           },
           "FMEA": {
             "when": "有風險需要量化",
             "format": "qt-fmea 框",
-            "must_include": ["失效模式", "S×O×D", "RPN", "查核點"],
-            "NEW_must_include": ["投資人行動 (qt-action 框)", "停損條件", "對沖方式"]
+            "must_include": [
+              "失效模式",
+              "S×O×D",
+              "RPN",
+              "查核點"
+            ],
+            "NEW_must_include": [
+              "投資人行動 (qt-action 框)",
+              "停損條件",
+              "對沖方式"
+            ]
           },
           "BCG": {
             "when": "需要比較多個標的/公司的定位",
             "format": "qt-bcg 框",
-            "must_include": ["四象限定位", "每個象限至少 1 個例子"]
+            "must_include": [
+              "四象限定位",
+              "每個象限至少 1 個例子"
+            ]
           },
           "ValueChain": {
             "when": "分析供應鏈上下游",
             "format": "qt-vc 框",
-            "must_include": ["至少 3 層", "每層毛利率", "瓶頸位置"]
+            "must_include": [
+              "至少 3 層",
+              "每層毛利率",
+              "瓶頸位置"
+            ]
           }
         }
       },
@@ -117,7 +136,6 @@
         ]
       }
     ],
-
     "sidebar": {
       "description": "右側供應鏈互動圖",
       "must_include": [
@@ -128,7 +146,6 @@
       ]
     }
   },
-
   "rpn_action_framework": {
     "description": "根據 RPN 分數的投資人操作框架",
     "levels": [
@@ -158,7 +175,6 @@
       }
     ]
   },
-
   "banned_phrases": [
     "建議買入",
     "建議賣出",
@@ -168,7 +184,6 @@
     "保證獲利",
     "穩賺不賠"
   ],
-
   "allowed_phrases": [
     "考慮減碼",
     "可持有",
@@ -178,7 +193,6 @@
     "評估風險暴露",
     "檢查集中度"
   ],
-
   "topic_selection_rules": [
     "1. 政策衝擊 (Fed/關稅/管制)",
     "2. 數據矛盾（A漲但B跌）",
@@ -188,14 +202,12 @@
     "6. 異常個股 >15%（24hr dedup）",
     "7. 台股領先指標 >3%"
   ],
-
   "word_count_formula": "字數 = 涉及節點數 × 因果深度",
   "word_count_examples": {
     "policy_shock_17_nodes": "~1200字",
     "dc_capex_10_nodes_deep": "~2500字",
     "ai_app_5_nodes_medium": "~2000字"
   },
-
   "post_publish_checklist": [
     "☐ 文章 HTML 推送到 gh-pages",
     "☐ blog/articles.json 更新",
@@ -205,7 +217,6 @@
     "☐ FMEA 矩陣更新（如果有新風險或 RPN 變化）",
     "☐ delivery_status.json 標記已交付"
   ],
-
   "quality_gates": {
     "before_publish": [
       "每個數字都有來源（SEC/yfinance/新聞）？",
@@ -214,6 +225,103 @@
       "沒有使用 banned_phrases？",
       "sidebar 包含所有涉及股票？",
       "免責聲明在文末？"
+    ],
+    "before_writing": [
+      "每個因果斷言有新聞/數據來源？",
+      "因果鏈每環之間有傳導機制？",
+      "情報已分群？同一因果鏈=同一篇？",
+      "用戶原始訊息不會出現在文章裡？",
+      "假設/未查證的部分有標記？"
     ]
-  }
+  },
+  "pre_writing_sop": {
+    "description": "寫文章之前必須完成的步驟。不完成不能寫。",
+    "steps": [
+      {
+        "order": 0,
+        "name": "分離情報與文章",
+        "rule": "用戶給的原始訊息、備註、截圖內容絕對不能直接出現在文章裡。消化後用自己的話寫。",
+        "violation_example": "把 '給你的備註' 貼進文章"
+      },
+      {
+        "order": 1,
+        "name": "查證",
+        "description": "每個因果斷言必須有來源",
+        "rules": [
+          "用戶給的情報 = 線索，不是事實。必須查證。",
+          "每個 'A 導致 B' 要找到新聞/數據來源。",
+          "找不到來源 = 標記為 '假設/待驗證'，不能當事實寫。",
+          "搜尋方式: Google News RSS → 新聞原文 → 提取關鍵事實"
+        ],
+        "examples": [
+          "❌ 'SK停工=需求見頂' (沒查就假設原因)",
+          "✅ 'Reuters: SK條件是大連設備出口許可' (有來源的因果)"
+        ]
+      },
+      {
+        "order": 2,
+        "name": "畫因果鏈",
+        "description": "把所有情報線連成因果鏈，標出每個環節的來源",
+        "rules": [
+          "A → B 之間必須有機制（怎麼傳導的？）",
+          "如果 A 和 B 只是時間巧合，不能說因果",
+          "找不到傳導機制 = 兩條獨立線，不要硬連"
+        ],
+        "output": "文字版因果鏈圖，每環標來源",
+        "examples": [
+          "❌ 'DC停建+Fed升息+VIX高' (三個事實，沒因果)",
+          "✅ '出口管制→銀行審查晶片合規→DC融資停擺→Fed放大' (有傳導機制)"
+        ]
+      },
+      {
+        "order": 3,
+        "name": "分群",
+        "description": "判斷幾條線該寫成幾篇文章",
+        "rules": [
+          "有共同因果鏈的線 = 同一篇",
+          "因果斷裂的線 = 拆成不同篇",
+          "單一事件不夠寫一篇 = 等更多數據，或在相關文章中提及",
+          "不要為了湊篇數把不相關的東西硬塞一起"
+        ]
+      },
+      {
+        "order": 4,
+        "name": "呈現因果鏈給用戶確認",
+        "description": "寫文章之前，先把因果鏈和分群結果給用戶看",
+        "rules": [
+          "格式: 文字版因果鏈 + 每環來源 + 分群結果",
+          "用戶確認後才寫",
+          "用戶糾正 = 回到 step 1 查證"
+        ],
+        "exception": "自動化 cron 生成的日報可以跳過這步，但因果鏈仍然必須有來源"
+      }
+    ]
+  },
+  "anti_patterns": [
+    {
+      "name": "打字員模式",
+      "description": "收到數據就直接寫，不查證不思考",
+      "fix": "回到 pre_writing_sop step 1"
+    },
+    {
+      "name": "硬湊分類",
+      "description": "把不相關的事件放在同一篇因為看起來都是宏觀/供應鏈",
+      "fix": "回到 pre_writing_sop step 2，檢查因果鏈是否連續"
+    },
+    {
+      "name": "備註外洩",
+      "description": "把用戶的原始訊息、備註、截圖說明放進文章",
+      "fix": "消化後用自己的話寫，文章裡不出現任何內部溝通內容"
+    },
+    {
+      "name": "假因果",
+      "description": "兩件事同時發生就說 A 導致 B",
+      "fix": "找傳導機制。找不到 = 分開寫或標記為假設"
+    },
+    {
+      "name": "不查就假設原因",
+      "description": "猜測事件原因而不去搜尋實際新聞",
+      "fix": "Google News RSS 搜尋，找到來源再下結論"
+    }
+  ]
 }
