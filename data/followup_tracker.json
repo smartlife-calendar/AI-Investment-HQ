@@ -190,6 +190,44 @@
         "if_bear": "2028 仍不透明 → 慢慢降低 AI基建 比重，移向 AI應用/防禦",
         "position": "大叔建議 2027Q1 開始調整，我們也應該在 Q1 財報後評估"
       }
+    },
+    {
+      "id": "FU011",
+      "source": "user intel 12/13",
+      "topic": "騰訊/阿里 NVDA 預算轉國產進度",
+      "ticker": "NVDA",
+      "deadline": "2027-03-31",
+      "status": "pending",
+      "what_to_watch": "騰訊/阿里/字節 Q1 財報: 國產晶片佔比 + NVDA 採購量變化",
+      "scenarios": {
+        "bull": "轉向緩慢，NVDA 中國營收維持 → 管制影響有限",
+        "bear": "加速轉向，NVDA 中國營收 Q1 -30%+ → 板塊重估"
+      },
+      "investor_action": {
+        "if_bull": "NVDA 可持有，中國營收韌性確認",
+        "if_bear": "NVDA 減碼，國產替代概念股可能受惠",
+        "position": "等 Q1 數據再判斷，現在不追"
+      },
+      "priority": "high"
+    },
+    {
+      "id": "FU012",
+      "source": "user intel 12/13",
+      "topic": "YMTC 產能翻倍 (345K→666K wafers)",
+      "ticker": "MU",
+      "deadline": "2027-06-30",
+      "status": "pending",
+      "what_to_watch": "YMTC Q4 2027 是否達到 666K wafers + 灰市價格走勢",
+      "scenarios": {
+        "bull": "YMTC 擴產慢於計畫 → 供給壓力延後",
+        "bear": "YMTC 如期擴產 + 灰市外溢 → NAND 合約價加速下跌"
+      },
+      "investor_action": {
+        "if_bull": "MU/SNDK 長約保護下檔",
+        "if_bear": "MU 2027 guidance 下修風險 → 減碼",
+        "position": "12/18 MU 財報先看前瞻指引"
+      },
+      "priority": "medium"
     }
   ],
   "timeline_view": [
@@ -246,6 +284,18 @@
       "date": "2027-06-30",
       "items": [
         "FU004 ANT $100B"
+      ]
+    },
+    {
+      "date": "2027-03-31",
+      "items": [
+        "FU011 騰訊/阿里國產晶片"
+      ]
+    },
+    {
+      "date": "2027-06-30",
+      "items": [
+        "FU012 YMTC 產能翻倍"
       ]
     }
   ]

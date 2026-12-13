@@ -1,0 +1,112 @@
+{
+  "source": "user provided 2026-12-13",
+  "dram": {
+    "q4_2026_contract": {
+      "traditional": "+10% to +15%",
+      "pc": "+13% to +18%",
+      "server": "+10% to +15%"
+    },
+    "q1_2027_server_revised": "+3% to +8% (from +5% to +10%)",
+    "q2_2027_server_revised": "0% to +5% (from +3% to +8%)",
+    "h2_2027_server_revised": "flat (from 0% to +5%)",
+    "goldman_2027_server_quarterly": [
+      "+5%",
+      "+2%",
+      "+1%",
+      "-5%"
+    ],
+    "goldman_2027_bit_demand_growth": "+24%",
+    "goldman_2027_bit_supply_growth": "+23%",
+    "long_term_contracts": {
+      "samsung": "80% of 2027 planned output via LTAs, targeting 60-70% by 2030",
+      "sk_hynix": "14 customers, 50%+ of 2027-2028 capacity covered",
+      "micron": "75%+ of FY2027 shipments committed, 26 strategic agreements, $32B customer commitments",
+      "sk_hynix_yongin": "fab 1 moved up to Feb 2027"
+    }
+  },
+  "nand": {
+    "spot_price_decline": "-20% since Oct 2026",
+    "512gb_wafer_spot": "$14.30, -32% QoQ",
+    "1tb_spot": "$24.90, -19% QoQ",
+    "q4_2026_contract_revised": "+8% to +13% (from +15% to +20%)",
+    "q1_2027_contract": "-0% to -5%",
+    "q2_2027_onwards": "all categories declining",
+    "enterprise_ssd_share": "48% of Q2 2026 NAND bit shipments (was 26% a year ago)",
+    "2027_capacity_allocation": "55-60% enterprise SSD, 40-45% consumer/auto/industrial",
+    "csp_demand": {
+      "north_america": "raised 2027 enterprise SSD demand",
+      "china": "cut 2027 enterprise SSD orders, cut exceeds NA increase"
+    },
+    "long_term_contracts": {
+      "sandisk": "~50% of FY2027 bits, ~66% of FY2028 bits, 8 customers 10 agreements, $93.9B min revenue, $16.5B customer guarantees",
+      "kioxia": "2027 fully allocated, 2028 50%+ covered, negotiating 2029-2030"
+    },
+    "ymtc": {
+      "market_share_q3": "16% bit / 13% revenue",
+      "ipo": "applied Aug 2026 Shanghai STAR Market, RMB 33B, paused Oct-Nov",
+      "avg_price_increase": "+172.72% vs FY2025",
+      "utilization": "98.02%",
+      "gross_margin": "76.77%",
+      "pricing": "64GB eMMC non-Chinese $23, YMTC $19, grey market $10-10.50"
+    },
+    "samsung_q3_share": "24% bit / 28% revenue",
+    "sk_hynix_solidigm": "paused US IPO Oct, abandoned Marcy NY fabs ($45B plan, ~$100B long-term)"
+  },
+  "export_controls": "Nov 16 2026: advanced AI chips/servers for datacenters serving mainland/HK/Macau HQ companies require license",
+  "new_intel_1213": {
+    "china_chip_substitution": {
+      "tencent": "Considering shifting half of NVIDIA budget to Chinese suppliers",
+      "alibaba": "Adjusting budget toward domestic chips",
+      "bytedance": "Adjusting budget toward domestic chips",
+      "implication": "China CSP demand for NVDA may drop 30-50%, boosting YMTC/domestic"
+    },
+    "nand_supply_2027": {
+      "bit_supply_growth": "+25% to +30% YoY",
+      "capex": "$29.9B (+26.7% YoY)",
+      "ymtc_wafer_starts": {
+        "q1_2026": "345K wafers/month",
+        "q4_2027": "666K wafers/month",
+        "growth": "+93% in 18 months"
+      },
+      "new_fabs": "Most new fabs 2029 or later",
+      "sk_hynix": "Flat ~450K wafers"
+    },
+    "terawulf_muskie": {
+      "what": "Kentucky PSC approved electric service agreement for TeraWulf Muskie Data Campus",
+      "location": "Boyd and Greenup counties, Kentucky",
+      "utility": "Kentucky Power Company (AEP subsidiary)",
+      "effective_date": "2026-12-13",
+      "case": "2026-00323",
+      "implication": "DC power approval pipeline still moving — not all projects frozen"
+    },
+    "fed_december": {
+      "rate": "4.00% to 4.25% (+25bp)",
+      "dot_plot_2027": "2 more hikes projected",
+      "implication": "Banks crushed: BAC -15%, WFC -16.5%, GS -11.2% (1Y)"
+    },
+    "bank_stocks_1y": {
+      "BAC": {
+        "price": 45.33,
+        "return_1y": -15.01
+      },
+      "JPM": {
+        "price": 302.9,
+        "return_1y": -2.72
+      },
+      "GS": {
+        "price": 792.53,
+        "return_1y": -11.21
+      },
+      "C": {
+        "price": 107.68,
+        "return_1y": -1.64
+      },
+      "WFC": {
+        "price": 75.61,
+        "return_1y": -16.5
+      }
+    },
+    "bloomberg_chart": "Spot Memory Prices Indicate Demand Supercycle Tapering Off — DRAM contract still +350% YoY but NAND spot already rolling over, DRAM spot flattening",
+    "tlc_pslc_ratio": "TLC:pSLC = 3:1, QLC:pSLC = 4:1 to 5:1"
+  }
+}
