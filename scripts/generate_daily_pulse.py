@@ -1,39 +1,51 @@
 #!/usr/bin/env python3
 """
-StockIQ 每日市場脈搏 — 敘事型日報生成器 v2
-=============================================
-核心轉變: 數據報表 → 有觀點的分析短文
-
-流程:
-1. 讀 newsroom findings（含異常偵探的「為什麼」）
-2. 挑出 1-2 個最重要的故事
-3. 用 Claude 寫成 500-800 字的分析短文
-4. 沒有 Claude 就用結構化模板（也是敘事，不是列表）
+StockIQ 每日市場脈搏 — v3 品質工程日報
+=======================================
+核心改動 (v2→v3):
+  - FMEA + 投資人行動成對出現
+  - 內嵌 SVG 圖表 (供應鏈/VIX SPC/RPN)
+  - 自動矛盾偵測
+  - followup_tracker 整合
+  - 品質閘門 (10項檢查)
+  - 標題從矛盾生成
 
 Output: blog/YYYY-MM-DD-pulse.html
 """
-import json, os, sys, base64, re, urllib.request, subprocess
+import json, os, sys, re, urllib.request, subprocess, math
 from datetime import datetime, timezone, timedelta
 from collections import defaultdict
 
 CLAUDE_API_KEY = os.environ.get('CLAUDE_API_KEY', '')
 if not CLAUDE_API_KEY:
-    # Fallback: read from secrets file
     _key_path = '/data/.openclaw/secrets/claude_api_key'
     if os.path.exists(_key_path):
         with open(_key_path) as _f:
             CLAUDE_API_KEY = _f.read().strip()
+
 REPO = 'smartlife-calendar/AI-Investment-HQ'
 BRANCH = 'gh-pages'
 DATA_DIR = '/data/workspace/data'
 
-# StockIQ 品牌用語
 BANNED_WORDS = ['大人', '韭菜', '了尾仔', '蘇媽', '老黃', '三爺', '沃大人',
-                '咪小', '首先', '值得注意', '引發關注', '不容忽視']
+                '咪小', '首先', '值得注意', '引發關注', '不容忽視',
+                '建議買入', '建議賣出', '強烈推薦', '必買', '必賣', '保證獲利', '穩賺不賠']
 
+# Supply chain layer definitions
+SUPPLY_CHAIN_LAYERS = [
+    {'name': '晶片設計', 'tickers': ['NVDA', 'AMD', 'AVGO', 'QCOM', 'ARM']},
+    {'name': '代工/設備', 'tickers': ['TSM', 'AMAT', 'LRCX', 'ASML', 'KLAC']},
+    {'name': '記憶體', 'tickers': ['MU', 'SNDK', 'WDC']},
+    {'name': '伺服器', 'tickers': ['DELL', 'SMCI', 'HPE']},
+    {'name': '雲端/應用', 'tickers': ['MSFT', 'META', 'GOOG', 'AMZN', 'CRM']},
+]
+
+
+# ============================================================
+# Utility functions (kept from v2)
+# ============================================================
 
 def gh_put(path, content_str, message):
-    """Save file and git add."""
     local = os.path.join('/data/workspace', path)
     os.makedirs(os.path.dirname(local), exist_ok=True)
     with open(local, 'w') as f:
@@ -47,18 +59,14 @@ def gh_put(path, content_str, message):
 
 
 def git_push(message):
-    """Commit and push all staged changes."""
     try:
-        # Commit
-        result = subprocess.run(
-            ['git', 'diff', '--cached', '--quiet'],
-            cwd='/data/workspace', capture_output=True, timeout=5)
+        result = subprocess.run(['git', 'diff', '--cached', '--quiet'],
+                               cwd='/data/workspace', capture_output=True, timeout=5)
         if result.returncode == 0:
             print("  ℹ️ Nothing to commit")
             return True
         subprocess.run(['git', 'commit', '-m', message],
                       cwd='/data/workspace', capture_output=True, timeout=15)
-        # Pull + push
         subprocess.run(['git', 'pull', 'origin', 'gh-pages', '--rebase'],
                       cwd='/data/workspace', capture_output=True, timeout=30)
         result = subprocess.run(['git', 'push', 'origin', 'gh-pages'],
@@ -74,8 +82,11 @@ def git_push(message):
         return False
 
 
+# ============================================================
+# Data loaders
+# ============================================================
+
 def load_findings():
-    """Load findings from newsroom report."""
     local_path = os.path.join(DATA_DIR, 'newsroom_report.json')
     if os.path.exists(local_path):
         with open(local_path) as f:
@@ -85,7 +96,6 @@ def load_findings():
 
 
 def load_signals():
-    """Load US and TW signals."""
     us, tw = None, None
     for url, label in [
         ('https://stockiq.tw/data/signals.json', 'us'),
@@ -101,26 +111,433 @@ def load_signals():
     return us, tw
 
 
-def pick_stories(findings):
-    """Pick 1-3 best stories from findings for the narrative."""
-    high = [f for f in findings if f.get('severity') == 'high']
+def load_followup_tracker():
+    path = os.path.join(DATA_DIR, 'followup_tracker.json')
+    if os.path.exists(path):
+        with open(path) as f:
+            return json.load(f)
+    return {}
+
+
+def load_fmea_with_actions():
+    path = os.path.join(DATA_DIR, 'supply_chain_viz.json')
+    if os.path.exists(path):
+        with open(path) as f:
+            data = json.load(f)
+        return data.get('fmea', [])
+    return []
+
+
+def load_quality_tools():
+    db_path = os.path.join(DATA_DIR, 'analytical_db.json')
+    if not os.path.exists(db_path):
+        return {}, '', {}
+    try:
+        with open(db_path) as f:
+            db = json.load(f)
+        m = db.get('modules', {})
+        
+        # SPC data (structured) — normalize keys to lowercase
+        spc_data = {}
+        spc = m.get('spc_baselines', {}).get('indicators', {})
+        if isinstance(spc, dict):
+            for key, ind in spc.items():
+                if isinstance(ind, dict) and ind.get('current') is not None:
+                    spc_data[key.lower()] = ind
+        
+        # FMEA from analytical_db
+        fmea_items = m.get('fmea_registry', {}).get('risk_items', [])
+        
+        # Build text summary
+        parts = []
+        if spc_data:
+            spc_lines = []
+            for key, ind in spc_data.items():
+                status = ind.get('status', '')
+                interp = ind.get('interpretation', {}).get(status, '')
+                spc_lines.append(f"  {ind.get('name', key)}: 當前={ind['current']}, 中心線={ind.get('center_line')}, UCL={ind.get('ucl')}, 狀態={interp}")
+            parts.append("SPC 管制圖:\n" + '\n'.join(spc_lines))
+        
+        if fmea_items:
+            top = sorted(fmea_items, key=lambda x: x.get('RPN', 0), reverse=True)[:5]
+            fmea_lines = [f"  {r.get('ticker','')} RPN={r.get('RPN',0)} (S{r.get('S',0)}×O{r.get('O',0)}×D{r.get('D',0)}): {r.get('failure_mode','')} | 查核: {r.get('next_checkpoint','')}"
+                         for r in top]
+            parts.append("FMEA 風險矩陣 (Top 5):\n" + '\n'.join(fmea_lines))
+        
+        # BCG
+        bcg = m.get('bcg_matrix', {}).get('matrix', {})
+        bcg_data = {}
+        if bcg:
+            for cat_key in ['stars', 'cash_cows', 'question_marks', 'dogs']:
+                cat = bcg.get(cat_key, {})
+                tickers = cat.get('tickers', [])
+                if tickers:
+                    bcg_data[cat_key] = {'label': cat.get('label', cat_key), 'tickers': tickers}
+        
+        # Value Chain
+        vc = m.get('value_chain', {}).get('chains', {})
+        if isinstance(vc, dict):
+            for chain_name, chain in list(vc.items())[:1]:
+                links = chain.get('links', [])
+                vc_lines = [f"  {l.get('stage','')}: {', '.join(l.get('players',[]))} GM={l.get('gross_margin','')} 風險={l.get('vulnerability','')}" for l in links]
+                parts.append(f"價值鏈 ({chain.get('name','')}):\n" + '\n'.join(vc_lines))
+        
+        return spc_data, '\n\n'.join(parts), bcg_data
+    except Exception as e:
+        return {}, f'(品質工具載入失敗: {e})', {}
+
+
+# ============================================================
+# Contradiction detection
+# ============================================================
+
+def extract_change(finding):
+    """Extract % change from finding data or title."""
+    d = finding.get('data', {})
+    c = d.get('change')
+    if c is not None and c != 0:
+        return c
+    # Parse from title: "AMD 大漲 +3.1%" or "NVDA -5.5%"
+    title = finding.get('title', '') + ' ' + finding.get('detail', '')
+    m = re.search(r'[+-]?\d+\.?\d*%', title)
+    if m:
+        try:
+            val = float(m.group().replace('%', ''))
+            if '跌' in title or '下跌' in title:
+                val = -abs(val)
+            return val
+        except:
+            pass
+    return 0
+
+
+def detect_contradictions(findings, spc_data):
+    """Find the most interesting data contradictions."""
+    contradictions = []
     
-    # Prioritize anomaly detective findings (they have "why")
+    # Extract ticker changes
+    ticker_changes = {}
+    for f in findings:
+        d = f.get('data', {})
+        t = d.get('ticker', '')
+        c = extract_change(f)
+        if t and c:
+            ticker_changes[t] = c
+    
+    # 1. Same layer moving in opposite directions
+    for layer in SUPPLY_CHAIN_LAYERS:
+        changes = {t: ticker_changes[t] for t in layer['tickers'] if t in ticker_changes}
+        if len(changes) >= 2:
+            pos = {t: c for t, c in changes.items() if c > 1}
+            neg = {t: c for t, c in changes.items() if c < -1}
+            if pos and neg:
+                best_pos = max(pos, key=pos.get)
+                best_neg = min(neg, key=neg.get)
+                contradictions.append({
+                    'type': 'same_layer_diverge',
+                    'desc': f"{layer['name']}層分歧：{best_pos} {pos[best_pos]:+.1f}% vs {best_neg} {neg[best_neg]:+.1f}%",
+                    'score': abs(pos[best_pos]) + abs(neg[best_neg]),
+                    'tickers': [best_pos, best_neg],
+                    'layer': layer['name'],
+                })
+    
+    # 2. Stocks up but VIX also up (fear + greed coexist)
+    vix = spc_data.get('vix', {})
+    vix_current = vix.get('current', 0) if isinstance(vix, dict) else 0
+    vix_center = vix.get('center_line', 20) if isinstance(vix, dict) else 20
+    if vix_current and vix_current > vix_center:
+        up_stocks = [(t, c) for t, c in ticker_changes.items() if c > 2]
+        if up_stocks:
+            best = max(up_stocks, key=lambda x: x[1])
+            contradictions.append({
+                'type': 'stocks_up_vix_up',
+                'desc': f"{best[0]} {best[1]:+.1f}% 但 VIX {vix_current} (>{vix_center} 中心線)",
+                'score': best[1] + (vix_current - vix_center),
+                'tickers': [best[0]],
+            })
+    
+    # 3. Cross-layer: upstream up but downstream down (or reverse)
+    for i in range(len(SUPPLY_CHAIN_LAYERS) - 1):
+        up_layer = SUPPLY_CHAIN_LAYERS[i]
+        down_layer = SUPPLY_CHAIN_LAYERS[i + 1]
+        up_changes = [ticker_changes.get(t, 0) for t in up_layer['tickers'] if t in ticker_changes]
+        down_changes = [ticker_changes.get(t, 0) for t in down_layer['tickers'] if t in ticker_changes]
+        if up_changes and down_changes:
+            up_avg = sum(up_changes) / len(up_changes)
+            down_avg = sum(down_changes) / len(down_changes)
+            if (up_avg > 1 and down_avg < -1) or (up_avg < -1 and down_avg > 1):
+                contradictions.append({
+                    'type': 'cross_layer',
+                    'desc': f"上游{up_layer['name']} avg {up_avg:+.1f}% vs 下游{down_layer['name']} avg {down_avg:+.1f}%",
+                    'score': abs(up_avg - down_avg),
+                    'tickers': [],
+                })
+    
+    # 4. Sector-wide move (all in same direction = not contradiction but chain reaction)
+    all_changes = list(ticker_changes.values())
+    if all_changes:
+        pos_count = sum(1 for c in all_changes if c > 0.5)
+        neg_count = sum(1 for c in all_changes if c < -0.5)
+        total = len(all_changes)
+        if pos_count > total * 0.8:
+            contradictions.append({
+                'type': 'uniform_up',
+                'desc': f"全面反彈 ({pos_count}/{total} 標的上漲) — 誰在買？為什麼？",
+                'score': 5,
+                'tickers': [],
+            })
+        elif neg_count > total * 0.8:
+            contradictions.append({
+                'type': 'uniform_down',
+                'desc': f"全面下跌 ({neg_count}/{total} 標的下跌) — 恐慌性拋售還是重定價？",
+                'score': 5,
+                'tickers': [],
+            })
+    
+    return sorted(contradictions, key=lambda x: x['score'], reverse=True)
+
+
+# ============================================================
+# SVG chart generators
+# ============================================================
+
+def svg_supply_chain_heatmap(findings):
+    """5-layer supply chain heatmap."""
+    ticker_changes = {}
+    ticker_prices = {}
+    for f in findings:
+        d = f.get('data', {})
+        t = d.get('ticker', '')
+        if t:
+            ticker_changes[t] = d.get('change', 0)
+            ticker_prices[t] = d.get('price', 0)
+    
+    if not ticker_changes:
+        return ''
+    
+    box_w, box_h, gap = 130, 140, 10
+    total_w = len(SUPPLY_CHAIN_LAYERS) * (box_w + gap) - gap + 20
+    svg = f'<div class="chart-container"><div class="chart-title">🔗 供應鏈漲跌熱力圖</div>\n'
+    svg += f'<svg viewBox="0 0 {total_w} {box_h + 30}" style="width:100%;max-width:{total_w}px">\n'
+    
+    for i, layer in enumerate(SUPPLY_CHAIN_LAYERS):
+        x = 10 + i * (box_w + gap)
+        changes = [(t, ticker_changes.get(t, 0)) for t in layer['tickers'] if t in ticker_changes]
+        avg_change = sum(c for _, c in changes) / len(changes) if changes else 0
+        
+        # Color based on avg change
+        if avg_change > 0:
+            r, g, b = 22, 163, 74  # green
+            opacity = min(0.15 + abs(avg_change) * 0.08, 0.9)
+        elif avg_change < 0:
+            r, g, b = 220, 38, 38  # red
+            opacity = min(0.15 + abs(avg_change) * 0.08, 0.9)
+        else:
+            r, g, b = 148, 163, 184  # gray
+            opacity = 0.3
+        
+        # Layer box
+        svg += f'  <rect x="{x}" y="0" width="{box_w}" height="{box_h}" rx="8" fill="rgba({r},{g},{b},{opacity})" stroke="rgba({r},{g},{b},0.5)" stroke-width="1.5"/>\n'
+        svg += f'  <text x="{x + box_w//2}" y="18" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">{layer["name"]}</text>\n'
+        svg += f'  <text x="{x + box_w//2}" y="32" text-anchor="middle" font-size="10" fill="#64748b">avg {avg_change:+.1f}%</text>\n'
+        
+        # Individual tickers
+        for j, (ticker, change) in enumerate(changes[:4]):
+            ty = 48 + j * 22
+            color = '#16a34a' if change > 0 else '#dc2626' if change < 0 else '#64748b'
+            svg += f'  <text x="{x + 8}" y="{ty}" font-size="10" font-weight="600" fill="#1e293b">{ticker}</text>\n'
+            svg += f'  <text x="{x + box_w - 8}" y="{ty}" text-anchor="end" font-size="10" font-weight="700" fill="{color}">{change:+.1f}%</text>\n'
+        
+        # Arrow to next layer
+        if i < len(SUPPLY_CHAIN_LAYERS) - 1:
+            ax = x + box_w + 2
+            svg += f'  <line x1="{ax}" y1="{box_h//2}" x2="{ax + gap - 4}" y2="{box_h//2}" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)"/>\n'
+    
+    svg += '  <defs><marker id="arrow" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#94a3b8"/></marker></defs>\n'
+    svg += '</svg></div>\n'
+    return svg
+
+
+def svg_vix_spc(spc_data):
+    """VIX SPC control chart."""
+    vix = spc_data.get('vix', {})
+    if not isinstance(vix, dict) or not vix.get('current'):
+        return ''
+    
+    current = vix['current']
+    center = vix.get('center_line', 20)
+    ucl = vix.get('ucl', 35)
+    lcl = vix.get('lcl', 10)
+    
+    w, h = 400, 100
+    # Scale: map lcl..ucl+10 to 0..h
+    max_val = ucl + 10
+    min_val = max(lcl - 5, 0)
+    scale = lambda v: h - (v - min_val) / (max_val - min_val) * h
+    
+    svg = '<div class="chart-container"><div class="chart-title">📊 VIX SPC 管制圖</div>\n'
+    svg += f'<svg viewBox="0 0 {w} {h + 20}" style="width:100%;max-width:{w}px">\n'
+    
+    # Zones
+    green_top = scale(center)
+    yellow_top = scale(ucl * 0.75 + center * 0.25)
+    red_top = scale(ucl)
+    
+    svg += f'  <rect x="40" y="{red_top}" width="{w-60}" height="{green_top - red_top}" fill="rgba(254,243,199,0.4)" rx="2"/>\n'
+    svg += f'  <rect x="40" y="0" width="{w-60}" height="{red_top}" fill="rgba(254,226,226,0.4)" rx="2"/>\n'
+    svg += f'  <rect x="40" y="{green_top}" width="{w-60}" height="{h - green_top}" fill="rgba(240,253,244,0.4)" rx="2"/>\n'
+    
+    # Lines
+    for val, label, color, dash in [
+        (ucl, f'UCL={ucl}', '#dc2626', '4,2'),
+        (center, f'CL={center}', '#2563eb', ''),
+        (lcl, f'LCL={lcl}', '#16a34a', '4,2'),
+    ]:
+        y = scale(val)
+        sd = f' stroke-dasharray="{dash}"' if dash else ''
+        svg += f'  <line x1="40" y1="{y:.0f}" x2="{w-20}" y2="{y:.0f}" stroke="{color}" stroke-width="1"{sd}/>\n'
+        svg += f'  <text x="38" y="{y:.0f}" text-anchor="end" font-size="9" fill="{color}">{label}</text>\n'
+    
+    # Current value dot
+    cy = scale(current)
+    dot_color = '#dc2626' if current > ucl else '#f59e0b' if current > center else '#16a34a'
+    svg += f'  <circle cx="{w//2}" cy="{cy:.0f}" r="6" fill="{dot_color}" stroke="white" stroke-width="2"/>\n'
+    svg += f'  <text x="{w//2 + 12}" y="{cy + 4:.0f}" font-size="12" font-weight="700" fill="{dot_color}">{current}</text>\n'
+    
+    # Status label
+    if current > ucl:
+        status = '🔴 超出管制線'
+    elif current > center:
+        pct = (current - center) / (ucl - center) * 100
+        status = f'🟡 偏高 ({pct:.0f}% toward UCL)'
+    else:
+        status = '🟢 管制內'
+    svg += f'  <text x="{w//2}" y="{h + 15}" text-anchor="middle" font-size="11" fill="#374151">{status}</text>\n'
+    
+    svg += '</svg></div>\n'
+    return svg
+
+
+def svg_rpn_bars(fmea_items):
+    """Horizontal bar chart of top FMEA RPN scores."""
+    if not fmea_items:
+        return ''
+    
+    top = sorted(fmea_items, key=lambda x: x.get('rpn', x.get('RPN', 0)), reverse=True)[:5]
+    if not top:
+        return ''
+    
+    max_rpn = max(f.get('rpn', f.get('RPN', 0)) for f in top)
+    if max_rpn == 0:
+        return ''
+    
+    bar_h, gap = 30, 6
+    w = 500
+    h = len(top) * (bar_h + gap) + 10
+    
+    svg = '<div class="chart-container"><div class="chart-title">⚠️ FMEA 風險優先數 (RPN)</div>\n'
+    svg += f'<svg viewBox="0 0 {w} {h}" style="width:100%;max-width:{w}px">\n'
+    
+    for i, item in enumerate(top):
+        rpn = item.get('rpn', item.get('RPN', 0))
+        name = item.get('id', item.get('ticker', ''))
+        desc = item.get('failure_mode', item.get('name', ''))[:25]
+        y = i * (bar_h + gap)
+        bar_w = rpn / max_rpn * (w - 160)
+        
+        if rpn > 200:
+            color = '#dc2626'
+        elif rpn > 150:
+            color = '#f97316'
+        elif rpn > 100:
+            color = '#eab308'
+        else:
+            color = '#94a3b8'
+        
+        svg += f'  <rect x="120" y="{y}" width="{bar_w:.0f}" height="{bar_h}" rx="4" fill="{color}" opacity="0.8"/>\n'
+        svg += f'  <text x="115" y="{y + bar_h//2 + 4}" text-anchor="end" font-size="10" font-weight="600" fill="#1e293b">{name}</text>\n'
+        svg += f'  <text x="{122 + bar_w:.0f}" y="{y + bar_h//2 + 4}" font-size="10" font-weight="700" fill="white"> {rpn}</text>\n'
+        svg += f'  <text x="120" y="{y + bar_h + 1}" font-size="8" fill="#64748b">{desc}</text>\n' if i == 0 else ''
+    
+    svg += '</svg></div>\n'
+    return svg
+
+
+def svg_performance_bars(findings):
+    """Performance comparison bars for key tickers."""
+    ticker_data = {}
+    for f in findings:
+        d = f.get('data', {})
+        t = d.get('ticker', '')
+        c = extract_change(f)
+        p = d.get('price', 0)
+        if t and c:
+            ticker_data[t] = {'change': c, 'price': p}
+    
+    if not ticker_data:
+        return ''
+    
+    # Sort by absolute change, take top 10
+    sorted_tickers = sorted(ticker_data.items(), key=lambda x: abs(x[1]['change']), reverse=True)[:10]
+    if not sorted_tickers:
+        return ''
+    
+    max_abs = max(abs(d['change']) for _, d in sorted_tickers)
+    if max_abs == 0:
+        return ''
+    
+    bar_h, gap = 22, 4
+    w = 420
+    mid_x = 240
+    bar_max_w = 150
+    h = len(sorted_tickers) * (bar_h + gap) + 5
+    
+    svg = '<div class="chart-container"><div class="chart-title">📈 主要標的漲跌幅</div>\n'
+    svg += f'<svg viewBox="0 0 {w} {h}" style="width:100%;max-width:{w}px">\n'
+    
+    # Center line
+    svg += f'  <line x1="{mid_x}" y1="0" x2="{mid_x}" y2="{h}" stroke="#e5e7eb" stroke-width="1"/>\n'
+    
+    for i, (ticker, data) in enumerate(sorted_tickers):
+        y = i * (bar_h + gap)
+        change = data['change']
+        price = data['price']
+        bar_w = abs(change) / max_abs * bar_max_w
+        
+        color = '#16a34a' if change > 0 else '#dc2626'
+        
+        if change >= 0:
+            bx = mid_x
+        else:
+            bx = mid_x - bar_w
+        
+        svg += f'  <rect x="{bx:.0f}" y="{y}" width="{bar_w:.0f}" height="{bar_h - 2}" rx="3" fill="{color}" opacity="0.75"/>\n'
+        svg += f'  <text x="{mid_x - 8}" y="{y + bar_h//2 + 3}" text-anchor="end" font-size="10" font-weight="600" fill="#1e293b">{ticker}</text>\n'
+        
+        # Change label
+        label_x = bx + bar_w + 4 if change >= 0 else bx - 4
+        anchor = 'start' if change >= 0 else 'end'
+        svg += f'  <text x="{label_x:.0f}" y="{y + bar_h//2 + 3}" text-anchor="{anchor}" font-size="10" font-weight="700" fill="{color}">{change:+.1f}%</text>\n'
+    
+    svg += '</svg></div>\n'
+    return svg
+
+
+# ============================================================
+# Story selection & context building
+# ============================================================
+
+def pick_stories(findings):
+    high = [f for f in findings if f.get('severity') == 'high']
     anomalies = [f for f in high if f.get('reporter') == 'anomaly_detective']
     others = [f for f in high if f.get('reporter') != 'anomaly_detective']
-    
     stories = anomalies[:2] + others[:3]
-    
     if not stories:
-        # Fallback to medium severity
         stories = sorted(findings, key=lambda x: {'high': 0, 'medium': 1, 'low': 2}.get(x.get('severity', 'low'), 2))[:3]
-    
     return stories[:3]
 
 
 def build_story_context(stories, findings, us_signals, tw_signals):
-    """Build context string for Claude to write the narrative."""
-    # Group remaining findings as background
     all_beats = defaultdict(list)
     for f in findings:
         all_beats[f.get('beat', '其他')].append(f.get('title', ''))
@@ -130,7 +547,6 @@ def build_story_context(stories, findings, us_signals, tw_signals):
         for beat, titles in all_beats.items()
     )
     
-    # Signal stats
     signal_stats = ''
     if us_signals:
         sigs = us_signals.get('signals', [])
@@ -151,67 +567,58 @@ def build_story_context(stories, findings, us_signals, tw_signals):
     }
 
 
-def load_quality_tools():
-    """Load analytical_db.json quality tool data for article context."""
-    db_path = os.path.join(DATA_DIR, 'analytical_db.json')
-    if not os.path.exists(db_path):
-        return ''
+# ============================================================
+# Title generation
+# ============================================================
+
+def generate_title(stories, contradictions, findings):
+    """Generate a title that captures the STORY, not just the biggest mover."""
     
-    try:
-        with open(db_path) as f:
-            db = json.load(f)
-        m = db.get('modules', {})
-        parts = []
-        
-        # SPC
-        spc = m.get('spc_baselines', {}).get('indicators', {})
-        if isinstance(spc, dict):
-            spc_lines = []
-            for key, ind in spc.items():
-                if isinstance(ind, dict) and ind.get('current') is not None:
-                    status = ind.get('status', '')
-                    interp = ind.get('interpretation', {}).get(status, '')
-                    spc_lines.append(f"  {ind.get('name', key)}: 當前={ind['current']}, 中心線={ind.get('center_line')}, UCL={ind.get('ucl')}, 狀態={interp}")
-            if spc_lines:
-                parts.append("SPC 管制圖:\n" + '\n'.join(spc_lines))
-        
-        # FMEA - top risks
-        fmea = m.get('fmea_registry', {}).get('risk_items', [])
-        if fmea:
-            top = sorted(fmea, key=lambda x: x.get('RPN', 0), reverse=True)[:5]
-            fmea_lines = []
-            for r in top:
-                fmea_lines.append(f"  {r.get('ticker','')} RPN={r.get('RPN',0)} (S{r.get('S',0)}×O{r.get('O',0)}×D{r.get('D',0)}): {r.get('failure_mode','')} | 查核: {r.get('next_checkpoint','')}")
-            parts.append("FMEA 風險矩陣 (Top 5):\n" + '\n'.join(fmea_lines))
-        
-        # Value Chain
-        vc = m.get('value_chain', {}).get('chains', {})
-        if isinstance(vc, dict):
-            for chain_name, chain in list(vc.items())[:1]:
-                links = chain.get('links', [])
-                vc_lines = [f"  {l.get('stage','')}: {', '.join(l.get('players',[]))} GM={l.get('gross_margin','')} 風險={l.get('vulnerability','')}" for l in links]
-                parts.append(f"價值鏈 ({chain.get('name','')}):\n" + '\n'.join(vc_lines))
-        
-        # BCG
-        bcg = m.get('bcg_matrix', {}).get('matrix', {})
-        if bcg:
-            bcg_lines = []
-            for cat_key in ['stars', 'cash_cows', 'question_marks', 'dogs']:
-                cat = bcg.get(cat_key, {})
-                tickers = cat.get('tickers', [])
-                if tickers:
-                    names = [f"{t['ticker']}({t.get('reason','')[:20]})" for t in tickers[:3]]
-                    bcg_lines.append(f"  {cat.get('label', cat_key)}: {', '.join(names)}")
-            if bcg_lines:
-                parts.append("BCG 矩陣:\n" + '\n'.join(bcg_lines))
-        
-        return '\n\n'.join(parts)
-    except Exception as e:
-        return f'(品質工具載入失敗: {e})'
+    # Priority 1: Contradiction
+    if contradictions:
+        c = contradictions[0]
+        if c['type'] == 'stocks_up_vix_up':
+            return f"半導體反彈但恐慌沒消：{c['desc']}"
+        elif c['type'] == 'same_layer_diverge':
+            return f"{c['layer']}層分歧：{c['desc']}"
+        elif c['type'] == 'cross_layer':
+            return f"供應鏈上下游反向：{c['desc']}"
+        elif c['type'] == 'uniform_up':
+            return f"全面反彈 — 技術反彈還是資金重定價？"
+        elif c['type'] == 'uniform_down':
+            return f"全面下跌 — 恐慌性拋售還是系統性重定價？"
+        return c['desc']
+    
+    # Priority 2: Policy shock keywords
+    policy_keywords = ['Fed', 'FOMC', '關稅', '出口管制', '升息', '降息']
+    for f in findings:
+        title = f.get('title', '') + f.get('detail', '')
+        for kw in policy_keywords:
+            if kw in title:
+                return f.get('title', '')[:40]
+    
+    # Priority 3: Biggest mover with context
+    if stories:
+        s = stories[0]
+        d = s.get('data', {})
+        ticker = d.get('ticker', '')
+        change = d.get('change', 0)
+        theme = d.get('reason_theme', '')
+        if ticker and change:
+            direction = '漲' if change > 0 else '跌'
+            if theme:
+                return f"{ticker} {direction}{abs(change):.1f}% — {theme}的背後邏輯"
+            return f"{ticker} {direction}{abs(change):.1f}% — 供應鏈品質工程解讀"
+    
+    today = datetime.utcnow().strftime('%Y-%m-%d')
+    return f'{today} 市場品質工程分析'
 
 
-def generate_narrative(context, model='claude-sonnet-4-5-20241022'):
-    """Use Claude to write a narrative article from the story context."""
+# ============================================================
+# Claude narrative generation (v3 prompt)
+# ============================================================
+
+def generate_narrative(context, contradictions, fmea_items, tracker, spc_data):
     if not CLAUDE_API_KEY:
         return None
     
@@ -226,80 +633,121 @@ def generate_narrative(context, model='claude-sonnet-4-5-20241022'):
         if data.get('reason_theme'):
             stories_text += f"主題: {data['reason_theme']}\n"
         if data.get('ticker'):
-            stories_text += f"標的: {data['ticker']} 漲跌 {data.get('change', 0):+.1f}% (超額 {data.get('excess', 0):+.1f}%)\n"
+            stories_text += f"標的: {data['ticker']} 漲跌 {data.get('change', 0):+.1f}%\n"
     
-    # Load quality tools data
-    quality_tools_text = load_quality_tools()
+    # Contradictions
+    contra_text = ''
+    if contradictions:
+        contra_text = '\n'.join(f"  矛盾{i+1}: {c['desc']}" for i, c in enumerate(contradictions[:3]))
     
-    # Load brand style guide
-    banned = BANNED_WORDS
-    try:
-        with open(os.path.join(DATA_DIR, 'article_style_guide.json')) as f:
-            style = json.load(f)
-        banned = style.get('banned_phrases', banned)
-    except:
-        pass
+    # FMEA with actions
+    fmea_text = ''
+    for item in sorted(fmea_items, key=lambda x: x.get('rpn', 0), reverse=True)[:5]:
+        rpn = item.get('rpn', 0)
+        fid = item.get('id', '')
+        name = item.get('name', item.get('failure_mode', ''))
+        action = item.get('recommended_action', {})
+        fmea_text += f"\n  {fid} RPN={rpn} {name}\n"
+        if action:
+            fmea_text += f"    處置: {action.get('action', '')}\n"
+            for d in action.get('detail', [])[:2]:
+                fmea_text += f"    - {d}\n"
+            if action.get('stop_loss'):
+                fmea_text += f"    停損: {action['stop_loss']}\n"
+            if action.get('hedge'):
+                fmea_text += f"    對沖: {action['hedge']}\n"
+    
+    # Followup tracker
+    tracker_text = ''
+    nodes = tracker.get('nodes', [])
+    upcoming = sorted([n for n in nodes if n.get('status') != 'completed'],
+                     key=lambda x: x.get('deadline', '9999'))[:5]
+    if upcoming:
+        tracker_text = '\n'.join(
+            f"  {n['deadline']} {n['topic']} (priority={n.get('priority','')})"
+            for n in upcoming
+        )
+    
+    # SPC text
+    spc_text = ''
+    for key, ind in spc_data.items():
+        if isinstance(ind, dict) and ind.get('current'):
+            status = ind.get('status', '')
+            interp = ind.get('interpretation', {}).get(status, '')
+            spc_text += f"  {ind.get('name', key)}: {ind['current']} (CL={ind.get('center_line')}, UCL={ind.get('ucl')}) {interp}\n"
+    
+    _, qt_text, _ = load_quality_tools()
 
-    prompt = f"""你是 StockIQ 研究團隊的分析師。用品管工程師的思維拆解市場。
-請根據以下情報 + 品質工具數據，寫一篇「數據矛盾日報」。
+    prompt = f"""你是 StockIQ 的品管工程分析師。用品質工程思維拆解市場異常。
 
-=== 今日重要故事 ===
+=== 今日故事 ===
 {stories_text}
 
-=== 品質工具數據 ===
-{quality_tools_text}
+=== 數據矛盾（這是你的文章主軸）===
+{contra_text if contra_text else '(自行從數據中找出矛盾)'}
+
+=== FMEA 風險矩陣（含處置建議）===
+{fmea_text}
+
+=== 近期追蹤節點 ===
+{tracker_text}
+
+=== SPC 管制圖 ===
+{spc_text}
 
 === 情報背景 ===
 {context['beats_summary']}
 {context['signal_stats']}
 共 {context['total_findings']} 條情報，{context['high_count']} 條重要。
 
-=== 文章結構（嚴格按順序）===
+=== 品質工具數據 ===
+{qt_text}
 
-1. **核心判斷**（1 句話，直接亮底牌）
+=== 文章結構（嚴格按順序，每段必備）===
 
-2. **📌 今天該做什麼**（3 條追蹤動作，放在綠色框裡）
-   用 <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:16px 20px;margin:16px 0"> 包裝
-   每條是具體動作（追蹤/等待/觀察），不是買賣指令
+1. 核心判斷（1-3句，直接亮底牌。必須包含矛盾：「X 但是 Y」）
 
-3. **矛盾**（今天最大的數據矛盾是什麼）
+2. 📌 今天該做什麼（3條，放綠色框裡）
+   用 <div class="qt-box qt-action"><div class="qt-label">📌 今天該做什麼</div><ol>...</ol></div>
+   每條 = 動詞開頭 + 具體日期/條件
 
-4. **證據鏈**（不是列舉，是因果鏈）
-   - 相關的線索都放一起，展現「這張網有多密」
-   - 每個股票在網裡有什麼角色
-   - 引用品質工具：SPC 管制圖狀態、FMEA 風險項目、價值鏈毛利結構、BCG 象限
-   - 交叉印證線數要寫出來（N 條線標記）
+3. 矛盾分析（這是文章的核心。找出今天最大的矛盾，用因果鏈解釋為什麼矛盾）
 
-5. **兩套劇本**（if-then）
-   劇本 A: 如果 X 發生 → 什麼結果
-   劇本 B: 如果 Y 發生 → 什麼結果
+4. 品質工具分析（至少用 3 種工具，用 div class="qt-box qt-spc/qt-fmea/qt-bcg/qt-vc" 包裝）
+   - SPC: 指標在管制圖的位置 + 趨勢
+   - FMEA: 引用 RPN + 失效模式 + 查核點
 
-6. **追蹤清單 + 斷點**
-   - 信心等級: 📊已驗證 / 🔍待驗證 / 💭推測
-   - 斷點: 什麼條件下判斷失效
-   - 驗證窗口: 幾天內、什麼事件
+5. 🎯 投資人行動（每個 FMEA 後面跟一個，用 div class="qt-box qt-action"）
+   - 持有 X → 該怎麼做
+   - <div class="stop">🛑 停損: 具體條件</div>
+   - <div class="hedge">🛡️ 對沖: 具體方式</div>
 
-=== 品質工具使用規則 ===
-- SPC: 指標在管制圖上的位置（管制內/偏高/超出UCL），不是只報數字
-- FMEA: 引用 RPN 和失效模式，特別是查核點即將到來的風險
-- 價值鏈: 用毛利結構解釋「錢在往哪個環節流」
-- BCG: 今天漲的股票在哪個象限？市場在買明星還是問題兒童？
+6. 劇本（Bull + Bear，用 div class="scenario-box bull/bear"）
+   <div class="scenario-box bull"><div class="s-label">劇本 A: ...</div><p>→ 條件1<br>→ 條件2</p></div>
+
+7. 投資人 SOP（用 div class="qt-box qt-action"）
+   - RPN 操作框架 (>200紅/150-200橙/100-150黃/<100灰)
+   - 近期關鍵節點（從追蹤清單帶入具體日期）
+   - 末尾: ⚠️ 免責聲明
+
+8. 信心等級（用 div class="confidence"）
+   <div class="confidence">
+     <div class="c-row"><span class="c-label">信心等級</span><span class="c-val">🔍/📊/💭</span></div>
+     (每個品質工具結論一行)
+     <div class="c-row"><span class="c-label">驗證窗口</span><span class="c-val">X天 (事件)</span></div>
+   </div>
 
 === 風格 ===
-- 像品管工程師在跟懂股票的朋友解釋異常報告
-- 用 StockIQ 詞彙: 供應鏈溫度、訊號強度(🔴強/🟡中/🟢弱)、管制圖、失效模式、風險優先數
-- 段落短（2-4 句），重要數字用 <strong>
-- 一篇文章一個主題（相關的都放，不相關的不放）
+- 品管工程師跟懂股票的朋友解釋異常報告
+- 段落短（2-4句），數字用 <strong>
+- 一篇一主題，相關的放，不相關的不放
+- 800-1500 字
+- 純 HTML，不要 DOCTYPE/head
 
 === 禁止 ===
-{', '.join(banned[:15])}
-不要列清單式的分類報表
-不要寫流水帳開頭
-不要用「首先/其次/再者/最後」
-
-=== 格式 ===
-純 HTML（<p><h2><strong><div><ol><li><ul>），不要 DOCTYPE/head
-繁體中文，800-1200 字"""
+{', '.join(BANNED_WORDS)}
+不要列清單式分類報表。不要流水帳。不要「首先/其次/再者」。
+不要只列數字不解釋因果。每個數字都要有「所以呢？」"""
 
     try:
         import requests as req_lib
@@ -309,55 +757,77 @@ def generate_narrative(context, model='claude-sonnet-4-5-20241022'):
             'anthropic-version': '2023-06-01',
         }
         payload = {
-            'model': model,
-            'max_tokens': 2000,
+            'model': 'claude-sonnet-4-5-20241022',
+            'max_tokens': 4000,
             'messages': [{'role': 'user', 'content': prompt}],
         }
         r = req_lib.post('https://api.anthropic.com/v1/messages',
-                        headers=headers, json=payload, timeout=60)
+                        headers=headers, json=payload, timeout=90)
         if r.status_code == 200:
             text = r.json()['content'][0]['text'].strip()
-            # Strip markdown code fences if present
             text = re.sub(r'^```html?\s*', '', text)
             text = re.sub(r'\s*```$', '', text)
-            # Verify no banned words leaked through
-            for word in banned[:10]:
+            for word in BANNED_WORDS:
                 if word in text:
                     text = text.replace(word, '')
             return text
         else:
-            print(f"  ⚠️ Claude API {r.status_code}: {r.text[:100]}")
+            print(f"  ⚠️ Claude API {r.status_code}: {r.text[:200]}")
     except Exception as e:
         print(f"  ⚠️ Claude error: {e}")
     return None
 
 
-def build_fallback_narrative(stories, context):
-    """Build a structured narrative without Claude — follows the validated structure."""
+# ============================================================
+# Fallback narrative (when Claude unavailable)
+# ============================================================
+
+def build_fallback_narrative(stories, context, contradictions, fmea_items, tracker, spc_data, findings):
+    """Build a structured narrative WITHOUT Claude that still follows the SOP."""
     parts = []
     
-    # 1. Core judgment
-    if stories:
+    # 1. Core judgment with contradiction
+    if contradictions:
+        c = contradictions[0]
+        parts.append(f'<p><strong>核心判斷：{c["desc"]}。這不是隨機波動 — 數據在告訴我們供應鏈的定價邏輯正在改變。</strong></p>')
+    elif stories:
         s = stories[0]
-        ticker = s.get('data', {}).get('ticker', '')
-        change = s.get('data', {}).get('change', 0)
-        theme = s.get('data', {}).get('reason_theme', '')
-        parts.append(f'<p><strong>核心判斷：{s.get("title", "")}。信心等級：🔍待驗證。</strong></p>')
+        parts.append(f'<p><strong>核心判斷：{s.get("title", "")}。信心等級：🔍待驗證 — 需要更多數據確認。</strong></p>')
     
-    # 2. Key Takeaway
-    parts.append('<div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:16px 20px;margin:16px 0">')
-    parts.append('<strong style="color:#15803d;font-size:14px">📌 今天該做什麼</strong>')
-    parts.append('<ol style="margin:8px 0 0 20px;color:#374151;font-size:14px">')
-    if stories:
-        s = stories[0]
-        ticker = s.get('data', {}).get('ticker', '')
-        if ticker:
-            parts.append(f'<li>追蹤 <strong>{ticker}</strong> 後續走勢，確認異常是否持續。</li>')
-    parts.append('<li>查看 FMEA 風險矩陣中即將到期的查核點。</li>')
-    parts.append('<li>觀察交叉印證最密集的標的是否有量能配合。</li>')
+    # 2. Action items (from tracker)
+    nodes = tracker.get('nodes', [])
+    upcoming = sorted([n for n in nodes if n.get('status') != 'completed'],
+                     key=lambda x: x.get('deadline', '9999'))[:3]
+    
+    parts.append('<div class="qt-box qt-action">')
+    parts.append('<div class="qt-label">📌 今天該做什麼</div>')
+    parts.append('<ol style="margin:8px 0 0;color:#374151;font-size:14px">')
+    if upcoming:
+        for n in upcoming[:3]:
+            act = n.get('investor_action', {})
+            pos = act.get('position', f"追蹤 {n['topic']}")
+            parts.append(f'<li><strong>{n["deadline"]}</strong> {n["topic"]} — {pos}</li>')
+    else:
+        parts.append('<li>查看 FMEA 風險矩陣中即將到期的查核點</li>')
+        parts.append('<li>觀察供應鏈各層漲跌是否有方向性一致</li>')
+        parts.append('<li>確認 VIX 是否回到管制線以內</li>')
     parts.append('</ol></div>')
     
-    # 3. Evidence chain with quality tools
+    # 3. Contradiction analysis
+    if contradictions:
+        parts.append('<h2>矛盾分析</h2>')
+        for c in contradictions[:2]:
+            parts.append(f'<p><strong>{c["desc"]}</strong></p>')
+            if c['type'] == 'stocks_up_vix_up':
+                parts.append('<p>股價上漲但恐慌指數沒降 — 代表這波反彈的資金不信任自己。可能是空頭回補或技術反彈，不是趨勢轉折。要確認需要看量能是否持續。</p>')
+            elif c['type'] == 'same_layer_diverge':
+                parts.append(f'<p>同一層的公司走勢分歧 — 市場在重新評估個股基本面，不是板塊性買賣。贏家和輸家的差異在哪？看毛利結構和客戶集中度。</p>')
+            elif c['type'] == 'uniform_up':
+                parts.append('<p>全面反彈但需要分辨是技術性反彈（超跌回彈）還是基本面改善。看成交量和 VIX 是否同步下降。</p>')
+            elif c['type'] == 'uniform_down':
+                parts.append('<p>全面下跌時要區分恐慌性拋售（VIX 飆升、相關性趨近 1）和理性重定價（個股跌幅與基本面相關）。</p>')
+    
+    # 4. Evidence chain with stories
     if stories:
         parts.append('<h2>證據鏈</h2>')
         for s in stories[:3]:
@@ -365,36 +835,156 @@ def build_fallback_narrative(stories, context):
             detail = s.get('detail', '').replace('\n', ' ').strip()
             data = s.get('data', {})
             headlines = data.get('reason_headlines', [])
+            ticker = data.get('ticker', '')
+            change = data.get('change', 0)
             
             parts.append(f'<p><strong>{title}</strong></p>')
             if detail and len(detail) > 20:
-                parts.append(f'<p>{detail[:300]}</p>')
+                parts.append(f'<p>{detail[:400]}</p>')
             if headlines:
-                parts.append(f'<p>📰 新聞佐證：{"; ".join(h for h in headlines[:2])}</p>')
+                parts.append(f'<p style="color:#64748b;font-size:13px">📰 {"; ".join(h for h in headlines[:2])}</p>')
     
-    # 4. Quality tools context
-    qt = load_quality_tools()
-    if qt:
-        parts.append('<h2>品質工具觀察</h2>')
-        # Extract key points from quality tools text
-        for line in qt.split('\n'):
-            line = line.strip()
-            if line and not line.startswith('(') and len(line) > 10:
-                parts.append(f'<p>{line}</p>')
-                if len(parts) > 20:  # Don't dump everything
-                    break
+    # 5. FMEA + Investor Actions (paired)
+    if fmea_items:
+        top_fmea = sorted(fmea_items, key=lambda x: x.get('rpn', 0), reverse=True)[:3]
+        parts.append('<h2>風險矩陣 + 投資人行動</h2>')
+        
+        for item in top_fmea:
+            rpn = item.get('rpn', 0)
+            fid = item.get('id', '')
+            name = item.get('name', item.get('failure_mode', ''))
+            s_val = item.get('severity', item.get('S', 0))
+            o_val = item.get('occurrence', item.get('O', 0))
+            d_val = item.get('detection', item.get('D', 0))
+            
+            parts.append('<div class="qt-box qt-fmea">')
+            parts.append(f'<div class="qt-label">⚠️ FMEA — {name}</div>')
+            parts.append(f'<p>{fid} ｜ S={s_val} × O={o_val} × D={d_val} ｜ <strong>RPN={rpn}</strong></p>')
+            parts.append('</div>')
+            
+            # Paired investor action
+            action = item.get('recommended_action', {})
+            if action:
+                parts.append('<div class="qt-box qt-action">')
+                parts.append(f'<div class="qt-label">🎯 投資人行動 — {action.get("action", "")}</div>')
+                parts.append('<ul>')
+                for d in action.get('detail', [])[:4]:
+                    parts.append(f'<li>{d}</li>')
+                parts.append('</ul>')
+                if action.get('stop_loss'):
+                    parts.append(f'<div class="stop">🛑 停損: {action["stop_loss"]}</div>')
+                if action.get('hedge'):
+                    parts.append(f'<div class="hedge">🛡️ 對沖: {action["hedge"]}</div>')
+                parts.append('</div>')
     
-    # 5. Tracking
-    parts.append('<h2>追蹤清單</h2>')
-    if context['signal_stats']:
-        parts.append(f'<p>{context["signal_stats"].strip()}</p>')
-    parts.append('<p>供應鏈溫度和信心等級需要後續驗證。斷點條件見各標的 FMEA 查核點。</p>')
+    # 6. SPC
+    if spc_data:
+        vix = spc_data.get('vix', {})
+        if isinstance(vix, dict) and vix.get('current'):
+            parts.append('<div class="qt-box qt-spc">')
+            parts.append('<div class="qt-label">📊 SPC 管制圖 — VIX 恐慌指數</div>')
+            current = vix['current']
+            center = vix.get('center_line', 20)
+            ucl = vix.get('ucl', 35)
+            pct = (current - center) / (ucl - center) * 100 if ucl != center else 0
+            status = '🔴 超出管制線' if current > ucl else f'🟡 偏高 (UCL 的 {pct:.0f}%)' if current > center else '🟢 管制內'
+            parts.append(f'<p>當前 <strong>{current}</strong> ｜ 中心線 {center} ｜ UCL {ucl} ｜ {status}</p>')
+            parts.append('</div>')
+    
+    # 7. Scenarios
+    parts.append('<h2>劇本</h2>')
+    
+    if stories:
+        s = stories[0]
+        ticker = s.get('data', {}).get('ticker', '市場')
+        change = s.get('data', {}).get('change', 0)
+        
+        parts.append('<div class="scenario-box bull">')
+        parts.append(f'<div class="s-label">劇本 A：反彈延續</div>')
+        parts.append(f'<p>→ 後續數據確認基本面未惡化<br>')
+        parts.append(f'→ VIX 回落至 {spc_data.get("vix", {}).get("center_line", 20) if isinstance(spc_data.get("vix"), dict) else 20} 以下<br>')
+        parts.append(f'→ 成交量持續放大 → 趨勢確認</p>')
+        parts.append('</div>')
+        
+        parts.append('<div class="scenario-box bear">')
+        parts.append(f'<div class="s-label">劇本 B：技術反彈後續跌</div>')
+        parts.append(f'<p>→ 反彈無量 → 空頭回補結束<br>')
+        parts.append(f'→ FMEA 查核點驗證失敗 → 風險升高<br>')
+        parts.append(f'→ VIX 再突破 → 新一輪拋壓</p>')
+        parts.append('</div>')
+    
+    # 8. Investor SOP
+    parts.append('<h2>投資人 SOP</h2>')
+    parts.append('<div class="qt-box qt-action">')
+    parts.append('<div class="qt-label">📋 根據 RPN 的操作框架</div>')
+    parts.append('<ul>')
+    parts.append('<li><strong>RPN &gt; 200（紅色）</strong>→ 減少該風險的集中曝險</li>')
+    parts.append('<li><strong>RPN 150-200（橙色）</strong>→ 設定停損條件，理解風險但不必恐慌</li>')
+    parts.append('<li><strong>RPN 100-150（黃色）</strong>→ 檢查持股敏感度，考慮分散</li>')
+    parts.append('<li><strong>RPN &lt; 100（灰色）</strong>→ 長期觀察，保留現金</li>')
+    parts.append('</ul></div>')
+    
+    if upcoming:
+        parts.append('<div class="qt-box qt-action">')
+        parts.append('<div class="qt-label">📋 近期關鍵節點</div>')
+        parts.append('<ul>')
+        for n in sorted([nn for nn in nodes if nn.get('status') != 'completed'],
+                       key=lambda x: x.get('deadline', '9999'))[:5]:
+            act = n.get('investor_action', {})
+            bull = act.get('if_bull', '')
+            bear = act.get('if_bear', '')
+            line = f'<strong>{n["deadline"]} {n["topic"]}</strong>'
+            if bull and bear:
+                line += f' → Bull: {bull[:30]} / Bear: {bear[:30]}'
+            parts.append(f'<li>{line}</li>')
+        parts.append('</ul>')
+        parts.append('<p style="margin-top:8px;font-size:12px;color:#64748b">⚠️ 以上為品質工程分析框架的應用，非個別投資建議。每個人的風險承受度、資金規模、持有成本不同。</p>')
+        parts.append('</div>')
+    
+    # 9. Confidence card
+    parts.append('<div class="confidence">')
+    parts.append('<div class="c-row"><span class="c-label">信心等級</span><span class="c-val">🔍 待驗證</span></div>')
+    if spc_data and isinstance(spc_data.get('vix'), dict):
+        v = spc_data['vix']
+        parts.append(f'<div class="c-row"><span class="c-label">SPC</span><span class="c-val">VIX {v.get("current", "?")} (CL={v.get("center_line", "?")}, UCL={v.get("ucl", "?")})</span></div>')
+    if fmea_items:
+        top = sorted(fmea_items, key=lambda x: x.get('rpn', 0), reverse=True)[0]
+        parts.append(f'<div class="c-row"><span class="c-label">FMEA 最高</span><span class="c-val">{top.get("id", "")} RPN={top.get("rpn", 0)}</span></div>')
+    if upcoming:
+        n = upcoming[0]
+        parts.append(f'<div class="c-row"><span class="c-label">驗證窗口</span><span class="c-val">{n["deadline"]} ({n["topic"]})</span></div>')
+    parts.append('</div>')
     
     return '\n'.join(parts)
 
 
-def wrap_html(date_str, title, body_html, stats):
-    """Wrap narrative body in full HTML page."""
+# ============================================================
+# Quality gate
+# ============================================================
+
+def quality_gate(html_body):
+    checks = {
+        'has_core_judgment': '核心判斷' in html_body or ('<strong>' in html_body[:500] and ('但' in html_body[:500] or '矛盾' in html_body[:800])),
+        'has_action_items': '今天該做什麼' in html_body or '📌' in html_body,
+        'has_fmea': 'FMEA' in html_body or 'RPN' in html_body,
+        'has_investor_action': '投資人行動' in html_body or '🎯' in html_body,
+        'has_scenarios': '劇本' in html_body,
+        'has_sop': '投資人 SOP' in html_body or 'RPN 的操作框架' in html_body or 'SOP' in html_body,
+        'has_confidence': '信心等級' in html_body or '信心' in html_body,
+        'has_disclaimer': '不構成投資建議' in html_body or '非個別投資建議' in html_body,
+        'no_banned': not any(w in html_body for w in BANNED_WORDS[:10]),
+        'min_length': len(html_body) > 2000,
+    }
+    score = sum(checks.values()) / len(checks) * 100
+    failed = [k for k, v in checks.items() if not v]
+    return score, failed
+
+
+# ============================================================
+# HTML wrapper
+# ============================================================
+
+def wrap_html(date_str, title, body_html, charts_html, stats):
     weekdays = ['週一', '週二', '週三', '週四', '週五', '週六', '週日']
     try:
         dt = datetime.strptime(date_str, '%Y-%m-%d')
@@ -436,7 +1026,7 @@ h1{{font-size:22px;font-weight:900;color:#1a1a2e;line-height:1.4;margin:0 0 8px}
 h2{{font-size:17px;font-weight:800;color:#1e1b4b;margin:28px 0 10px}}
 p{{margin:0 0 14px;color:#374151}}
 strong{{color:#1e1b4b}}
-ul{{margin:8px 0 14px 20px}}
+ul,ol{{margin:8px 0 14px 20px}}
 li{{margin:4px 0;color:#374151;font-size:14px}}
 blockquote{{border-left:3px solid #6366f1;padding:10px 16px;margin:14px 0;background:#f8fafc;color:#475569;border-radius:0 6px 6px 0;font-size:14px}}
 .stats-bar{{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 16px;font-size:12px;color:#6b7280}}
@@ -444,10 +1034,34 @@ blockquote{{border-left:3px solid #6366f1;padding:10px 16px;margin:14px 0;backgr
 .disclaimer{{background:#f8fafc;border:1px solid #e5e7eb;padding:12px;border-radius:8px;font-size:12px;margin:24px 0 0;color:#6b7280;text-align:center}}
 .footer-nav{{text-align:center;padding:20px 0;font-size:13px}}
 .footer-nav a{{color:#6366f1;margin:0 10px;text-decoration:none}}
-.table-wrap{{overflow-x:auto;margin:12px 0}}
-table{{border-collapse:collapse;width:100%;font-size:13px}}
-th{{background:#f1f5f9;padding:8px 10px;text-align:left;font-weight:700;color:#1e293b}}
-td{{padding:8px 10px;border-bottom:1px solid #f1f5f9}}
+/* Chart styles */
+.chart-container{{margin:16px 0;text-align:center}}
+.chart-title{{font-size:13px;font-weight:700;color:#1e293b;margin-bottom:8px}}
+/* Quality tool boxes */
+.qt-box{{border-radius:10px;padding:14px 18px;margin:14px 0;font-size:13px}}
+.qt-spc{{background:#fef3c7;border:1px solid #fcd34d}}
+.qt-spc .qt-label{{color:#92400e;font-weight:700}}
+.qt-fmea{{background:#fee2e2;border:1px solid #fca5a5}}
+.qt-fmea .qt-label{{color:#991b1b;font-weight:700}}
+.qt-action{{background:#f0fdf4;border:1px solid #86efac}}
+.qt-action .qt-label{{color:#166534;font-weight:700}}
+.qt-action ul{{margin:6px 0 0 16px;padding:0}}.qt-action li{{margin:4px 0;color:#374151}}
+.qt-action .stop{{color:#dc2626;font-weight:600;margin-top:8px}}
+.qt-action .hedge{{color:#2563eb;font-weight:600;margin-top:4px}}
+.qt-bcg{{background:#dbeafe;border:1px solid #93c5fd}}
+.qt-bcg .qt-label{{color:#1e40af;font-weight:700}}
+.qt-vc{{background:#f0fdf4;border:1px solid #86efac}}
+.qt-vc .qt-label{{color:#166534;font-weight:700}}
+/* Scenario boxes */
+.scenario-box{{background:#f9fafb;border:1px solid #e5e7eb;border-radius:10px;padding:14px 18px;margin:10px 0}}
+.scenario-box .s-label{{font-size:12px;font-weight:700;border-radius:4px;padding:2px 8px;display:inline-block;margin-bottom:6px}}
+.scenario-box.bull .s-label{{background:#f0fdf4;color:#16a34a}}
+.scenario-box.bear .s-label{{background:#fef2f2;color:#dc2626}}
+.scenario-box p{{font-size:13px;margin:0;color:#4b5563}}
+/* Confidence card */
+.confidence{{background:#eef2ff;border:1px solid #c7d2fe;border-radius:10px;padding:14px 18px;margin-top:20px}}
+.confidence .c-row{{display:flex;gap:8px;align-items:baseline;margin:3px 0;font-size:13px}}
+.confidence .c-label{{color:#64748b;min-width:80px}}.confidence .c-val{{font-weight:600;color:#1e293b}}
 @media(max-width:640px){{article{{padding:20px 16px}}h1{{font-size:19px}}.wrap{{padding:12px 8px}}}}
 </style>
 </head>
@@ -469,6 +1083,8 @@ td{{padding:8px 10px;border-bottom:1px solid #f1f5f9}}
 <span>🕐 {datetime.utcnow().strftime("%H:%M")} UTC</span>
 </div>
 
+{charts_html}
+
 {body_html}
 
 <div class="disclaimer">⚠️ 本文由 StockIQ 情報系統自動生成，僅供研究參考，不構成投資建議。<br>
@@ -487,18 +1103,12 @@ td{{padding:8px 10px;border-bottom:1px solid #f1f5f9}}
 
 
 def update_articles_json(date_str, title, filename, article_type='pulse'):
-    """Update articles.json manifest."""
     articles_path = '/data/workspace/blog/articles.json'
     try:
         with open(articles_path) as f:
             articles = json.load(f)
     except:
-        try:
-            url = f'https://raw.githubusercontent.com/{REPO}/{BRANCH}/blog/articles.json'
-            req = urllib.request.Request(url, headers={'User-Agent': 'StockIQ'})
-            articles = json.loads(urllib.request.urlopen(req, timeout=10).read().decode())
-        except:
-            articles = []
+        articles = []
     
     articles = [a for a in articles if a.get('file') != filename]
     articles.insert(0, {
@@ -508,94 +1118,105 @@ def update_articles_json(date_str, title, filename, article_type='pulse'):
         'type': article_type,
         'highlights': title.split('：')[-1][:40] if '：' in title else '',
     })
-    articles = articles[:20]
+    articles = articles[:25]
     
     gh_put('blog/articles.json', json.dumps(articles, ensure_ascii=False, indent=2),
            f'articles.json: {date_str}')
-    
-    # Update sitemap
     update_sitemap(date_str, filename)
 
 
 def update_sitemap(date_str, filename):
-    """Add new article to sitemap.xml."""
     sitemap_path = '/data/workspace/sitemap.xml'
     try:
         with open(sitemap_path, 'r') as f:
             content = f.read()
-        
         url = f'https://stockiq.tw/blog/{filename}'
         if url in content:
-            print(f'  📍 Already in sitemap: {filename}')
             return
-        
         new_entry = f'  <url><loc>{url}</loc><lastmod>{date_str}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>'
         content = content.replace('</urlset>', new_entry + '\n</urlset>')
-        
         with open(sitemap_path, 'w') as f:
             f.write(content)
-        print(f'  📍 Sitemap updated: {filename}')
-    except Exception as e:
-        print(f'  ⚠️ Sitemap update failed: {e}')
+    except:
+        pass
 
+
+# ============================================================
+# Main
+# ============================================================
 
 def main():
     today = datetime.utcnow().strftime('%Y-%m-%d')
-    print(f'📡 Generating daily pulse for {today}...')
+    print(f'📡 StockIQ Daily Pulse v3 — {today}')
     
+    # Load all data sources
     findings = load_findings()
     if not findings:
         print('  ❌ No findings available')
         return
     
     us_signals, tw_signals = load_signals()
+    fmea_items = load_fmea_with_actions()
+    tracker = load_followup_tracker()
+    spc_data, qt_text, bcg_data = load_quality_tools()
     
-    # Pick stories
+    print(f'  📋 {len(findings)} findings, FMEA={len(fmea_items)}, tracker={len(tracker.get("nodes", []))} nodes')
+    
+    # Pick stories and detect contradictions
     stories = pick_stories(findings)
+    contradictions = detect_contradictions(findings, spc_data)
     context = build_story_context(stories, findings, us_signals, tw_signals)
     
-    print(f'  📋 {len(findings)} findings, {context["high_count"]} high, {len(stories)} stories')
+    print(f'  🔍 {len(contradictions)} contradictions found')
+    for c in contradictions[:3]:
+        print(f'    → {c["desc"]}')
+    
+    # Generate SVG charts
+    charts = []
+    chart = svg_supply_chain_heatmap(findings)
+    if chart:
+        charts.append(chart)
+    chart = svg_vix_spc(spc_data)
+    if chart:
+        charts.append(chart)
+    chart = svg_rpn_bars(fmea_items)
+    if chart:
+        charts.append(chart)
+    chart = svg_performance_bars(findings)
+    if chart:
+        charts.append(chart)
+    charts_html = '\n'.join(charts)
     
     # Generate narrative
-    narrative = generate_narrative(context)
+    narrative = generate_narrative(context, contradictions, fmea_items, tracker, spc_data)
     if narrative:
         print(f'  ✍️ Claude narrative: {len(narrative)} chars')
         body_html = narrative
     else:
-        print(f'  📝 Using structured fallback (no Claude API key)')
-        body_html = build_fallback_narrative(stories, context)
+        print(f'  📝 Fallback narrative (no Claude)')
+        body_html = build_fallback_narrative(stories, context, contradictions, fmea_items, tracker, spc_data, findings)
     
-    # Build title from lead story
-    if stories:
-        lead = stories[0]
-        ticker = lead.get('data', {}).get('ticker', '')
-        change = lead.get('data', {}).get('change', 0)
-        theme = lead.get('data', {}).get('reason_theme', '')
-        lead_title = lead.get('title', '')
-        
-        if ticker and change:
-            direction = '漲' if change > 0 else '跌'
-            title = f'{ticker} {direction}{abs(change):.1f}%'
-            if theme:
-                title += f' — {theme}背後的訊號'
-            else:
-                title += f' — 異常背後的故事'
-        elif lead_title:
-            title = lead_title
-        else:
-            title = f'{today} 市場分析'
-    else:
-        title = f'{today} 市場脈搏'
+    # Quality gate
+    full_html = charts_html + body_html
+    score, failed = quality_gate(full_html)
+    print(f'  📊 Quality gate: {score:.0f}/100')
+    if failed:
+        print(f'    ❌ Failed: {", ".join(failed)}')
+    if score < 70:
+        print(f'  ⚠️ Quality below 70 — article may need manual review')
+    
+    # Generate title
+    title = generate_title(stories, contradictions, findings)
     
     stats = {'high': context['high_count'], 'total': context['total_findings']}
-    html = wrap_html(today, title, body_html, stats)
+    html = wrap_html(today, title, body_html, charts_html, stats)
     filename = f'{today}-pulse.html'
     
     gh_put(f'blog/{filename}', html, f'📡 {title}')
     update_articles_json(today, title, filename, 'pulse')
-    git_push(f'📡 市場脈搏 {today}: {title}')
+    git_push(f'📡 市場脈搏 {today}: {title} (品質分數: {score:.0f})')
     
-    print(f'  🏁 Done! → blog/{filename}')
+    print(f'  🏁 Done! → blog/{filename} (quality: {score:.0f}/100)')
 
 
 if __name__ == '__main__':
