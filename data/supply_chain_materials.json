@@ -1,0 +1,116 @@
+{
+  "version": "1.0",
+  "updated": "2026-12-13",
+  "description": "供應鏈材料群組 — 用對標股票區分漲跌來源",
+  
+  "memory": {
+    "dram": {
+      "pure_play": ["MU"],
+      "note": "MU 同時賣 DRAM+NAND，需搭配 SNDK 比較才能分辨",
+      "suppliers": {
+        "samsung": {"ticker": "005930.KS", "share_q3": "24% bit / 28% rev", "lta_coverage": "80% of 2027"},
+        "sk_hynix": {"ticker": "000660.KS", "share_q3": "21% bit / 19% rev", "lta_coverage": "50%+ of 2027-28"},
+        "micron": {"ticker": "MU", "lta_coverage": "75%+ FY2027", "note": "also sells NAND"}
+      },
+      "contract_trend": {
+        "q4_2026": "+10% to +15%",
+        "q1_2027": "+3% to +8% (revised down)",
+        "q2_2027": "0% to +5% (revised down)",
+        "h2_2027": "flat (revised down)"
+      },
+      "supply_demand_2027": {"demand": "+24%", "supply": "+23%", "gap": "~1%"}
+    },
+    "nand": {
+      "pure_play": ["SNDK"],
+      "note": "SNDK 是 NAND 純正標的。MU 漲但 SNDK 沒漲 → DRAM 在漲不是 NAND",
+      "suppliers": {
+        "samsung": {"share_q3": "24% bit / 28% rev"},
+        "sk_hynix_solidigm": {"note": "paused US IPO, abandoned Marcy fabs"},
+        "kioxia": {"lta_coverage": "2027 fully allocated, 2028 50%+ covered"},
+        "sandisk": {"ticker": "SNDK", "lta_coverage": "FY2027 50%, FY2028 66%", "min_revenue": "$93.9B"},
+        "ymtc": {"share_q3": "16% bit / 13% rev", "gm": "76.77%", "util": "98%", "grey_market": "$10 vs $23 list"}
+      },
+      "contract_trend": {
+        "q4_2026": "+8% to +13% (revised from +15-20%)",
+        "q1_2027": "-0% to -5%",
+        "q2_2027_onwards": "all categories declining"
+      },
+      "spot": {"decline": "-20% since Oct", "512gb": "$14.30 (-32% QoQ)", "1tb": "$24.90 (-19% QoQ)"},
+      "enterprise_ssd_share": "48% of Q2 2026 bit (was 26% a year ago)",
+      "supply_2027": {"bit_growth": "+25-30%", "capex": "$29.9B (+26.7%)"},
+      "ymtc_capacity": {"q1_2026": "345K wafers", "q4_2027": "666K wafers", "growth": "+93%"}
+    },
+    "hbm": {
+      "pure_play": [],
+      "note": "No pure-play HBM ticker. Watch SK Hynix (dominant) and MU (catching up)",
+      "suppliers": {
+        "sk_hynix": {"note": "Market leader, Yongin fab 1 moved up to Feb 2027"},
+        "samsung": {"note": "Catching up, yield issues"},
+        "micron": {"note": "Entering market"}
+      }
+    },
+    "interpretation_rules": [
+      "SNDK漲 + MU漲 → 整個記憶體在漲",
+      "MU漲 + SNDK沒漲 → DRAM在漲，不是NAND",
+      "SNDK漲 + MU沒漲 → NAND在漲，DRAM可能弱",
+      "三星/海力士漲 → 驗證方向 + 看長約變化",
+      "YMTC灰市跌 → NAND合約價下壓先行指標"
+    ]
+  },
+
+  "semiconductor_design": {
+    "gpu_ai": {"tickers": ["NVDA", "AMD"], "gm_range": "50-75%"},
+    "networking": {"tickers": ["AVGO", "MRVL"], "gm_range": "60-75%"},
+    "mobile": {"tickers": ["QCOM", "ARM"], "gm_range": "55-97%"},
+    "analog": {"tickers": ["TXN", "ADI"], "gm_range": "55-65%"}
+  },
+
+  "semiconductor_equipment": {
+    "litho": {"tickers": ["ASML"], "gm_range": "50-55%"},
+    "deposition_etch": {"tickers": ["AMAT", "LRCX", "KLAC"], "gm_range": "45-55%"}
+  },
+
+  "server_assembly": {
+    "oem": {"tickers": ["DELL", "HPE"], "gm_range": "18-22%"},
+    "odm": {"tickers": ["SMCI"], "gm_range": "11-15%"},
+    "note": "Squeezed between upstream price increases and customer negotiation"
+  },
+
+  "pmic_power": {
+    "description": "電源管理 IC — 每個 AI 伺服器需要大量 PMIC/VRM",
+    "tickers": ["MCHP", "ON", "MPWR", "DIOD"],
+    "note": "TODO: add contract price trends and supply data",
+    "relevance": "AI server power consumption drives PMIC demand"
+  },
+
+  "passive_components": {
+    "description": "被動元件 — MLCC、電阻、電感",
+    "mlcc": {"tickers": ["MURATA (6981.T)", "TDK (6762.T)", "YAGEO (2327.TW)"]},
+    "note": "TODO: add pricing data. MLCC tracks smartphone + server builds",
+    "tw_plays": ["2327.TW 國巨", "3037.TW 欣興"]
+  },
+
+  "pcb_substrate": {
+    "description": "PCB/ABF 載板",
+    "tickers": ["3037.TW 欣興", "8046.TW 南電", "2353.TW 宏碁(南電母)"],
+    "note": "TODO: ABF substrate utilization rates"
+  },
+
+  "osat_packaging": {
+    "description": "封裝測試",
+    "tickers": ["3711.TW 日月光", "AMKR"],
+    "note": "Advanced packaging (CoWoS, InFO) supply chain bottleneck"
+  },
+
+  "dc_power_cooling": {
+    "power": {"tickers": ["CEG", "VST", "NRG"], "note": "Nuclear/natural gas for DC"},
+    "cooling": {"tickers": ["VRT"], "note": "Liquid cooling demand from AI"},
+    "reit": {"tickers": ["DLR", "EQIX"], "note": "DC REIT, rate sensitive"}
+  },
+
+  "cloud_application": {
+    "hyperscaler": {"tickers": ["MSFT", "GOOG", "AMZN", "META"], "gm_range": "51-81%"},
+    "ai_saas": {"tickers": ["CRM", "NOW", "SNOW", "DDOG", "PLTR"]},
+    "ai_labs": {"names": ["Anthropic", "OpenAI"], "note": "Private, watch via cloud capex"}
+  }
+}

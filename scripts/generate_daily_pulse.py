@@ -464,7 +464,7 @@ def svg_rpn_bars(fmea_items):
 
 
 def svg_performance_bars(findings):
-    """Performance comparison bars for key tickers."""
+    """Performance comparison bars — sorted negative then positive, gradient fills, clean layout."""
     ticker_data = {}
     for f in findings:
         d = f.get('data', {})
@@ -472,13 +472,19 @@ def svg_performance_bars(findings):
         c = extract_change(f)
         p = d.get('price', 0)
         if t and c:
-            ticker_data[t] = {'change': c, 'price': p}
+            if t not in ticker_data or abs(c) > abs(ticker_data[t]['change']):
+                ticker_data[t] = {'change': c, 'price': p}
     
     if not ticker_data:
         return ''
     
-    # Sort by absolute change, take top 10
-    sorted_tickers = sorted(ticker_data.items(), key=lambda x: abs(x[1]['change']), reverse=True)[:10]
+    # Split and sort: biggest drop first, then biggest gain
+    neg = sorted([(t, d) for t, d in ticker_data.items() if d['change'] < -1.5],
+                 key=lambda x: x[1]['change'])[:10]
+    pos = sorted([(t, d) for t, d in ticker_data.items() if d['change'] > 1.5],
+                 key=lambda x: x[1]['change'], reverse=True)[:8]
+    sorted_tickers = neg + pos
+    
     if not sorted_tickers:
         return ''
     
@@ -486,38 +492,46 @@ def svg_performance_bars(findings):
     if max_abs == 0:
         return ''
     
-    bar_h, gap = 22, 4
-    w = 420
-    mid_x = 240
-    bar_max_w = 150
-    h = len(sorted_tickers) * (bar_h + gap) + 5
+    bar_h, gap = 28, 3
+    w = 480
+    mid_x = 200
+    bar_max = 220
+    h = len(sorted_tickers) * (bar_h + gap) + 20
     
-    svg = '<div class="chart-container"><div class="chart-title">📈 主要標的漲跌幅</div>\n'
-    svg += f'<svg viewBox="0 0 {w} {h}" style="width:100%;max-width:{w}px">\n'
-    
-    # Center line
-    svg += f'  <line x1="{mid_x}" y1="0" x2="{mid_x}" y2="{h}" stroke="#e5e7eb" stroke-width="1"/>\n'
+    svg = '<div style="margin:20px 0">\n'
+    svg += '<div style="font-size:14px;font-weight:700;color:#1e293b;margin-bottom:12px">📊 主要標的漲跌幅</div>\n'
+    svg += f'<svg viewBox="0 0 {w} {h}" style="width:100%;max-width:{w}px;font-family:-apple-system,BlinkMacSystemFont,sans-serif">\n'
+    svg += '  <defs>\n'
+    svg += '    <linearGradient id="gRed" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#fca5a5"/><stop offset="100%" stop-color="#ef4444"/></linearGradient>\n'
+    svg += '    <linearGradient id="gGreen" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#22c55e"/><stop offset="100%" stop-color="#86efac"/></linearGradient>\n'
+    svg += '  </defs>\n'
+    svg += f'  <line x1="{mid_x}" y1="0" x2="{mid_x}" y2="{h}" stroke="#e2e8f0" stroke-width="1"/>\n'
     
     for i, (ticker, data) in enumerate(sorted_tickers):
-        y = i * (bar_h + gap)
+        y = 10 + i * (bar_h + gap)
         change = data['change']
-        price = data['price']
-        bar_w = abs(change) / max_abs * bar_max_w
+        bar_w = abs(change) / max_abs * bar_max
         
-        color = '#16a34a' if change > 0 else '#dc2626'
-        
-        if change >= 0:
-            bx = mid_x
-        else:
+        if change < 0:
             bx = mid_x - bar_w
+            grad = 'url(#gRed)'
+            label_x = bx - 6
+            label_anchor = 'end'
+            label_color = '#dc2626'
+            ticker_x = mid_x + 8
+            ticker_anchor = 'start'
+        else:
+            bx = mid_x
+            grad = 'url(#gGreen)'
+            label_x = mid_x + bar_w + 6
+            label_anchor = 'start'
+            label_color = '#16a34a'
+            ticker_x = mid_x - 8
+            ticker_anchor = 'end'
         
-        svg += f'  <rect x="{bx:.0f}" y="{y}" width="{bar_w:.0f}" height="{bar_h - 2}" rx="3" fill="{color}" opacity="0.75"/>\n'
-        svg += f'  <text x="{mid_x - 8}" y="{y + bar_h//2 + 3}" text-anchor="end" font-size="10" font-weight="600" fill="#1e293b">{ticker}</text>\n'
-        
-        # Change label
-        label_x = bx + bar_w + 4 if change >= 0 else bx - 4
-        anchor = 'start' if change >= 0 else 'end'
-        svg += f'  <text x="{label_x:.0f}" y="{y + bar_h//2 + 3}" text-anchor="{anchor}" font-size="10" font-weight="700" fill="{color}">{change:+.1f}%</text>\n'
+        svg += f'  <rect x="{bx:.0f}" y="{y}" width="{bar_w:.0f}" height="{bar_h - 1}" rx="4" fill="{grad}" opacity="0.85"/>\n'
+        svg += f'  <text x="{ticker_x}" y="{y + bar_h//2 + 1}" text-anchor="{ticker_anchor}" font-size="12" font-weight="600" fill="#374151" dominant-baseline="middle">{ticker}</text>\n'
+        svg += f'  <text x="{label_x:.0f}" y="{y + bar_h//2 + 1}" text-anchor="{label_anchor}" font-size="11" font-weight="700" fill="{label_color}" dominant-baseline="middle">{change:+.1f}%</text>\n'
     
     svg += '</svg></div>\n'
     return svg
