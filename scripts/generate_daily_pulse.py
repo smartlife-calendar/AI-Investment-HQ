@@ -757,7 +757,7 @@ def generate_narrative(context, contradictions, fmea_items, tracker, spc_data):
             'anthropic-version': '2023-06-01',
         }
         payload = {
-            'model': 'claude-sonnet-4-5-20241022',
+            'model': 'claude-sonnet-5-5',
             'max_tokens': 4000,
             'messages': [{'role': 'user', 'content': prompt}],
         }
