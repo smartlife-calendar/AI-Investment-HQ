@@ -747,6 +747,14 @@ def generate_narrative(context, contradictions, fmea_items, tracker, spc_data):
 === 禁止 ===
 {', '.join(BANNED_WORDS)}
 不要列清單式分類報表。不要流水帳。不要「首先/其次/再者」。
+
+=== 圖表標記 ===
+在你覺得該放圖表的位置寫標記（我會自動替換成SVG圖表）：
+  [CHART:performance] — 漲跌幅比較圖（放在開頭附近）
+  [CHART:supply_chain] — 供應鏈熱力圖（放在供應鏈分析段）
+  [CHART:vix] — VIX SPC管制圖（放在SPC分析段）
+  [CHART:rpn] — FMEA RPN長條圖（放在FMEA段）
+圖表要穿插在文章裡，不要集中放。每張圖放在最相關的分析段落旁邊。
 不要只列數字不解釋因果。每個數字都要有「所以呢？」"""
 
     try:
@@ -1083,8 +1091,6 @@ blockquote{{border-left:3px solid #6366f1;padding:10px 16px;margin:14px 0;backgr
 <span>🕐 {datetime.utcnow().strftime("%H:%M")} UTC</span>
 </div>
 
-{charts_html}
-
 {body_html}
 
 <div class="disclaimer">⚠️ 本文由 StockIQ 情報系統自動生成，僅供研究參考，不構成投資建議。<br>
@@ -1171,21 +1177,11 @@ def main():
     for c in contradictions[:3]:
         print(f'    → {c["desc"]}')
     
-    # Generate SVG charts
-    charts = []
-    chart = svg_supply_chain_heatmap(findings)
-    if chart:
-        charts.append(chart)
-    chart = svg_vix_spc(spc_data)
-    if chart:
-        charts.append(chart)
-    chart = svg_rpn_bars(fmea_items)
-    if chart:
-        charts.append(chart)
-    chart = svg_performance_bars(findings)
-    if chart:
-        charts.append(chart)
-    charts_html = '\n'.join(charts)
+    # Generate SVG charts (for inline injection, not header dump)
+    chart_chain = svg_supply_chain_heatmap(findings)
+    chart_vix = svg_vix_spc(spc_data)
+    chart_rpn = svg_rpn_bars(fmea_items)
+    chart_perf = svg_performance_bars(findings)
     
     # Generate narrative
     narrative = generate_narrative(context, contradictions, fmea_items, tracker, spc_data)
@@ -1196,8 +1192,49 @@ def main():
         print(f'  📝 Fallback narrative (no Claude)')
         body_html = build_fallback_narrative(stories, context, contradictions, fmea_items, tracker, spc_data, findings)
     
+    # Inject charts at relevant positions in body
+    # If Claude placed [CHART:xxx] markers, replace them
+    for marker, svg in [
+        ('[CHART:supply_chain]', chart_chain),
+        ('[CHART:vix]', chart_vix),
+        ('[CHART:rpn]', chart_rpn),
+        ('[CHART:performance]', chart_perf),
+    ]:
+        if svg:
+            body_html = body_html.replace(marker, svg)
+    
+    # If no markers were placed, inject charts at logical points
+    injected = sum(1 for s in [chart_chain, chart_vix, chart_rpn, chart_perf] if s and s in body_html)
+    if injected == 0:
+        # Inject performance chart after action items, supply chain after first h2
+        inject_parts = []
+        if chart_perf:
+            inject_parts.append(chart_perf)
+        if chart_chain:
+            inject_parts.append(chart_chain)
+        if inject_parts:
+            # Insert after the first qt-action box
+            insert_point = body_html.find('</div>', body_html.find('qt-action'))
+            if insert_point > 0:
+                insert_point = body_html.find('</div>', insert_point) + 6
+                body_html = body_html[:insert_point] + '\n' + '\n'.join(inject_parts) + '\n' + body_html[insert_point:]
+        # VIX and RPN charts at end before confidence
+        end_charts = []
+        if chart_vix:
+            end_charts.append(chart_vix)
+        if chart_rpn:
+            end_charts.append(chart_rpn)
+        if end_charts:
+            conf_idx = body_html.find('class="confidence"')
+            if conf_idx > 0:
+                conf_div = body_html.rfind('<div', 0, conf_idx)
+                if conf_div > 0:
+                    body_html = body_html[:conf_div] + '\n'.join(end_charts) + '\n' + body_html[conf_div:]
+    
+    charts_html = ''  # Charts are now inline, not in header
+    
     # Quality gate
-    full_html = charts_html + body_html
+    full_html = body_html
     score, failed = quality_gate(full_html)
     print(f'  📊 Quality gate: {score:.0f}/100')
     if failed:
