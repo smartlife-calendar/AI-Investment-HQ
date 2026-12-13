@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T08:33:11+08:00",
+  "generated_at": "2026-12-13T08:32:51+08:00",
   "stocks": [
     {
       "symbol": "CHYM",
@@ -37,8 +37,8 @@
       "risk_reward": 1.2,
       "mom_health": "穩",
       "transition": "持續看多",
-      "momentum_change": "🔺 動能轉強",
-      "prev_score": 6,
+      "momentum_change": "➡️ 動能持平",
+      "prev_score": 9,
       "market_sentiment": 30.4,
       "cnn_fg": 24.5,
       "vix": 23.25
@@ -54,7 +54,7 @@
       "vol_ratio": 1.3,
       "price_range_pct": 46.7,
       "range_position_pct": 43.5,
-      "consec_days": 0,
+      "consec_days": 1,
       "signal": "🔥 強吸籌",
       "action": "🟢 動能確認，可考慮進場",
       "action_detail": "區間位置44% · 量比1.3x · 突破MA20",
@@ -78,9 +78,9 @@
       "target_2_pct": 32.2,
       "risk_reward": 14.8,
       "mom_health": "強",
-      "transition": "🆕 新訊號",
-      "momentum_change": "",
-      "prev_score": null,
+      "transition": "持續看多",
+      "momentum_change": "➡️ 動能持平",
+      "prev_score": 8,
       "market_sentiment": 30.4,
       "cnn_fg": 24.5,
       "vix": 23.25
@@ -96,7 +96,7 @@
       "vol_ratio": 1.15,
       "price_range_pct": 154.0,
       "range_position_pct": 14.1,
-      "consec_days": 0,
+      "consec_days": 2,
       "signal": "📈 吸籌中",
       "action": "🟡 趨勢形成中，持續觀察",
       "action_detail": "區間位置14% · 量比1.1x · 突破MA20",
@@ -121,8 +121,8 @@
       "risk_reward": 0.6,
       "mom_health": "弱",
       "transition": "持續看多",
-      "momentum_change": "▲ 動能略升",
-      "prev_score": 5,
+      "momentum_change": "➡️ 動能持平",
+      "prev_score": 6,
       "market_sentiment": 30.4,
       "cnn_fg": 24.5,
       "vix": 23.25
@@ -138,7 +138,7 @@
       "vol_ratio": 1.11,
       "price_range_pct": 95.0,
       "range_position_pct": 16.8,
-      "consec_days": 2,
+      "consec_days": 1,
       "signal": "📈 吸籌中",
       "action": "🟡 趨勢形成中，持續觀察",
       "action_detail": "區間位置17% · 量比1.1x · 突破MA20",
@@ -162,15 +162,12 @@
       "target_2_pct": 73.0,
       "risk_reward": 0.5,
       "mom_health": "強",
-      "transition": "🆕 新訊號",
-      "momentum_change": "",
-      "prev_score": null,
+      "transition": "持續看多",
+      "momentum_change": "➡️ 動能持平",
+      "prev_score": 6,
       "market_sentiment": 30.4,
       "cnn_fg": 24.5,
-      "vix": 23.25,
-      "event_warnings": [
-        "⚠️ 訊號系統建議🟠 減碼"
-      ]
+      "vix": 23.25
     },
     {
       "symbol": "NIO",
@@ -183,7 +180,7 @@
       "vol_ratio": 1.91,
       "price_range_pct": 125.1,
       "range_position_pct": 11.1,
-      "consec_days": 2,
+      "consec_days": 1,
       "signal": "📈 吸籌中",
       "action": "🟡 趨勢形成中，持續觀察",
       "action_detail": "區間位置11% · 量比1.9x · 突破MA20",
@@ -207,15 +204,12 @@
       "target_2_pct": 101.5,
       "risk_reward": 0.9,
       "mom_health": "穩",
-      "transition": "🆕 新訊號",
-      "momentum_change": "",
-      "prev_score": null,
+      "transition": "持續看多",
+      "momentum_change": "➡️ 動能持平",
+      "prev_score": 6,
       "market_sentiment": 30.4,
       "cnn_fg": 24.5,
-      "vix": 23.25,
-      "event_warnings": [
-        "⚠️ 訊號系統建議🟠 減碼"
-      ]
+      "vix": 23.25
     },
     {
       "symbol": "BABA",
@@ -228,7 +222,7 @@
       "vol_ratio": 1.2,
       "price_range_pct": 63.2,
       "range_position_pct": 12.0,
-      "consec_days": 0,
+      "consec_days": 1,
       "signal": "📈 吸籌中",
       "action": "🟡 趨勢形成中，持續觀察",
       "action_detail": "區間位置12% · 量比1.2x · 突破MA20",
@@ -251,10 +245,10 @@
       "target_2": 134.97,
       "target_2_pct": 54.7,
       "risk_reward": 1.2,
-      "mom_health": "弱",
-      "transition": "🆕 新訊號",
-      "momentum_change": "",
-      "prev_score": null,
+      "mom_health": "穩",
+      "transition": "持續看多",
+      "momentum_change": "➡️ 動能持平",
+      "prev_score": 6,
       "market_sentiment": 30.4,
       "cnn_fg": 24.5,
       "vix": 23.25
@@ -270,7 +264,7 @@
       "vol_ratio": 1.28,
       "price_range_pct": 30.5,
       "range_position_pct": 95.8,
-      "consec_days": 3,
+      "consec_days": 4,
       "signal": "🔥 強吸籌",
       "action": "🟢 動能確認，可考慮進場",
       "action_detail": "區間位置96% · 量比1.3x · 趨勢向上",
@@ -312,7 +306,7 @@
       "vol_ratio": 1.28,
       "price_range_pct": 36.7,
       "range_position_pct": 81.0,
-      "consec_days": 8,
+      "consec_days": 9,
       "signal": "🔥 強吸籌",
       "action": "🟢 動能確認，可考慮進場",
       "action_detail": "區間位置81% · 量比1.3x · 趨勢向上",
@@ -354,7 +348,7 @@
       "vol_ratio": 1.62,
       "price_range_pct": 68.3,
       "range_position_pct": 83.6,
-      "consec_days": 12,
+      "consec_days": 13,
       "signal": "🔥 強吸籌",
       "action": "🟢 動能確認，可考慮進場",
       "action_detail": "區間位置84% · 量比1.6x · 趨勢向上",
@@ -396,7 +390,7 @@
       "vol_ratio": 1.15,
       "price_range_pct": 48.8,
       "range_position_pct": 69.3,
-      "consec_days": 5,
+      "consec_days": 6,
       "signal": "🔥 強吸籌",
       "action": "🟢 動能確認，可考慮進場",
       "action_detail": "區間位置69% · 量比1.1x · 趨勢向上",
@@ -421,8 +415,8 @@
       "risk_reward": 2.7,
       "mom_health": "穩",
       "transition": "持續看多",
-      "momentum_change": "▲ 動能略升",
-      "prev_score": 7,
+      "momentum_change": "➡️ 動能持平",
+      "prev_score": 8,
       "market_sentiment": 30.4,
       "cnn_fg": 24.5,
       "vix": 23.25
@@ -438,7 +432,7 @@
       "vol_ratio": 9.69,
       "price_range_pct": 286.7,
       "range_position_pct": 87.3,
-      "consec_days": 8,
+      "consec_days": 9,
       "signal": "🔥 強吸籌",
       "action": "🟢 動能確認，可考慮進場",
       "action_detail": "區間位置87% · 量比9.7x · 趨勢向上",
@@ -480,7 +474,7 @@
       "vol_ratio": 2.68,
       "price_range_pct": 225.4,
       "range_position_pct": 78.5,
-      "consec_days": 16,
+      "consec_days": 17,
       "signal": "🔥 強吸籌",
       "action": "🟢 動能確認，可考慮進場",
       "action_detail": "區間位置78% · 量比2.7x · 趨勢向上",
@@ -522,7 +516,7 @@
       "vol_ratio": 1.11,
       "price_range_pct": 31.4,
       "range_position_pct": 80.1,
-      "consec_days": 6,
+      "consec_days": 16,
       "signal": "🔥 強吸籌",
       "action": "🟡 趨勢形成中，持續觀察",
       "action_detail": "區間位置80% · 量比1.1x · 趨勢向上",
@@ -564,7 +558,7 @@
       "vol_ratio": 1.19,
       "price_range_pct": 63.9,
       "range_position_pct": 71.5,
-      "consec_days": 5,
+      "consec_days": 6,
       "signal": "🔥 強吸籌",
       "action": "🟡 趨勢形成中，持續觀察",
       "action_detail": "區間位置71% · 量比1.2x · 趨勢向上",
@@ -606,7 +600,7 @@
       "vol_ratio": 1.49,
       "price_range_pct": 144.5,
       "range_position_pct": 75.0,
-      "consec_days": 10,
+      "consec_days": 11,
       "signal": "🔥 強吸籌",
       "action": "🟡 趨勢形成中，持續觀察",
       "action_detail": "區間位置75% · 量比1.5x · 趨勢向上",
@@ -631,8 +625,8 @@
       "risk_reward": 3.4,
       "mom_health": "弱",
       "transition": "持續看多",
-      "momentum_change": "▼ 動能略降",
-      "prev_score": 8,
+      "momentum_change": "➡️ 動能持平",
+      "prev_score": 7,
       "market_sentiment": 30.4,
       "cnn_fg": 24.5,
       "vix": 23.25
@@ -648,7 +642,7 @@
       "vol_ratio": 1.18,
       "price_range_pct": 109.0,
       "range_position_pct": 85.3,
-      "consec_days": 4,
+      "consec_days": 5,
       "signal": "🔥 強吸籌",
       "action": "🟡 趨勢形成中，持續觀察",
       "action_detail": "區間位置85% · 量比1.2x · 趨勢向上",
@@ -690,7 +684,7 @@
       "vol_ratio": 1.34,
       "price_range_pct": 128.5,
       "range_position_pct": 86.2,
-      "consec_days": 10,
+      "consec_days": 11,
       "signal": "🔥 強吸籌",
       "action": "🟡 趨勢形成中，持續觀察",
       "action_detail": "區間位置86% · 量比1.3x · 趨勢向上",
@@ -732,10 +726,10 @@
       "vol_ratio": 1.25,
       "price_range_pct": 66.4,
       "range_position_pct": 74.9,
-      "consec_days": 0,
+      "consec_days": 2,
       "signal": "🔥 強吸籌",
       "action": "🟡 趨勢形成中，持續觀察",
-      "action_detail": "區間位置75% · 量比1.2x · 趨勢向上",
+      "action_detail": "區間位置75% · 量比1.3x · 趨勢向上",
       "score_vol": 1,
       "score_comp": 0,
       "score_pos": 3,
@@ -757,8 +751,8 @@
       "risk_reward": 1.0,
       "mom_health": "強",
       "transition": "持續看多",
-      "momentum_change": "🔺 動能轉強",
-      "prev_score": 5,
+      "momentum_change": "➡️ 動能持平",
+      "prev_score": 7,
       "market_sentiment": 30.4,
       "cnn_fg": 24.5,
       "vix": 23.25
@@ -768,13 +762,13 @@
       "direction": "bullish",
       "score": 7,
       "score_max": 10,
-      "price": 35.4,
-      "change_1d": 1.65,
+      "price": 35.41,
+      "change_1d": 1.67,
       "change_1m": 7.2,
       "vol_ratio": 1.16,
       "price_range_pct": 51.5,
       "range_position_pct": 95.1,
-      "consec_days": 5,
+      "consec_days": 6,
       "signal": "🔥 強吸籌",
       "action": "🟡 趨勢形成中，持續觀察",
       "action_detail": "區間位置95% · 量比1.2x · 趨勢向上",
@@ -813,10 +807,10 @@
       "price": 5.5,
       "change_1d": 8.48,
       "change_1m": 22.0,
-      "vol_ratio": 1.32,
+      "vol_ratio": 1.33,
       "price_range_pct": 68.1,
       "range_position_pct": 66.0,
-      "consec_days": 4,
+      "consec_days": 5,
       "signal": "🔥 強吸籌",
       "action": "🟡 趨勢形成中，持續觀察",
       "action_detail": "區間位置66% · 量比1.3x · 趨勢向上",
@@ -839,10 +833,10 @@
       "target_2": 6.51,
       "target_2_pct": 44.3,
       "risk_reward": 9.2,
-      "mom_health": "弱",
+      "mom_health": "穩",
       "transition": "持續看多",
-      "momentum_change": "▲ 動能略升",
-      "prev_score": 6,
+      "momentum_change": "➡️ 動能持平",
+      "prev_score": 7,
       "market_sentiment": 30.4,
       "cnn_fg": 24.5,
       "vix": 23.25
@@ -858,7 +852,7 @@
       "vol_ratio": 1.65,
       "price_range_pct": 199.8,
       "range_position_pct": 41.3,
-      "consec_days": 5,
+      "consec_days": 6,
       "signal": "🔥 強吸籌",
       "action": "🟡 趨勢形成中，持續觀察",
       "action_detail": "區間位置41% · 量比1.6x · 趨勢向上",
@@ -900,7 +894,7 @@
       "vol_ratio": 1.11,
       "price_range_pct": 38.7,
       "range_position_pct": 88.7,
-      "consec_days": 1,
+      "consec_days": 2,
       "signal": "📈 吸籌中",
       "action": "🟡 趨勢形成中，持續觀察",
       "action_detail": "區間位置89% · 量比1.1x · 趨勢向上",
@@ -984,7 +978,7 @@
       "vol_ratio": 1.3,
       "price_range_pct": 83.6,
       "range_position_pct": 42.2,
-      "consec_days": 0,
+      "consec_days": 2,
       "signal": "📈 吸籌中",
       "action": "🟡 趨勢形成中，持續觀察",
       "action_detail": "區間位置42% · 量比1.3x · 趨勢向上",
@@ -1009,8 +1003,8 @@
       "risk_reward": 11.0,
       "mom_health": "弱",
       "transition": "持續看多",
-      "momentum_change": "▲ 動能略升",
-      "prev_score": 5,
+      "momentum_change": "➡️ 動能持平",
+      "prev_score": 6,
       "market_sentiment": 30.4,
       "cnn_fg": 24.5,
       "vix": 23.25
@@ -1050,9 +1044,9 @@
       "target_2_pct": 58.9,
       "risk_reward": 0.8,
       "mom_health": "弱",
-      "transition": "🆕 新訊號",
-      "momentum_change": "",
-      "prev_score": null,
+      "transition": "持續看多",
+      "momentum_change": "➡️ 動能持平",
+      "prev_score": 6,
       "market_sentiment": 30.4,
       "cnn_fg": 24.5,
       "vix": 23.25
@@ -1068,7 +1062,7 @@
       "vol_ratio": 1.22,
       "price_range_pct": 125.9,
       "range_position_pct": 44.9,
-      "consec_days": 2,
+      "consec_days": 3,
       "signal": "📈 吸籌中",
       "action": "🟡 趨勢形成中，持續觀察",
       "action_detail": "區間位置45% · 量比1.2x · 趨勢向上",
@@ -1093,8 +1087,8 @@
       "risk_reward": 1.6,
       "mom_health": "強",
       "transition": "持續看多",
-      "momentum_change": "▼ 動能略降",
-      "prev_score": 7,
+      "momentum_change": "➡️ 動能持平",
+      "prev_score": 6,
       "market_sentiment": 30.4,
       "cnn_fg": 24.5,
       "vix": 23.25
@@ -1110,7 +1104,7 @@
       "vol_ratio": 1.23,
       "price_range_pct": 92.1,
       "range_position_pct": 46.8,
-      "consec_days": 3,
+      "consec_days": 4,
       "signal": "📈 吸籌中",
       "action": "🟡 趨勢形成中，持續觀察",
       "action_detail": "區間位置47% · 量比1.2x · 趨勢向上",
@@ -1152,7 +1146,7 @@
       "vol_ratio": 0.71,
       "price_range_pct": 21.2,
       "range_position_pct": 65.8,
-      "consec_days": 7,
+      "consec_days": 8,
       "signal": "🔥 強吸籌",
       "action": "🟢 動能確認，可考慮進場",
       "action_detail": "區間位置66% · 量比0.7x · 趨勢向上",
@@ -1194,7 +1188,7 @@
       "vol_ratio": 0.66,
       "price_range_pct": 44.3,
       "range_position_pct": 62.2,
-      "consec_days": 4,
+      "consec_days": 5,
       "signal": "🔥 強吸籌",
       "action": "🟡 趨勢形成中，持續觀察",
       "action_detail": "區間位置62% · 量比0.7x · 趨勢向上",
@@ -1219,8 +1213,8 @@
       "risk_reward": 0.8,
       "mom_health": "強",
       "transition": "持續看多",
-      "momentum_change": "▲ 動能略升",
-      "prev_score": 6,
+      "momentum_change": "➡️ 動能持平",
+      "prev_score": 7,
       "market_sentiment": 30.4,
       "cnn_fg": 24.5,
       "vix": 23.25
@@ -1320,7 +1314,7 @@
       "vol_ratio": 0.78,
       "price_range_pct": 25.1,
       "range_position_pct": 57.0,
-      "consec_days": 8,
+      "consec_days": 9,
       "signal": "🔥 強吸籌",
       "action": "🟡 趨勢形成中，持續觀察",
       "action_detail": "區間位置57% · 量比0.8x · 趨勢向上",
@@ -1362,7 +1356,7 @@
       "vol_ratio": 0.76,
       "price_range_pct": 31.5,
       "range_position_pct": 66.2,
-      "consec_days": 12,
+      "consec_days": 13,
       "signal": "🔥 強吸籌",
       "action": "🟡 趨勢形成中，持續觀察",
       "action_detail": "區間位置66% · 量比0.8x · 趨勢向上",
@@ -1471,8 +1465,8 @@
       "risk_reward": 0.9,
       "mom_health": "弱",
       "transition": "持續看多",
-      "momentum_change": "▼ 動能略降",
-      "prev_score": 8,
+      "momentum_change": "➡️ 動能持平",
+      "prev_score": 7,
       "market_sentiment": 30.4,
       "cnn_fg": 24.5,
       "vix": 23.25
@@ -1513,8 +1507,8 @@
       "risk_reward": 0.9,
       "mom_health": "弱",
       "transition": "持續看多",
-      "momentum_change": "▼ 動能略降",
-      "prev_score": 8,
+      "momentum_change": "➡️ 動能持平",
+      "prev_score": 7,
       "market_sentiment": 30.4,
       "cnn_fg": 24.5,
       "vix": 23.25
@@ -1555,8 +1549,8 @@
       "risk_reward": 1.1,
       "mom_health": "強",
       "transition": "持續看多",
-      "momentum_change": "▲ 動能略升",
-      "prev_score": 6,
+      "momentum_change": "➡️ 動能持平",
+      "prev_score": 7,
       "market_sentiment": 30.4,
       "cnn_fg": 24.5,
       "vix": 23.25
@@ -1572,7 +1566,7 @@
       "vol_ratio": 0.86,
       "price_range_pct": 26.6,
       "range_position_pct": 70.0,
-      "consec_days": 0,
+      "consec_days": 17,
       "signal": "🔥 強吸籌",
       "action": "🟡 趨勢形成中，持續觀察",
       "action_detail": "區間位置70% · 量比0.9x · 趨勢向上",
@@ -1597,8 +1591,8 @@
       "risk_reward": 0.9,
       "mom_health": "弱",
       "transition": "持續看多",
-      "momentum_change": "▲ 動能略升",
-      "prev_score": 6,
+      "momentum_change": "➡️ 動能持平",
+      "prev_score": 7,
       "market_sentiment": 30.4,
       "cnn_fg": 24.5,
       "vix": 23.25
@@ -1740,7 +1734,7 @@
       "vol_ratio": 0.69,
       "price_range_pct": 33.8,
       "range_position_pct": 75.6,
-      "consec_days": 4,
+      "consec_days": 5,
       "signal": "📈 吸籌中",
       "action": "🟡 趨勢形成中，持續觀察",
       "action_detail": "區間位置76% · 量比0.7x · 趨勢向上",
@@ -1782,7 +1776,7 @@
       "vol_ratio": 0.92,
       "price_range_pct": 43.8,
       "range_position_pct": 91.2,
-      "consec_days": 6,
+      "consec_days": 7,
       "signal": "📈 吸籌中",
       "action": "🟡 趨勢形成中，持續觀察",
       "action_detail": "區間位置91% · 量比0.9x · 趨勢向上",
@@ -1908,7 +1902,7 @@
       "vol_ratio": 0.82,
       "price_range_pct": 94.9,
       "range_position_pct": 71.3,
-      "consec_days": 6,
+      "consec_days": 7,
       "signal": "📈 吸籌中",
       "action": "🟡 趨勢形成中，持續觀察",
       "action_detail": "區間位置71% · 量比0.8x · 趨勢向上",
@@ -1950,7 +1944,7 @@
       "vol_ratio": 1.42,
       "price_range_pct": 217.0,
       "range_position_pct": 20.0,
-      "consec_days": 3,
+      "consec_days": 4,
       "signal": "📈 吸籌中",
       "action": "🟡 趨勢形成中，持續觀察",
       "action_detail": "區間位置20% · 量比1.4x · 趨勢向上",
@@ -1995,7 +1989,7 @@
       "vol_ratio": 0.93,
       "price_range_pct": 118.5,
       "range_position_pct": 84.9,
-      "consec_days": 7,
+      "consec_days": 8,
       "signal": "📈 吸籌中",
       "action": "🟡 趨勢形成中，持續觀察",
       "action_detail": "區間位置85% · 量比0.9x · 趨勢向上",
@@ -2037,7 +2031,7 @@
       "vol_ratio": 1.02,
       "price_range_pct": 131.6,
       "range_position_pct": 86.8,
-      "consec_days": 10,
+      "consec_days": 11,
       "signal": "📈 吸籌中",
       "action": "🟡 趨勢形成中，持續觀察",
       "action_detail": "區間位置87% · 量比1.0x · 趨勢向上",
@@ -2079,7 +2073,7 @@
       "vol_ratio": 0.95,
       "price_range_pct": 101.4,
       "range_position_pct": 100.0,
-      "consec_days": 11,
+      "consec_days": 12,
       "signal": "📈 吸籌中",
       "action": "🟡 趨勢形成中，持續觀察",
       "action_detail": "區間位置100% · 量比1.0x · 趨勢向上",
@@ -2163,7 +2157,7 @@
       "vol_ratio": 0.79,
       "price_range_pct": 26.3,
       "range_position_pct": 43.9,
-      "consec_days": 0,
+      "consec_days": 7,
       "signal": "📈 吸籌中",
       "action": "🟡 趨勢形成中，持續觀察",
       "action_detail": "區間位置44% · 量比0.8x · 趨勢向上",
@@ -2205,7 +2199,7 @@
       "vol_ratio": 2.01,
       "price_range_pct": 508.1,
       "range_position_pct": 22.1,
-      "consec_days": 4,
+      "consec_days": 5,
       "signal": "📈 吸籌中",
       "action": "🟡 趨勢形成中，持續觀察",
       "action_detail": "區間位置22% · 量比2.0x · 趨勢向上",
@@ -2365,7 +2359,10 @@
       "prev_score": null,
       "market_sentiment": 30.4,
       "cnn_fg": 24.5,
-      "vix": 23.25
+      "vix": 23.25,
+      "event_warnings": [
+        "📰 Could Nvidia Stock Fall Below $100 Befor..."
+      ]
     },
     {
       "symbol": "ACN",
@@ -2794,96 +2791,8 @@
     "XLE"
   ],
   "signal_changes": {
-    "lost": [
-      {
-        "symbol": "CRWD",
-        "prev_score": 7,
-        "prev_price": 234.57,
-        "consec_days": 7
-      },
-      {
-        "symbol": "NET",
-        "prev_score": 7,
-        "prev_price": 330.87,
-        "consec_days": 14
-      },
-      {
-        "symbol": "MU",
-        "prev_score": 6,
-        "prev_price": 709.77,
-        "consec_days": 0
-      },
-      {
-        "symbol": "IDXX",
-        "prev_score": 6,
-        "prev_price": 707.59,
-        "consec_days": 0
-      },
-      {
-        "symbol": "ARQQ",
-        "prev_score": 6,
-        "prev_price": 17.14,
-        "consec_days": 6
-      },
-      {
-        "symbol": "MRNA",
-        "prev_score": 6,
-        "prev_price": 238.7,
-        "consec_days": 3
-      }
-    ],
-    "new": [
-      {
-        "symbol": "AVGO",
-        "score": 8,
-        "price": 350.8
-      },
-      {
-        "symbol": "MRVL",
-        "score": 6,
-        "price": 148.86
-      },
-      {
-        "symbol": "RIVN",
-        "score": 6,
-        "price": 11.98
-      },
-      {
-        "symbol": "NIO",
-        "score": 6,
-        "price": 2.63
-      },
-      {
-        "symbol": "BABA",
-        "score": 6,
-        "price": 87.22
-      },
-      {
-        "symbol": "SHOP",
-        "score": 7,
-        "price": 161.28
-      },
-      {
-        "symbol": "BEAM",
-        "score": 6,
-        "price": 27.94
-      },
-      {
-        "symbol": "CRNC",
-        "score": 6,
-        "price": 8.33
-      },
-      {
-        "symbol": "RACE",
-        "score": 7,
-        "price": 409.04
-      },
-      {
-        "symbol": "XOVR",
-        "score": 6,
-        "price": 19.81
-      }
-    ],
+    "lost": [],
+    "new": [],
     "targets": [
       {
         "symbol": "MOD",
@@ -2893,7 +2802,7 @@
         "target_15": 143.37,
         "gain_pct": 102.9,
         "score": 8,
-        "consec_days": 15,
+        "consec_days": 16,
         "hit_target": true
       },
       {
@@ -2904,7 +2813,7 @@
         "target_15": 2.0,
         "gain_pct": 93.7,
         "score": 8,
-        "consec_days": 9,
+        "consec_days": 10,
         "hit_target": true
       },
       {
@@ -2915,7 +2824,7 @@
         "target_15": 63.97,
         "gain_pct": 28.7,
         "score": 6,
-        "consec_days": 12,
+        "consec_days": 13,
         "hit_target": true
       },
       {
@@ -2926,7 +2835,7 @@
         "target_15": 29.08,
         "gain_pct": 22.9,
         "score": 7,
-        "consec_days": 11,
+        "consec_days": 12,
         "hit_target": true
       },
       {
@@ -2937,7 +2846,7 @@
         "target_15": 421.77,
         "gain_pct": 19.9,
         "score": 8,
-        "consec_days": 11,
+        "consec_days": 12,
         "hit_target": true
       },
       {
@@ -2948,7 +2857,7 @@
         "target_15": 112.85,
         "gain_pct": 19.8,
         "score": 8,
-        "consec_days": 9,
+        "consec_days": 10,
         "hit_target": true
       },
       {
@@ -2959,7 +2868,7 @@
         "target_15": 5.73,
         "gain_pct": 10.4,
         "score": 7,
-        "consec_days": 5,
+        "consec_days": 6,
         "hit_target": false
       },
       {
@@ -2970,7 +2879,7 @@
         "target_15": 56.22,
         "gain_pct": 8.1,
         "score": 6,
-        "consec_days": 8,
+        "consec_days": 9,
         "hit_target": false
       },
       {
@@ -2981,7 +2890,7 @@
         "target_15": 275.41,
         "gain_pct": 7.7,
         "score": 7,
-        "consec_days": 11,
+        "consec_days": 12,
         "hit_target": false
       },
       {
@@ -2992,7 +2901,7 @@
         "target_15": 193.65,
         "gain_pct": 6.8,
         "score": 6,
-        "consec_days": 7,
+        "consec_days": 8,
         "hit_target": false
       },
       {
@@ -3003,7 +2912,7 @@
         "target_15": 8.53,
         "gain_pct": 5.9,
         "score": 6,
-        "consec_days": 5,
+        "consec_days": 6,
         "hit_target": false
       },
       {
@@ -3014,7 +2923,7 @@
         "target_15": 36.77,
         "gain_pct": 5.8,
         "score": 9,
-        "consec_days": 14,
+        "consec_days": 15,
         "hit_target": false
       },
       {
@@ -3025,7 +2934,7 @@
         "target_15": 748.19,
         "gain_pct": 5.6,
         "score": 7,
-        "consec_days": 5,
+        "consec_days": 6,
         "hit_target": false
       },
       {
@@ -3036,7 +2945,18 @@
         "target_15": 189.27,
         "gain_pct": 5.2,
         "score": 7,
-        "consec_days": 6,
+        "consec_days": 7,
+        "hit_target": false
+      },
+      {
+        "symbol": "SHOP",
+        "entry_date": "2026-12-10",
+        "entry_price": 154.08,
+        "current_price": 161.28,
+        "target_15": 177.19,
+        "gain_pct": 4.7,
+        "score": 7,
+        "consec_days": 3,
         "hit_target": false
       },
       {
@@ -3047,7 +2967,7 @@
         "target_15": 58.02,
         "gain_pct": 4.4,
         "score": 6,
-        "consec_days": 5,
+        "consec_days": 6,
         "hit_target": false
       },
       {
@@ -3058,7 +2978,7 @@
         "target_15": 312.77,
         "gain_pct": 4.3,
         "score": 7,
-        "consec_days": 20,
+        "consec_days": 21,
         "hit_target": false
       },
       {
@@ -3069,7 +2989,7 @@
         "target_15": 228.87,
         "gain_pct": 3.5,
         "score": 7,
-        "consec_days": 9,
+        "consec_days": 10,
         "hit_target": false
       },
       {
@@ -3080,7 +3000,7 @@
         "target_15": 6.01,
         "gain_pct": 3.4,
         "score": 6,
-        "consec_days": 4,
+        "consec_days": 5,
         "hit_target": false
       },
       {
@@ -3091,7 +3011,7 @@
         "target_15": 633.47,
         "gain_pct": 3.2,
         "score": 7,
-        "consec_days": 13,
+        "consec_days": 14,
         "hit_target": false
       },
       {
@@ -3102,7 +3022,7 @@
         "target_15": 187.36,
         "gain_pct": 2.1,
         "score": 7,
-        "consec_days": 5,
+        "consec_days": 6,
         "hit_target": false
       },
       {
@@ -3113,7 +3033,7 @@
         "target_15": 195.27,
         "gain_pct": 1.9,
         "score": 7,
-        "consec_days": 20,
+        "consec_days": 21,
         "hit_target": false
       },
       {
@@ -3124,7 +3044,7 @@
         "target_15": 689.13,
         "gain_pct": 1.9,
         "score": 7,
-        "consec_days": 12,
+        "consec_days": 13,
         "hit_target": false
       },
       {
@@ -3135,7 +3055,7 @@
         "target_15": 214.8,
         "gain_pct": 1.5,
         "score": 7,
-        "consec_days": 19,
+        "consec_days": 20,
         "hit_target": false
       },
       {
@@ -3146,18 +3066,18 @@
         "target_15": 423.49,
         "gain_pct": 1.1,
         "score": 8,
-        "consec_days": 8,
+        "consec_days": 9,
         "hit_target": false
       },
       {
         "symbol": "CELH",
         "entry_date": "2026-12-09",
         "entry_price": 35.1,
-        "current_price": 35.4,
+        "current_price": 35.41,
         "target_15": 40.37,
         "gain_pct": 0.9,
         "score": 7,
-        "consec_days": 4,
+        "consec_days": 5,
         "hit_target": false
       },
       {
@@ -3168,7 +3088,7 @@
         "target_15": 315.87,
         "gain_pct": 0.2,
         "score": 8,
-        "consec_days": 6,
+        "consec_days": 7,
         "hit_target": false
       },
       {
@@ -3179,7 +3099,7 @@
         "target_15": 242.53,
         "gain_pct": 0.1,
         "score": 9,
-        "consec_days": 4,
+        "consec_days": 5,
         "hit_target": false
       },
       {
@@ -3190,7 +3110,7 @@
         "target_15": 267.1,
         "gain_pct": 0.1,
         "score": 6,
-        "consec_days": 5,
+        "consec_days": 6,
         "hit_target": false
       },
       {
@@ -3201,7 +3121,7 @@
         "target_15": 22.78,
         "gain_pct": 0.0,
         "score": 6,
-        "consec_days": 3,
+        "consec_days": 4,
         "hit_target": false
       },
       {
@@ -3212,7 +3132,7 @@
         "target_15": 36.63,
         "gain_pct": 0.0,
         "score": 6,
-        "consec_days": 20,
+        "consec_days": 21,
         "hit_target": false
       },
       {
@@ -3223,7 +3143,7 @@
         "target_15": 37.54,
         "gain_pct": -0.2,
         "score": 7,
-        "consec_days": 13,
+        "consec_days": 14,
         "hit_target": false
       },
       {
@@ -3234,7 +3154,7 @@
         "target_15": 262.75,
         "gain_pct": -0.3,
         "score": 6,
-        "consec_days": 11,
+        "consec_days": 12,
         "hit_target": false
       },
       {
@@ -3245,7 +3165,7 @@
         "target_15": 473.12,
         "gain_pct": -0.6,
         "score": 7,
-        "consec_days": 4,
+        "consec_days": 5,
         "hit_target": false
       },
       {
@@ -3256,7 +3176,18 @@
         "target_15": 109.08,
         "gain_pct": -0.7,
         "score": 6,
-        "consec_days": 6,
+        "consec_days": 7,
+        "hit_target": false
+      },
+      {
+        "symbol": "ABBV",
+        "entry_date": "2026-12-11",
+        "entry_price": 293.04,
+        "current_price": 290.78,
+        "target_15": 337.0,
+        "gain_pct": -0.8,
+        "score": 6,
+        "consec_days": 3,
         "hit_target": false
       },
       {
@@ -3267,7 +3198,7 @@
         "target_15": 400.99,
         "gain_pct": -0.8,
         "score": 6,
-        "consec_days": 20,
+        "consec_days": 21,
         "hit_target": false
       },
       {
@@ -3278,7 +3209,7 @@
         "target_15": 498.08,
         "gain_pct": -0.9,
         "score": 6,
-        "consec_days": 7,
+        "consec_days": 8,
         "hit_target": false
       },
       {
@@ -3289,7 +3220,7 @@
         "target_15": 334.45,
         "gain_pct": -1.5,
         "score": 6,
-        "consec_days": 13,
+        "consec_days": 14,
         "hit_target": false
       },
       {
@@ -3300,7 +3231,7 @@
         "target_15": 773.02,
         "gain_pct": -1.6,
         "score": 6,
-        "consec_days": 7,
+        "consec_days": 8,
         "hit_target": false
       },
       {
@@ -3311,7 +3242,7 @@
         "target_15": 554.76,
         "gain_pct": -2.1,
         "score": 6,
-        "consec_days": 7,
+        "consec_days": 8,
         "hit_target": false
       },
       {
@@ -3322,7 +3253,7 @@
         "target_15": 1622.13,
         "gain_pct": -2.5,
         "score": 7,
-        "consec_days": 7,
+        "consec_days": 8,
         "hit_target": false
       },
       {
@@ -3332,6 +3263,17 @@
         "current_price": 135.82,
         "target_15": 161.06,
         "gain_pct": -3.0,
+        "score": 6,
+        "consec_days": 4,
+        "hit_target": false
+      },
+      {
+        "symbol": "MRVL",
+        "entry_date": "2026-12-10",
+        "entry_price": 153.88,
+        "current_price": 148.86,
+        "target_15": 176.96,
+        "gain_pct": -3.3,
         "score": 6,
         "consec_days": 3,
         "hit_target": false
@@ -3344,7 +3286,18 @@
         "target_15": 268.3,
         "gain_pct": -4.7,
         "score": 6,
-        "consec_days": 5,
+        "consec_days": 6,
+        "hit_target": false
+      },
+      {
+        "symbol": "BEAM",
+        "entry_date": "2026-12-10",
+        "entry_price": 29.49,
+        "current_price": 27.94,
+        "target_15": 33.91,
+        "gain_pct": -5.3,
+        "score": 6,
+        "consec_days": 3,
         "hit_target": false
       },
       {
@@ -3355,7 +3308,7 @@
         "target_15": 12.58,
         "gain_pct": -6.1,
         "score": 6,
-        "consec_days": 4,
+        "consec_days": 5,
         "hit_target": false
       },
       {
@@ -3366,7 +3319,7 @@
         "target_15": 101.15,
         "gain_pct": -6.8,
         "score": 7,
-        "consec_days": 5,
+        "consec_days": 6,
         "hit_target": false
       },
       {
@@ -3377,7 +3330,7 @@
         "target_15": 64.57,
         "gain_pct": -9.8,
         "score": 7,
-        "consec_days": 6,
+        "consec_days": 7,
         "hit_target": false
       }
     ]
