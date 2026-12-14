@@ -1,0 +1,1562 @@
+{
+  "generated_at": "2026-12-14T22:01:32Z",
+  "reporter_count": 13,
+  "total_findings": 49,
+  "high_severity": 14,
+  "cross_reference_summary": {
+    "corroborations": 10,
+    "contradictions": 0,
+    "confirmed_tickers": [
+      "NVDA",
+      "AMAT",
+      "LRCX",
+      "ASML",
+      "META",
+      "CEG",
+      "2330.TW",
+      "TSM",
+      "GLD",
+      "TLT"
+    ],
+    "contradiction_tickers": []
+  },
+  "reporters": {
+    "semiconductor": {
+      "status": "ok",
+      "findings": 8,
+      "elapsed": 5.6
+    },
+    "sentiment": {
+      "status": "ok",
+      "findings": 0,
+      "elapsed": 0.3
+    },
+    "events": {
+      "status": "ok",
+      "findings": 6,
+      "elapsed": 13.8
+    },
+    "news_heat": {
+      "status": "ok",
+      "findings": 7,
+      "elapsed": 17.4
+    },
+    "ai_infra": {
+      "status": "ok",
+      "findings": 3,
+      "elapsed": 3.4
+    },
+    "energy": {
+      "status": "ok",
+      "findings": 2,
+      "elapsed": 3.0
+    },
+    "taiwan": {
+      "status": "ok",
+      "findings": 1,
+      "elapsed": 2.0
+    },
+    "political": {
+      "status": "ok",
+      "findings": 7,
+      "elapsed": 19.7
+    },
+    "options_flow": {
+      "status": "ok",
+      "findings": 1,
+      "elapsed": 1.5
+    },
+    "tw_institutional": {
+      "status": "ok",
+      "findings": 2,
+      "elapsed": 2.5
+    },
+    "tw_supply_chain": {
+      "status": "ok",
+      "findings": 2,
+      "elapsed": 2.7
+    },
+    "anomaly_detective": {
+      "status": "ok",
+      "findings": 0,
+      "elapsed": 0.2
+    },
+    "datacenter": {
+      "status": "ok",
+      "findings": 10,
+      "elapsed": 3.3
+    }
+  },
+  "findings": [
+    {
+      "reporter": "semiconductor",
+      "emoji": "🔬",
+      "beat": "半導體",
+      "title": "NVDA 大跌 -3.1%",
+      "detail": "GPU/AI晶片 NVDA 單日大跌 -3.1%，收盤 $123.62",
+      "severity": "high",
+      "category": "半導體",
+      "data": {
+        "ticker": "NVDA",
+        "pct_change": -3.07,
+        "close": 123.62,
+        "change_pct": -3.07,
+        "price": 123.62,
+        "price_verified": true
+      },
+      "timestamp": "2026-12-14T22:00:17Z",
+      "cross_references": [
+        {
+          "ticker": "NVDA",
+          "appears_in": [
+            "political",
+            "semiconductor",
+            "tw_supply_chain"
+          ],
+          "reporter_count": 4,
+          "confidence": "high",
+          "is_contradiction": false
+        }
+      ],
+      "severity_note": "升級: NVDA 在 4 個記者中同時出現"
+    },
+    {
+      "reporter": "semiconductor",
+      "emoji": "🔬",
+      "beat": "半導體",
+      "title": "INTC 大跌 -5.1%",
+      "detail": "CPU/代工 INTC 單日大跌 -5.1%，收盤 $51.86",
+      "severity": "high",
+      "category": "半導體",
+      "data": {
+        "ticker": "INTC",
+        "pct_change": -5.11,
+        "close": 51.86,
+        "change_pct": -5.11,
+        "price": 51.86,
+        "price_verified": true
+      },
+      "timestamp": "2026-12-14T22:00:17Z"
+    },
+    {
+      "reporter": "semiconductor",
+      "emoji": "🔬",
+      "beat": "半導體",
+      "title": "TXN 大跌 -5.1%",
+      "detail": "類比晶片 TXN 單日大跌 -5.1%，收盤 $261.85",
+      "severity": "high",
+      "category": "半導體",
+      "data": {
+        "ticker": "TXN",
+        "pct_change": -5.08,
+        "close": 261.85
+      },
+      "timestamp": "2026-12-14T22:00:19Z"
+    },
+    {
+      "reporter": "semiconductor",
+      "emoji": "🔬",
+      "beat": "半導體",
+      "title": "AMAT 大跌 -4.1%",
+      "detail": "半導體設備 AMAT 單日大跌 -4.1%，收盤 $297.27",
+      "severity": "high",
+      "category": "半導體",
+      "data": {
+        "ticker": "AMAT",
+        "pct_change": -4.07,
+        "close": 297.27,
+        "change_pct": -4.07,
+        "price": 297.27,
+        "price_verified": true
+      },
+      "timestamp": "2026-12-14T22:00:20Z",
+      "cross_references": [
+        {
+          "ticker": "AMAT",
+          "appears_in": [
+            "political",
+            "semiconductor"
+          ],
+          "reporter_count": 3,
+          "confidence": "high",
+          "is_contradiction": false
+        }
+      ],
+      "severity_note": "升級: AMAT 在 3 個記者中同時出現"
+    },
+    {
+      "reporter": "ai_infra",
+      "emoji": "🤖",
+      "beat": "AI基建",
+      "title": "[AI基建] CEG 大漲 +4.3% (供給側)",
+      "detail": "Constellation能源/核電（供給側）單日大漲 +4.3%，收盤 $235.70",
+      "severity": "high",
+      "category": "AI基建",
+      "data": {
+        "ticker": "CEG",
+        "pct_change": 4.32,
+        "close": 235.6999969482422,
+        "side": "供給側"
+      },
+      "timestamp": "2026-12-14T22:00:57Z",
+      "cross_references": [
+        {
+          "ticker": "CEG",
+          "appears_in": [
+            "energy",
+            "datacenter",
+            "ai_infra"
+          ],
+          "reporter_count": 4,
+          "confidence": "high",
+          "is_contradiction": false
+        }
+      ],
+      "severity_note": "升級: CEG 在 4 個記者中同時出現"
+    },
+    {
+      "reporter": "energy",
+      "emoji": "⚡",
+      "beat": "能源",
+      "title": "[能源] CEG 大漲 +4.3%",
+      "detail": "Constellation核電 大漲 +4.3%，現價 $235.70",
+      "severity": "high",
+      "category": "能源",
+      "data": {
+        "ticker": "CEG",
+        "pct_change": 4.32,
+        "close": 235.7
+      },
+      "timestamp": "2026-12-14T22:01:00Z",
+      "cross_references": [
+        {
+          "ticker": "CEG",
+          "appears_in": [
+            "energy",
+            "datacenter",
+            "ai_infra"
+          ],
+          "reporter_count": 4,
+          "confidence": "high",
+          "is_contradiction": false
+        }
+      ],
+      "severity_note": "升級: CEG 在 4 個記者中同時出現"
+    },
+    {
+      "reporter": "taiwan",
+      "emoji": "🇹🇼",
+      "beat": "台股",
+      "title": "[台股] 台灣加權指數 大跌 -5.3%",
+      "detail": "台灣加權指數大跌 -5.3%，收 36814 點",
+      "severity": "high",
+      "category": "台股",
+      "data": {
+        "ticker": "^TWII",
+        "pct_change": -5.31,
+        "close": 36814.39
+      },
+      "timestamp": "2026-12-14T22:01:02Z"
+    },
+    {
+      "reporter": "political",
+      "emoji": "🏛",
+      "beat": "政治政策",
+      "title": "[政治] 對中制裁動態",
+      "detail": "• Google News\n• US tries to restrict Chinese offshore computing capacity - DW.com\n• Imposing Sanctions to Protect Americans from Intellectual Property Theft Fact Sheet - U.S. Department of State (.gov)\n• Trump Tried to Cripple Huawei. Now It Is Central to China’s A.I. Push. - The New York Times\n📌 關注標的: NVDA, AMD, AMAT, LRCX, ASML",
+      "severity": "high",
+      "category": "對中制裁",
+      "data": {
+        "headlines": [
+          "Google News",
+          "US tries to restrict Chinese offshore computing capacity - DW.com",
+          "Imposing Sanctions to Protect Americans from Intellectual Property Theft Fact Sheet - U.S. Department of State (.gov)",
+          "Trump Tried to Cripple Huawei. Now It Is Central to China’s A.I. Push. - The New York Times"
+        ],
+        "query": "sanctions China technology",
+        "affected_tickers": [
+          "NVDA",
+          "AMD",
+          "AMAT",
+          "LRCX",
+          "ASML"
+        ],
+        "sector": "半導體出口",
+        "cross_ref_tickers": [
+          "NVDA",
+          "AMD",
+          "AMAT",
+          "LRCX",
+          "ASML"
+        ]
+      },
+      "timestamp": "2026-12-14T22:01:06Z",
+      "cross_references": [
+        {
+          "ticker": "NVDA",
+          "appears_in": [
+            "political",
+            "semiconductor",
+            "tw_supply_chain"
+          ],
+          "reporter_count": 4,
+          "confidence": "high",
+          "is_contradiction": false
+        },
+        {
+          "ticker": "AMAT",
+          "appears_in": [
+            "political",
+            "semiconductor"
+          ],
+          "reporter_count": 3,
+          "confidence": "high",
+          "is_contradiction": false
+        },
+        {
+          "ticker": "LRCX",
+          "appears_in": [
+            "political",
+            "semiconductor"
+          ],
+          "reporter_count": 2,
+          "confidence": "medium",
+          "is_contradiction": false
+        },
+        {
+          "ticker": "ASML",
+          "appears_in": [
+            "political",
+            "semiconductor"
+          ],
+          "reporter_count": 2,
+          "confidence": "medium",
+          "is_contradiction": false
+        }
+      ]
+    },
+    {
+      "reporter": "political",
+      "emoji": "🏛",
+      "beat": "政治政策",
+      "title": "[政治] 貝森特(Bessent)財政部長動態",
+      "detail": "• Google News\n• Scott Bessent Says FISA Section 702 Helps Treasury Track Sanctions Evasion - International Business Times UK\n• Scott Bessent’s Economic Turnaround - The New Yorker\n• Transcript: Treasury Secretary Scott Bessent on \"Face the Nation with Margaret Brennan,\" Nov. 22, 2026 - CBS News\n📌 關注標的: TLT(長債), DXY(美元), GLD(黃金)",
+      "severity": "high",
+      "category": "財政政策",
+      "data": {
+        "headlines": [
+          "Google News",
+          "Scott Bessent Says FISA Section 702 Helps Treasury Track Sanctions Evasion - International Business Times UK",
+          "Scott Bessent’s Economic Turnaround - The New Yorker",
+          "Transcript: Treasury Secretary Scott Bessent on \"Face the Nation with Margaret Brennan,\" Nov. 22, 2026 - CBS News"
+        ],
+        "figure": "Scott Bessent",
+        "cross_ref_tickers": [
+          "TLT",
+          "GLD",
+          "DX-Y.NYB"
+        ]
+      },
+      "timestamp": "2026-12-14T22:01:22Z",
+      "cross_references": [
+        {
+          "ticker": "GLD",
+          "appears_in": [
+            "political"
+          ],
+          "reporter_count": 3,
+          "confidence": "high",
+          "is_contradiction": false
+        },
+        {
+          "ticker": "TLT",
+          "appears_in": [
+            "political"
+          ],
+          "reporter_count": 3,
+          "confidence": "high",
+          "is_contradiction": false
+        }
+      ],
+      "severity_note": "升級: GLD 在 3 個記者中同時出現"
+    },
+    {
+      "reporter": "tw_institutional",
+      "emoji": "🏦",
+      "beat": "台股法人",
+      "title": "[法人] 台股主力籌碼5日持續流出",
+      "detail": "3 檔大型股5日累計跌幅均超過5%: 聯發科 -8.6%, 日月光投控 -6.3%, 台達電 -12.6%",
+      "severity": "high",
+      "category": "台股法人",
+      "data": {
+        "sustained_weak": [
+          [
+            "2454.TW",
+            -8.61
+          ],
+          [
+            "3711.TW",
+            -6.32
+          ],
+          [
+            "2308.TW",
+            -12.56
+          ]
+        ]
+      },
+      "timestamp": "2026-12-14T22:01:26Z"
+    },
+    {
+      "reporter": "tw_supply_chain",
+      "emoji": "🏭",
+      "beat": "供應鏈",
+      "title": "[供應鏈] NVIDIA（NVDA）下跌 -3.1%",
+      "detail": "供應鏈節點 NVIDIA（gpu_designer）下跌 -3.1%",
+      "severity": "high",
+      "category": "供應鏈",
+      "data": {
+        "ticker": "NVDA",
+        "role": "gpu_designer",
+        "close": 123.62,
+        "pct": -3.07,
+        "vol_ratio": 0.8,
+        "change_pct": -3.07,
+        "price": 123.62,
+        "price_verified": true
+      },
+      "timestamp": "2026-12-14T22:01:29Z",
+      "cross_references": [
+        {
+          "ticker": "NVDA",
+          "appears_in": [
+            "political",
+            "semiconductor",
+            "tw_supply_chain"
+          ],
+          "reporter_count": 4,
+          "confidence": "high",
+          "is_contradiction": false
+        }
+      ],
+      "severity_note": "升級: NVDA 在 4 個記者中同時出現"
+    },
+    {
+      "reporter": "datacenter",
+      "emoji": "🏗️",
+      "beat": "Datacenter/AI應用",
+      "title": "[Datacenter] 基建股平均 +0.6%",
+      "detail": "🔴 DLR(Datacenter REIT) -1.1% $160.88\n🔴 VRT(冷卻/電力管理(Vertiv)) -1.0% $170.58\n🔴 EQIX(Datacenter REIT) -0.8% $978.43\n🟢 VST(電力(Vistra)) +1.7% $127.6\n🟢 CEG(核電(Constellation)) +4.3% $235.7",
+      "severity": "high",
+      "category": "Datacenter/AI應用",
+      "data": {
+        "sector": "datacenter_infra",
+        "avg_change": 0.64,
+        "stocks": [
+          {
+            "ticker": "CEG",
+            "desc": "核電(Constellation)",
+            "price": 235.7,
+            "change_pct": 4.32,
+            "vol_ratio": 1.2
+          },
+          {
+            "ticker": "VST",
+            "desc": "電力(Vistra)",
+            "price": 127.6,
+            "change_pct": 1.71,
+            "vol_ratio": 0.7
+          },
+          {
+            "ticker": "EQIX",
+            "desc": "Datacenter REIT",
+            "price": 978.43,
+            "change_pct": -0.75,
+            "vol_ratio": 0.8
+          },
+          {
+            "ticker": "DLR",
+            "desc": "Datacenter REIT",
+            "price": 160.88,
+            "change_pct": -1.09,
+            "vol_ratio": 0.9
+          },
+          {
+            "ticker": "VRT",
+            "desc": "冷卻/電力管理(Vertiv)",
+            "price": 170.58,
+            "change_pct": -0.99,
+            "vol_ratio": 0.9
+          }
+        ],
+        "ticker": "CEG",
+        "change_pct": 0.64
+      },
+      "timestamp": "2026-12-14T22:01:29Z",
+      "cross_references": [
+        {
+          "ticker": "CEG",
+          "appears_in": [
+            "energy",
+            "datacenter",
+            "ai_infra"
+          ],
+          "reporter_count": 4,
+          "confidence": "high",
+          "is_contradiction": false
+        }
+      ],
+      "severity_note": "升級: CEG 在 4 個記者中同時出現"
+    },
+    {
+      "reporter": "datacenter",
+      "emoji": "🏗️",
+      "beat": "Datacenter/AI應用",
+      "title": "[Datacenter] CEG(核電(Constellation)) +4.3%",
+      "detail": "價格 $235.7, 量比 1.2x",
+      "severity": "high",
+      "category": "Datacenter/AI應用",
+      "data": {
+        "ticker": "CEG",
+        "change_pct": 4.32,
+        "price": 235.7,
+        "sector": "datacenter"
+      },
+      "timestamp": "2026-12-14T22:01:29Z",
+      "cross_references": [
+        {
+          "ticker": "CEG",
+          "appears_in": [
+            "energy",
+            "datacenter",
+            "ai_infra"
+          ],
+          "reporter_count": 4,
+          "confidence": "high",
+          "is_contradiction": false
+        }
+      ],
+      "severity_note": "升級: CEG 在 4 個記者中同時出現"
+    },
+    {
+      "reporter": "datacenter",
+      "emoji": "🏗️",
+      "beat": "Datacenter/AI應用",
+      "title": "[AI應用] DDOG(Datadog(監控)) +6.4%",
+      "detail": "價格 $176.0, 量比 0.7x",
+      "severity": "high",
+      "category": "Datacenter/AI應用",
+      "data": {
+        "ticker": "DDOG",
+        "change_pct": 6.44,
+        "price": 176.0,
+        "sector": "ai_app"
+      },
+      "timestamp": "2026-12-14T22:01:29Z"
+    },
+    {
+      "reporter": "semiconductor",
+      "emoji": "🔬",
+      "beat": "半導體",
+      "title": "QCOM 大跌 -4.7%",
+      "detail": "手機晶片 QCOM 單日大跌 -4.7%，收盤 $148.35",
+      "severity": "medium",
+      "category": "半導體",
+      "data": {
+        "ticker": "QCOM",
+        "pct_change": -4.69,
+        "close": 148.35
+      },
+      "timestamp": "2026-12-14T22:00:18Z"
+    },
+    {
+      "reporter": "semiconductor",
+      "emoji": "🔬",
+      "beat": "半導體",
+      "title": "LRCX 大跌 -4.2%",
+      "detail": "蝕刻設備 LRCX 單日大跌 -4.2%，收盤 $174.49",
+      "severity": "medium",
+      "category": "半導體",
+      "data": {
+        "ticker": "LRCX",
+        "pct_change": -4.21,
+        "close": 174.49,
+        "change_pct": -4.21,
+        "price": 174.49,
+        "price_verified": true
+      },
+      "timestamp": "2026-12-14T22:00:21Z",
+      "cross_references": [
+        {
+          "ticker": "LRCX",
+          "appears_in": [
+            "political",
+            "semiconductor"
+          ],
+          "reporter_count": 2,
+          "confidence": "medium",
+          "is_contradiction": false
+        }
+      ]
+    },
+    {
+      "reporter": "semiconductor",
+      "emoji": "🔬",
+      "beat": "半導體",
+      "title": "ASML 大跌 -3.2%",
+      "detail": "光刻機 ASML 單日大跌 -3.2%，收盤 $1271.57",
+      "severity": "medium",
+      "category": "半導體",
+      "data": {
+        "ticker": "ASML",
+        "pct_change": -3.16,
+        "close": 1271.57,
+        "change_pct": -3.16,
+        "price": 1271.57,
+        "price_verified": true
+      },
+      "timestamp": "2026-12-14T22:00:21Z",
+      "cross_references": [
+        {
+          "ticker": "ASML",
+          "appears_in": [
+            "political",
+            "semiconductor"
+          ],
+          "reporter_count": 2,
+          "confidence": "medium",
+          "is_contradiction": false
+        }
+      ]
+    },
+    {
+      "reporter": "semiconductor",
+      "emoji": "🔬",
+      "beat": "半導體",
+      "title": "ARM 大跌 -3.2%",
+      "detail": "IP授權 ARM 單日大跌 -3.2%，收盤 $151.90",
+      "severity": "medium",
+      "category": "半導體",
+      "data": {
+        "ticker": "ARM",
+        "pct_change": -3.22,
+        "close": 151.9,
+        "change_pct": -3.22,
+        "price": 151.9,
+        "price_verified": true
+      },
+      "timestamp": "2026-12-14T22:00:22Z"
+    },
+    {
+      "reporter": "news_heat",
+      "emoji": "🔥",
+      "beat": "新聞熱度",
+      "title": "🔥 崩盤 新聞熱度極高 (101篇)",
+      "detail": "「stock market crash」相關新聞密度極高，可能為反向訊號。當所有人都在討論同一件事時，市場往往已 price in。",
+      "severity": "medium",
+      "category": "新聞熱度",
+      "data": {
+        "topic": "崩盤",
+        "count": 101,
+        "query": "stock market crash"
+      },
+      "timestamp": "2026-12-14T22:00:37Z"
+    },
+    {
+      "reporter": "news_heat",
+      "emoji": "🔥",
+      "beat": "新聞熱度",
+      "title": "🔥 牛市 新聞熱度極高 (101篇)",
+      "detail": "「stock market rally bull」相關新聞密度極高，可能為反向訊號。當所有人都在討論同一件事時，市場往往已 price in。",
+      "severity": "medium",
+      "category": "新聞熱度",
+      "data": {
+        "topic": "牛市",
+        "count": 101,
+        "query": "stock market rally bull"
+      },
+      "timestamp": "2026-12-14T22:00:39Z"
+    },
+    {
+      "reporter": "news_heat",
+      "emoji": "🔥",
+      "beat": "新聞熱度",
+      "title": "🔥 衰退 新聞熱度極高 (101篇)",
+      "detail": "「recession economy」相關新聞密度極高，可能為反向訊號。當所有人都在討論同一件事時，市場往往已 price in。",
+      "severity": "medium",
+      "category": "新聞熱度",
+      "data": {
+        "topic": "衰退",
+        "count": 101,
+        "query": "recession economy"
+      },
+      "timestamp": "2026-12-14T22:00:42Z"
+    },
+    {
+      "reporter": "news_heat",
+      "emoji": "🔥",
+      "beat": "新聞熱度",
+      "title": "🔥 AI概念股 新聞熱度極高 (101篇)",
+      "detail": "「AI artificial intelligence stocks」相關新聞密度極高，可能為反向訊號。當所有人都在討論同一件事時，市場往往已 price in。",
+      "severity": "medium",
+      "category": "新聞熱度",
+      "data": {
+        "topic": "AI概念股",
+        "count": 101,
+        "query": "AI artificial intelligence stocks"
+      },
+      "timestamp": "2026-12-14T22:00:44Z"
+    },
+    {
+      "reporter": "news_heat",
+      "emoji": "🔥",
+      "beat": "新聞熱度",
+      "title": "🔥 加密貨幣 新聞熱度極高 (101篇)",
+      "detail": "「bitcoin crypto」相關新聞密度極高，可能為反向訊號。當所有人都在討論同一件事時，市場往往已 price in。",
+      "severity": "medium",
+      "category": "新聞熱度",
+      "data": {
+        "topic": "加密貨幣",
+        "count": 101,
+        "query": "bitcoin crypto"
+      },
+      "timestamp": "2026-12-14T22:00:46Z"
+    },
+    {
+      "reporter": "news_heat",
+      "emoji": "🔥",
+      "beat": "新聞熱度",
+      "title": "🔥 通膨 新聞熱度極高 (101篇)",
+      "detail": "「inflation CPI」相關新聞密度極高，可能為反向訊號。當所有人都在討論同一件事時，市場往往已 price in。",
+      "severity": "medium",
+      "category": "新聞熱度",
+      "data": {
+        "topic": "通膨",
+        "count": 101,
+        "query": "inflation CPI"
+      },
+      "timestamp": "2026-12-14T22:00:48Z"
+    },
+    {
+      "reporter": "news_heat",
+      "emoji": "🔥",
+      "beat": "新聞熱度",
+      "title": "🔥 中國經濟 新聞熱度極高 (101篇)",
+      "detail": "「China economy trade」相關新聞密度極高，可能為反向訊號。當所有人都在討論同一件事時，市場往往已 price in。",
+      "severity": "medium",
+      "category": "新聞熱度",
+      "data": {
+        "topic": "中國經濟",
+        "count": 101,
+        "query": "China economy trade"
+      },
+      "timestamp": "2026-12-14T22:00:51Z"
+    },
+    {
+      "reporter": "ai_infra",
+      "emoji": "🤖",
+      "beat": "AI基建",
+      "title": "[AI基建] META 大跌 -4.1% (需求側)",
+      "detail": "Meta/AI研究（需求側）單日大跌 -4.1%，收盤 $659.14",
+      "severity": "medium",
+      "category": "AI基建",
+      "data": {
+        "ticker": "META",
+        "pct_change": -4.1,
+        "close": 659.1400146484375,
+        "side": "需求側",
+        "change_pct": -4.1,
+        "price": 659.14,
+        "price_verified": true
+      },
+      "timestamp": "2026-12-14T22:00:57Z",
+      "cross_references": [
+        {
+          "ticker": "META",
+          "appears_in": [
+            "political",
+            "ai_infra"
+          ],
+          "reporter_count": 2,
+          "confidence": "medium",
+          "is_contradiction": false
+        }
+      ]
+    },
+    {
+      "reporter": "ai_infra",
+      "emoji": "🤖",
+      "beat": "AI基建",
+      "title": "[AI基建] 供給側強於需求側 (divergence +2.7%)",
+      "detail": "供給側均漲 +0.9%，需求側均漲 -1.8%。伺服器建設速度超過AI應用採購，可能反映CapEx預期升溫",
+      "severity": "medium",
+      "category": "AI基建",
+      "data": {
+        "demand_avg": -1.77,
+        "supply_avg": 0.88,
+        "divergence": 2.65
+      },
+      "timestamp": "2026-12-14T22:00:57Z"
+    },
+    {
+      "reporter": "energy",
+      "emoji": "⚡",
+      "beat": "能源",
+      "title": "[能源] 核電強於化石燃料 (+3.8%差距)",
+      "detail": "核電(CEG/VST)均漲 +3.0%，化石燃料均漲 -0.8%。AI數據中心清潔能源簽約需求推升核電溢價",
+      "severity": "medium",
+      "category": "能源",
+      "data": {
+        "nuclear_avg": 3.02,
+        "fossil_avg": -0.83
+      },
+      "timestamp": "2026-12-14T22:01:00Z"
+    },
+    {
+      "reporter": "tw_institutional",
+      "emoji": "🏦",
+      "beat": "台股法人",
+      "title": "[法人] 日月光投控（3711.TW）上漲 +2.9%",
+      "detail": "日月光投控 上漲 +2.9%，成交量為均量 0.9 倍，現價 NT$504.0",
+      "severity": "medium",
+      "category": "台股法人",
+      "data": {
+        "ticker": "3711.TW",
+        "close": 504.0,
+        "pct": 2.86,
+        "vol_ratio": 0.9,
+        "trend_5d": -6.32
+      },
+      "timestamp": "2026-12-14T22:01:26Z"
+    },
+    {
+      "reporter": "datacenter",
+      "emoji": "🏗️",
+      "beat": "Datacenter/AI應用",
+      "title": "[AI應用] 軟體股平均 +2.5%",
+      "detail": "🔴 PLTR(Palantir(AI平台)) -2.2% $175.89\n🔴 CRM(Salesforce(AI Agent)) -0.0% $164.5\n🟢 NOW(ServiceNow(AI)) +3.2% $77.99\n🟢 SNOW(Snowflake(AI數據)) +4.9% $278.1\n🟢 DDOG(Datadog(監控)) +6.4% $176.0",
+      "severity": "medium",
+      "category": "Datacenter/AI應用",
+      "data": {
+        "sector": "ai_application",
+        "avg_change": 2.478,
+        "stocks": [
+          {
+            "ticker": "CRM",
+            "desc": "Salesforce(AI Agent)",
+            "price": 164.5,
+            "change_pct": -0.03,
+            "vol_ratio": 0.9
+          },
+          {
+            "ticker": "NOW",
+            "desc": "ServiceNow(AI)",
+            "price": 77.99,
+            "change_pct": 3.23,
+            "vol_ratio": 1.0
+          },
+          {
+            "ticker": "PLTR",
+            "desc": "Palantir(AI平台)",
+            "price": 175.89,
+            "change_pct": -2.19,
+            "vol_ratio": 1.0
+          },
+          {
+            "ticker": "SNOW",
+            "desc": "Snowflake(AI數據)",
+            "price": 278.1,
+            "change_pct": 4.94,
+            "vol_ratio": 0.9
+          },
+          {
+            "ticker": "DDOG",
+            "desc": "Datadog(監控)",
+            "price": 176.0,
+            "change_pct": 6.44,
+            "vol_ratio": 0.7
+          }
+        ],
+        "ticker": "CRM",
+        "change_pct": 2.478
+      },
+      "timestamp": "2026-12-14T22:01:29Z"
+    },
+    {
+      "reporter": "datacenter",
+      "emoji": "🏗️",
+      "beat": "Datacenter/AI應用",
+      "title": "[AI應用] NOW(ServiceNow(AI)) +3.2%",
+      "detail": "價格 $77.99, 量比 1.0x",
+      "severity": "medium",
+      "category": "Datacenter/AI應用",
+      "data": {
+        "ticker": "NOW",
+        "change_pct": 3.23,
+        "price": 77.99,
+        "sector": "ai_app"
+      },
+      "timestamp": "2026-12-14T22:01:29Z"
+    },
+    {
+      "reporter": "datacenter",
+      "emoji": "🏗️",
+      "beat": "Datacenter/AI應用",
+      "title": "[AI應用] SNOW(Snowflake(AI數據)) +4.9%",
+      "detail": "價格 $278.1, 量比 0.9x",
+      "severity": "medium",
+      "category": "Datacenter/AI應用",
+      "data": {
+        "ticker": "SNOW",
+        "change_pct": 4.94,
+        "price": 278.1,
+        "sector": "ai_app"
+      },
+      "timestamp": "2026-12-14T22:01:29Z"
+    },
+    {
+      "reporter": "datacenter",
+      "emoji": "🏗️",
+      "beat": "Datacenter/AI應用",
+      "title": "[Datacenter] CapEx/建設最新動態",
+      "detail": "• Google News\n• Deloitte Sees Memory Taking 36% of Hyperscaler Capex, Up From About 30%. Micron Gains at Nvidia’s Expense - TIKR.com\n• Data Center Fears Spur 40% Cut to Neocloud Spending Outlook - Bloomberg",
+      "severity": "medium",
+      "category": "Datacenter/AI應用",
+      "data": {
+        "headlines": [
+          {
+            "title": "Google News",
+            "category": "capex"
+          },
+          {
+            "title": "Deloitte Sees Memory Taking 36% of Hyperscaler Capex, Up From About 30%. Micron Gains at Nvidia’s Expense - TIKR.com",
+            "category": "capex"
+          },
+          {
+            "title": "Data Center Fears Spur 40% Cut to Neocloud Spending Outlook - Bloomberg",
+            "category": "capex"
+          }
+        ],
+        "category": "capex"
+      },
+      "timestamp": "2026-12-14T22:01:32Z"
+    },
+    {
+      "reporter": "datacenter",
+      "emoji": "🏗️",
+      "beat": "Datacenter/AI應用",
+      "title": "[Datacenter] 電力/能源供應動態",
+      "detail": "• Google News\n• The grid will fall short of AI’s power needs. These 6 resources can close the gap. - Utility Dive\n• SMR Mini Reactors Power AI Data Centers and Future Cities - DongA Science",
+      "severity": "medium",
+      "category": "Datacenter/AI應用",
+      "data": {
+        "headlines": [
+          {
+            "title": "Google News",
+            "category": "power"
+          },
+          {
+            "title": "The grid will fall short of AI’s power needs. These 6 resources can close the gap. - Utility Dive",
+            "category": "power"
+          },
+          {
+            "title": "SMR Mini Reactors Power AI Data Centers and Future Cities - DongA Science",
+            "category": "power"
+          }
+        ],
+        "category": "power"
+      },
+      "timestamp": "2026-12-14T22:01:32Z"
+    },
+    {
+      "reporter": "datacenter",
+      "emoji": "🏗️",
+      "beat": "Datacenter/AI應用",
+      "title": "[AI應用] 營收/採用動態",
+      "detail": "• Google News\n• Exclusive | OpenAI Trails Internal Targets in Year-End Push to Increase Revenue - WSJ\n• OpenAI annualized revenue $20 billion less than previously reported - Axios\n• Google News\n• Agentic AI to disrupt $234B in SaaS spending: Gartner - CIO Dive\n• Agentic AI puts $234B in enterprise SaaS spending at risk, Gartner says - CIO",
+      "severity": "medium",
+      "category": "Datacenter/AI應用",
+      "data": {
+        "headlines": [
+          {
+            "title": "Google News",
+            "category": "ai_revenue"
+          },
+          {
+            "title": "Exclusive | OpenAI Trails Internal Targets in Year-End Push to Increase Revenue - WSJ",
+            "category": "ai_revenue"
+          },
+          {
+            "title": "OpenAI annualized revenue $20 billion less than previously reported - Axios",
+            "category": "ai_revenue"
+          },
+          {
+            "title": "Google News",
+            "category": "ai_agent"
+          },
+          {
+            "title": "Agentic AI to disrupt $234B in SaaS spending: Gartner - CIO Dive",
+            "category": "ai_agent"
+          },
+          {
+            "title": "Agentic AI puts $234B in enterprise SaaS spending at risk, Gartner says - CIO",
+            "category": "ai_agent"
+          }
+        ],
+        "category": "ai_app"
+      },
+      "timestamp": "2026-12-14T22:01:32Z"
+    },
+    {
+      "reporter": "events",
+      "emoji": "📰",
+      "beat": "事件",
+      "title": "半導體 最新動態",
+      "detail": "• Google News\n• Tesla’s Semiconductor Ambitions Could Undermine Samsung’s $16.5 Billion Chip Deal - 24/7 Wall St.\n• Volkswagen to Design In-house Chips to Bolster AI, SDV Platforms - EE Times\n• Chip stocks rise, with big gains for Micron and Broadcom - MarketWatch\n• Tiny wires that outperform copper could revolutionize computer chips - Science Daily",
+      "severity": "low",
+      "category": "半導體",
+      "data": {
+        "headlines": [
+          "Google News",
+          "Tesla’s Semiconductor Ambitions Could Undermine Samsung’s $16.5 Billion Chip Deal - 24/7 Wall St.",
+          "Volkswagen to Design In-house Chips to Bolster AI, SDV Platforms - EE Times",
+          "Chip stocks rise, with big gains for Micron and Broadcom - MarketWatch",
+          "Tiny wires that outperform copper could revolutionize computer chips - Science Daily"
+        ],
+        "query": "semiconductor chip"
+      },
+      "timestamp": "2026-12-14T22:00:24Z"
+    },
+    {
+      "reporter": "events",
+      "emoji": "📰",
+      "beat": "事件",
+      "title": "AI晶片 最新動態",
+      "detail": "• Google News\n• ACE Music V1 Flash: 8GB, Older NVIDIA, AMD, Intel - shattered.io\n• Cathie Wood's ARK Bought $11 Million of AMD Last Week While Selling NVIDIA. AMD Stock Has Sunk 25% in a Month Despite a 94% Gain This Year - 24/7 Wall St.\n• Why Nvidia, AMD, Intel stocks are rising premarket after Thursday’s steep sell-off - Invezz\n• Nvidia Puts Enterprise Pressure On Intel, AMD With Vera RTX Pro Servers - crn.com",
+      "severity": "low",
+      "category": "AI晶片",
+      "data": {
+        "headlines": [
+          "Google News",
+          "ACE Music V1 Flash: 8GB, Older NVIDIA, AMD, Intel - shattered.io",
+          "Cathie Wood's ARK Bought $11 Million of AMD Last Week While Selling NVIDIA. AMD Stock Has Sunk 25% in a Month Despite a 94% Gain This Year - 24/7 Wall St.",
+          "Why Nvidia, AMD, Intel stocks are rising premarket after Thursday’s steep sell-off - Invezz",
+          "Nvidia Puts Enterprise Pressure On Intel, AMD With Vera RTX Pro Servers - crn.com"
+        ],
+        "query": "NVIDIA AMD Intel"
+      },
+      "timestamp": "2026-12-14T22:00:27Z"
+    },
+    {
+      "reporter": "events",
+      "emoji": "📰",
+      "beat": "事件",
+      "title": "聯準會 最新動態",
+      "detail": "• Google News\n• Federal Reserve raises key interest rate amid inflation concerns - Fox Business\n• Federal Reserve ignores Trump’s demands, votes unanimously to raise interest rates - NBC News\n• Federal Reserve raises interest rates by a quarter point despite pressure from Trump for cuts - CBS News\n• The Fed - December 8-9, 2026 FOMC Meeting - Federal Reserve (.gov)",
+      "severity": "low",
+      "category": "聯準會",
+      "data": {
+        "headlines": [
+          "Google News",
+          "Federal Reserve raises key interest rate amid inflation concerns - Fox Business",
+          "Federal Reserve ignores Trump’s demands, votes unanimously to raise interest rates - NBC News",
+          "Federal Reserve raises interest rates by a quarter point despite pressure from Trump for cuts - CBS News",
+          "The Fed - December 8-9, 2026 FOMC Meeting - Federal Reserve (.gov)"
+        ],
+        "query": "Federal Reserve FOMC rate"
+      },
+      "timestamp": "2026-12-14T22:00:29Z"
+    },
+    {
+      "reporter": "events",
+      "emoji": "📰",
+      "beat": "事件",
+      "title": "關稅貿易 最新動態",
+      "detail": "• Google News\n• Democrats Eye Ways to Repeal Trump’s Tariffs and Restrict Trade War - The New York Times\n• Inside India newsletter: Modi is turning Trump’s trade war into trade deals for India - CNBC\n• US announces new tariffs on host of countries including China - BBC\n• Bets on Trump tariff U-turn slash cost of aluminium for US buyers - Yahoo! Finance Canada",
+      "severity": "low",
+      "category": "關稅貿易",
+      "data": {
+        "headlines": [
+          "Google News",
+          "Democrats Eye Ways to Repeal Trump’s Tariffs and Restrict Trade War - The New York Times",
+          "Inside India newsletter: Modi is turning Trump’s trade war into trade deals for India - CNBC",
+          "US announces new tariffs on host of countries including China - BBC",
+          "Bets on Trump tariff U-turn slash cost of aluminium for US buyers - Yahoo! Finance Canada"
+        ],
+        "query": "tariff trade war"
+      },
+      "timestamp": "2026-12-14T22:00:31Z"
+    },
+    {
+      "reporter": "events",
+      "emoji": "📰",
+      "beat": "事件",
+      "title": "台灣半導體 最新動態",
+      "detail": "• Google News\n• Co-founder of China's leading chipmaker says country is now five or six years behind TSMC, collapsing from one year at its best — SMIC blames US restrictions on chipmaking equipment - Tom's Hardware\n• SK Hynix Beats TSMC on Valuation—Why Memory Cyclicality Still Scares Wall Street - 24/7 Wall St.\n• Samsung, TSMC, Tesla compete for engineers in Texas - digitimes\n• Vice premier discusses US tariffs, chips - Taipei Times",
+      "severity": "low",
+      "category": "台灣半導體",
+      "data": {
+        "headlines": [
+          "Google News",
+          "Co-founder of China's leading chipmaker says country is now five or six years behind TSMC, collapsing from one year at its best — SMIC blames US restrictions on chipmaking equipment - Tom's Hardware",
+          "SK Hynix Beats TSMC on Valuation—Why Memory Cyclicality Still Scares Wall Street - 24/7 Wall St.",
+          "Samsung, TSMC, Tesla compete for engineers in Texas - digitimes",
+          "Vice premier discusses US tariffs, chips - Taipei Times"
+        ],
+        "query": "Taiwan TSMC"
+      },
+      "timestamp": "2026-12-14T22:00:34Z"
+    },
+    {
+      "reporter": "events",
+      "emoji": "📰",
+      "beat": "事件",
+      "title": "能源 最新動態",
+      "detail": "• Google News\n• Crude Oil Futures - CME Group\n• RANKED: The Top Crude Oil Producers in 2025 – Visual Capitalist – See How Countries Rank - EnergyNow.com\n• Europe's Energy Crisis Forces a Return to Fossil Fuels - Crude Oil Prices Today | OilPrice.com\n• ExxonMobil Stock Slides As Crude Oil Selloff Weighs On Energy Sector - Benzinga",
+      "severity": "low",
+      "category": "能源",
+      "data": {
+        "headlines": [
+          "Google News",
+          "Crude Oil Futures - CME Group",
+          "RANKED: The Top Crude Oil Producers in 2025 – Visual Capitalist – See How Countries Rank - EnergyNow.com",
+          "Europe's Energy Crisis Forces a Return to Fossil Fuels - Crude Oil Prices Today | OilPrice.com",
+          "ExxonMobil Stock Slides As Crude Oil Selloff Weighs On Energy Sector - Benzinga"
+        ],
+        "query": "oil energy crude"
+      },
+      "timestamp": "2026-12-14T22:00:35Z"
+    },
+    {
+      "reporter": "political",
+      "emoji": "🏛",
+      "beat": "政治政策",
+      "title": "[政治] 關稅政策動態",
+      "detail": "• Google News\n• Vietnam Says US Trade Talks Have Concluded. What Does This Mean for Exporters? - Vietnam Briefing\n• Section 301 Tariffs of 15 to 40 Percent Proposed on 14 Trading Partners - Sandler, Travis & Rosenberg, P.A.\n• White House announces new tariffs on China, EU, and more - Marketplace.org\n📌 關注標的: XLI, XRT, TSM, 2330.TW",
+      "severity": "low",
+      "category": "關稅政策",
+      "data": {
+        "headlines": [
+          "Google News",
+          "Vietnam Says US Trade Talks Have Concluded. What Does This Mean for Exporters? - Vietnam Briefing",
+          "Section 301 Tariffs of 15 to 40 Percent Proposed on 14 Trading Partners - Sandler, Travis & Rosenberg, P.A.",
+          "White House announces new tariffs on China, EU, and more - Marketplace.org"
+        ],
+        "query": "tariff import duty trade",
+        "affected_tickers": [
+          "XLI",
+          "XRT",
+          "TSM",
+          "2330.TW"
+        ],
+        "sector": "製造業/零售",
+        "cross_ref_tickers": [
+          "XLI",
+          "XRT",
+          "TSM",
+          "2330.TW"
+        ]
+      },
+      "timestamp": "2026-12-14T22:01:03Z",
+      "cross_references": [
+        {
+          "ticker": "2330.TW",
+          "appears_in": [
+            "political"
+          ],
+          "reporter_count": 2,
+          "confidence": "medium",
+          "is_contradiction": false
+        },
+        {
+          "ticker": "TSM",
+          "appears_in": [
+            "political"
+          ],
+          "reporter_count": 2,
+          "confidence": "medium",
+          "is_contradiction": false
+        }
+      ]
+    },
+    {
+      "reporter": "political",
+      "emoji": "🏛",
+      "beat": "政治政策",
+      "title": "[政治] 聯準會利率動態",
+      "detail": "• Google News\n• Wall Street Is Pricing More Fed Rate Hikes in 2027. Here's How It Affects My Investing Strategy. - Yahoo Finance\n• Fed governor on Trump’s email: ‘I read it and deleted it’ - The Hill\n• Mortgage Rates Drop to Lowest Since November, Even After the Fed Rate Hike - Norada Real Estate Investments\n📌 關注標的: SPY, QQQ, TLT, GLD",
+      "severity": "low",
+      "category": "聯準會利率",
+      "data": {
+        "headlines": [
+          "Google News",
+          "Wall Street Is Pricing More Fed Rate Hikes in 2027. Here's How It Affects My Investing Strategy. - Yahoo Finance",
+          "Fed governor on Trump’s email: ‘I read it and deleted it’ - The Hill",
+          "Mortgage Rates Drop to Lowest Since November, Even After the Fed Rate Hike - Norada Real Estate Investments"
+        ],
+        "query": "Federal Reserve rate cut interest",
+        "affected_tickers": [
+          "SPY",
+          "QQQ",
+          "TLT",
+          "GLD"
+        ],
+        "sector": "宏觀/利率",
+        "cross_ref_tickers": [
+          "SPY",
+          "QQQ",
+          "TLT",
+          "GLD"
+        ]
+      },
+      "timestamp": "2026-12-14T22:01:11Z",
+      "cross_references": [
+        {
+          "ticker": "GLD",
+          "appears_in": [
+            "political"
+          ],
+          "reporter_count": 3,
+          "confidence": "high",
+          "is_contradiction": false
+        },
+        {
+          "ticker": "TLT",
+          "appears_in": [
+            "political"
+          ],
+          "reporter_count": 3,
+          "confidence": "high",
+          "is_contradiction": false
+        }
+      ]
+    },
+    {
+      "reporter": "political",
+      "emoji": "🏛",
+      "beat": "政治政策",
+      "title": "[政治] 財政部貝森特動態",
+      "detail": "• Google News\n• Scott Bessent - Britannica\n• Bessent Says Fed Risks Jeopardizing Economy by Overtightening - Bloomberg\n• Bessent’s Moves Test Boundaries Between Treasury and Fed - WSJ\n📌 關注標的: TLT, DXY, GLD",
+      "severity": "low",
+      "category": "財政部貝森特",
+      "data": {
+        "headlines": [
+          "Google News",
+          "Scott Bessent - Britannica",
+          "Bessent Says Fed Risks Jeopardizing Economy by Overtightening - Bloomberg",
+          "Bessent’s Moves Test Boundaries Between Treasury and Fed - WSJ"
+        ],
+        "query": "Treasury Bessent fiscal policy",
+        "affected_tickers": [
+          "TLT",
+          "DXY",
+          "GLD"
+        ],
+        "sector": "財政/美元",
+        "cross_ref_tickers": [
+          "TLT",
+          "DXY",
+          "GLD"
+        ]
+      },
+      "timestamp": "2026-12-14T22:01:14Z",
+      "cross_references": [
+        {
+          "ticker": "GLD",
+          "appears_in": [
+            "political"
+          ],
+          "reporter_count": 3,
+          "confidence": "high",
+          "is_contradiction": false
+        },
+        {
+          "ticker": "TLT",
+          "appears_in": [
+            "political"
+          ],
+          "reporter_count": 3,
+          "confidence": "high",
+          "is_contradiction": false
+        }
+      ]
+    },
+    {
+      "reporter": "political",
+      "emoji": "🏛",
+      "beat": "政治政策",
+      "title": "[政治] 台海情勢動態",
+      "detail": "• Google News\n• Congress calls for new IC-led ‘China-Taiwan Warning Strategy’ as ‘Davidson Window’ nears its close - DefenseScoop\n• The 2027 Taiwan Question: Is China Moving Closer to Military Action? - JAPAN Forward\n• China could 'launch something major' after Taiwan's 2028 elections, Taiwanese official warns - Breaking Defense\n📌 關注標的: TSM, 2330.TW, AMAT, XSD",
+      "severity": "low",
+      "category": "台海情勢",
+      "data": {
+        "headlines": [
+          "Google News",
+          "Congress calls for new IC-led ‘China-Taiwan Warning Strategy’ as ‘Davidson Window’ nears its close - DefenseScoop",
+          "The 2027 Taiwan Question: Is China Moving Closer to Military Action? - JAPAN Forward",
+          "China could 'launch something major' after Taiwan's 2028 elections, Taiwanese official warns - Breaking Defense"
+        ],
+        "query": "Taiwan strait China military",
+        "affected_tickers": [
+          "TSM",
+          "2330.TW",
+          "AMAT",
+          "XSD"
+        ],
+        "sector": "台灣半導體",
+        "cross_ref_tickers": [
+          "TSM",
+          "2330.TW",
+          "AMAT",
+          "XSD"
+        ]
+      },
+      "timestamp": "2026-12-14T22:01:16Z",
+      "cross_references": [
+        {
+          "ticker": "AMAT",
+          "appears_in": [
+            "political",
+            "semiconductor"
+          ],
+          "reporter_count": 3,
+          "confidence": "high",
+          "is_contradiction": false
+        },
+        {
+          "ticker": "2330.TW",
+          "appears_in": [
+            "political"
+          ],
+          "reporter_count": 2,
+          "confidence": "medium",
+          "is_contradiction": false
+        },
+        {
+          "ticker": "TSM",
+          "appears_in": [
+            "political"
+          ],
+          "reporter_count": 2,
+          "confidence": "medium",
+          "is_contradiction": false
+        }
+      ]
+    },
+    {
+      "reporter": "political",
+      "emoji": "🏛",
+      "beat": "政治政策",
+      "title": "[政治] AI監管動態",
+      "detail": "• Google News\n• House Judiciary Panel Weighs Federal AI Regulation and State Laws - Legis1\n• Microsoft President Calls on Congress to Move Faster on AI Rules - Bloomberg\n• House Panel Presses Witnesses on AI Liability Laws - Legis1\n📌 關注標的: NVDA, MSFT, GOOG, META",
+      "severity": "low",
+      "category": "AI監管",
+      "data": {
+        "headlines": [
+          "Google News",
+          "House Judiciary Panel Weighs Federal AI Regulation and State Laws - Legis1",
+          "Microsoft President Calls on Congress to Move Faster on AI Rules - Bloomberg",
+          "House Panel Presses Witnesses on AI Liability Laws - Legis1"
+        ],
+        "query": "AI regulation artificial intelligence policy",
+        "affected_tickers": [
+          "NVDA",
+          "MSFT",
+          "GOOG",
+          "META"
+        ],
+        "sector": "AI科技",
+        "cross_ref_tickers": [
+          "NVDA",
+          "MSFT",
+          "GOOG",
+          "META"
+        ]
+      },
+      "timestamp": "2026-12-14T22:01:19Z",
+      "cross_references": [
+        {
+          "ticker": "NVDA",
+          "appears_in": [
+            "political",
+            "semiconductor",
+            "tw_supply_chain"
+          ],
+          "reporter_count": 4,
+          "confidence": "high",
+          "is_contradiction": false
+        },
+        {
+          "ticker": "META",
+          "appears_in": [
+            "political",
+            "ai_infra"
+          ],
+          "reporter_count": 2,
+          "confidence": "medium",
+          "is_contradiction": false
+        }
+      ]
+    },
+    {
+      "reporter": "options_flow",
+      "emoji": "📊",
+      "beat": "選擇權",
+      "title": "[選擇權] VIX期限結構正常 VIX=24.6, VIX3M=25.1",
+      "detail": "期限結構正斜率（差距 -0.4），市場恐慌情緒無短期異常",
+      "severity": "low",
+      "category": "選擇權",
+      "data": {
+        "vix": 24.61,
+        "vix3m": 25.06,
+        "spread": -0.45
+      },
+      "timestamp": "2026-12-14T22:01:23Z"
+    },
+    {
+      "reporter": "tw_supply_chain",
+      "emoji": "🏭",
+      "beat": "供應鏈",
+      "title": "[供應鏈] 伺服器供應鏈訊號分歧",
+      "detail": "AI伺服器供應鏈走勢分歧: NVIDIA -3.1%, Dell -0.7%, SuperMicro -1.8%。供應鏈內部不一致，可能反映個股特定事件而非整體週期",
+      "severity": "low",
+      "category": "供應鏈",
+      "data": {
+        "server_chain_pcts": {
+          "NVIDIA": -3.07,
+          "Dell": -0.73,
+          "SuperMicro": -1.76
+        }
+      },
+      "timestamp": "2026-12-14T22:01:29Z"
+    },
+    {
+      "reporter": "datacenter",
+      "emoji": "🏗️",
+      "beat": "Datacenter/AI應用",
+      "title": "[Datacenter] 全球擴張動態",
+      "detail": "• Google News\n• What the Teradata, Dell and NEXTDC sovereign AI deal means for Malaysian enterprises - Tech Wire Asia\n• China's Open-Source AI Models Become the Global Backbone: Saudi Arabia, Japan, and Europe 'Wrap' Chinese Weights - BigGo Finance",
+      "severity": "low",
+      "category": "Datacenter/AI應用",
+      "data": {
+        "headlines": [
+          {
+            "title": "Google News",
+            "category": "global_dc"
+          },
+          {
+            "title": "What the Teradata, Dell and NEXTDC sovereign AI deal means for Malaysian enterprises - Tech Wire Asia",
+            "category": "global_dc"
+          },
+          {
+            "title": "China's Open-Source AI Models Become the Global Backbone: Saudi Arabia, Japan, and Europe 'Wrap' Chinese Weights - BigGo Finance",
+            "category": "global_dc"
+          }
+        ],
+        "category": "global_dc"
+      },
+      "timestamp": "2026-12-14T22:01:32Z"
+    }
+  ],
+  "verified_prices": {
+    "SPY": {
+      "price": 697.43,
+      "prev": 705.29,
+      "change_pct": -1.11
+    },
+    "QQQ": {
+      "price": 631.8,
+      "prev": 640.57,
+      "change_pct": -1.37
+    },
+    "NVDA": {
+      "price": 123.62,
+      "prev": 127.53,
+      "change_pct": -3.07
+    },
+    "AMD": {
+      "price": 408.5,
+      "prev": 420.28,
+      "change_pct": -2.8
+    },
+    "INTC": {
+      "price": 51.86,
+      "prev": 54.65,
+      "change_pct": -5.11
+    },
+    "ARM": {
+      "price": 151.9,
+      "prev": 156.95,
+      "change_pct": -3.22
+    },
+    "AVGO": {
+      "price": 348.12,
+      "prev": 350.8,
+      "change_pct": -0.76
+    },
+    "TSM": {
+      "price": 323.2,
+      "prev": 330.97,
+      "change_pct": -2.35
+    },
+    "AMAT": {
+      "price": 297.27,
+      "prev": 309.87,
+      "change_pct": -4.07
+    },
+    "LRCX": {
+      "price": 174.49,
+      "prev": 182.15,
+      "change_pct": -4.21
+    },
+    "ASML": {
+      "price": 1271.57,
+      "prev": 1313.11,
+      "change_pct": -3.16
+    },
+    "MU": {
+      "price": 739.65,
+      "prev": 756.75,
+      "change_pct": -2.26
+    },
+    "SNDK": {
+      "price": 86.2,
+      "prev": 85.59,
+      "change_pct": 0.71
+    },
+    "DELL": {
+      "price": 298.61,
+      "prev": 300.8,
+      "change_pct": -0.73
+    },
+    "SMCI": {
+      "price": 21.2,
+      "prev": 21.58,
+      "change_pct": -1.76
+    },
+    "MSFT": {
+      "price": 428.19,
+      "prev": 439.91,
+      "change_pct": -2.66
+    },
+    "GOOG": {
+      "price": 263.04,
+      "prev": 264.8,
+      "change_pct": -0.66
+    },
+    "AMZN": {
+      "price": 253.28,
+      "prev": 252.39,
+      "change_pct": 0.35
+    },
+    "META": {
+      "price": 659.14,
+      "prev": 687.34,
+      "change_pct": -4.1
+    },
+    "VIX": {
+      "price": 24.61,
+      "prev": 23.25,
+      "change_pct": 5.85
+    }
+  }
+}
