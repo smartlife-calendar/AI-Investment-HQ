@@ -1,5 +1,5 @@
 {
-  "version": "2.2",
+  "version": "2.3",
   "updated": "2026-12-15",
   "title": "StockIQ 日報/專題文章生成 SOP",
   "description": "品質工程驅動的市場分析文章標準作業程序",
@@ -485,5 +485,27 @@
       "rule": "每個日期標時區",
       "format": "12/18 MU 財報盤後 (美東) → 台北 12/19 凌晨"
     }
+  },
+  "structure": {
+    "description": "文章結構：主線不被打斷",
+    "main_flow": [
+      "核心判斷 (3句以內，含3個關鍵數字)",
+      "今天該做什麼 (3條)",
+      "證據鏈 (5個證據逐一展開)",
+      "劇本 (Bull/Bear)",
+      "追蹤節點 + SOP + 信心等級"
+    ],
+    "collapsed_sections": {
+      "rule": "市場體制定位和 FMEA 用 <details> 摺疊",
+      "reason": "對 AI 持股者有用但會擋住一般讀者",
+      "extract_key_number": "摺疊前放一句關鍵數字 (如 QQQ 距熊市 3.2%)"
+    },
+    "number_layering": {
+      "rule": "數字分層，不能全部同等大小",
+      "tier1": "3 個核心數字 (用粗體或大字): 量能倍數、VIX 變化、分散度",
+      "tier2": "佐證數字 (正常字體): 個股漲跌、ETF 對照",
+      "tier3": "技術細節 (小字或摺疊): 50MA/200MA 差距、RPN 拆解"
+    },
+    "muse_rule": "前1/3抓人、中段不掉人、結尾救回來"
   }
 }
