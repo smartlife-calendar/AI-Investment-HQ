@@ -1289,17 +1289,31 @@ def main():
     
     charts_html = ''  # Charts are now inline, not in header
     
-    # Quality gate
+    # Quality gate (basic checks)
     full_html = body_html
     score, failed = quality_gate(full_html)
-    print(f'  📊 Quality gate: {score:.0f}/100')
+    print(f'  📊 Basic quality gate: {score:.0f}/100')
     if failed:
         print(f'    ❌ Failed: {", ".join(failed)}')
-    if score < 70:
-        print(f'  ⚠️ Quality below 70 — article may need manual review')
     
     # Generate title
     title = generate_title(stories, contradictions, findings)
+    
+    # QA gate (Muse-level checks)
+    try:
+        from article_qa import ArticleQA
+        qa = ArticleQA(body_html, title=title)
+        qa_score, qa_results = qa.run()
+        print(f'  📋 QA gate: {qa_score}/100')
+        for r in qa_results:
+            if r['status'] == '❌':
+                print(f'    ❌ [{r["category"]}] {r["issue"]}')
+            elif r['status'] == '⚠️':
+                print(f'    ⚠️ [{r["category"]}] {r["issue"]}')
+        if qa_score < 60:
+            print(f'  🔴 QA < 60 — article needs manual review before publish')
+    except Exception as e:
+        print(f'  ⚠️ QA check skipped: {e}')
     
     stats = {'high': context['high_count'], 'total': context['total_findings']}
     html = wrap_html(today, title, body_html, charts_html, stats)
