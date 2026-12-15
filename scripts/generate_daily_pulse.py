@@ -302,15 +302,49 @@ def detect_contradictions(findings, spc_data):
 # ============================================================
 
 def svg_supply_chain_heatmap(findings):
-    """5-layer supply chain heatmap."""
+    """5-layer supply chain heatmap. Falls back to yfinance for missing tickers."""
     ticker_changes = {}
     ticker_prices = {}
+    
+    # 1. Extract from findings first
     for f in findings:
         d = f.get('data', {})
         t = d.get('ticker', '')
         if t:
-            ticker_changes[t] = d.get('change', 0)
-            ticker_prices[t] = d.get('price', 0)
+            change = d.get('change') or d.get('change_pct') or extract_change(f)
+            if change:
+                ticker_changes[t] = change
+            if d.get('price'):
+                ticker_prices[t] = d.get('price')
+    
+    # 2. Find missing supply chain tickers
+    all_sc_tickers = []
+    for layer in SUPPLY_CHAIN_LAYERS:
+        all_sc_tickers.extend(layer['tickers'])
+    missing = [t for t in all_sc_tickers if t not in ticker_changes]
+    
+    # 3. Fetch missing from yfinance (batch)
+    if missing:
+        try:
+            import yfinance as yf
+            tickers_str = ' '.join(missing)
+            data = yf.download(tickers_str, period='2d', progress=False, threads=True)
+            if 'Close' in data.columns or hasattr(data.columns, 'levels'):
+                for t in missing:
+                    try:
+                        if len(missing) == 1:
+                            closes = data['Close'].dropna()
+                        else:
+                            closes = data['Close'][t].dropna()
+                        if len(closes) >= 2:
+                            prev, last = closes.iloc[-2], closes.iloc[-1]
+                            change = (last - prev) / prev * 100
+                            ticker_changes[t] = round(change, 1)
+                            ticker_prices[t] = round(last, 2)
+                    except:
+                        pass
+        except Exception as e:
+            print(f'  ⚠️ yfinance fallback failed: {e}')
     
     if not ticker_changes:
         return ''
