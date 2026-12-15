@@ -1,6 +1,6 @@
 {
-  "version": "2.0",
-  "updated": "2026-12-13",
+  "version": "2.1",
+  "updated": "2026-12-15",
   "title": "StockIQ 日報/專題文章生成 SOP",
   "description": "品質工程驅動的市場分析文章標準作業程序",
   "article_structure": {
@@ -322,6 +322,90 @@
       "name": "不查就假設原因",
       "description": "猜測事件原因而不去搜尋實際新聞",
       "fix": "Google News RSS 搜尋，找到來源再下結論"
+    },
+    {
+      "name": "標題承諾文中不兌現",
+      "description": "標題問了一個問題，文中沒有用數據回答",
+      "fix": "寫完文章後回頭看標題，確認有明確回答"
+    },
+    {
+      "name": "新聞日期不對",
+      "description": "用舊新聞解釋今天的跌幅，沒標明是歷史背景",
+      "fix": "每條新聞標日期，區分'今天的觸發'和'背景脈絡'"
+    },
+    {
+      "name": "FMEA 假裝是觸發因子",
+      "description": "把長期結構風險放在'今天為什麼跌'的位置",
+      "fix": "分開段落：先解釋今天的觸發，再說長期風險矩陣"
+    },
+    {
+      "name": "日期錯誤",
+      "description": "把週末/假日寫成交易日",
+      "fix": "所有日期必須驗證是交易日（Python: pandas.tseries.offsets.BDay）"
     }
-  ]
+  ],
+  "evidence_chain_rules": {
+    "description": "證據鏈必須回答：今天為什麼跌/漲？",
+    "rules": [
+      {
+        "rule": "標題的問題必須在文中被回答",
+        "example_bad": "標題問'恐慌性拋售還是重定價'但全文沒區分",
+        "example_good": "量能低於均量 + VIX 只漲 1.36 + 分散度高 → 不是恐慌，是輪動"
+      },
+      {
+        "rule": "今天的跌幅必須有今天的原因",
+        "example_bad": "用11月的舊新聞解釋今天的跌",
+        "example_good": "Oracle 明天財報 → 資金從硬體轉軟體避險 → chip stocks 領跌"
+      },
+      {
+        "rule": "FMEA 是結構風險，不是今天的觸發因子",
+        "fix": "明確區分：'今天為什麼跌'（短期觸發）vs '長期要注意什麼'（FMEA）",
+        "wrong": "把 FMEA 和今天跌放在同一段讓讀者誤以為因果"
+      },
+      {
+        "rule": "區分恐慌 vs 輪動 vs 系統性，需要具體數據",
+        "required_data": [
+          "10個主要標的各自漲跌幅（不是只有指數）",
+          "VIX 變化量（不只是水位）",
+          "成交量 vs 均量比",
+          "分散度（全跌 vs 部分跌部分漲）",
+          "跌幅相關性（高=系統性, 低=輪動）"
+        ]
+      }
+    ]
+  },
+  "action_item_rules": {
+    "description": "行動建議的精確度 vs 適用性",
+    "rules": [
+      {
+        "rule": "具體數字必須有前提條件",
+        "example_bad": "倉位壓到 3% 以下",
+        "example_good": "如果單一 Neocloud 標的佔你的 AI 曝險 >10%，考慮降到 5% 以下"
+      },
+      {
+        "rule": "停損條件要給框架不是給數字",
+        "example_bad": "跌破 20MA 減碼 50%",
+        "example_good": "跌破 20MA 且量放大 >1.5x 均量 → 考慮減碼，幅度視你的成本和風險承受度"
+      },
+      {
+        "rule": "免責聲明不能事後補救具體指令",
+        "fix": "建議本身就要用框架語言，不是寫完具體指令再加免責"
+      }
+    ]
+  },
+  "required_market_data": {
+    "description": "每篇文章必須包含的市場數據（不是選配）",
+    "always_required": [
+      "10 個以上標的的個別漲跌幅",
+      "VIX 水位 AND 變化量",
+      "成交量 vs 20日均量比",
+      "SPY/QQQ/IWM 漲跌",
+      "涨跌比 (advance/decline ratio)"
+    ],
+    "for_down_days": [
+      "分散度：std of changes (高=輪動, 低=系統性)",
+      "量能確認：有量的跌 vs 無量的跌",
+      "領跌板塊 vs 逆漲板塊 → 資金去哪了"
+    ]
+  }
 }
