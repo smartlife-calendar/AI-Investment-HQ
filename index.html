@@ -140,6 +140,41 @@
                 bannerEl.style.display = '';
             }
         }
+        // Load regime + paper widgets for today tab
+        async function loadTodayWidgets() {
+            try {
+                var r1 = await fetch('\u002Fdata\u002Fsignals.json?t=' + Date.now());
+                if (r1.ok) {
+                    var d = await r1.json();
+                    var m = d.market_regime || {};
+                    var el = document.getElementById('regimeSummaryText');
+                    var det = document.getElementById('regimeSummaryDetail');
+                    if (el && m.regime) {
+                        var colors = {'STRONG_BULL':'#16a34a','BULL':'#22c55e','NEUTRAL':'#eab308','CAUTION':'#f97316','BEAR':'#dc2626'};
+                        el.style.color = colors[m.regime] || '#64748b';
+                        el.textContent = m.regime_zh || m.regime;
+                        if (det) det.textContent = (m.action_note || '').slice(0,30) + ' → 點擊查看詳情';
+                    }
+                }
+            } catch(e) {}
+            try {
+                var r2 = await fetch('\u002Fdata\u002Fpaper_portfolio.json?t=' + Date.now());
+                if (r2.ok) {
+                    var p = await r2.json();
+                    var nav = p.daily_nav || [];
+                    var el = document.getElementById('paperSummaryText');
+                    var det = document.getElementById('paperSummaryDetail');
+                    if (el && nav.length) {
+                        var last = nav[nav.length-1];
+                        var ret = last.return_pct || 0;
+                        el.style.color = ret >= 0 ? '#16a34a' : '#dc2626';
+                        el.textContent = '$' + (last.nav||0).toLocaleString() + ' (' + (ret>=0?'+':'') + ret.toFixed(1) + '%)';
+                        if (det) det.textContent = '持倉 ' + (p.positions||[]).length + ' 檔 · 勝率 ' + ((p.stats||{}).win_rate||0).toFixed(0) + '% → 點擊查看';
+                    }
+                }
+            } catch(e) {}
+        }
+        loadTodayWidgets();
     </script>
     <meta charset="UTF-8">
     <link rel="icon" type="image/png" href="https://stockiq.tw/favicon.png">
@@ -297,6 +332,20 @@
     <!-- Bull/Bear Indicator (always visible) -->
     <div class="max-w-5xl mx-auto mt-3 px-4">
         <div id="marketStatusBanner"></div>
+    </div>
+
+    <!-- Market Regime + Paper Portfolio Summary (今日總覽) -->
+    <div id="todayWidgets" class="max-w-5xl mx-auto mt-3 px-4" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div id="regimeSummaryWidget" style="background:white;border-radius:12px;padding:14px;box-shadow:0 1px 3px rgba(0,0,0,0.08);border:1px solid #e2e8f0;cursor:pointer" onclick="showTab('smart')">
+            <div style="font-size:11px;color:#94a3b8;margin-bottom:4px">🐂🐻 市場體制</div>
+            <div id="regimeSummaryText" style="font-size:16px;font-weight:700;color:#64748b">載入中...</div>
+            <div id="regimeSummaryDetail" style="font-size:11px;color:#94a3b8;margin-top:4px"></div>
+        </div>
+        <div id="paperSummaryWidget" style="background:white;border-radius:12px;padding:14px;box-shadow:0 1px 3px rgba(0,0,0,0.08);border:1px solid #e2e8f0;cursor:pointer" onclick="showTab('paper')">
+            <div style="font-size:11px;color:#94a3b8;margin-bottom:4px">💰 模擬投資組合</div>
+            <div id="paperSummaryText" style="font-size:16px;font-weight:700;color:#64748b">載入中...</div>
+            <div id="paperSummaryDetail" style="font-size:11px;color:#94a3b8;margin-top:4px"></div>
+        </div>
     </div>
 
 
@@ -1152,9 +1201,9 @@
 
         function showTab(tabName) {
             window._currentTab = tabName;
-            const allIds = ['dailyColumn','macroSection','smartSection','researchSection','toolsSection', 'paperSection','newsSection','dailyFlowsSection','dailyArchiveSection','guideSection','earningsSection','latestArticles'];
+            const allIds = ['dailyColumn','macroSection','smartSection','researchSection','toolsSection', 'paperSection','newsSection','dailyFlowsSection','dailyArchiveSection','guideSection','earningsSection','latestArticles','todayWidgets'];
             const showIds = {
-                'today': ['dailyColumn','latestArticles'],
+                'today': ['dailyColumn','latestArticles','todayWidgets'],
                 'research': ['researchSection'],
                 'smart': ['smartSection'],
                 'macro': ['macroSection'],
