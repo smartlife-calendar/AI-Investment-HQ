@@ -2,14 +2,14 @@
   "_meta": {
     "description": "StockIQ 追蹤目標設定 — 可隨時更新",
     "last_reviewed": "2026-11-29",
-    "next_review": "2026-12-13",
+    "next_review": "2026-12-22",
     "review_interval_days": 7,
     "instructions": "每週檢查一次：人物角色是否改變？政策是否更新？主題是否過時？",
     "recommended_review": {
-      "frequency": "biweekly",
-      "interval_days": 14,
-      "reason": "中等事件密度（日均 111 則新聞，0 個重大發現）",
-      "model": "claude-sonnet-4-20250514"
+      "frequency": "weekly",
+      "interval_days": 7,
+      "reason": "高事件密度（日均 117 則新聞，189 個重大發現）",
+      "model": "claude-sonnet-5-5"
     }
   },
   "key_figures": {

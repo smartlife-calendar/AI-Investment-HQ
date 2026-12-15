@@ -1,29 +1,12 @@
 {
-  "generated_at": "2026-11-29T09:46:13Z",
+  "generated_at": "2026-12-15T08:00:31Z",
   "review_frequency": {
-    "frequency": "biweekly",
-    "interval_days": 14,
-    "reason": "中等事件密度（日均 111 則新聞，0 個重大發現）",
-    "model": "claude-sonnet-4-20250514"
+    "frequency": "weekly",
+    "interval_days": 7,
+    "reason": "高事件密度（日均 117 則新聞，189 個重大發現）",
+    "model": "claude-sonnet-5-5"
   },
   "ranked_figures": [
-    {
-      "key": "kevin_warsh",
-      "name": "Kevin Warsh",
-      "zh": "凱文·華許",
-      "roles": [
-        "聯準會主席"
-      ],
-      "score": {
-        "total": 97.6,
-        "news_volume": 30,
-        "market_reaction": 27.6,
-        "breadth": 20,
-        "role_weight": 20,
-        "raw_news_volume": 50,
-        "raw_market_reaction": 1.839
-      }
-    },
     {
       "key": "howard_lutnick",
       "name": "Howard Lutnick",
@@ -38,24 +21,7 @@
         "breadth": 20,
         "role_weight": 15,
         "raw_news_volume": 100,
-        "raw_market_reaction": 7.879
-      }
-    },
-    {
-      "key": "trump",
-      "name": "Donald Trump",
-      "zh": "川普",
-      "roles": [
-        "美國總統"
-      ],
-      "score": {
-        "total": 94.6,
-        "news_volume": 30,
-        "market_reaction": 26.6,
-        "breadth": 18,
-        "role_weight": 20,
-        "raw_news_volume": 100,
-        "raw_market_reaction": 1.776
+        "raw_market_reaction": 4.07
       }
     },
     {
@@ -72,7 +38,7 @@
         "breadth": 20,
         "role_weight": 10,
         "raw_news_volume": 100,
-        "raw_market_reaction": 10.513
+        "raw_market_reaction": 3.091
       }
     },
     {
@@ -83,13 +49,13 @@
         "財政部長"
       ],
       "score": {
-        "total": 88.2,
+        "total": 89.1,
         "news_volume": 30,
-        "market_reaction": 20.2,
+        "market_reaction": 21.1,
         "breadth": 20,
         "role_weight": 18,
         "raw_news_volume": 100,
-        "raw_market_reaction": 1.349
+        "raw_market_reaction": 1.409
       }
     },
     {
@@ -109,24 +75,41 @@
         "breadth": 17,
         "role_weight": 10,
         "raw_news_volume": 100,
-        "raw_market_reaction": 4.517
+        "raw_market_reaction": 2.21
       }
     },
     {
-      "key": "masayoshi_son",
-      "name": "Masayoshi Son",
-      "zh": "孫正義",
+      "key": "kevin_warsh",
+      "name": "Kevin Warsh",
+      "zh": "凱文·華許",
       "roles": [
-        "SoftBank Group CEO"
+        "聯準會主席"
       ],
       "score": {
-        "total": 73.6,
-        "news_volume": 15.6,
-        "market_reaction": 30,
+        "total": 86.5,
+        "news_volume": 30,
+        "market_reaction": 16.5,
+        "breadth": 20,
+        "role_weight": 20,
+        "raw_news_volume": 100,
+        "raw_market_reaction": 1.103
+      }
+    },
+    {
+      "key": "trump",
+      "name": "Donald Trump",
+      "zh": "川普",
+      "roles": [
+        "美國總統"
+      ],
+      "score": {
+        "total": 84.3,
+        "news_volume": 30,
+        "market_reaction": 16.3,
         "breadth": 18,
-        "role_weight": 10,
-        "raw_news_volume": 26,
-        "raw_market_reaction": 9.143
+        "role_weight": 20,
+        "raw_news_volume": 100,
+        "raw_market_reaction": 1.089
       }
     },
     {
@@ -137,13 +120,30 @@
         "OpenAI CEO"
       ],
       "score": {
-        "total": 66.9,
+        "total": 81,
         "news_volume": 30,
-        "market_reaction": 15.9,
+        "market_reaction": 30,
         "breadth": 11,
         "role_weight": 10,
         "raw_news_volume": 100,
-        "raw_market_reaction": 1.057
+        "raw_market_reaction": 2.647
+      }
+    },
+    {
+      "key": "masayoshi_son",
+      "name": "Masayoshi Son",
+      "zh": "孫正義",
+      "roles": [
+        "SoftBank Group CEO"
+      ],
+      "score": {
+        "total": 68.2,
+        "news_volume": 10.2,
+        "market_reaction": 30,
+        "breadth": 18,
+        "role_weight": 10,
+        "raw_news_volume": 17,
+        "raw_market_reaction": 4.115
       }
     },
     {
@@ -166,14 +166,14 @@
   ],
   "recommendations": {
     "top_tier": [
-      "kevin_warsh",
       "howard_lutnick",
-      "trump",
       "jensen_huang",
       "scott_bessent",
       "elon_musk",
-      "masayoshi_son",
-      "sam_altman"
+      "kevin_warsh",
+      "trump",
+      "sam_altman",
+      "masayoshi_son"
     ],
     "mid_tier": [
       "michael_burry"
