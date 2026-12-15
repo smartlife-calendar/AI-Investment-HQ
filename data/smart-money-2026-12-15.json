@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-15",
+  "generated_at": "2026-12-15T08:33:47.032556+08:00",
+  "filter": "vol_ratio >= 2.0",
+  "count": 4,
+  "stocks": [
+    {
+      "symbol": "BMY",
+      "name": "Bristol-Myers Squibb Company",
+      "price": 54.87,
+      "change_pct": -8.4,
+      "vol_ratio": 3.9,
+      "volume": 47441340,
+      "avg_volume": 12164446
+    },
+    {
+      "symbol": "USAR",
+      "name": "USA Rare Earth, Inc.",
+      "price": 5.41,
+      "change_pct": -15.2,
+      "vol_ratio": 3.4,
+      "volume": 53488753,
+      "avg_volume": 15731986
+    },
+    {
+      "symbol": "NIO",
+      "name": "NIO Inc.",
+      "price": 2.76,
+      "change_pct": 4.94,
+      "vol_ratio": 2.3,
+      "volume": 92306367,
+      "avg_volume": 40133203
+    },
+    {
+      "symbol": "STLA",
+      "name": "Stellantis N.V.",
+      "price": 3.07,
+      "change_pct": -8.08,
+      "vol_ratio": 2.0,
+      "volume": 77714312,
+      "avg_volume": 38857156
+    }
+  ]
+}
