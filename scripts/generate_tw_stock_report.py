@@ -13,6 +13,11 @@ sys.path.insert(0, os.path.dirname(__file__))
 
 GH_TOKEN = os.environ.get("GH_TOKEN", "")
 ANTHROPIC_KEY = os.environ.get("CLAUDE_API_KEY") or os.environ.get("ANTHROPIC_API_KEY", "")
+if not ANTHROPIC_KEY:
+    _kp = '/data/.openclaw/secrets/claude_api_key'
+    if os.path.exists(_kp):
+        with open(_kp) as _kf:
+            ANTHROPIC_KEY = _kf.read().strip()
 REPO = "smartlife-calendar/AI-Investment-HQ"
 GH_HEADERS = {"Authorization": f"token {GH_TOKEN}", "Accept": "application/vnd.github.v3+json"}
 API = f"https://api.github.com/repos/{REPO}"

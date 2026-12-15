@@ -49,6 +49,11 @@ def get_api_key():
     key = os.environ.get('CLAUDE_API_KEY')
     if key:
         return key
+    # Try OpenClaw secrets
+    secrets_path = '/data/.openclaw/secrets/claude_api_key'
+    if os.path.exists(secrets_path):
+        with open(secrets_path) as f:
+            return f.read().strip()
     env_path = os.path.join(SCRIPT_DIR, '..', '.env')
     if os.path.exists(env_path):
         with open(env_path) as f:
@@ -331,7 +336,7 @@ HTML 格式：
             print(f"  ❌ Sonnet API error: {resp.status_code} {resp.text[:200]}")
             return None
         
-        content = resp.json()['content'][0]['text']
+        content = ''.join(b.get('text','') for b in resp.json().get('content',[]) if isinstance(b,dict) and b.get('type')=='text')
         
         # Strip markdown fences
         if '```html' in content:

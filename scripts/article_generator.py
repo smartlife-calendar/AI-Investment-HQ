@@ -163,7 +163,11 @@ StockIQ 有自己的聲音，不抄襲任何人
         r = requests.post('https://api.anthropic.com/v1/messages', 
                          headers=headers, json=payload, timeout=120)
         if r.status_code == 200:
-            content = r.json()['content'][0]['text']
+            resp_data = r.json()
+            content = ''
+            for block in resp_data.get('content', []):
+                if isinstance(block, dict) and block.get('type') == 'text':
+                    content += block.get('text', '')
             # Clean markdown fences if any
             content = re.sub(r'^```html\s*', '', content)
             content = re.sub(r'\s*```\s*$', '', content)

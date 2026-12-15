@@ -34,6 +34,11 @@ CONFIG_PATH = os.path.join(DATA_DIR, 'tracking_config.json')
 
 def get_api_key():
     key = os.environ.get('CLAUDE_API_KEY')
+    if not key:
+        _kp = '/data/.openclaw/secrets/claude_api_key'
+        if os.path.exists(_kp):
+            with open(_kp) as _kf:
+                key = _kf.read().strip()
     if key:
         return key
     env_path = os.path.join(SCRIPT_DIR, '..', '.env')
