@@ -1,0 +1,376 @@
+#!/usr/bin/env python3
+"""
+StockIQ 文章品質保證 (QA) — 自動化審稿
+========================================
+基於 Muse 多次審稿的回饋建立的檢查清單。
+每篇文章發布前必須通過所有檢查。
+
+用法:
+    python3 article_qa.py <article.html>
+    python3 article_qa.py --narrative <narrative_body.html>
+"""
+import re, sys, json, os
+from datetime import datetime, timedelta
+
+
+class ArticleQA:
+    """文章品質保證檢查器"""
+    
+    def __init__(self, html, title='', findings=None):
+        self.html = html
+        self.text = re.sub(r'<[^>]*>', ' ', html)  # strip tags for text analysis
+        self.title = title or self._extract_title()
+        self.findings = findings or []
+        self.results = []
+        self.score = 100
+    
+    def _extract_title(self):
+        m = re.search(r'<h[12][^>]*>(.*?)</h[12]>', self.html)
+        return re.sub(r'<[^>]*>', '', m.group(1)) if m else ''
+    
+    def _fail(self, category, issue, deduct=10, suggestion=''):
+        self.results.append({
+            'status': '❌',
+            'category': category,
+            'issue': issue,
+            'suggestion': suggestion,
+            'deduct': deduct,
+        })
+        self.score -= deduct
+    
+    def _warn(self, category, issue, deduct=5, suggestion=''):
+        self.results.append({
+            'status': '⚠️',
+            'category': category,
+            'issue': issue,
+            'suggestion': suggestion,
+            'deduct': deduct,
+        })
+        self.score -= deduct
+    
+    def _pass(self, category, detail=''):
+        self.results.append({
+            'status': '✅',
+            'category': category,
+            'issue': detail,
+            'deduct': 0,
+        })
+    
+    # ========================================
+    # 1. 標題承諾兌現
+    # ========================================
+    def check_title_delivers(self):
+        """標題問的問題，文中是否有回答"""
+        # Detect question patterns in title
+        question_markers = ['還是', '？', '嗎', '為什麼', '是否']
+        has_question = any(m in self.title for m in question_markers)
+        
+        if has_question:
+            # Check if answer exists in body
+            # Look for conclusion/judgment patterns
+            answer_patterns = [
+                r'答案[：是]',
+                r'結論[：是]',
+                r'判斷[：是]',
+                r'不是.*而是',
+                r'是.*不是',
+                r'原因[是在]',
+                r'因為',
+            ]
+            has_answer = any(re.search(p, self.text) for p in answer_patterns)
+            
+            if not has_answer:
+                self._fail('標題兌現', 
+                    f'標題「{self.title[:40]}」包含問題但文中沒有明確回答',
+                    deduct=15,
+                    suggestion='在核心判斷段直接回答標題的問題')
+            else:
+                self._pass('標題兌現', '標題問題有在文中回答')
+        else:
+            self._pass('標題兌現', '標題非問句式')
+    
+    # ========================================
+    # 2. 證據鏈完整性
+    # ========================================
+    def check_evidence_chain(self):
+        """證據鏈是否包含必要數據"""
+        
+        # 2a. 個股漲跌幅 (至少 8 個)
+        ticker_changes = re.findall(r'[A-Z]{2,5}\s*[+-]?\d+\.?\d*%', self.text)
+        if len(ticker_changes) < 8:
+            self._fail('證據鏈', 
+                f'只有 {len(ticker_changes)} 個標的漲跌幅，需至少 8 個',
+                deduct=10,
+                suggestion='補上 10 個主要標的的個別漲跌幅')
+        else:
+            self._pass('證據鏈', f'{len(ticker_changes)} 個標的有漲跌數據')
+        
+        # 2b. VIX 變化量 (不只是水位)
+        has_vix = 'VIX' in self.text or 'vix' in self.text.lower()
+        vix_change = bool(re.search(r'VIX.*[+-]\d+\.?\d*', self.text) or 
+                         re.search(r'VIX.*從.*到|VIX.*→', self.text))
+        if not has_vix:
+            self._fail('證據鏈', 'VIX 完全未提及', deduct=10)
+        elif not vix_change:
+            self._warn('證據鏈', 
+                'VIX 只有水位沒有變化量',
+                suggestion='加上 VIX 從 X 到 Y (+Z)')
+        else:
+            self._pass('證據鏈', 'VIX 有水位和變化量')
+        
+        # 2c. 成交量
+        volume_keywords = ['量能', '成交量', '均量', 'volume', '量比', '量放大', '量縮']
+        has_volume = any(k in self.text for k in volume_keywords)
+        if not has_volume:
+            self._warn('證據鏈', 
+                '沒有成交量數據',
+                suggestion='加上成交量 vs 20日均量比，區分有量跌 vs 無量跌')
+        else:
+            self._pass('證據鏈', '有成交量分析')
+        
+        # 2d. Breadth / dispersion
+        dispersion_keywords = ['分散', '相關性', '全面', '輪動', '領跌', '逆漲', '漲跌比']
+        has_dispersion = any(k in self.text for k in dispersion_keywords)
+        if not has_dispersion:
+            self._warn('證據鏈',
+                '沒有分散度/breadth 分析',
+                suggestion='說明是全面下殺(系統性)還是板塊輪動(分散)')
+        else:
+            self._pass('證據鏈', '有分散度分析')
+    
+    # ========================================
+    # 3. 觸發 vs 結構分離
+    # ========================================
+    def check_trigger_vs_structural(self):
+        """今天的觸發因子和長期結構風險是否有區分"""
+        has_fmea = 'FMEA' in self.text or 'RPN' in self.text or 'qt-fmea' in self.html
+        
+        if has_fmea:
+            # Check if there's a clear section for "today's trigger"
+            trigger_keywords = ['今天', '觸發', '導火線', '直接原因', '盤中', '開盤']
+            structural_keywords = ['結構', '長期', '中期風險', '風險矩陣']
+            
+            has_trigger_section = any(k in self.text for k in trigger_keywords)
+            has_structural_section = any(k in self.text for k in structural_keywords)
+            
+            if has_trigger_section and has_structural_section:
+                self._pass('觸發/結構分離', '有區分短期觸發和長期結構風險')
+            elif not has_trigger_section:
+                self._warn('觸發/結構分離',
+                    'FMEA 存在但沒有明確的「今天為什麼」段落',
+                    suggestion='先回答今天的觸發因子，再帶入 FMEA 長期風險')
+            else:
+                self._pass('觸發/結構分離')
+    
+    # ========================================
+    # 4. 行動建議合理性
+    # ========================================
+    def check_action_items(self):
+        """行動建議是否有前提條件"""
+        # Find specific numbers in action items
+        action_sections = re.findall(r'qt-action.*?</div>', self.html, re.DOTALL)
+        
+        # Check for overly specific instructions without premises
+        directive_patterns = [
+            r'倉位.*?(\d+)%',
+            r'減碼.*?(\d+)%', 
+            r'加碼.*?(\d+)%',
+            r'配置.*?(\d+)%',
+        ]
+        
+        for section in action_sections:
+            section_text = re.sub(r'<[^>]*>', '', section)
+            for pattern in directive_patterns:
+                matches = re.findall(pattern, section_text)
+                for m in matches:
+                    # Check if there's a premise (如果/若/當/視)
+                    premise_keywords = ['如果', '若', '當', '視', '根據', '取決於']
+                    context_start = max(0, section_text.find(m) - 50)
+                    context = section_text[context_start:section_text.find(m) + 20]
+                    has_premise = any(k in context for k in premise_keywords)
+                    
+                    if not has_premise:
+                        self._warn('行動建議',
+                            f'「{context.strip()[:40]}」有具體數字但沒前提條件',
+                            deduct=3,
+                            suggestion='加上「如果...」或「視個人風險承受度」等前提')
+        
+        # Check has disclaimer
+        if '非個別投資建議' in self.text or '不構成投資建議' in self.text or '免責' in self.text:
+            self._pass('免責聲明', '有免責聲明')
+        else:
+            self._fail('免責聲明', '沒有免責聲明', deduct=10)
+    
+    # ========================================
+    # 5. 日期正確性
+    # ========================================
+    def check_dates(self):
+        """檢查文中日期是否為交易日"""
+        import calendar
+        
+        # Find dates in format YYYY-MM-DD or MM/DD
+        dates_full = re.findall(r'2026-(\d{2})-(\d{2})', self.text)
+        dates_short = re.findall(r'(\d{1,2})/(\d{1,2})', self.text)
+        
+        weekend_dates = []
+        for m, d in dates_full:
+            try:
+                dt = datetime(2026, int(m), int(d))
+                if dt.weekday() >= 5:  # Saturday=5, Sunday=6
+                    weekend_dates.append(f'2026-{m}-{d} ({calendar.day_name[dt.weekday()]})')
+            except:
+                pass
+        
+        for m, d in dates_short:
+            try:
+                mi, di = int(m), int(d)
+                if 1 <= mi <= 12 and 1 <= di <= 31:
+                    dt = datetime(2026, mi, di)
+                    if dt.weekday() >= 5:
+                        weekend_dates.append(f'{m}/{d} ({calendar.day_name[dt.weekday()]})')
+            except:
+                pass
+        
+        if weekend_dates:
+            self._fail('日期', 
+                f'週末日期出現在文中: {", ".join(weekend_dates[:3])}',
+                deduct=5,
+                suggestion='改為最近的交易日')
+        else:
+            self._pass('日期', '日期都是交易日')
+    
+    # ========================================
+    # 6. 新聞時效性
+    # ========================================
+    def check_news_freshness(self):
+        """檢查引用的新聞是否標明日期"""
+        # Check for news references without dates
+        old_date_patterns = re.findall(r'(?:11|10|9)月\s*\d{1,2}\s*日', self.text)
+        if old_date_patterns:
+            self._warn('新聞時效',
+                f'引用了較舊的新聞 ({", ".join(old_date_patterns[:3])})',
+                suggestion='標明是歷史背景，區分於今天的觸發因子')
+        else:
+            self._pass('新聞時效', '未發現明顯舊聞引用')
+    
+    # ========================================
+    # 7. 品質工具
+    # ========================================
+    def check_quality_tools(self):
+        """品質工具是否存在且有效"""
+        tools = {
+            'SPC': 'qt-spc' in self.html or 'SPC' in self.text,
+            'FMEA': 'qt-fmea' in self.html or 'FMEA' in self.text,
+            'Action': 'qt-action' in self.html,
+        }
+        
+        present = sum(1 for v in tools.values() if v)
+        if present < 2:
+            self._warn('品質工具', f'只有 {present}/3 種品質工具')
+        else:
+            self._pass('品質工具', f'{present}/3 種品質工具')
+        
+        # FMEA must pair with action
+        fmea_count = len(re.findall(r'qt-fmea', self.html))
+        action_count = len(re.findall(r'qt-action', self.html))
+        if fmea_count > 0 and action_count < fmea_count:
+            self._warn('FMEA配對', 
+                f'FMEA {fmea_count} 個但 action 只有 {action_count} 個',
+                suggestion='每個 FMEA 後面跟一個投資人行動')
+    
+    # ========================================
+    # 8. 信心等級
+    # ========================================
+    def check_confidence(self):
+        if 'confidence' in self.html or '信心等級' in self.text:
+            self._pass('信心等級', '有信心等級')
+        else:
+            self._warn('信心等級', '缺少信心等級', deduct=5)
+    
+    # ========================================
+    # 9. 文章長度
+    # ========================================
+    def check_length(self):
+        char_count = len(self.text.strip())
+        if char_count < 800:
+            self._fail('長度', f'只有 {char_count} 字，太短', deduct=10)
+        elif char_count > 5000:
+            self._warn('長度', f'{char_count} 字可能太長', deduct=3)
+        else:
+            self._pass('長度', f'{char_count} 字')
+    
+    # ========================================
+    # 10. 禁用詞
+    # ========================================
+    def check_banned_words(self):
+        banned = ['大人', '韭菜', '蘇媽', '老黃', '值得注意', '引發關注', 
+                  '不容忽視', '建議買入', '建議賣出', '強烈推薦', '給你的備註']
+        found = [w for w in banned if w in self.text]
+        if found:
+            self._fail('禁用詞', f'包含禁用詞: {", ".join(found)}')
+        else:
+            self._pass('禁用詞', '無禁用詞')
+    
+    # ========================================
+    # Run all checks
+    # ========================================
+    def run(self):
+        self.check_title_delivers()
+        self.check_evidence_chain()
+        self.check_trigger_vs_structural()
+        self.check_action_items()
+        self.check_dates()
+        self.check_news_freshness()
+        self.check_quality_tools()
+        self.check_confidence()
+        self.check_length()
+        self.check_banned_words()
+        
+        self.score = max(0, self.score)
+        return self.score, self.results
+    
+    def report(self):
+        score, results = self.run()
+        
+        print(f'\n{"="*50}')
+        print(f'📋 文章品質報告')
+        print(f'{"="*50}')
+        print(f'標題: {self.title[:50]}')
+        print(f'分數: {score}/100')
+        print(f'{"="*50}')
+        
+        for r in results:
+            status = r['status']
+            cat = r['category']
+            issue = r['issue']
+            line = f'{status} [{cat}] {issue}'
+            if r.get('suggestion'):
+                line += f'\n   💡 {r["suggestion"]}'
+            print(line)
+        
+        print(f'\n{"="*50}')
+        grade = '🟢 發布' if score >= 80 else '🟡 修改後發布' if score >= 60 else '🔴 重寫'
+        print(f'總分: {score}/100 → {grade}')
+        print(f'{"="*50}\n')
+        
+        return score
+
+
+if __name__ == '__main__':
+    if len(sys.argv) < 2:
+        print('Usage: python3 article_qa.py <article.html>')
+        print('       python3 article_qa.py --narrative <body.html>')
+        sys.exit(1)
+    
+    flag = sys.argv[1]
+    if flag == '--narrative':
+        path = sys.argv[2]
+    else:
+        path = sys.argv[1]
+    
+    with open(path) as f:
+        html = f.read()
+    
+    qa = ArticleQA(html)
+    score = qa.report()
+    sys.exit(0 if score >= 60 else 1)
