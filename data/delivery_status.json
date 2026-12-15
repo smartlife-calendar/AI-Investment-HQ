@@ -1,12 +1,12 @@
 {
-  "timestamp": "2026-12-15T23:32:57Z",
+  "timestamp": "2026-12-15T23:42:04Z",
   "deliveries": {
     "signals_us": {
       "name": "美股訊號 + 模擬交易",
       "producer": "Railway",
       "schedule": "10:00",
-      "status": "warning",
-      "detail": "2026-12-15T08:33:54+08:00 (23h ago) | NAV $29,616 (-1.3%) @ 2026-12-09 (168h ago)",
+      "status": "ok",
+      "detail": "2026-12-15T08:33:54+08:00 (23h ago) | NAV $28,697 (-4.3%) @ 2026-12-15",
       "desc": "signals.json, paper_portfolio.json"
     },
     "signals_tw": {
@@ -94,7 +94,7 @@
       "producer": "OpenClaw",
       "schedule": "週六 18:00",
       "status": "warning",
-      "detail": "2026-12-06T03:06:26+08:00 (244h ago, max=192h)",
+      "detail": "2026-12-06T03:06:26+08:00 (245h ago, max=192h)",
       "desc": "earnings_roe.json"
     },
     "earnings_reports": {
@@ -123,8 +123,8 @@
     }
   },
   "summary": {
-    "ok": 11,
-    "warning": 4,
+    "ok": 12,
+    "warning": 3,
     "critical": 0
   },
   "cron_health": {
