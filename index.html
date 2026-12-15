@@ -1764,7 +1764,7 @@ async function loadLongShort() {
                     out += '<div style="font-size:11px;color:#9ca3af">' + c1m + '% 月</div>';
                     out += '</div></div>';
                     out += '<div style="margin-top:10px">';
-                    out += '<div style="display:flex;justify-content:space-between;margin-bottom:3px"><span style="font-size:10px;color:#9ca3af">' + scoreDetail + '</span><span style="font-size:12px;font-weight:700;color:' + borderColor + '">' + sc + '/10</span></div>';
+                    out += '<div style="display:flex;justify-content:space-between;margin-bottom:3px"><span style="font-size:10px;color:#9ca3af">' + scoreDetail + '</span><span style="font-size:12px;font-weight:700;color:' + borderColor + '">' + sc + '\u002F10</span></div>';
                     out += '<div style="background:#e5e7eb;border-radius:4px;height:5px"><div style="background:' + borderColor + ';width:' + pct + '%;height:5px;border-radius:4px"></div></div>';
                     out += '</div></div>';
                 }
@@ -2900,7 +2900,7 @@ async function loadSmartBacktest() {
                     + '<div style="display:flex;gap:16px;font-size:12px">'
                     + '<div style="text-align:center"><div style="color:#94a3b8;font-size:10px">VIX</div><div style="font-weight:700">' + vix.toFixed(1) + '</div></div>'
                     + '<div style="text-align:center"><div style="color:#94a3b8;font-size:10px">CNN 指數</div><div style="font-weight:700;color:' + cnnColor + '">' + cnn.toFixed(0) + ' ' + cnnLabel + '</div></div>'
-                    + '<div style="text-align:center"><div style="color:#94a3b8;font-size:10px">綜合情緒</div><div style="font-weight:700">' + composite.toFixed(0) + '/100</div></div>'
+                    + '<div style="text-align:center"><div style="color:#94a3b8;font-size:10px">綜合情緒</div><div style="font-weight:700">' + composite.toFixed(0) + '\u002F100</div></div>'
                     + '</div>'
                     + '</div>';
                 
@@ -2940,7 +2940,7 @@ async function loadSmartBacktest() {
                 out += '<div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px">';
                 out += '<div>';
                 out += '<span style="font-size:20px;font-weight:800;color:' + color + '">' + s.symbol + '</span>';
-                out += ' <span style="font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px;background:' + (isBull?'#dcfce7':'#fee2e2') + ';color:' + color + '">' + (s.signal||'') + ' ' + s.score + '/10</span>';
+                out += ' <span style="font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px;background:' + (isBull?'#dcfce7':'#fee2e2') + ';color:' + color + '">' + (s.signal||'') + ' ' + s.score + '\u002F10</span>';
                 out += '<div style="font-size:12px;color:#6b7280;margin-top:4px">量比 <strong>' + s.vol_ratio + 'x</strong> · 位置 ' + s.range_position_pct + '% · 3M ' + (s.change_3m>=0?'+':'') + s.change_3m + '%</div>';
                 if (s.phase_label) out += '<div style="font-size:11px;color:#7c3aed;font-weight:600;margin-top:2px">' + s.phase_label + '</div>';
                 if (s.action) out += '<div style="font-size:12px;font-weight:600;color:' + color + ';margin-top:4px">' + s.action + '</div>';
@@ -6156,7 +6156,7 @@ function gtGo(lang){window.open('https://translate.google.com/translate?sl=zh-TW
                 bulls.forEach(function(s) {
                     var scoreColor = s.score >= 7 ? '#16a34a' : s.score >= 5 ? '#f59e0b' : '#64748b';
                     h += '<div style="background:#f0fdf4;border-radius:8px;padding:8px;border-left:3px solid ' + scoreColor + '">';
-                    h += '<div style="display:flex;justify-content:space-between"><strong style="font-size:13px">' + s.symbol + '</strong><span style="font-size:10px;color:' + scoreColor + ';font-weight:700">' + s.score + '/10</span></div>';
+                    h += '<div style="display:flex;justify-content:space-between"><strong style="font-size:13px">' + s.symbol + '</strong><span style="font-size:10px;color:' + scoreColor + ';font-weight:700">' + s.score + '\u002F10</span></div>';
                     h += '<div style="font-size:10px;color:#64748b;margin-top:2px">' + (s.signal || '') + '</div>';
                     h += '<div style="font-size:10px;margin-top:3px">$' + s.price;
                     if (s.change_3m) h += ' <span style="color:' + (s.change_3m > 0 ? '#16a34a' : '#dc2626') + '">' + (s.change_3m > 0 ? '+' : '') + s.change_3m.toFixed(1) + '%</span>';
