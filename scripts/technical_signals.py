@@ -209,3 +209,81 @@ if __name__ == '__main__':
     import sys
     tickers = sys.argv[1:] if len(sys.argv) > 1 else None
     run_technical_signals(tickers)
+
+
+# ── Paper Trading Support Functions ──
+
+def fetch_ohlcv_yahoo(ticker, days=90):
+    """Fetch OHLCV data from Yahoo Finance. Returns (close, high, low, volume) arrays."""
+    import yfinance as yf
+    import warnings
+    warnings.filterwarnings('ignore')
+    
+    df = yf.download(ticker, period=f'{days}d', progress=False)
+    if df.empty:
+        return [], [], [], []
+    
+    # Handle multi-level columns from yfinance
+    if hasattr(df.columns, 'levels') and len(df.columns.levels) > 1:
+        close = df['Close'][ticker].dropna().tolist() if ticker in df['Close'].columns else df['Close'].iloc[:, 0].dropna().tolist()
+        high = df['High'][ticker].dropna().tolist() if ticker in df['High'].columns else df['High'].iloc[:, 0].dropna().tolist()
+        low = df['Low'][ticker].dropna().tolist() if ticker in df['Low'].columns else df['Low'].iloc[:, 0].dropna().tolist()
+        vol = df['Volume'][ticker].dropna().tolist() if ticker in df['Volume'].columns else df['Volume'].iloc[:, 0].dropna().tolist()
+    else:
+        close = df['Close'].dropna().tolist()
+        high = df['High'].dropna().tolist()
+        low = df['Low'].dropna().tolist()
+        vol = df['Volume'].dropna().tolist()
+    
+    return close, high, low, vol
+
+
+def check_triple_signal(close, high, low):
+    """
+    Check 3 technical conditions for paper trading entry boost:
+    1. MACD cross (MACD line crosses above signal)
+    2. Bollinger Band expanding (bandwidth increasing)
+    3. Above rising 20MA (price > 20MA and 20MA slope positive)
+    
+    Returns dict with individual checks and total score_boost (0-3).
+    """
+    result = {
+        "macd_cross": False,
+        "bb_expanding": False,
+        "above_rising_ma": False,
+        "triple_signal": False,
+        "score_boost": 0,
+    }
+    
+    if len(close) < 35:
+        return result
+    
+    # 1. MACD cross
+    macd = compute_macd(close)
+    if macd and len(macd['histogram']) >= 2:
+        # MACD histogram turned positive in last 3 bars
+        hist = macd['histogram']
+        if any(hist[-i] > 0 and hist[-i-1] <= 0 for i in range(1, min(4, len(hist)))):
+            result["macd_cross"] = True
+    
+    # 2. Bollinger Band expanding
+    bb = compute_bollinger(close)
+    if bb and len(bb['bandwidth']) >= 5:
+        bw = bb['bandwidth']
+        # Bandwidth increasing over last 3 bars
+        if bw[-1] > bw[-2] > bw[-3]:
+            result["bb_expanding"] = True
+    
+    # 3. Above rising 20MA
+    if len(close) >= 20:
+        ma20_now = sum(close[-20:]) / 20
+        ma20_prev = sum(close[-21:-1]) / 20 if len(close) >= 21 else ma20_now
+        if close[-1] > ma20_now and ma20_now > ma20_prev:
+            result["above_rising_ma"] = True
+    
+    # Score
+    boost = sum([result["macd_cross"], result["bb_expanding"], result["above_rising_ma"]])
+    result["score_boost"] = boost
+    result["triple_signal"] = boost == 3
+    
+    return result
