@@ -22,7 +22,7 @@ DATA_DIR = os.path.join(SCRIPT_DIR, '..', 'data')
 BLOG_DIR = os.path.join(SCRIPT_DIR, '..', 'blog')
 
 # Models
-GENERATOR_MODEL = 'claude-sonnet-4-6'  # Generates articles
+GENERATOR_MODEL = 'claude-sonnet-5-5'  # Generates articles
 VERIFIER_MODEL = None  # Opus verifies (called externally or via API)
 DAILY_MODEL = 'claude-haiku-4-5-20251001'  # Daily intelligence (speed)
 

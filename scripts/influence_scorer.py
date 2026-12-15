@@ -128,21 +128,21 @@ def determine_review_frequency(scores, news_heat_data):
             'frequency': 'weekly',
             'interval_days': 7,
             'reason': f'高事件密度（日均 {avg_daily:.0f} 則新聞，{high_count} 個重大發現）',
-            'model': 'claude-sonnet-4-20250514',
+            'model': 'claude-sonnet-5-5',
         }
     elif avg_daily > 80 or high_count > 5:
         return {
             'frequency': 'biweekly',
             'interval_days': 14,
             'reason': f'中等事件密度（日均 {avg_daily:.0f} 則新聞，{high_count} 個重大發現）',
-            'model': 'claude-sonnet-4-20250514',
+            'model': 'claude-sonnet-5-5',
         }
     else:
         return {
             'frequency': 'monthly',
             'interval_days': 30,
             'reason': f'正常事件密度（日均 {avg_daily:.0f} 則新聞，{high_count} 個重大發現）',
-            'model': 'claude-sonnet-4-20250514',
+            'model': 'claude-sonnet-5-5',
         }
 
 def run_scoring():

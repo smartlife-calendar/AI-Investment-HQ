@@ -14,7 +14,7 @@ REPO = 'smartlife-calendar/AI-Investment-HQ'
 BRANCH = 'gh-pages'
 
 
-def generate_article(findings, model='claude-sonnet-4-6'):
+def generate_article(findings, model='claude-sonnet-5-5'):
     """Generate a blog article from findings."""
     if not CLAUDE_API_KEY:
         print("❌ No CLAUDE_API_KEY")
