@@ -1,0 +1,222 @@
+{
+  "version": "1.0",
+  "updated": "2026-12-15",
+  "description": "市場體制分類系統 — 用指標判斷牛熊",
+
+  "regimes": {
+    "secular_bull": {
+      "name": "結構性牛市",
+      "name_en": "Secular Bull Market",
+      "definition": "長期上升趨勢，持續 5-15 年。每次修正都被買回，新高不斷",
+      "indicators": {
+        "spy_from_ath": "> -5%",
+        "spy_vs_200ma": "above",
+        "gdp_growth": "> 2%",
+        "earnings_growth": "連續 4 季正成長",
+        "unemployment": "< 4.5% 且下降",
+        "yield_curve": "正斜率",
+        "vix": "< 18 常態"
+      },
+      "historical": ["2009-2020", "1982-2000"],
+      "duration": "5-15 年",
+      "recovery_shape": "N/A (持續上升)"
+    },
+
+    "cyclical_bull": {
+      "name": "循環性牛市",
+      "name_en": "Cyclical Bull (within secular bull or bear)",
+      "definition": "中期反彈，可在結構性熊市中出現",
+      "indicators": {
+        "spy_from_low": "> +20% from recent low",
+        "spy_vs_200ma": "above",
+        "spy_vs_50ma": "above",
+        "50ma_vs_200ma": "golden cross (50 > 200)",
+        "vix": "< 20 且下降中",
+        "breadth": "advance/decline ratio > 2:1"
+      },
+      "historical": ["2020 Mar-Dec", "2003 Mar-Oct"],
+      "duration": "6-18 個月"
+    },
+
+    "technical_bull": {
+      "name": "技術性牛市",
+      "name_en": "Technical Bull",
+      "definition": "從近期低點反彈 +20%，但基本面未完全確認",
+      "indicators": {
+        "spy_from_low": "> +20%",
+        "spy_vs_200ma": "可能仍在下方",
+        "earnings": "未確認轉正",
+        "vix": "下降中但仍 > 20"
+      },
+      "warning": "可能是熊市反彈 (bear market rally) 而非真牛市",
+      "differentiation": "真牛 vs 熊反彈 → 看 earnings 是否連續上修 + 信用利差收窄"
+    },
+
+    "correction": {
+      "name": "修正",
+      "name_en": "Correction",
+      "definition": "ATH -10% 到 -20%。可能是牛市中的正常回調",
+      "indicators": {
+        "spy_from_ath": "-10% to -20%",
+        "spy_vs_200ma": "通常在下方或接近",
+        "vix": "20-30",
+        "credit_spread": "輕微擴大",
+        "earnings": "未崩壞"
+      },
+      "historical": ["2015 Aug (-12%)", "2018 Q4 (-19.8%)", "2011 (-19.4%)"],
+      "duration": "2-4 個月",
+      "recovery_shape": "V 型 (通常 2-4 月回前高)",
+      "frequency": "約每 1-2 年一次"
+    },
+
+    "technical_bear": {
+      "name": "技術性熊市",
+      "name_en": "Technical Bear Market",
+      "definition": "ATH -20%+，但經濟基本面未進入衰退",
+      "indicators": {
+        "spy_from_ath": "< -20%",
+        "spy_vs_200ma": "below",
+        "gdp": "仍正成長",
+        "earnings": "單季下修但未連續崩壞",
+        "unemployment": "< 5%，未明顯上升",
+        "credit_spread": "擴大但 HY < 600bp",
+        "vix": "> 25 持續",
+        "trigger": "估值收縮 / 政策衝擊 / 外部事件 (非經濟週期)"
+      },
+      "historical": ["2018 Q4 (almost, -19.8%)", "2020 Mar (-34%, 33天)", "2022 (-25%, 通膨但無衰退)"],
+      "duration": "1-6 個月",
+      "recovery_shape": "V 型或 Nike 型 (3-9 月)",
+      "differentiation_from_real_bear": [
+        "財報: 單季 miss ≠ 連續下修",
+        "失業率: 沒有上升趨勢",
+        "信用: HY 利差 < 600bp",
+        "銀行: 沒有系統性壓力",
+        "Fed: 有降息空間 (但現在沒有 → 風險因子)"
+      ]
+    },
+
+    "fundamental_bear": {
+      "name": "基本面熊市",
+      "name_en": "Fundamental / Cyclical Bear Market",
+      "definition": "ATH -20%+ 且經濟衰退。企業獲利連續下修，信用收縮",
+      "indicators": {
+        "spy_from_ath": "< -20% (通常 -30% to -55%)",
+        "spy_vs_200ma": "below，且 death cross",
+        "gdp": "連續 2 季負成長 (技術性衰退)",
+        "earnings": "連續 2-3 季下修 > 10%",
+        "unemployment": "> 5% 且上升中",
+        "credit_spread": "HY > 600bp, CCC > 1000bp",
+        "vix": "> 30 持續，峰值 > 40",
+        "yield_curve": "從倒掛恢復正斜率 (衰退已開始的信號)",
+        "bank_stress": "銀行股 -20%+ from ATH",
+        "defaults": "企業違約率上升"
+      },
+      "historical": ["2000-2002 (-49%, 31個月)", "2007-2009 (-57%, 17個月)", "部分 2022"],
+      "duration": "12-24 個月",
+      "recovery_shape": "U 型或 L 型 (12-48 月回前高)",
+      "sub_types": {
+        "credit_bear": {
+          "name": "信用危機熊市",
+          "example": "2007-2009",
+          "mechanism": "信用違約 → 銀行倒閉 → 信用收縮 → 實體經濟",
+          "depth": "-50%+",
+          "recovery": "24-48 月"
+        },
+        "valuation_bear": {
+          "name": "估值修正熊市",
+          "example": "2000-2002",
+          "mechanism": "泡沫估值 → 獲利不支撐 → 連續下修 → 資金流出",
+          "depth": "-30% to -50%",
+          "recovery": "36-60 月"
+        },
+        "policy_bear": {
+          "name": "政策衝擊熊市",
+          "example": "2022",
+          "mechanism": "Fed 激進升息 → 估值收縮 → 但經濟未衰退",
+          "depth": "-20% to -30%",
+          "recovery": "9-18 月",
+          "note": "介於技術熊和基本面熊之間"
+        }
+      }
+    },
+
+    "bear_rally": {
+      "name": "熊市反彈",
+      "name_en": "Bear Market Rally",
+      "definition": "熊市中的短期反彈 +10-20%，常被誤認為轉折",
+      "indicators": {
+        "spy_bounce": "+10-20% from local low",
+        "volume": "反彈量能遞減",
+        "vix": "下降但仍 > 20",
+        "earnings": "仍在下修",
+        "breadth": "窄幅反彈 (少數股帶動)"
+      },
+      "warning": "2008 有 6 次 +10% 反彈，每次都被新低取代",
+      "historical": ["2001 多次", "2008 多次", "2022 Jun-Aug (+17%)"]
+    }
+  },
+
+  "transition_signals": {
+    "correction_to_bear": {
+      "name": "修正 → 熊市 轉折信號",
+      "signals": [
+        {"signal": "SPY 破 -20% from ATH", "weight": "確認", "current_distance": "SPY 需再跌 -10.6% 到 $623"},
+        {"signal": "50MA 下穿 200MA (death cross)", "weight": "高", "current": "50MA $747 仍高於 200MA $733，差距 $14"},
+        {"signal": "VIX 持續 > 30 超過 2 週", "weight": "高", "current": "VIX 24.6, 未達"},
+        {"signal": "HY 利差 > 500bp", "weight": "高", "current": "HYG 1M -0.58% vs LQD +1.59% → 利差在擴大"},
+        {"signal": "失業率突破 4.5%", "weight": "確認", "current": "4.1%, 未達"},
+        {"signal": "財報連續 2 季下修", "weight": "高", "current": "Q3 仍正成長"},
+        {"signal": "銀行股 -20% from ATH", "weight": "中", "current": "BAC -15%, WFC -16.5% (1Y), 接近"}
+      ]
+    },
+    "bear_to_bull": {
+      "name": "熊市 → 牛市 轉折信號",
+      "signals": [
+        {"signal": "SPY 從低點反彈 +20%", "weight": "確認"},
+        {"signal": "50MA 上穿 200MA (golden cross)", "weight": "高"},
+        {"signal": "VIX 回落 < 20 且維持", "weight": "高"},
+        {"signal": "財報上修開始", "weight": "高"},
+        {"signal": "Fed 轉鴿 / 開始降息", "weight": "中"},
+        {"signal": "信用利差收窄", "weight": "中"}
+      ]
+    }
+  },
+
+  "current_assessment": {
+    "date": "2026-12-15",
+    "regime": "correction",
+    "confidence": "high",
+    "data": {
+      "spy": {"current": 697.43, "from_ath": -10.5, "below_200ma": true, "below_50ma": true, "death_cross": false},
+      "qqq": {"current": 631.80, "from_ath": -16.8, "below_200ma": true},
+      "iwm": {"current": 260.92, "from_ath": -14.3},
+      "vix": 24.61,
+      "10y_yield": 4.86,
+      "credit_stress": "early signs (HYG underperforming LQD)",
+      "defensive_rotation": true
+    },
+    "summary": "修正區，但有向技術熊市惡化的風險因子",
+    "risk_factors_for_upgrade_to_bear": [
+      "Fed 點陣圖 2027 再升 2 碼 → 無降息希望",
+      "CoreWeave 16% yield → 信用裂縫",
+      "QQQ -16.8% 距離熊市門檻只差 -3.2%",
+      "銀行 BAC/WFC 1Y -15~16% 接近 -20%",
+      "出口管制 → DC 融資停擺 → Neocloud 壓力"
+    ],
+    "support_factors_staying_correction": [
+      "失業率 4.1% 仍低",
+      "企業獲利未崩 (AVGO Q4 +97%)",
+      "Death cross 未觸發",
+      "VIX 24.6 偏高但未恐慌 (< 30)"
+    ],
+    "key_dates": [
+      {"date": "12/18", "event": "MU 財報 + BOJ", "if_bad": "QQQ 可能觸發 -20%"},
+      {"date": "12/23", "event": "核心 PCE", "if_bad": "Fed 升息預期強化"},
+      {"date": "01/27", "event": "FOMC", "if_bad": "確認鷹派路線"}
+    ],
+    "threshold_to_bear": {
+      "spy": "$623 (-20% from ATH $779)",
+      "qqq": "$608 (-20% from ATH $760) → 目前 $632, 只差 $24 / -3.8%"
+    }
+  }
+}
