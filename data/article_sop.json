@@ -1,5 +1,5 @@
 {
-  "version": "2.1",
+  "version": "2.2",
   "updated": "2026-12-15",
   "title": "StockIQ 日報/專題文章生成 SOP",
   "description": "品質工程驅動的市場分析文章標準作業程序",
@@ -342,6 +342,11 @@
       "name": "日期錯誤",
       "description": "把週末/假日寫成交易日",
       "fix": "所有日期必須驗證是交易日（Python: pandas.tseries.offsets.BDay）"
+    },
+    {
+      "name": "個股推論板塊",
+      "description": "幾檔個股漲就說板塊輪動，沒用 ETF 驗證",
+      "fix": "用 SMH/IGV 等板塊 ETF 交叉驗證"
     }
   ],
   "evidence_chain_rules": {
@@ -407,5 +412,78 @@
       "量能確認：有量的跌 vs 無量的跌",
       "領跌板塊 vs 逆漲板塊 → 資金去哪了"
     ]
+  },
+  "methodology": {
+    "dispersion": {
+      "definition": "20 檔供應鏈標的日漲跌幅的標準差",
+      "tickers": [
+        "NVDA",
+        "AMD",
+        "AVGO",
+        "QCOM",
+        "TSM",
+        "AMAT",
+        "LRCX",
+        "ASML",
+        "MU",
+        "SNDK",
+        "DELL",
+        "SMCI",
+        "META",
+        "MSFT",
+        "CRM",
+        "DDOG",
+        "SNOW",
+        "NOW",
+        "CEG",
+        "VST"
+      ],
+      "thresholds": {
+        "systemic": {
+          "range": "< 2.0%",
+          "meaning": "全面殺/漲，高相關性"
+        },
+        "mixed": {
+          "range": "2.0-3.0%",
+          "meaning": "偏系統性但有分歧"
+        },
+        "dispersed": {
+          "range": "> 3.0%",
+          "meaning": "分散/選股市場"
+        }
+      },
+      "calibration_data": {
+        "12/10 全面殺": "avg -4.8%, std 2.5%",
+        "12/11 分歧反彈": "avg +0.2%, std 4.7%",
+        "12/14 分散下跌": "avg -0.8%, std 3.2%"
+      },
+      "note": "僅 3 天校準數據，需持續累積驗證"
+    },
+    "panic_indicators": {
+      "volume": {
+        "threshold": "> 1.5x 20日均量",
+        "source": "經驗值，未正式回測"
+      },
+      "vix_jump": {
+        "threshold": "> +3 單日變化",
+        "source": "經驗值，恐慌日通常 +5~10"
+      }
+    },
+    "rotation_verification": {
+      "rule": "個股漲不代表板塊輪動，必須用 ETF 交叉驗證",
+      "example": "DDOG +6.4% 但 IGV -1.12% → 個股消息不是板塊輪動",
+      "etfs": {
+        "SMH": "半導體",
+        "IGV": "軟體",
+        "XLK": "科技",
+        "XLF": "金融",
+        "XLU": "公用事業",
+        "XLP": "消費必需品"
+      }
+    },
+    "timezone": {
+      "rule": "每個日期標時區",
+      "format": "12/18 MU 財報盤後 (美東) → 台北 12/19 凌晨"
+    }
   }
 }
