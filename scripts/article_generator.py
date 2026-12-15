@@ -9,6 +9,12 @@ import json, os, sys, requests, base64, re
 from datetime import datetime
 
 CLAUDE_API_KEY = os.environ.get('CLAUDE_API_KEY', '')
+if not CLAUDE_API_KEY:
+    _key_path = '/data/.openclaw/secrets/claude_api_key'
+    if os.path.exists(_key_path):
+        with open(_key_path) as _f:
+            CLAUDE_API_KEY = _f.read().strip()
+
 GH_TOKEN = os.environ.get('GH_TOKEN', '')
 REPO = 'smartlife-calendar/AI-Investment-HQ'
 BRANCH = 'gh-pages'
@@ -250,12 +256,27 @@ li{{margin:4px 0;color:#374151}}
 
 def publish_article(html, filename):
     """Push article to gh-pages."""
+    # Always save locally
+    os.makedirs('/data/workspace/blog', exist_ok=True)
+    with open(f'/data/workspace/blog/{filename}', 'w') as f:
+        f.write(html)
+    
     if not GH_TOKEN:
-        # Save locally only
-        os.makedirs('/data/workspace/blog', exist_ok=True)
-        with open(f'/data/workspace/blog/{filename}', 'w') as f:
-            f.write(html)
-        print(f"✅ Saved locally: blog/{filename}")
+        # Git push fallback
+        import subprocess
+        try:
+            subprocess.run(['git', 'add', f'blog/{filename}'],
+                          cwd='/data/workspace', capture_output=True, timeout=10)
+            subprocess.run(['git', 'commit', '-m', f'📝 Daily intelligence: {filename}'],
+                          cwd='/data/workspace', capture_output=True, timeout=15)
+            result = subprocess.run(['git', 'push', 'origin', 'gh-pages'],
+                                   cwd='/data/workspace', capture_output=True, text=True, timeout=30)
+            if result.returncode == 0:
+                print(f"✅ Published (git push): blog/{filename}")
+            else:
+                print(f"⚠️ Git push failed: {result.stderr[:100]}")
+        except Exception as e:
+            print(f"⚠️ Git push error: {e}")
         return True
     
     headers = {'Authorization': f'token {GH_TOKEN}'}

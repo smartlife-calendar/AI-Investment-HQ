@@ -828,7 +828,12 @@ def generate_narrative(context, contradictions, fmea_items, tracker, spc_data):
         r = req_lib.post('https://api.anthropic.com/v1/messages',
                         headers=headers, json=payload, timeout=90)
         if r.status_code == 200:
-            text = r.json()['content'][0]['text'].strip()
+            resp_data = r.json()
+            text = ''
+            for block in resp_data.get('content', []):
+                if isinstance(block, dict) and block.get('type') == 'text':
+                    text += block.get('text', '')
+            text = text.strip()
             text = re.sub(r'^```html?\s*', '', text)
             text = re.sub(r'\s*```$', '', text)
             for word in BANNED_WORDS:

@@ -797,29 +797,51 @@ footer{{text-align:center;padding:30px 20px;color:#94a3b8;font-size:12px}}
 <footer>© 2026 StockIQ · 報表交付管理系統 v3</footer>
 </body></html>'''
 
-    # Push
-    if not GH_TOKEN:
-        print("⚠️ No GH_TOKEN, skipping push")
-        return
-    
+    # Push - try GH API first, fall back to git push
     for path, content in [
         ('delivery.html', html),
         ('data/delivery_status.json', json.dumps(results, indent=2, ensure_ascii=False)),
     ]:
-        api_url = f'{API}/contents/{path}'
-        r = requests.get(api_url, headers=HEADERS, params={'ref': BRANCH})
-        sha = r.json().get('sha') if r.status_code == 200 else None
-        
-        encoded = base64.b64encode(content.encode('utf-8')).decode('utf-8')
-        payload = {'message': f'📋 Delivery audit {results["timestamp"][:10]}', 'content': encoded, 'branch': BRANCH}
-        if sha:
-            payload['sha'] = sha
-        
-        r = requests.put(api_url, headers=HEADERS, json=payload)
-        if r.status_code in (200, 201):
-            print(f"  ✅ Pushed {path}")
-        else:
-            print(f"  ❌ Failed {path}: {r.status_code}")
+        local = os.path.join('/data/workspace', path)
+        os.makedirs(os.path.dirname(local), exist_ok=True)
+        with open(local, 'w') as f:
+            f.write(content)
+    
+    if GH_TOKEN:
+        for path, content in [
+            ('delivery.html', html),
+            ('data/delivery_status.json', json.dumps(results, indent=2, ensure_ascii=False)),
+        ]:
+            api_url = f'{API}/contents/{path}'
+            r = requests.get(api_url, headers=HEADERS, params={'ref': BRANCH})
+            sha = r.json().get('sha') if r.status_code == 200 else None
+            
+            encoded = base64.b64encode(content.encode('utf-8')).decode('utf-8')
+            payload = {'message': f'📋 Delivery audit {results["timestamp"][:10]}', 'content': encoded, 'branch': BRANCH}
+            if sha:
+                payload['sha'] = sha
+            
+            r = requests.put(api_url, headers=HEADERS, json=payload)
+            if r.status_code in (200, 201):
+                print(f"  ✅ Pushed {path} (API)")
+            else:
+                print(f"  ❌ Failed {path}: {r.status_code}")
+    else:
+        # Git push fallback
+        import subprocess
+        try:
+            subprocess.run(['git', 'add', 'delivery.html', 'data/delivery_status.json'],
+                          cwd='/data/workspace', capture_output=True, timeout=10)
+            subprocess.run(['git', 'commit', '-m', f'📋 Delivery audit {results["timestamp"][:10]}'],
+                          cwd='/data/workspace', capture_output=True, timeout=15)
+            result = subprocess.run(['git', 'push', 'origin', 'gh-pages'],
+                                   cwd='/data/workspace', capture_output=True, text=True, timeout=30)
+            if result.returncode == 0:
+                print("  ✅ Pushed via git")
+            else:
+                print(f"  ⚠️ Git push failed: {result.stderr[:100]}")
+        except Exception as e:
+            print(f"  ⚠️ Git push error: {e}")
 
 
 if __name__ == '__main__':
