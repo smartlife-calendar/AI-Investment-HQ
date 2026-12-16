@@ -153,7 +153,7 @@
                         var colors = {'STRONG_BULL':'#16a34a','BULL':'#22c55e','NEUTRAL':'#eab308','CAUTION':'#f97316','BEAR':'#dc2626'};
                         el.style.color = colors[m.regime] || '#64748b';
                         el.textContent = m.regime_zh || m.regime;
-                        if (det) det.textContent = (m.action_note || '').slice(0,30) + ' → 點擊查看詳情';
+                        if (det) det.textContent = (m.action_note || '全面防守，現金為王，等待反轉').slice(0,30);
                     }
                 }
             } catch(e) {}
@@ -169,7 +169,8 @@
                         var ret = last.return_pct || 0;
                         el.style.color = ret >= 0 ? '#16a34a' : '#dc2626';
                         el.textContent = '$' + (last.nav||0).toLocaleString() + ' (' + (ret>=0?'+':'') + ret.toFixed(1) + '%)';
-                        if (det) det.textContent = '持倉 ' + (p.positions||[]).length + ' 檔 · 勝率 ' + ((p.stats||{}).win_rate||0).toFixed(0) + '% → 點擊查看';
+                        var posCount = Array.isArray(p.positions) ? p.positions.length : Object.keys(p.positions||{}).length;
+                        if (det) det.textContent = '持倉 ' + posCount + ' 檔 · 勝率 ' + ((p.stats||{}).win_rate||0).toFixed(0) + '%';
                     }
                 }
             } catch(e) {}
@@ -336,7 +337,7 @@
 
     <!-- Market Regime + Paper Portfolio Summary (今日總覽) -->
     <div id="todayWidgets" class="max-w-5xl mx-auto mt-3 px-4" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-        <div id="regimeSummaryWidget" style="background:white;border-radius:12px;padding:14px;box-shadow:0 1px 3px rgba(0,0,0,0.08);border:1px solid #e2e8f0;cursor:pointer" onclick="showTab('smart')">
+        <div id="regimeSummaryWidget" style="background:white;border-radius:12px;padding:14px;box-shadow:0 1px 3px rgba(0,0,0,0.08);border:1px solid #e2e8f0;cursor:pointer" onclick="showTab('smart');setTimeout(function(){var el=document.getElementById('smartSection');if(el)el.scrollIntoView({behavior:'smooth'})},100)">
             <div style="font-size:11px;color:#94a3b8;margin-bottom:4px">🐂🐻 市場體制</div>
             <div id="regimeSummaryText" style="font-size:16px;font-weight:700;color:#64748b">載入中...</div>
             <div id="regimeSummaryDetail" style="font-size:11px;color:#94a3b8;margin-top:4px"></div>
