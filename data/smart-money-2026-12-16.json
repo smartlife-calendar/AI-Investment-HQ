@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-16",
+  "generated_at": "2026-12-16T08:36:14.083527+08:00",
+  "filter": "vol_ratio >= 2.0",
+  "count": 2,
+  "stocks": [
+    {
+      "symbol": "PFE",
+      "name": "Pfizer, Inc.",
+      "price": 26.59,
+      "change_pct": -4.9,
+      "vol_ratio": 3.0,
+      "volume": 99470187,
+      "avg_volume": 33156729
+    },
+    {
+      "symbol": "ORCL",
+      "name": "Oracle Corporation",
+      "price": 108.32,
+      "change_pct": 9.86,
+      "vol_ratio": 2.8,
+      "volume": 97704234,
+      "avg_volume": 34894369
+    }
+  ]
+}
