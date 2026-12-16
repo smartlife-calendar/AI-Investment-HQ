@@ -88,7 +88,7 @@
       {
         "operator": "APLD",
         "investment_b": "33-39",
-        "capacity_gw": 0.30,
+        "capacity_gw": 0.3,
         "status": "監控中"
       },
       {
@@ -108,9 +108,18 @@
       "long_run_rate": "3.2% → 3.4% (地板墊高)",
       "warsh_stance": "金融條件「稱不上緊」，不會因股市下跌停止升息",
       "scenarios": {
-        "A_2hikes": {"probability_pct": 50, "terminal_rate": "4.50-4.75%"},
-        "B_3hikes": {"probability_pct": 30, "terminal_rate": "5.00%"},
-        "C_credit_crisis_stop": {"probability_pct": 20, "note": "信用危機迫使提前停"}
+        "A_2hikes": {
+          "probability_pct": 50,
+          "terminal_rate": "4.50-4.75%"
+        },
+        "B_3hikes": {
+          "probability_pct": 30,
+          "terminal_rate": "5.00%"
+        },
+        "C_credit_crisis_stop": {
+          "probability_pct": 20,
+          "note": "信用危機迫使提前停"
+        }
       }
     },
     "avgo_residual_guarantees": {
@@ -158,7 +167,17 @@
       "晶片商表外擔保 (AVGO $500B, NVDA $6,000B+)",
       "供應鏈 2027-2028 營收/獲利下修"
     ],
-    "directly_impacted_tickers": ["CAT", "GEV", "VRT", "BE", "NVDA", "CRWV", "NBIS", "IREN", "AVGO"]
+    "directly_impacted_tickers": [
+      "CAT",
+      "GEV",
+      "VRT",
+      "BE",
+      "NVDA",
+      "CRWV",
+      "NBIS",
+      "IREN",
+      "AVGO"
+    ]
   },
   "avgo_financials": {
     "fy2026_q4": {
@@ -195,7 +214,11 @@
       "implied": "折現率 10%, FY2028 達標, 之後 3-4% 成長"
     },
     "supply_chain_signals": {
-      "bottlenecks": ["晶圓", "記憶體", "載板"],
+      "bottlenecks": [
+        "晶圓",
+        "記憶體",
+        "載板"
+      ],
       "scale_up_timing": "2027H2 開始，2028 確定成長",
       "intra_rack": "仍以銅為主 (CPO 偏保守)",
       "xpu_vs_gpu": "分化而非取代，5家客戶各需客製"
@@ -247,7 +270,10 @@
       "note": "6 個月 supply — 創紀錄但來不及",
       "nuclear_restart": {
         "capacity_gw": 2.25,
-        "backers": ["Microsoft", "Google"],
+        "backers": [
+          "Microsoft",
+          "Google"
+        ],
         "note": "3 座核電廠重啟"
       },
       "google_constellation": {
@@ -269,12 +295,36 @@
   "global_expansion": {
     "summary": "Sovereign AI 推動全球擴張，但多數還在紙上",
     "regions": [
-      {"region": "日本", "data": "村田 $12.6B DC 投資 + SB Energy 軟銀", "stage": "建設中"},
-      {"region": "以色列", "data": "加速 DC 建設", "stage": "建設中"},
-      {"region": "希臘", "data": "雅典 DC boom，居民反對", "stage": "建設中"},
-      {"region": "沙烏地/UAE", "data": "Sovereign AI 投資", "stage": "規劃中"},
-      {"region": "印度", "data": "GW 級公告多但實際運營落差大", "stage": "公告 >> 實際"},
-      {"region": "東南亞", "data": "馬來西亞/印尼 DC 熱潮", "stage": "建設中"}
+      {
+        "region": "日本",
+        "data": "村田 $12.6B DC 投資 + SB Energy 軟銀",
+        "stage": "建設中"
+      },
+      {
+        "region": "以色列",
+        "data": "加速 DC 建設",
+        "stage": "建設中"
+      },
+      {
+        "region": "希臘",
+        "data": "雅典 DC boom，居民反對",
+        "stage": "建設中"
+      },
+      {
+        "region": "沙烏地/UAE",
+        "data": "Sovereign AI 投資",
+        "stage": "規劃中"
+      },
+      {
+        "region": "印度",
+        "data": "GW 級公告多但實際運營落差大",
+        "stage": "公告 >> 實際"
+      },
+      {
+        "region": "東南亞",
+        "data": "馬來西亞/印尼 DC 熱潮",
+        "stage": "建設中"
+      }
     ]
   },
   "ai_application_revenue": {
@@ -287,13 +337,35 @@
       "goldman_question": "高盛: 需 $3,000B AI 營收支撐 2026-2027 capex"
     },
     "frontier_labs": [
-      {"company": "Anthropic", "arr_b": 65, "as_of": "2026-07", "trend": "爆炸性成長", "note": "已上市。Nscale 和 SPV 融資的算力客戶"},
-      {"company": "OpenAI", "note": "ARR 比目標低 $20B, year-end push 衝刺中", "trend": "落後目標"}
+      {
+        "company": "Anthropic",
+        "arr_b": 65,
+        "as_of": "2026-07",
+        "trend": "爆炸性成長",
+        "note": "已上市。Nscale 和 SPV 融資的算力客戶"
+      },
+      {
+        "company": "OpenAI",
+        "note": "ARR 比目標低 $20B, year-end push 衝刺中",
+        "trend": "落後目標"
+      }
     ],
     "ai_native_apps": [
-      {"company": "Canva", "users_m": 260, "revenue_b": 3.5},
-      {"company": "Lovable", "arr_m": 600, "category": "AI coding"},
-      {"company": "Cursor/Windsurf", "category": "AI coding", "note": "快速成長"}
+      {
+        "company": "Canva",
+        "users_m": 260,
+        "revenue_b": 3.5
+      },
+      {
+        "company": "Lovable",
+        "arr_m": 600,
+        "category": "AI coding"
+      },
+      {
+        "company": "Cursor/Windsurf",
+        "category": "AI coding",
+        "note": "快速成長"
+      }
     ],
     "enterprise_ai": {
       "gartner_agentic_b": 234,
@@ -314,7 +386,17 @@
     }
   },
   "neocloud_ecosystem": {
-    "players": ["CoreWeave", "Nebius", "Lambda", "Crusoe", "Groq", "Nscale", "IREN", "APLD", "CORZ"],
+    "players": [
+      "CoreWeave",
+      "Nebius",
+      "Lambda",
+      "Crusoe",
+      "Groq",
+      "Nscale",
+      "IREN",
+      "APLD",
+      "CORZ"
+    ],
     "risk": "高度依賴舉債和募資。客戶簽多年租約但蓋廠和買 GPU 要先付。融資困難 → 停工",
     "nscale_detail": "IPO延後、凍結招聘、延遲付款、放棄 Anyscale $16.5B 收購",
     "nbis_risk": "傳聞賓州 AI 據點也在延遲",
@@ -330,21 +412,78 @@
     "key_question": "2028 是 AI 高原期? NVDA 和 AVGO 都對 2028 保守。大叔考慮 2027Q1 移倉到非AI/AI應用"
   },
   "latest_dc_stocks": [
-    {"ticker": "CEG", "desc": "核電(Constellation)", "price": 233.16, "change_pct": -3.78, "vol_ratio": 1.4},
-    {"ticker": "VST", "desc": "電力(Vistra)", "price": 131.62, "change_pct": -3.96, "vol_ratio": 1.2},
-    {"ticker": "EQIX", "desc": "Datacenter REIT", "price": 978.38, "change_pct": -3.66, "vol_ratio": 0.7},
-    {"ticker": "DLR", "desc": "Datacenter REIT", "price": 161.8, "change_pct": -5.14, "vol_ratio": 1.3},
-    {"ticker": "VRT", "desc": "冷卻/電力管理(Vertiv)", "price": 170.46, "change_pct": -7.87, "vol_ratio": 1.0},
-    {"ticker": "CAT", "desc": "天然氣發電設備+融資", "note": "Nscale 雙重曝險: 訂單+債權"},
-    {"ticker": "GEV", "desc": "電力設備", "note": "Neocloud backlog 品質風險"},
-    {"ticker": "BE", "desc": "燃料電池/微電網", "note": "季報承認 neocloud 信用風險"}
+    {
+      "ticker": "CEG",
+      "desc": "核電(Constellation)",
+      "price": 242.28,
+      "change_pct": 2.79,
+      "vol_ratio": 1.0
+    },
+    {
+      "ticker": "VST",
+      "desc": "電力(Vistra)",
+      "price": 129.42,
+      "change_pct": 1.43,
+      "vol_ratio": 0.8
+    },
+    {
+      "ticker": "EQIX",
+      "desc": "Datacenter REIT",
+      "price": 1020.18,
+      "change_pct": 4.27,
+      "vol_ratio": 1.3
+    },
+    {
+      "ticker": "DLR",
+      "desc": "Datacenter REIT",
+      "price": 164.79,
+      "change_pct": 2.43,
+      "vol_ratio": 1.1
+    },
+    {
+      "ticker": "VRT",
+      "desc": "冷卻/電力管理(Vertiv)",
+      "price": 168.22,
+      "change_pct": -1.38,
+      "vol_ratio": 1.0
+    }
   ],
   "latest_ai_stocks": [
-    {"ticker": "CRM", "desc": "Salesforce(Agentforce)", "price": 169.42, "change_pct": -3.06, "vol_ratio": 1.4},
-    {"ticker": "NOW", "desc": "ServiceNow(AI)", "price": 79.95, "change_pct": -4.8, "vol_ratio": 1.2},
-    {"ticker": "PLTR", "desc": "Palantir(AI平台)", "price": 180.87, "change_pct": -4.0, "vol_ratio": 1.1},
-    {"ticker": "SNOW", "desc": "Snowflake(AI數據)", "price": 279.39, "change_pct": -4.4, "vol_ratio": 1.2},
-    {"ticker": "DDOG", "desc": "Datadog(監控)", "price": 174.41, "change_pct": -5.64, "vol_ratio": 0.9}
+    {
+      "ticker": "CRM",
+      "desc": "Salesforce(AI Agent)",
+      "price": 161.1,
+      "change_pct": -2.07,
+      "vol_ratio": 1.1
+    },
+    {
+      "ticker": "NOW",
+      "desc": "ServiceNow(AI)",
+      "price": 77.27,
+      "change_pct": -0.92,
+      "vol_ratio": 0.7
+    },
+    {
+      "ticker": "PLTR",
+      "desc": "Palantir(AI平台)",
+      "price": 177.96,
+      "change_pct": 1.18,
+      "vol_ratio": 0.8
+    },
+    {
+      "ticker": "SNOW",
+      "desc": "Snowflake(AI數據)",
+      "price": 281.93,
+      "change_pct": 1.38,
+      "vol_ratio": 0.5
+    },
+    {
+      "ticker": "DDOG",
+      "desc": "Datadog(監控)",
+      "price": 187.03,
+      "change_pct": 6.27,
+      "vol_ratio": 0.8
+    }
   ],
-  "last_price_update": "2026-12-11T03:23:30Z"
+  "last_price_update": "2026-12-15T22:01:14Z"
 }

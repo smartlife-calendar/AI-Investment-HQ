@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-01",
+  "heat": {
+    "AI": {
+      "topic_zh": "AI/人工智慧",
+      "articles": 200,
+      "sources": 126,
+      "bullish": 2,
+      "bearish": 11,
+      "consensus": "bearish",
+      "tickers": [
+        "NVDA",
+        "AMD",
+        "MSFT",
+        "GOOG",
+        "META",
+        "AMZN",
+        "CRWV",
+        "SMCI",
+        "VRT"
+      ],
+      "sample_headlines": [
+        "NYU Launches Faculty-led Artificial Intelligence Institute to Accelerate Research and Lead in Development of AI - New York University",
+        "Artificial intelligence fears and profits play yin-and-yang roles in California politics - CalMatters",
+        "Using Artificial Intelligence Is Not Enough: Latin America and the Caribbean Must Appropriate its Value to Overcome Development Traps - Comisión Económica para América Latina y el Caribe"
+      ]
+    },
+    "robotics": {
+      "topic_zh": "機器人",
+      "articles": 200,
+      "sources": 124,
+      "bullish": 18,
+      "bearish": 4,
+      "consensus": "bullish",
+      "tickers": [
+        "TSLA",
+        "NVDA",
+        "ISRG",
+        "ROK",
+        "ABB",
+        "FANUY"
+      ],
+      "sample_headlines": [
+        "A new form of memory helps robots learn complex skills - MIT News",
+        "Top 10 robotics stories of November 2026 - The Robot Report",
+        "China restricts exports of humanoid robots — and underlying tech - CNBC"
+      ]
+    },
+    "semiconductor": {
+      "topic_zh": "半導體",
+      "articles": 164,
+      "sources": 109,
+      "bullish": 18,
+      "bearish": 28,
+      "consensus": "mixed",
+      "tickers": [
+        "TSM",
+        "INTC",
+        "NVDA",
+        "AMD",
+        "ASML",
+        "AMAT",
+        "LRCX",
+        "KLAC"
+      ],
+      "sample_headlines": [
+        "What’s next for semiconductor manufacturing in Europe? - Hitachi Global",
+        "Semiconductor-induced gap states for hole doping in two-dimensional p-type semiconductors - Nature",
+        "Edge AI expands Asia’s semiconductor opportunities - Jon Peddie"
+      ]
+    },
+    "japan_ai": {
+      "topic_zh": "日本AI/半導體",
+      "articles": 76,
+      "sources": 53,
+      "bullish": 10,
+      "bearish": 4,
+      "consensus": "bullish",
+      "tickers": [
+        "SFTBY",
+        "9984.T",
+        "TSM",
+        "NVDA",
+        "8035.T",
+        "6857.T"
+      ],
+      "sample_headlines": [
+        "Japan’s Defense AI Vision Puts Human Judgment to the Test - The Diplomat – Asia-Pacific Current Affairs Magazine",
+        "Silicon Valley Humanoid Robot Summit Kicks Off; Japan AI Robotics Index Surges 10.32% in a Week to Lead the World - BigGo Finance",
+        "AI encryption scare ebbs, but new security fears emerge - Japan Today"
+      ]
+    },
+    "tariff": {
+      "topic_zh": "關稅/貿易戰",
+      "articles": 168,
+      "sources": 128,
+      "bullish": 13,
+      "bearish": 16,
+      "consensus": "mixed",
+      "tickers": [
+        "SPY",
+        "QQQ",
+        "EEM",
+        "FXI"
+      ],
+      "sample_headlines": [
+        "Higher Deficits, Lower Tariff Revenue: Revisiting the CBO FY 2026 Baseline - Tax Foundation",
+        "Tariff-ied! – Tariff Stacking: Managing Multiple Duties and Mitigating Import Costs - Foley & Lardner LLP",
+        "Paper, plastic groups respond to new tariff proposal - Packaging Dive"
+      ]
+    },
+    "rate_cut": {
+      "topic_zh": "降息/聯準會",
+      "articles": 100,
+      "sources": 85,
+      "bullish": 11,
+      "bearish": 85,
+      "consensus": "bearish",
+      "tickers": [
+        "TLT",
+        "IEF",
+        "SPY",
+        "QQQ",
+        "XLF"
+      ],
+      "sample_headlines": [
+        "Wall St brokerages expect Fed to raise rates in 2027 as inflation persists - Reuters",
+        "Medicare reimbursement rate is being cut again. AZ doctor says it hurts the entire healthcare system - KJZZ",
+        "House Bill 1308 Would Cut the State Sales Tax Rate in Half, to 3.125 Percent - The Texas Dispatch"
+      ]
+    }
+  }
+}
