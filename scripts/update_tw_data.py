@@ -1540,9 +1540,10 @@ def fetch_futures_institutional():
         return None
 
 
-def run():
+def run(quick=False):
     tw = datetime.now(TW_TZ)
-    print(f"🇹🇼 StockIQ Taiwan — {tw.strftime('%Y-%m-%d %H:%M')} 台灣時間")
+    mode = " (快速模式)" if quick else ""
+    print(f"🇹🇼 StockIQ Taiwan{mode} — {tw.strftime('%Y-%m-%d %H:%M')} 台灣時間")
     
     # ── Step 1: TWSE batch data ──
     print("\n=== TWSE 上市股票 ===")
@@ -1676,7 +1677,8 @@ def run():
     # TPEx company info (櫃買) — skipped
     
     # ── Step 6: Yahoo deep scan (rotating 250/run + cache) ──
-    print("\n=== Yahoo 深度掃描 (輪替250+快取) ===")
+    scan_limit = 100 if quick else 250
+    print(f"\n=== Yahoo 深度掃描 (輪替{scan_limit}+快取) ===")
     t0 = time.time()
     
     # Load cache
@@ -1707,7 +1709,7 @@ def run():
     for code in all_codes:
         if code not in scan_codes:
             scan_codes.append(code)
-        if len(scan_codes) >= 250:
+        if len(scan_codes) >= scan_limit:
             break
     
     def _fetch_yahoo(code):
@@ -1978,6 +1980,11 @@ def run():
         no_mcap = [s for s in signals if not s.get("yahoo", {}).get("mcap_b")]
         # All listed stocks for MA analysis
         all_tickers = [f"{s['code']}.TW" for s in signals if s.get("market", "上市") == "上市"]
+        if quick:
+            # Quick mode: only top 200 by score for MA scan
+            top_codes = set(s['code'] for s in sorted(signals, key=lambda x: abs(x.get('score', 0)), reverse=True)[:200])
+            all_tickers = [t for t in all_tickers if t.replace('.TW', '') in top_codes]
+            print(f"  ⚡ 快速模式: 只掃 {len(all_tickers)} 檔 (top 200 by score)")
         
         ma_status = {}
         # Download in batches of 50
@@ -2086,6 +2093,9 @@ def run():
     print("\n=== 價格區間 (BUY/WATCH) ===")
     t0 = time.time()
     price_targets = [s for s in signals if s["action"] in ("BUY", "WATCH")]
+    if quick and len(price_targets) > 50:
+        price_targets = sorted(price_targets, key=lambda x: abs(x.get('score', 0)), reverse=True)[:50]
+        print(f"  ⚡ 快速模式: 只算 top 50 (共 {len(price_targets)} 支)")
     
     def _fetch_levels(sig):
         levels = compute_price_levels(sig["code"], sig.get("market", "上市"))
@@ -2715,18 +2725,42 @@ def run():
         f.write(tw_json)
     print(f"  ✅ Local: {local_path} ({len(tw_json)//1024}KB)")
     
-    # Try GitHub API push (may fail without GH_TOKEN)
-    try:
-        sha = gh_put("tw/data/tw_signals.json", tw_json, f"TW signals {tw.strftime('%Y/%m/%d')}")
-        print(f"  ✅ GitHub API: tw/data/tw_signals.json → {sha}")
-    except Exception as e:
-        print(f"  ⚠️ GitHub API failed ({e}), use git push instead")
+    # Try GitHub API push, fall back to git push
+    pushed = False
+    if GH_TOKEN:
+        try:
+            sha = gh_put("tw/data/tw_signals.json", tw_json, f"TW signals {tw.strftime('%Y/%m/%d')}")
+            print(f"  ✅ GitHub API: tw/data/tw_signals.json → {sha}")
+            pushed = True
+        except Exception as e:
+            print(f"  ⚠️ GitHub API failed ({e}), trying git push")
+    
+    if not pushed:
+        import subprocess
+        try:
+            subprocess.run(['git', 'add', 'tw/data/tw_signals.json'],
+                          cwd=os.path.dirname(os.path.dirname(__file__)),
+                          capture_output=True, timeout=10)
+            subprocess.run(['git', 'commit', '-m', f'TW signals {tw.strftime("%Y/%m/%d")}'],
+                          cwd=os.path.dirname(os.path.dirname(__file__)),
+                          capture_output=True, timeout=15)
+            result = subprocess.run(['git', 'push', 'origin', 'gh-pages'],
+                                   cwd=os.path.dirname(os.path.dirname(__file__)),
+                                   capture_output=True, text=True, timeout=30)
+            if result.returncode == 0:
+                print("  ✅ Pushed via git")
+            else:
+                print(f"  ⚠️ Git push failed: {result.stderr[:100]}")
+        except Exception as e:
+            print(f"  ⚠️ Git push error: {e}")
     
     return output
 
 
 if __name__ == "__main__":
-    run()
+    import sys
+    quick_mode = '--quick' in sys.argv or '-q' in sys.argv
+    run(quick=quick_mode)
 
 
 
