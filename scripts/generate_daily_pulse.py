@@ -1324,6 +1324,12 @@ def main():
     html = wrap_html(today, title, body_html, charts_html, stats)
     filename = f'{today}-pulse.html'
     
+    # Safety: don't overwrite existing article unless --force
+    existing_path = os.path.join('/data/workspace/blog', filename)
+    if os.path.exists(existing_path) and '--force' not in sys.argv:
+        print(f'  ⚠️ {filename} 已存在，跳過覆蓋 (用 --force 強制)')
+        return
+    
     gh_put(f'blog/{filename}', html, f'📡 {title}')
     update_articles_json(today, title, filename, 'pulse')
     git_push(f'📡 市場脈搏 {today}: {title} (品質分數: {score:.0f})')
