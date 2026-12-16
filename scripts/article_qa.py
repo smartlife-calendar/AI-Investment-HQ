@@ -312,10 +312,79 @@ class ArticleQA:
             self._pass('禁用詞', '無禁用詞')
     
     # ========================================
+    # 11. 標題 vs 內文一致性
+    # ========================================
+    def check_title_consistency(self):
+        """標題敘述是否與內文事實矛盾"""
+        title_lower = self.title.lower()
+        
+        # Detect claim patterns in title
+        bullish_title = any(w in self.title for w in ['反彈', '大漲', '噴出', '飆', '翻多'])
+        
+        if bullish_title:
+            # Check if the stocks implied in title actually went up
+            # Extract ticker mentions from title
+            title_tickers = re.findall(r'([A-Z]{2,5})', self.title)
+            for ticker in title_tickers:
+                # Find this ticker's change in body
+                pattern = rf'{ticker}\s*[^+\-\d]*?(-\d+\.?\d*%)'
+                neg_match = re.search(pattern, self.text)
+                if neg_match:
+                    self._fail('標題一致',
+                        f'標題暗示上漲但 {ticker} 實際 {neg_match.group(1)}',
+                        deduct=15,
+                        suggestion='標題不能跟內文事實矛盾，讀者會覺得被騙')
+                    return
+        
+        self._pass('標題一致', '標題與內文方向一致')
+    
+    # ========================================
+    # 12. SPY vs S&P 500 指數混淆
+    # ========================================
+    def check_spy_index_confusion(self):
+        """SPY 價格 (~700) 和 S&P 500 指數 (~6900) 不能混用"""
+        # SPY is ~$697, S&P 500 index is ~6,900
+        spy_mentions = re.findall(r'SPY\s*[\$]?\s*([\d,]+\.?\d*)', self.text)
+        for val in spy_mentions:
+            num = float(val.replace(',', ''))
+            if num > 2000:  # This is S&P 500 index, not SPY ETF
+                self._fail('SPY混淆',
+                    f'SPY 後面接 {val}，這是 S&P 500 指數點位不是 SPY 價格',
+                    deduct=15,
+                    suggestion='SPY ~$697 是 ETF 價格，S&P 500 ~6,900 是指數。不要混用')
+                return
+        self._pass('SPY混淆', 'SPY/S&P 500 使用正確')
+    
+    # ========================================
+    # 13. 系統自言自語洩漏
+    # ========================================
+    def check_system_leak(self):
+        """系統內部校正語不該出現在文章裡"""
+        leak_patterns = [
+            (r'來源日期不一致', '查證結果不該直接印出來'),
+            (r'系統.*校正', '系統內部語言'),
+            (r'相差剛好.*等於日變動', '內部校正說明'),
+            (r'應是.*的差異', '推測語句不該面對讀者'),
+            (r'給你的備註', '內部備註洩漏'),
+            (r'待驗證.*查證', '內部待辦'),
+        ]
+        for pattern, reason in leak_patterns:
+            if re.search(pattern, self.text):
+                self._fail('系統洩漏',
+                    f'「{re.search(pattern, self.text).group()[:30]}」— {reason}',
+                    deduct=10,
+                    suggestion='查證完寫一個確定的數字，不要把過程印出來')
+                return
+        self._pass('系統洩漏', '無系統內部語言洩漏')
+    
+    # ========================================
     # Run all checks
     # ========================================
     def run(self):
         self.check_title_delivers()
+        self.check_title_consistency()
+        self.check_spy_index_confusion()
+        self.check_system_leak()
         self.check_evidence_chain()
         self.check_trigger_vs_structural()
         self.check_action_items()
