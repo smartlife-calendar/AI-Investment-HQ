@@ -799,10 +799,20 @@ def generate_narrative(context, contradictions, fmea_items, tracker, spc_data):
 - 兩件事同時發生 ≠ 因果。要有來源。
 - 新聞來源用 <small> 標籤引用
 
+=== 發佈前檢查清單（違反任何一條 = 重寫）===
+1. 標題承諾 = 內文事實：標題說「反彈」→ 文中必須有反彈數據。標題跟內文矛盾，讀者第一秒就走。
+2. SPY (~$697) 是 ETF 價格，S&P 500 (~6,900) 是指數。兩個不能混用。
+3. 日期必須是交易日：12/20 是週日、12/21 是週一。先查日曆。
+4. 查證後寫結果，不寫過程：「12/17 和 12/18 兩個日期，以公司公告為準」是系統語。查完寫一個就好。
+5. VIX 只留一個收盤值。兩個讀數之間的校正推理不該面對讀者。
+6. 行動建議不寫具體 %：「減碼 50%」「倉位 20%」跟免責聲明矛盾。用「逐步」「適度」「在自己可承受範圍」。
+7. 結尾不能截斷：每個段落、每個句子必須完整。逗號後面一定有下文。
+8. 不要把「資料備註」或數據不一致說明印在文章裡。查完再發。
+
 === 禁止 ===
 {', '.join(BANNED_WORDS)}
 不要列清單式分類報表。不要流水帳。不要「首先/其次/再者」。
-不要放任何內部備註、用戶原始訊息、截圖說明。
+不要放任何內部備註、用戶原始訊息、截圖說明、資料備註。
 
 === 圖表標記 ===
 在你覺得該放圖表的位置寫標記（我會自動替換成SVG圖表）：
@@ -822,7 +832,7 @@ def generate_narrative(context, contradictions, fmea_items, tracker, spc_data):
         }
         payload = {
             'model': 'claude-sonnet-5-5',
-            'max_tokens': 4000,
+            'max_tokens': 6000,
             'messages': [{'role': 'user', 'content': prompt}],
         }
         r = req_lib.post('https://api.anthropic.com/v1/messages',
