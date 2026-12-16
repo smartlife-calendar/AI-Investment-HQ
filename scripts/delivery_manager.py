@@ -11,6 +11,11 @@ from datetime import datetime, timedelta
 from collections import defaultdict
 
 GH_TOKEN = os.environ.get('GH_TOKEN', '')
+if not GH_TOKEN:
+    _gt = '/data/.openclaw/secrets/gh_token'
+    if os.path.exists(_gt):
+        with open(_gt) as _gf:
+            GH_TOKEN = _gf.read().strip()
 REPO = 'smartlife-calendar/AI-Investment-HQ'
 BRANCH = 'gh-pages'
 HEADERS = {'Authorization': f'token {GH_TOKEN}'}

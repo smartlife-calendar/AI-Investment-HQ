@@ -7,6 +7,11 @@ from concurrent.futures import ThreadPoolExecutor
 
 TW_TZ = timezone(timedelta(hours=8))
 GH_TOKEN = os.environ.get("GH_TOKEN", "")
+if not GH_TOKEN:
+    _gt = '/data/.openclaw/secrets/gh_token'
+    if os.path.exists(_gt):
+        with open(_gt) as _gf:
+            GH_TOKEN = _gf.read().strip()
 API = "https://api.github.com/repos/smartlife-calendar/AI-Investment-HQ"
 GH_HEADERS = {"Authorization": f"token {GH_TOKEN}", "Accept": "application/vnd.github.v3+json"}
 

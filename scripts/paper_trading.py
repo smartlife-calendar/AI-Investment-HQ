@@ -28,6 +28,11 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from technical_signals import check_triple_signal, fetch_ohlcv_yahoo
 
 GH_TOKEN = os.environ.get("GH_TOKEN", "")
+if not GH_TOKEN:
+    _gt = '/data/.openclaw/secrets/gh_token'
+    if os.path.exists(_gt):
+        with open(_gt) as _gf:
+            GH_TOKEN = _gf.read().strip()
 REPO = "smartlife-calendar/AI-Investment-HQ"
 API = f"https://api.github.com/repos/{REPO}"
 GH_H = {"Authorization": f"token {GH_TOKEN}", "Accept": "application/vnd.github.v3+json"}
@@ -40,6 +45,9 @@ MAX_POSITION_PCT = 0.10
 # ATR 動態停損
 ATR_STOP_MULT = 2.0
 ATR_STOP_CAP = -0.15
+STOP_LOSS_DEFAULT = -0.08  # fallback if no ATR stop
+TAKE_PROFIT_T1 = 0.15     # +15% take profit (sell half)
+TAKE_PROFIT_T2 = 0.25     # +25% trailing stop activation
 ATR_T1_MULT = 3.0
 ATR_T1_CAP = 0.25
 TRAILING_STOP_FROM_PEAK = 0.12
@@ -368,7 +376,8 @@ def run():
     cooldown = portfolio.get("cooldown", {})
     audit = portfolio.get("audit_log", [])
     
-    print(f"\n  📊 Positions: {len(positions)}, Cash: ${cash:,.2f}, Regime: {regime}")
+    _regime_str = sp_regime.get('regime', '?')
+    print(f"\n  📊 Positions: {len(positions)}, Cash: ${cash:,.2f}, Regime: {_regime_str}")
     
     exits = []
     for sym, pos in list(positions.items()):
@@ -779,7 +788,7 @@ def run():
         "nav_return_pct": round(nav_return, 2),
         "cash": round(cash, 2),
         "positions_value": round(positions_value, 2),
-        "regime": regime,
+        "regime": sp_regime.get('regime', '?'),
         "last_updated": today,
     }
     

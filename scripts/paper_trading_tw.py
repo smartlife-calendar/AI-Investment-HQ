@@ -22,6 +22,11 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from technical_signals import check_triple_signal, fetch_ohlcv_yahoo
 
 GH_TOKEN = os.environ.get("GH_TOKEN", "")
+if not GH_TOKEN:
+    _gt = '/data/.openclaw/secrets/gh_token'
+    if os.path.exists(_gt):
+        with open(_gt) as _gf:
+            GH_TOKEN = _gf.read().strip()
 REPO = "smartlife-calendar/AI-Investment-HQ"
 API = f"https://api.github.com/repos/{REPO}"
 GH_H = {"Authorization": f"token {GH_TOKEN}", "Accept": "application/vnd.github.v3+json"}

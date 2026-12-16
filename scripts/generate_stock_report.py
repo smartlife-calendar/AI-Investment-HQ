@@ -24,6 +24,11 @@ from collections import defaultdict
 sys.path.insert(0, os.path.dirname(__file__))
 
 GH_TOKEN = os.environ.get("GH_TOKEN", "")
+if not GH_TOKEN:
+    _gt = '/data/.openclaw/secrets/gh_token'
+    if os.path.exists(_gt):
+        with open(_gt) as _gf:
+            GH_TOKEN = _gf.read().strip()
 ANTHROPIC_KEY = os.environ.get("CLAUDE_API_KEY") or os.environ.get("ANTHROPIC_API_KEY", "")
 if not ANTHROPIC_KEY:
     _kp = '/data/.openclaw/secrets/claude_api_key'
