@@ -858,6 +858,120 @@ def generate_narrative(context, contradictions, fmea_items, tracker, spc_data):
 
 
 # ============================================================
+# QA auto-fix loop
+# ============================================================
+
+def qa_auto_fix(body_html, title, max_retries=2):
+    """Run QA, if < 90 feed failures to Claude for auto-fix, repeat."""
+    from article_qa import ArticleQA
+    
+    for attempt in range(max_retries + 1):
+        qa = ArticleQA(body_html, title=title)
+        qa_score, qa_results = qa.run()
+        
+        label = f'(round {attempt+1})' if attempt > 0 else ''
+        print(f'  📋 QA gate {label}: {qa_score}/100')
+        
+        failures = []
+        for r in qa_results:
+            if r['status'] == '❌':
+                print(f'    ❌ [{r["category"]}] {r["issue"]}')
+                failures.append(f'❌ {r["category"]}: {r["issue"]}' + 
+                              (f' → {r["suggestion"]}' if r.get('suggestion') else ''))
+            elif r['status'] == '⚠️':
+                print(f'    ⚠️ [{r["category"]}] {r["issue"]}')
+                if r.get('deduct', 0) >= 5:
+                    failures.append(f'⚠️ {r["category"]}: {r["issue"]}' +
+                                  (f' → {r["suggestion"]}' if r.get('suggestion') else ''))
+        
+        if qa_score >= 90 or not failures or attempt >= max_retries:
+            if qa_score < 90 and attempt >= max_retries:
+                print(f'  ⚠️ QA {qa_score}/100 after {max_retries} fix attempts — publishing with warnings')
+            break
+        
+        if not CLAUDE_API_KEY:
+            print(f'  ⚠️ No API key for auto-fix')
+            break
+        
+        print(f'  🔧 Auto-fixing {len(failures)} issues...')
+        
+        fix_prompt = f"""以下是一篇已寫好的 StockIQ 市場分析文章。品質檢查發現了問題，請修正後回傳完整 HTML。
+
+=== 目前標題 ===
+{title}
+
+=== 目前文章 HTML ===
+{body_html}
+
+=== QA 發現的問題（必須全部修正）===
+{chr(10).join(failures)}
+
+=== 修正規則 ===
+1. 只修有問題的部分，不要改變文章結構和好的內容
+2. 標題如果跟內文矛盾，改標題讓它跟內文一致
+3. SPY (~$697) 是 ETF，S&P 500 (~6,900) 是指數，不能混用
+4. 日期必須是交易日（週一到週五）
+5. 系統內部語言（「來源日期不一致」「兩個讀數」「資料備註」）必須刪掉或改寫成讀者語言
+6. 行動建議不寫具體 %，用「適度」「逐步」「在自己可承受範圍」
+7. 每個句子必須完整，不能截斷
+8. 回傳格式：第一行是修正後的標題（純文字），然後空一行，然後是完整 HTML body
+
+不要加 ```html 標記。不要解釋修改了什麼。直接回傳。"""
+
+        try:
+            import requests as req_lib
+            headers = {
+                'x-api-key': CLAUDE_API_KEY,
+                'content-type': 'application/json',
+                'anthropic-version': '2023-06-01',
+            }
+            payload = {
+                'model': 'claude-sonnet-5-5',
+                'max_tokens': 6000,
+                'messages': [{'role': 'user', 'content': fix_prompt}],
+            }
+            r = req_lib.post('https://api.anthropic.com/v1/messages',
+                            headers=headers, json=payload, timeout=90)
+            if r.status_code == 200:
+                resp_data = r.json()
+                fixed = ''
+                for block in resp_data.get('content', []):
+                    if isinstance(block, dict) and block.get('type') == 'text':
+                        fixed += block.get('text', '')
+                fixed = fixed.strip()
+                fixed = re.sub(r'^```html?\s*', '', fixed)
+                fixed = re.sub(r'\s*```$', '', fixed)
+                
+                # Parse: first line = title, then blank, then HTML
+                lines = fixed.split('\n', 2)
+                if len(lines) >= 3:
+                    new_title = lines[0].strip()
+                    new_body = lines[2].strip() if lines[2].strip() else fixed
+                    # Sanity: new body should still have HTML tags
+                    if '<div' in new_body or '<p' in new_body:
+                        title = new_title
+                        body_html = new_body
+                        for word in BANNED_WORDS:
+                            if word in body_html:
+                                body_html = body_html.replace(word, '')
+                        print(f'  ✅ Auto-fix applied, new title: {title[:50]}')
+                    else:
+                        print(f'  ⚠️ Auto-fix response has no HTML, skipping')
+                        break
+                else:
+                    print(f'  ⚠️ Auto-fix response format unexpected, skipping')
+                    break
+            else:
+                print(f'  ⚠️ Auto-fix API error: {r.status_code}')
+                break
+        except Exception as e:
+            print(f'  ⚠️ Auto-fix error: {e}')
+            break
+    
+    return qa_score, body_html, title
+
+
+# ============================================================
 # Fallback narrative (when Claude unavailable)
 # ============================================================
 
@@ -1314,19 +1428,11 @@ def main():
     # Generate title
     title = generate_title(stories, contradictions, findings)
     
-    # QA gate (Muse-level checks)
+    # QA gate with auto-fix loop
+    qa_score = 0
     try:
         from article_qa import ArticleQA
-        qa = ArticleQA(body_html, title=title)
-        qa_score, qa_results = qa.run()
-        print(f'  📋 QA gate: {qa_score}/100')
-        for r in qa_results:
-            if r['status'] == '❌':
-                print(f'    ❌ [{r["category"]}] {r["issue"]}')
-            elif r['status'] == '⚠️':
-                print(f'    ⚠️ [{r["category"]}] {r["issue"]}')
-        if qa_score < 60:
-            print(f'  🔴 QA < 60 — article needs manual review before publish')
+        qa_score, body_html, title = qa_auto_fix(body_html, title)
     except Exception as e:
         print(f'  ⚠️ QA check skipped: {e}')
     
