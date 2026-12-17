@@ -378,13 +378,79 @@ class ArticleQA:
         self._pass('系統洩漏', '無系統內部語言洩漏')
     
     # ========================================
+    # 14. 同股數字一致性
+    # ========================================
+    def check_number_consistency(self):
+        """同一個股票在文中不能有兩個不同的漲跌幅"""
+        import re
+        # Find all ticker + percentage pairs (must be close together, within 20 chars)
+        pairs = re.findall(r'([A-Z]{2,5}|[\d]{4}\.TW|日月光|台積電|聯發科)\s{0,3}[^+\-\d%]{0,15}?([+-]\d+\.?\d*)%', self.text)
+        
+        ticker_pcts = {}
+        for ticker, pct in pairs:
+            pct_f = float(pct)
+            if ticker not in ticker_pcts:
+                ticker_pcts[ticker] = set()
+            ticker_pcts[ticker].add(pct_f)
+        
+        conflicts = []
+        for ticker, pcts in ticker_pcts.items():
+            if len(pcts) > 1:
+                # Allow small rounding differences (0.1%)
+                sorted_pcts = sorted(pcts)
+                if sorted_pcts[-1] - sorted_pcts[0] > 0.15:
+                    pct_strs = [f'{p:+.1f}%' for p in sorted(pcts)]
+                    conflicts.append(f'{ticker}: {" vs ".join(pct_strs)}')
+        
+        if conflicts:
+            self._fail('數字一致',
+                f'同股不同數字: {"; ".join(conflicts[:3])}',
+                deduct=10,
+                suggestion='同一個股票在全文只能有一個漲跌幅數字')
+        else:
+            self._pass('數字一致', '同股數字一致')
+    
+    # ========================================
+    # 15. 標題重複檢查
+    # ========================================
+    def check_title_uniqueness(self):
+        """標題不能跟最近文章重複"""
+        try:
+            articles_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), 'blog', 'articles.json')
+            with open(articles_path) as f:
+                articles = json.load(f)
+            
+            # Get recent titles (excluding current)
+            recent_titles = []
+            for a in articles:
+                t = a.get('title', '')
+                if t and t != self.title:
+                    recent_titles.append(t)
+            
+            # Check if current title is too similar to any recent one
+            # Simple: check if first 10 chars match
+            title_prefix = self.title[:10]
+            for rt in recent_titles[:5]:  # check last 5
+                if rt[:10] == title_prefix:
+                    self._warn('標題重複',
+                        f'標題開頭跟「{rt[:30]}…」雷同',
+                        deduct=5,
+                        suggestion='連續幾天的標題主詞應該不同，避免讀者以為重複發文')
+                    return
+            self._pass('標題重複', '標題跟近期文章不重複')
+        except:
+            self._pass('標題重複', '(跳過)')
+    
+    # ========================================
     # Run all checks
     # ========================================
     def run(self):
         self.check_title_delivers()
         self.check_title_consistency()
+        self.check_title_uniqueness()
         self.check_spy_index_confusion()
         self.check_system_leak()
+        self.check_number_consistency()
         self.check_evidence_chain()
         self.check_trigger_vs_structural()
         self.check_action_items()
