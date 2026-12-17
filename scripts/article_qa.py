@@ -112,29 +112,32 @@ class ArticleQA:
         if not has_vix:
             self._fail('證據鏈', 'VIX 完全未提及', deduct=10)
         elif not vix_change:
-            self._warn('證據鏈', 
+            self._fail('證據鏈', 
                 'VIX 只有水位沒有變化量',
-                suggestion='加上 VIX 從 X 到 Y (+Z)')
+                deduct=10,
+                suggestion='加上 VIX 從 X 到 Y (+Z)，讀者要知道方向不只是位置')
         else:
             self._pass('證據鏈', 'VIX 有水位和變化量')
         
-        # 2c. 成交量
-        volume_keywords = ['量能', '成交量', '均量', 'volume', '量比', '量放大', '量縮']
+        # 2c. 成交量 (hard fail — 沒量能無法判斷真假訊號)
+        volume_keywords = ['量能', '成交量', '均量', 'volume', '量比', '量放大', '量縮', '成交額']
         has_volume = any(k in self.text for k in volume_keywords)
         if not has_volume:
-            self._warn('證據鏈', 
-                '沒有成交量數據',
-                suggestion='加上成交量 vs 20日均量比，區分有量跌 vs 無量跌')
+            self._fail('證據鏈', 
+                '沒有成交量數據 — 無法區分有量跌 vs 無量跌',
+                deduct=10,
+                suggestion='加上成交量 vs 20日均量比，這是判斷真假訊號的關鍵')
         else:
             self._pass('證據鏈', '有成交量分析')
         
-        # 2d. Breadth / dispersion
-        dispersion_keywords = ['分散', '相關性', '全面', '輪動', '領跌', '逆漲', '漲跌比']
+        # 2d. Breadth / dispersion (hard fail — 沒分散度無法判斷系統性 vs 輪動)
+        dispersion_keywords = ['分散', '相關性', '全面', '輪動', '領跌', '逆漲', '漲跌比', 'breadth']
         has_dispersion = any(k in self.text for k in dispersion_keywords)
         if not has_dispersion:
-            self._warn('證據鏈',
-                '沒有分散度/breadth 分析',
-                suggestion='說明是全面下殺(系統性)還是板塊輪動(分散)')
+            self._fail('證據鏈',
+                '沒有分散度/breadth 分析 — 無法判斷系統性 vs 板塊輪動',
+                deduct=10,
+                suggestion='說明是全面下殺(系統性)還是板塊輪動(分散)，用漲跌比或標準差')
         else:
             self._pass('證據鏈', '有分散度分析')
     

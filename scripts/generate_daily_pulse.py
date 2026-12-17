@@ -754,12 +754,14 @@ def generate_narrative(context, contradictions, fmea_items, tracker, spc_data):
 === 文章結構（嚴格按順序，每段必備）===
 
 1. 核心判斷（1-3句，直接亮底牌。必須包含矛盾：「X 但是 Y」）
+   必須包含三個數字：VIX 變化量（從X到Y）、成交量 vs 均量比、漲跌比或分散度
 
 2. 📌 今天該做什麼（3條，放綠色框裡）
    用 <div class="qt-box qt-action"><div class="qt-label">📌 今天該做什麼</div><ol>...</ol></div>
    每條 = 動詞開頭 + 具體日期/條件
 
 3. 矛盾分析（這是文章的核心。找出今天最大的矛盾，用因果鏈解釋為什麼矛盾）
+   必須有量能數據（成交量 vs 20日均量，區分有量漲/無量漲）和分散度（幾漲幾跌）
 
 4. 品質工具分析（至少用 3 種工具，用 div class="qt-box qt-spc/qt-fmea/qt-bcg/qt-vc" 包裝）
    - SPC: 指標在管制圖的位置 + 趨勢
