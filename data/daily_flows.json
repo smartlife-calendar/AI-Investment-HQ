@@ -1,23 +1,43 @@
 {
-  "date": "2026-12-17",
-  "generated_at": "2026-12-17T08:35:01.170766+00:00",
+  "date": "2026-12-18",
+  "generated_at": "2026-12-18T08:34:56.473459+00:00",
   "sectors": [
     {
       "etf": "XLK",
       "name": "科技 Tech",
-      "price": 156.54,
-      "daily_chg": 2.99,
-      "vol_ratio": 1.07,
+      "price": 165.48,
+      "daily_chg": 5.71,
+      "vol_ratio": 1.15,
       "flow": "🟢 流入",
       "mcap_b": 680,
-      "dollar_flow_b": 2.3
+      "dollar_flow_b": 2.5
+    },
+    {
+      "etf": "XLE",
+      "name": "能源 Energy",
+      "price": 58.69,
+      "daily_chg": 2.62,
+      "vol_ratio": 0.72,
+      "flow": "🟢 流入",
+      "mcap_b": 90,
+      "dollar_flow_b": 1.7
+    },
+    {
+      "etf": "XLI",
+      "name": "工業 Industrial",
+      "price": 163.64,
+      "daily_chg": 2.2,
+      "vol_ratio": 0.99,
+      "flow": "🟢 流入",
+      "mcap_b": 145,
+      "dollar_flow_b": 1.5
     },
     {
       "etf": "XLC",
       "name": "通訊 Comm",
-      "price": 108.8,
-      "daily_chg": 0.73,
-      "vol_ratio": 1.07,
+      "price": 111.12,
+      "daily_chg": 2.13,
+      "vol_ratio": 1.05,
       "flow": "🟢 流入",
       "mcap_b": 130,
       "dollar_flow_b": 0.8
@@ -25,95 +45,75 @@
     {
       "etf": "XLF",
       "name": "金融 Finance",
-      "price": 53.17,
-      "daily_chg": 0.68,
-      "vol_ratio": 1.01,
+      "price": 54.25,
+      "daily_chg": 2.03,
+      "vol_ratio": 0.83,
       "flow": "🟢 流入",
       "mcap_b": 165,
-      "dollar_flow_b": 3.0
-    },
-    {
-      "etf": "XLI",
-      "name": "工業 Industrial",
-      "price": 160.12,
-      "daily_chg": 0.58,
-      "vol_ratio": 1.11,
-      "flow": "🟢 流入",
-      "mcap_b": 145,
-      "dollar_flow_b": 1.8
-    },
-    {
-      "etf": "XLRE",
-      "name": "房地產 RE",
-      "price": 43.76,
-      "daily_chg": 0.57,
-      "vol_ratio": 0.91,
-      "flow": "🟢 流入",
-      "mcap_b": 35,
-      "dollar_flow_b": 0.3
-    },
-    {
-      "etf": "XLE",
-      "name": "能源 Energy",
-      "price": 57.19,
-      "daily_chg": 0.4,
-      "vol_ratio": 0.68,
-      "flow": "🟢 流入",
-      "mcap_b": 90,
-      "dollar_flow_b": 1.6
-    },
-    {
-      "etf": "XLV",
-      "name": "醫療 Health",
-      "price": 176.34,
-      "daily_chg": 0.26,
-      "vol_ratio": 1.14,
-      "flow": "⚪ 持平",
-      "mcap_b": 195,
       "dollar_flow_b": 2.4
     },
     {
       "etf": "XLU",
       "name": "公用事業 Utilities",
-      "price": 41.96,
-      "daily_chg": 0.17,
-      "vol_ratio": 0.84,
-      "flow": "⚪ 持平",
-      "mcap_b": 65,
-      "dollar_flow_b": 0.9
-    },
-    {
-      "etf": "XLB",
-      "name": "原材料 Materials",
-      "price": 47.94,
-      "daily_chg": -0.13,
+      "price": 42.72,
+      "daily_chg": 1.81,
       "vol_ratio": 0.93,
-      "flow": "⚪ 持平",
-      "mcap_b": 45,
-      "dollar_flow_b": -0.6
-    },
-    {
-      "etf": "XLP",
-      "name": "必需消費 Staples",
-      "price": 87.72,
-      "daily_chg": -0.2,
-      "vol_ratio": 1.07,
-      "flow": "⚪ 持平",
-      "mcap_b": 85,
-      "dollar_flow_b": -1.6
+      "flow": "🟢 流入",
+      "mcap_b": 65,
+      "dollar_flow_b": 1.1
     },
     {
       "etf": "XLY",
       "name": "非必需消費 Cyclical",
-      "price": 113.33,
-      "daily_chg": -0.29,
-      "vol_ratio": 1.08,
-      "flow": "⚪ 持平",
+      "price": 115.36,
+      "daily_chg": 1.79,
+      "vol_ratio": 1.04,
+      "flow": "🟢 流入",
       "mcap_b": 185,
-      "dollar_flow_b": -0.9
+      "dollar_flow_b": 0.8
+    },
+    {
+      "etf": "XLB",
+      "name": "原材料 Materials",
+      "price": 48.47,
+      "daily_chg": 1.11,
+      "vol_ratio": 0.89,
+      "flow": "🟢 流入",
+      "mcap_b": 45,
+      "dollar_flow_b": 0.5
+    },
+    {
+      "etf": "XLRE",
+      "name": "房地產 RE",
+      "price": 44.21,
+      "daily_chg": 1.03,
+      "vol_ratio": 0.99,
+      "flow": "🟢 流入",
+      "mcap_b": 35,
+      "dollar_flow_b": 0.3
+    },
+    {
+      "etf": "XLV",
+      "name": "醫療 Health",
+      "price": 177.8,
+      "daily_chg": 0.83,
+      "vol_ratio": 0.9,
+      "flow": "🟢 流入",
+      "mcap_b": 195,
+      "dollar_flow_b": 2.0
+    },
+    {
+      "etf": "XLP",
+      "name": "必需消費 Staples",
+      "price": 88.02,
+      "daily_chg": 0.34,
+      "vol_ratio": 0.86,
+      "flow": "🟢 流入",
+      "mcap_b": 85,
+      "dollar_flow_b": 1.2
     }
   ],
-  "net_flow_b": 10.0,
-  "total_in_b": 13.1,
-  "total_out_b": -3.1
+  "net_flow_b": 14.8,
+  "total_in_b": 14.8,
+  "total_out_b": 0
 }
