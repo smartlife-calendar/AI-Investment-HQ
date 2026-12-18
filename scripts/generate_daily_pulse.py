@@ -846,11 +846,60 @@ def generate_narrative(context, contradictions, fmea_items, tracker, spc_data):
                 if isinstance(block, dict) and block.get('type') == 'text':
                     text += block.get('text', '')
             text = text.strip()
+            stop = resp_data.get('stop_reason', '')
+            if stop == 'max_tokens':
+                print(f'  ⚠️ Claude hit max_tokens — article may be truncated')
             text = re.sub(r'^```html?\s*', '', text)
             text = re.sub(r'\s*```$', '', text)
             for word in BANNED_WORDS:
                 if word in text:
                     text = text.replace(word, '')
+            # Completeness check: must have FMEA + scenarios + SOP
+            missing = []
+            if 'qt-fmea' not in text and 'FMEA' not in text: missing.append('FMEA')
+            if 'scenario-box' not in text and '劇本' not in text: missing.append('劇本')
+            if '關鍵節點' not in text and 'SOP' not in text and '近期' not in text: missing.append('SOP')
+            if 'confidence' not in text and '信心等級' not in text: missing.append('信心等級')
+            if missing:
+                print(f'  ⚠️ 文章缺少: {", ".join(missing)} — 要求補完')
+                # Ask Claude to complete the missing sections
+                complete_prompt = f"""以下文章缺少必要段落，請補上缺少的部分，然後回傳【完整文章】（包含原有內容+補上的部分）。
+
+缺少: {', '.join(missing)}
+
+原文:
+{text}
+
+請補上:
+- FMEA 風險矩陣（引用 RPN + 查核點）+ 投資人行動
+- 劇本 A（牛）和劇本 B（熊），各有 2-3 個查核條件
+- 投資人 SOP（RPN 框架 + 近期關鍵節點日期+星期）
+- 信心等級（分項打分）
+- 不要重複已有的內容，插入在 SPC 後面、免責聲明前面
+- 純 HTML，不要 ``` 標記"""
+                try:
+                    payload2 = {
+                        'model': 'claude-sonnet-5-5',
+                        'max_tokens': 4000,
+                        'messages': [{'role': 'user', 'content': complete_prompt}],
+                    }
+                    r2 = req_lib.post('https://api.anthropic.com/v1/messages',
+                                    headers=headers, json=payload2, timeout=90)
+                    if r2.status_code == 200:
+                        completed = ''
+                        for block in r2.json().get('content', []):
+                            if isinstance(block, dict) and block.get('type') == 'text':
+                                completed += block.get('text', '')
+                        completed = completed.strip()
+                        completed = re.sub(r'^```html?\s*', '', completed)
+                        completed = re.sub(r'\s*```$', '', completed)
+                        if 'qt-fmea' in completed or 'scenario-box' in completed or '劇本' in completed:
+                            text = completed
+                            print(f'  ✅ 補完成功')
+                        else:
+                            print(f'  ⚠️ 補完回應格式異常，使用原文')
+                except Exception as e2:
+                    print(f'  ⚠️ 補完失敗: {e2}')
             return text
         else:
             print(f"  ⚠️ Claude API {r.status_code}: {r.text[:200]}")

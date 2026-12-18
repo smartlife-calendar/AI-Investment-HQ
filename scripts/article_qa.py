@@ -241,6 +241,26 @@ class ArticleQA:
                 suggestion='改為最近的交易日')
         else:
             self._pass('日期', '日期都是交易日')
+        
+        # Check weekday labels match actual day
+        weekday_map = {'一': 0, '二': 1, '三': 2, '四': 3, '五': 4, '六': 5, '日': 6}
+        weekday_labels = re.findall(r'(\d{1,2})/(\d{1,2})\s*[（(](?:週|星期)([一二三四五六日])[）)]', self.text)
+        wrong_days = []
+        for m, d, day_char in weekday_labels:
+            try:
+                dt = datetime(2026, int(m), int(d))
+                expected = dt.weekday()
+                actual = weekday_map.get(day_char, -1)
+                if actual != expected:
+                    expected_char = [k for k,v in weekday_map.items() if v == expected][0]
+                    wrong_days.append(f'{m}/{d} 寫週{day_char}，實際週{expected_char}')
+            except:
+                pass
+        if wrong_days:
+            self._fail('日期',
+                f'星期標錯: {"; ".join(wrong_days[:3])}',
+                deduct=10,
+                suggestion='先查日曆確認星期幾再寫')
     
     # ========================================
     # 6. 新聞時效性
@@ -381,6 +401,27 @@ class ArticleQA:
         self._pass('系統洩漏', '無系統內部語言洩漏')
     
     # ========================================
+    # (13.5) 文章完整度
+    # ========================================
+    def check_completeness(self):
+        """文章必須有完整結構: FMEA + 劇本 + SOP"""
+        missing = []
+        if 'qt-fmea' not in self.html and 'FMEA' not in self.text:
+            missing.append('FMEA 風險矩陣')
+        if 'scenario-box' not in self.html and '劇本' not in self.text:
+            missing.append('劇本 A/B')
+        if '關鍵節點' not in self.text and '近期' not in self.text:
+            missing.append('近期關鍵節點')
+        
+        if missing:
+            self._fail('完整度',
+                f'缺少: {", ".join(missing)}',
+                deduct=15,
+                suggestion='文章必須有 FMEA + 劇本 A/B + 近期關鍵節點，讀者才有理由收藏和回訪')
+        else:
+            self._pass('完整度', 'FMEA + 劇本 + 節點齊全')
+    
+    # ========================================
     # 14. 同股數字一致性
     # ========================================
     def check_number_consistency(self):
@@ -453,6 +494,7 @@ class ArticleQA:
         self.check_title_uniqueness()
         self.check_spy_index_confusion()
         self.check_system_leak()
+        self.check_completeness()
         self.check_number_consistency()
         self.check_evidence_chain()
         self.check_trigger_vs_structural()
