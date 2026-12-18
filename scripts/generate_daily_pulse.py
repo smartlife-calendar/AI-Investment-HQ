@@ -666,6 +666,58 @@ def generate_title(stories, contradictions, findings):
 # Claude narrative generation (v3 prompt)
 # ============================================================
 
+def fetch_volume_context(findings):
+    """Fetch volume data for key tickers — gives Claude real numbers to cite"""
+    try:
+        import yfinance as yf
+    except ImportError:
+        return ''
+    
+    # Key tickers to check volume
+    key_tickers = ['SPY', 'QQQ', 'NVDA', 'AMD', 'SMCI', 'AAPL', 'MSFT']
+    # Also add top movers from findings
+    for f in findings[:10]:
+        ticker = f.get('ticker', '') or f.get('symbol', '')
+        if ticker and ticker not in key_tickers and '.' not in ticker:
+            key_tickers.append(ticker)
+    key_tickers = key_tickers[:12]  # cap at 12
+    
+    lines = []
+    try:
+        data = yf.download(key_tickers, period='25d', group_by='ticker', progress=False)
+        for ticker in key_tickers:
+            try:
+                if len(key_tickers) == 1:
+                    vol_series = data['Volume']
+                else:
+                    vol_series = data[ticker]['Volume']
+                vol_series = vol_series.dropna()
+                if len(vol_series) < 2:
+                    continue
+                today_vol = float(vol_series.iloc[-1])
+                avg_20 = float(vol_series.iloc[-21:-1].mean()) if len(vol_series) >= 21 else float(vol_series.iloc[:-1].mean())
+                ratio = today_vol / avg_20 if avg_20 > 0 else 0
+                label = '🔴放量' if ratio > 1.5 else '🟡正常' if ratio > 0.8 else '🔵縮量'
+                lines.append(f'{ticker}: {today_vol/1e6:.1f}M vs 20日均量 {avg_20/1e6:.1f}M = {ratio:.1f}x {label}')
+            except:
+                continue
+    except:
+        pass
+    
+    if not lines:
+        return ''
+    
+    # Also compute breadth
+    up_count = sum(1 for f in findings if (f.get('change_pct') or f.get('change') or 0) > 0)
+    down_count = sum(1 for f in findings if (f.get('change_pct') or f.get('change') or 0) < 0)
+    total = up_count + down_count
+    
+    result = '=== 成交量數據（今日 vs 20日均量）===\n' + '\n'.join(lines)
+    if total > 0:
+        result += f'\n\n=== 漲跌廣度 ===\n漲: {up_count} 跌: {down_count} (共{total}檔) 漲跌比={up_count}/{down_count}'
+    return result
+
+
 def _make_calendar_ref():
     """Generate 14-day calendar reference for Claude prompt"""
     today = datetime.now()
@@ -677,7 +729,7 @@ def _make_calendar_ref():
         parts.append(f'{d.month}/{d.day}（{wd}）')
     return ' '.join(parts)
 
-def generate_narrative(context, contradictions, fmea_items, tracker, spc_data):
+def generate_narrative(context, contradictions, fmea_items, tracker, spc_data, volume_text=''):
     if not CLAUDE_API_KEY:
         return None
     
@@ -758,6 +810,9 @@ def generate_narrative(context, contradictions, fmea_items, tracker, spc_data):
 {context['beats_summary']}
 {context['signal_stats']}
 共 {context['total_findings']} 條情報，{context['high_count']} 條重要。
+
+=== 成交量與廣度（必須引用！）===
+{volume_text if volume_text else '(成交量數據未取得，請在文中標明此缺漏)'}
 
 === 品質工具數據 ===
 {qt_text}
@@ -1427,6 +1482,15 @@ def main():
     for c in contradictions[:3]:
         print(f'    → {c["desc"]}')
     
+    # Fetch volume data for Claude
+    print(f'  📊 Fetching volume data...')
+    volume_text = fetch_volume_context(findings)
+    if volume_text:
+        vol_lines = [l for l in volume_text.split('\n') if l.strip() and not l.startswith('===')]
+        print(f'  📊 Volume data: {len(vol_lines)} tickers')
+    else:
+        print(f'  ⚠️ No volume data available')
+    
     # Generate SVG charts (for inline injection, not header dump)
     chart_chain = svg_supply_chain_heatmap(findings)
     chart_vix = svg_vix_spc(spc_data)
@@ -1434,7 +1498,7 @@ def main():
     chart_perf = svg_performance_bars(findings)
     
     # Generate narrative
-    narrative = generate_narrative(context, contradictions, fmea_items, tracker, spc_data)
+    narrative = generate_narrative(context, contradictions, fmea_items, tracker, spc_data, volume_text)
     if narrative:
         print(f'  ✍️ Claude narrative: {len(narrative)} chars')
         body_html = narrative
