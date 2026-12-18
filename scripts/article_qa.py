@@ -224,10 +224,20 @@ class ArticleQA:
             except:
                 pass
         
+        # Find timezone conversion contexts to exclude
+        tz_dates = set()
+        for tz_m in re.finditer(r'(?:台北|東京|台灣時間)\s*(\d{1,2})/(\d{1,2})', self.text):
+            tz_dates.add((tz_m.group(1), tz_m.group(2)))
+        # Also exclude dates in source citations (報導, 來源)
+        for src_m in re.finditer(r'(?:報導|來源)[^，。]*?(\d{1,2})/(\d{1,2})', self.text):
+            tz_dates.add((src_m.group(1), src_m.group(2)))
+        
         for m, d in dates_short:
             try:
                 mi, di = int(m), int(d)
                 if 1 <= mi <= 12 and 1 <= di <= 31:
+                    if (m, d) in tz_dates or (str(mi), str(di)) in tz_dates:
+                        continue  # Skip timezone conversions and source dates
                     dt = datetime(2026, mi, di)
                     if dt.weekday() >= 5:
                         weekend_dates.append(f'{m}/{d} ({calendar.day_name[dt.weekday()]})')
@@ -244,7 +254,7 @@ class ArticleQA:
         
         # Check weekday labels match actual day
         weekday_map = {'一': 0, '二': 1, '三': 2, '四': 3, '五': 4, '六': 5, '日': 6}
-        weekday_labels = re.findall(r'(\d{1,2})/(\d{1,2})\s*[（(](?:週|星期)([一二三四五六日])[）)]', self.text)
+        weekday_labels = re.findall(r'(\d{1,2})/(\d{1,2})\s*[（(](?:週|星期)?([一二三四五六日])[）)]', self.text)
         wrong_days = []
         for m, d, day_char in weekday_labels:
             try:
@@ -401,6 +411,66 @@ class ArticleQA:
         self._pass('系統洩漏', '無系統內部語言洩漏')
     
     # ========================================
+    # (13.3) 時區標籤
+    # ========================================
+    def check_timezone_labels(self):
+        """美股和台股事件混在一起時必須標時區"""
+        has_us = bool(re.search(r'(NVDA|AMD|AAPL|MSFT|SPY|QQQ|MU|SMCI|DELL|VIX)', self.text))
+        has_tw = bool(re.search(r'(台[股積]|加權|日月光|聯發科|\d{4}\.TW)', self.text))
+        has_earnings = bool(re.search(r'(財報|earnings)', self.text))
+        
+        if has_us and has_tw:
+            has_tz = bool(re.search(r'(美東|台北|EST|TST|盤後.*清晨|台灣時間|當地時間)', self.text))
+            if not has_tz:
+                self._warn('時區',
+                    '美股和台股事件混合但沒有時區標籤',
+                    deduct=5,
+                    suggestion='美股事件寫「美東 X/X 盤後（台北 X/X+1 清晨）」')
+            else:
+                self._pass('時區', '有時區標籤')
+        elif has_earnings:
+            has_tz = bool(re.search(r'(美東|盤後|盤前|台北|清晨)', self.text))
+            if not has_tz:
+                self._warn('時區', '財報事件沒標盤前/盤後時點', deduct=5)
+            else:
+                self._pass('時區', '財報有時點標籤')
+        else:
+            self._pass('時區', '(單一市場，跳過)')
+
+    # ========================================
+    # (13.4) FMEA 來源
+    # ========================================
+    def check_fmea_sources(self):
+        """FMEA 裡的數字必須有來源"""
+        # Find FMEA content between qt-fmea and its closing div
+        fmea_match = re.search(r'class="qt-box qt-fmea">(.*?)</div>\s*(?:<div class="qt-box(?! qt-fmea)|<div class="scenario|<h[23])', self.html, re.DOTALL)
+        if not fmea_match:
+            # Try simpler match
+            fmea_match = re.search(r'qt-fmea[^>]*>(.{100,}?)</div>', self.html, re.DOTALL)
+        if not fmea_match:
+            return  # completeness check handles missing FMEA
+        
+        fmea_text = fmea_match.group(1)
+        # Check if numbers in FMEA have sources
+        has_numbers = bool(re.search(r'(\$\d+[BMK]|\d+%|RPN)', fmea_text))
+        has_sources = bool(re.search(r'(來源|報導|根據|Source|<small>)', fmea_text))
+        has_rpn_breakdown = bool(re.search(r'[×xX✕]\s*\d|嚴重度.*發生度.*偵測度|S.*O.*D\s*=', fmea_text))
+        
+        issues = []
+        if has_numbers and not has_sources:
+            issues.append('FMEA 數字沒有來源')
+        if 'RPN' in fmea_text and not has_rpn_breakdown:
+            issues.append('RPN 沒拆 S×O×D')
+        
+        if issues:
+            self._warn('FMEA來源',
+                '; '.join(issues),
+                deduct=5,
+                suggestion='FMEA 裡的每個數字都要標來源和日期，RPN 要拆成 嚴重度×發生度×偵測度')
+        else:
+            self._pass('FMEA來源', 'FMEA 數字有來源')
+    
+    # ========================================
     # (13.5) 文章完整度
     # ========================================
     def check_completeness(self):
@@ -494,6 +564,8 @@ class ArticleQA:
         self.check_title_uniqueness()
         self.check_spy_index_confusion()
         self.check_system_leak()
+        self.check_timezone_labels()
+        self.check_fmea_sources()
         self.check_completeness()
         self.check_number_consistency()
         self.check_evidence_chain()

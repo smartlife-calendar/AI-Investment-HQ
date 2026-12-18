@@ -666,6 +666,17 @@ def generate_title(stories, contradictions, findings):
 # Claude narrative generation (v3 prompt)
 # ============================================================
 
+def _make_calendar_ref():
+    """Generate 14-day calendar reference for Claude prompt"""
+    today = datetime.now()
+    weekday_names = ['一', '二', '三', '四', '五', '六', '日']
+    parts = []
+    for i in range(-2, 12):
+        d = today + timedelta(days=i)
+        wd = weekday_names[d.weekday()]
+        parts.append(f'{d.month}/{d.day}（{wd}）')
+    return ' '.join(parts)
+
 def generate_narrative(context, contradictions, fmea_items, tracker, spc_data):
     if not CLAUDE_API_KEY:
         return None
@@ -804,12 +815,15 @@ def generate_narrative(context, contradictions, fmea_items, tracker, spc_data):
 === 發佈前檢查清單（違反任何一條 = 重寫）===
 1. 標題承諾 = 內文事實：標題說「反彈」→ 文中必須有反彈數據。標題跟內文矛盾，讀者第一秒就走。
 2. SPY (~$697) 是 ETF 價格，S&P 500 (~6,900) 是指數。兩個不能混用。
-3. 日期必須是交易日：12/20 是週日、12/21 是週一。先查日曆。
+3. 日期和星期必須正確。日曆參考：{_make_calendar_ref()}
+   寫錯星期幾 = 信任歸零。週末不是交易日。
 4. 查證後寫結果，不寫過程：「12/17 和 12/18 兩個日期，以公司公告為準」是系統語。查完寫一個就好。
 5. VIX 只留一個收盤值。兩個讀數之間的校正推理不該面對讀者。
 6. 行動建議不寫具體 %：「減碼 50%」「倉位 20%」跟免責聲明矛盾。用「逐步」「適度」「在自己可承受範圍」。
 7. 結尾不能截斷：每個段落、每個句子必須完整。逗號後面一定有下文。
 8. 不要把「資料備註」或數據不一致說明印在文章裡。查完再發。
+9. 時區：美股事件寫「美東 X/X 盤後（台北 X/X+1 清晨）」，台股事件寫「台北 X/X」。讀者在台灣，不能假設他們知道美東時間。
+10. FMEA 數字要附來源和日期：CoreWeave 殖利率 → 標出報導來源和日期。CapEx 缺口 → 標出推算來源。RPN 拆 S×O×D 讓新讀者理解。
 
 === 禁止 ===
 {', '.join(BANNED_WORDS)}
