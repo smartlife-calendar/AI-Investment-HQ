@@ -400,6 +400,12 @@ class ArticleQA:
             (r'應是.*的差異', '推測語句不該面對讀者'),
             (r'給你的備註', '內部備註洩漏'),
             (r'待驗證.*查證', '內部待辦'),
+            (r'我沒有收到', 'Claude 對話回覆洩漏'),
+            (r'無法補段落', 'Claude 對話回覆洩漏'),
+            (r'請把完整原文', 'Claude 對話回覆洩漏'),
+            (r'沒有原文就硬寫', 'Claude 對話回覆洩漏'),
+            (r'收到後我會', 'Claude 對話回覆洩漏'),
+            (r'純 HTML.*不加.*標記', 'Claude prompt 洩漏'),
         ]
         for pattern, reason in leak_patterns:
             if re.search(pattern, self.text):

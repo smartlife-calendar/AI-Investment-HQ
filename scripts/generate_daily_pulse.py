@@ -626,7 +626,8 @@ def generate_title(stories, contradictions, findings):
     if contradictions:
         c = contradictions[0]
         if c['type'] == 'stocks_up_vix_up':
-            return f"半導體反彈但恐慌沒消：{c['desc']}"
+            # Dynamic title - never repeat the same template
+            return c['desc']  # Already has "TICKER +X% 但 VIX Y (>Z 中心線)"
         elif c['type'] == 'same_layer_diverge':
             return f"{c['layer']}層分歧：{c['desc']}"
         elif c['type'] == 'cross_layer':
@@ -923,6 +924,17 @@ def generate_narrative(context, contradictions, fmea_items, tracker, spc_data, v
             for word in BANNED_WORDS:
                 if word in text:
                     text = text.replace(word, '')
+            # Sanity check: must be HTML, not Claude's conversational response
+            if not re.search(r'<(div|p|h[1-3]|ol|ul)\b', text):
+                print(f'  ❌ Claude 回傳的不是 HTML，可能是對話回覆')
+                print(f'    前 200 字: {text[:200]}')
+                return None
+            # Check for Claude refusal/meta-commentary
+            refusal_markers = ['我沒有收到', '無法補段落', '請把完整原文', '原文:」後面是空白', '沒有原文就硬寫']
+            if any(m in text for m in refusal_markers):
+                print(f'  ❌ Claude 回傳的是拒絕/說明文字，不是文章')
+                return None
+            
             # Completeness check: must have FMEA + scenarios + SOP
             missing = []
             if 'qt-fmea' not in text and 'FMEA' not in text: missing.append('FMEA')
@@ -962,11 +974,16 @@ def generate_narrative(context, contradictions, fmea_items, tracker, spc_data, v
                         completed = completed.strip()
                         completed = re.sub(r'^```html?\s*', '', completed)
                         completed = re.sub(r'\s*```$', '', completed)
-                        if 'qt-fmea' in completed or 'scenario-box' in completed or '劇本' in completed:
+                        # Must contain actual HTML structure AND no refusal markers
+                        is_html = bool(re.search(r'<(div|p|h[1-3])\b', completed))
+                        has_structure = ('qt-fmea' in completed or 'scenario-box' in completed) and is_html
+                        has_refusal = any(m in completed for m in refusal_markers)
+                        if has_structure and not has_refusal:
                             text = completed
                             print(f'  ✅ 補完成功')
                         else:
-                            print(f'  ⚠️ 補完回應格式異常，使用原文')
+                            print(f'  ⚠️ 補完回應不合格 (html={is_html}, structure={has_structure}, refusal={has_refusal})')
+                            print(f'    前 150 字: {completed[:150]}')
                 except Exception as e2:
                     print(f'  ⚠️ 補完失敗: {e2}')
             return text
