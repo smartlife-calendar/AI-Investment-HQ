@@ -1,136 +1,200 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StockIQ 週報 — 12/14 - 12/18 | StockIQ</title>
-    <meta name="description" content="StockIQ 12/14 - 12/18 週報：美股信號分析、模擬交易績效、板塊資金流向完整回顧。">
-    <link rel="canonical" href="https://stockiq.tw/blog/2026-12-18-weekly-report.html">
-    <meta property="og:title" content="StockIQ 週報 — 12/14 - 12/18">
-    <meta property="og:description" content="StockIQ 12/14 - 12/18 週報：美股信號分析、模擬交易績效、板塊資金流向完整回顧。">
-    <meta property="og:url" content="https://stockiq.tw/blog/2026-12-18-weekly-report.html">
-    <meta property="og:type" content="article">
-    <link rel="icon" href="/favicon.png">
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f8fafc; color: #1e293b; line-height: 1.8; }
-        .nav { background: #1e1b4b; padding: 12px 20px; text-align: center; }
-        .nav a { color: #a5b4fc; text-decoration: none; font-size: 13px; margin: 0 12px; }
-        .nav a:hover { color: white; }
-        .nav .brand { color: white; font-weight: 800; font-size: 18px; margin-right: 20px; }
-        .container { max-width: 800px; margin: 0 auto; padding: 40px 20px; }
-        h1 { font-size: 28px; font-weight: 900; color: #1e1b4b; margin-bottom: 8px; }
-        h2 { font-size: 20px; font-weight: 800; color: #1e1b4b; margin: 32px 0 12px; border-left: 4px solid #4f46e5; padding-left: 12px; }
-        p { margin-bottom: 16px; color: #475569; font-size: 15px; }
-        .meta { font-size: 13px; color: #94a3b8; margin-bottom: 24px; }
-        .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 20px 0; }
-        .stat-card { background: white; border-radius: 10px; padding: 16px; text-align: center; border: 1px solid #e2e8f0; }
-        .stat-card .num { font-size: 24px; font-weight: 900; color: #4f46e5; }
-        .stat-card .label { font-size: 11px; color: #64748b; margin-top: 4px; }
-        table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
-        th { background: #f1f5f9; padding: 8px 12px; text-align: left; font-weight: 700; border-bottom: 2px solid #e2e8f0; }
-        td { padding: 8px 12px; border-bottom: 1px solid #f1f5f9; }
-        tr:hover { background: #fafafa; }
-        .disclaimer { background: #fef3c7; border: 1px solid #fcd34d; border-radius: 8px; padding: 16px; margin: 24px 0; font-size: 13px; color: #92400e; }
-        .cta { background: linear-gradient(135deg, #4f46e5, #7c3aed); color: white; text-decoration: none; padding: 12px 28px; border-radius: 8px; font-weight: 700; display: inline-block; margin: 16px 0; }
-        .cta:hover { opacity: 0.9; }
-        footer { text-align: center; padding: 40px 20px; color: #94a3b8; font-size: 12px; border-top: 1px solid #e2e8f0; margin-top: 48px; }
-        footer a { color: #f59e0b; text-decoration: none; font-weight: 700; }
-        @media (max-width: 600px) { h1 { font-size: 22px; } .stat-grid { grid-template-columns: repeat(2, 1fr); } }
-    </style>
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "Article",
-        "headline": "StockIQ 週報 — 12/14 - 12/18",
-        "datePublished": "2026-12-18",
-        "author": { "@type": "Organization", "name": "StockIQ" },
-        "publisher": { "@type": "Organization", "name": "StockIQ", "url": "https://stockiq.tw" }
-    }
-    </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StockIQ 週報 12/14-12/18：政策衝擊→恐慌→反彈，但 SPY 還在 200MA 下面 | StockIQ</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;max-width:720px;margin:0 auto;padding:20px;color:#1a1a1a;line-height:1.7;background:#fafafa}
+h1{font-size:1.5em;color:#1e1b4b;border-bottom:3px solid #6366f1;padding-bottom:8px}
+h2{font-size:1.2em;color:#1e1b4b;margin-top:28px;border-left:4px solid #6366f1;padding-left:10px}
+.meta{color:#6b7280;font-size:13px;margin-bottom:20px}
+.qt-box{border-radius:10px;padding:14px 18px;margin:14px 0;font-size:13px}
+.qt-verdict{background:#eef2ff;border:2px solid #6366f1}
+.qt-verdict .qt-label{color:#4f46e5;font-weight:800;font-size:14px}
+.verdict-conclusion{font-size:16px;font-weight:700;color:#1e1b4b;margin:8px 0}
+.verdict-fail{font-size:12px;color:#6b7280;margin-top:6px;padding-top:6px;border-top:1px solid #c7d2fe}
+.qt-action{background:#f0fdf4;border:1px solid #86efac}
+.qt-action .qt-label{color:#166534;font-weight:700}
+.qt-action ol{margin:6px 0 0 16px;padding:0}.qt-action li{margin:4px 0;color:#374151}
+.qt-fmea{background:#fee2e2;border:1px solid #fca5a5}
+.qt-fmea .qt-label{color:#991b1b;font-weight:700}
+.qt-spc{background:#fef3c7;border:1px solid #fcd34d}
+.qt-spc .qt-label{color:#92400e;font-weight:700}
+.scenario-box{background:#f9fafb;border:1px solid #e5e7eb;border-radius:10px;padding:14px 18px;margin:10px 0}
+.scenario-box .s-label{font-size:12px;font-weight:700;border-radius:4px;padding:2px 8px;display:inline-block;margin-bottom:6px}
+.scenario-box.bull .s-label{background:#f0fdf4;color:#16a34a}
+.scenario-box.bear .s-label{background:#fef2f2;color:#dc2626}
+.week-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.stat-card{background:white;border:1px solid #e2e8f0;border-radius:8px;padding:12px;text-align:center}
+.stat-card .label{font-size:11px;color:#6b7280}
+.stat-card .value{font-size:20px;font-weight:700;margin:4px 0}
+.stat-card .change{font-size:12px;font-weight:600}
+.up{color:#16a34a}.down{color:#dc2626}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px}
+th{background:#1e1b4b;color:white;padding:8px 10px;text-align:left}
+td{padding:6px 10px;border-bottom:1px solid #e2e8f0}
+tr:nth-child(even){background:#f8fafc}
+small{color:#6b7280;font-size:11px}
+.confidence{background:#f9fafb;border:1px solid #e5e7eb;border-radius:10px;padding:14px;margin:14px 0}
+.c-row{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #f3f4f6}
+.c-label{color:#6b7280;font-size:12px}.c-val{font-size:12px;font-weight:600}
+.disclaimer{background:#fef2f2;border:1px solid #fca5a5;border-radius:8px;padding:12px;margin-top:20px;font-size:11px;color:#991b1b}
+</style>
 </head>
 <body>
-    <nav class="nav">
-        <a href="/" class="brand">📊 StockIQ</a>
-        <a href="/">美股</a>
-        <a href="/tw/">台股</a>
-        <a href="/blog/">Blog</a>
-        <a href="/about.html">關於</a>
-    </nav>
-    <div class="container">
-        <p class="meta">📅 2026-12-18 · StockIQ 週報</p>
-        <h1>📊 StockIQ 週報 — 12/14 - 12/18</h1>
-        
-        <h2>🇺🇸 美股信號總覽</h2>
-        <div class="stat-grid">
-            <div class="stat-card">
-                <div class="num">289</div>
-                <div class="label">掃描股票數</div>
-            </div>
-            <div class="stat-card">
-                <div class="num">22</div>
-                <div class="label">買入候選 (≥7分)</div>
-            </div>
-            <div class="stat-card">
-                <div class="num">27</div>
-                <div class="label">Phase 3+ 股票</div>
-            </div>
-        </div>
-        
-        <h2>🎯 本週買入候選</h2><table><tr><th>股票</th><th>分數</th><th>Phase</th><th>價格</th></tr><tr><td>ACN</td><td>7</td><td>0</td><td>$222.15</td></tr>
-<tr><td>MOD</td><td>7</td><td>2</td><td>$252.00</td></tr>
-<tr><td>AVGO</td><td>8</td><td>2</td><td>$391.05</td></tr>
-<tr><td>TXN</td><td>8</td><td>3</td><td>$299.90</td></tr>
-<tr><td>NXPI</td><td>7</td><td>3</td><td>$273.59</td></tr>
-<tr><td>HON</td><td>7</td><td>3</td><td>$227.50</td></tr>
-<tr><td>CSCO</td><td>8</td><td>2</td><td>$130.97</td></tr>
-<tr><td>IBM</td><td>8</td><td>2</td><td>$276.58</td></tr>
-<tr><td>AMGN</td><td>8</td><td>3</td><td>$475.54</td></tr>
-<tr><td>SNOW</td><td>7</td><td>3</td><td>$294.88</td></tr>
+<h1>政策衝擊→恐慌→分化→反彈→反彈未確認</h1>
+<div class="meta">StockIQ Research ｜ 週報 2026-12-14 至 12-18（美東時間）｜ 美股 12/18 週五收盤資料</div>
+
+<div class="week-stats">
+<div class="stat-card"><div class="label">SPY</div><div class="value up">+3.5%</div><div class="change">$727.39</div></div>
+<div class="stat-card"><div class="label">QQQ</div><div class="value up">+5.8%</div><div class="change">$677.90</div></div>
+<div class="stat-card"><div class="label">VIX</div><div class="value down">-25.2%</div><div class="change">17.39</div></div>
+<div class="stat-card"><div class="label">SMH</div><div class="value up">+10.2%</div><div class="change">$470.61</div></div>
+</div>
+
+<p>這週的故事用五個字就能講完：<strong>先殺後拉</strong>。但這五個字背後有三層值得拆的東西。</p>
+
+<p>週一週二，Fed 鷹派升息 + NVDA 出口管制持續發酵，SPY 連跌到 $697 附近，VIX 衝上 24.6。週三開始反轉，半導體帶頭漲，NVDA 週四單日漲 <strong>11.8%</strong>，AMD 單日漲 <strong>11.6%</strong>，VIX 從 25.4 一路壓回 <strong>17.4</strong>。</p>
+
+<p>但 SPY $727 仍在 200MA ($731) 下面。QQQ $678 剛好踩在 50MA ($678) 上。技術面還沒翻多。</p>
+
+<h2>本週漲跌幅</h2>
+
+<table>
+<tr><th>標的</th><th>週漲跌</th><th>分類</th><th>備註</th></tr>
+<tr><td>ORCL</td><td class="up"><strong>+24.0%</strong></td><td>雲端基建</td><td>Q2 財報超預期，OCI +52%</td></tr>
+<tr><td>DDOG</td><td class="up"><strong>+22.8%</strong></td><td>AI 軟體</td><td>連漲 4 天，觀測性平台受益</td></tr>
+<tr><td>AMD</td><td class="up"><strong>+22.0%</strong></td><td>AI 晶片</td><td>週四單日 +11.6%</td></tr>
+<tr><td>CEG</td><td class="up"><strong>+21.1%</strong></td><td>電力</td><td>核電概念持續</td></tr>
+<tr><td>CSCO</td><td class="up"><strong>+11.4%</strong></td><td>網通</td><td>Scale-Across 跨機房互連題材</td></tr>
+<tr><td>VRT</td><td class="up"><strong>+11.3%</strong></td><td>散熱</td><td>DC 電力需求</td></tr>
+<tr><td>AVGO</td><td class="up"><strong>+11.5%</strong></td><td>AI 晶片</td><td>ASIC 展望穩定</td></tr>
+<tr><td>NVDA</td><td class="up"><strong>+10.7%</strong></td><td>AI 晶片</td><td>週四 +11.8%，但量能不足</td></tr>
+<tr><td>TXN</td><td class="up"><strong>+8.7%</strong></td><td>類比 IC</td><td>估值修復</td></tr>
+<tr><td>SNDK</td><td class="up"><strong>+7.9%</strong></td><td>NAND</td><td>週三 +11.9%，週五 -4.4%</td></tr>
+<tr><td>MU</td><td class="up">+6.6%</td><td>記憶體</td><td>盤後因指引 -8%，見下方分析</td></tr>
+<tr><td>SPY</td><td class="up">+3.5%</td><td>大盤</td><td>仍在 200MA 下</td></tr>
+<tr><td>IWM</td><td class="up">+1.8%</td><td>小型股</td><td>反彈最弱</td></tr>
 </table>
-        
-        <h2>💼 模擬交易績效</h2>
-        <div class="stat-grid">
-            <div class="stat-card">
-                <div class="num" style="color: #dc2626">-4.5%</div>
-                <div class="label">總報酬率</div>
-            </div>
-            <div class="stat-card">
-                <div class="num">$28,635</div>
-                <div class="label">淨值</div>
-            </div>
-            <div class="stat-card">
-                <div class="num">0%</div>
-                <div class="label">勝率</div>
-            </div>
-            <div class="stat-card">
-                <div class="num">5</div>
-                <div class="label">持倉數</div>
-            </div>
-        </div>
-        
-        <h2>📈 當前持倉</h2><table><tr><th>股票</th><th>成本</th><th>現價</th><th>損益</th></tr><tr><td>DHR</td><td>$219.76</td><td>$231.24</td><td style='color:#16a34a'>+5.2%</td></tr>
-<tr><td>PG</td><td>$162.28</td><td>$172.78</td><td style='color:#16a34a'>+6.5%</td></tr>
-<tr><td>NOC</td><td>$537.64</td><td>$544.36</td><td style='color:#16a34a'>+1.2%</td></tr>
-<tr><td>RTX</td><td>$196.26</td><td>$196.61</td><td style='color:#16a34a'>+0.2%</td></tr>
-<tr><td>AMZN</td><td>$257.23</td><td>$250.29</td><td style='color:#dc2626'>-2.7%</td></tr>
+
+<p><small>資料來源：Yahoo Finance 12/18 收盤</small></p>
+
+<h2>這週學到的三件事</h2>
+
+<h3>1. MU 財報：87% 毛利率是高原，不是起點</h3>
+
+<p>MU 週四盤後公布 FY2027Q1：營收 $636 億、毛利率 <strong>87%</strong>、EPS $39.93，全部超預期。但下季指引營收只季增 <strong>7%</strong>（扣掉日曆天差異，每週營收其實季增 26%，但下季不靠日曆調整也看得到減速）。盤後跌 <strong>-8%</strong>。</p>
+
+<p>重點不是這季賺多少，是<strong>成長斜率開始變平</strong>。HBM 晶圓排擠效應是雙向槓桿：HBM3E 每單位位元要 3 倍晶圓，HBM4E 接近 4 倍。現在 HBM 吃掉產能 → 傳統 DRAM 被排擠 → 漲價。但反過來，如果 HBM 需求轉弱，釋放出來的晶圓會變成 3-4 倍的 DRAM 位元，瞬間過剩。</p>
+
+<p>DRAM 和 NAND 要分開看：DRAM 是量價齊揚（需求真的在），NAND 是價漲量縮（消費端弱 + 產能轉換）。TrendForce 預估 2027Q1 NAND 合約價轉跌。<small>來源：MU 10-Q、TrendForce 11月報告</small></p>
+
+<h3>2. ORCL 財報：RPO 下降的真相比表面數字大</h3>
+
+<p>ORCL 表面上 RPO 季減 260 億（$6,640 → $6,380 億），但拆開來看：新簽 420 億 + 認列 220 億 + 移除 ≥460 億（出口管制）。移除的合約裡有 <strong>$133 億預付款要退還</strong>（$65 億在一年內），這不只是營收問題，是現金流問題。</p>
+
+<p>更關鍵的是：新發行的債券利率 <strong>7%-8.65%</strong>。三年期就要 7%。每新增 $1 營收只留 $0.38 毛利。Oracle 正在從軟體公司變成基建公司。</p>
+
+<p><small>來源：ORCL 10-Q (2026/12/16)、法說會逐字稿</small></p>
+
+<h3>3. 四巫日量能不能直接當買盤看</h3>
+
+<p>12/18 是四巫日（股票+指數+期貨+ETF 選擇權同時到期），SPY 成交量是均量 <strong>1.6 倍</strong>，但 NVDA 只有 <strong>1.1 倍</strong>、AMD <strong>1.0 倍</strong>。指數有量但核心股沒量。大量的指數成交是到期部位的調整和回補，不是新資金進場。這波反彈的「質量」還需要下週驗證。</p>
+
+<div class="qt-box qt-verdict">
+<div class="qt-label">📍 StockIQ 判斷</div>
+<p class="verdict-conclusion">我們認為這波反彈是超跌後的技術性回彈 + 四巫日空頭回補，不是趨勢轉折。理由：SPY 仍在 200MA 下方、核心股量能不足、MU 指引減速是第一個基本面鬆動訊號。</p>
+<p>短線可能還有慣性（VIX 壓到 17.4 有利），但要確認趨勢轉折需要：</p>
+<ol>
+<li>SPY <strong>連三天站穩 200MA ($731)</strong> 且量放大</li>
+<li>VIX <strong>收在 18 以下超過一週</strong></li>
+<li>MU 下季指引 <strong>季增率回到雙位數</strong></li>
+</ol>
+<p class="verdict-fail">❌ 失效條件：如果 SPY 下週一直接站上 $735 且量能持續放大，代表這不只是技術反彈，我們會修正判斷。<br>
+⏰ 驗證窗口：5 個交易日（12/22-12/24 + 年底）。核心 PCE 在 12/23（三）公布，是下一個催化劑。</p>
+</div>
+
+<h2>FMEA 風險矩陣更新</h2>
+
+<div class="qt-box qt-fmea">
+<div class="qt-label">⚠️ 本週風險變化</div>
+<table>
+<tr><th>風險</th><th>RPN</th><th>本週變化</th></tr>
+<tr><td>NVDA 出口管制擴大</td><td><strong>180</strong> (9×5×4)</td><td>🔴 ORCL 被迫移除 460 億合約，傳導路徑驗證</td></tr>
+<tr><td>ORCL 合約收入不確定性</td><td><strong>175</strong> (7×5×5)</td><td>🔴 新增：133 億預付款退還風險</td></tr>
+<tr><td>NVDA 10-Q 遲交/重編</td><td><strong>168</strong> (8×7×3)</td><td>🟡 無新消息</td></tr>
+<tr><td>AI 投資驟停</td><td><strong>162</strong> (9×3×6)</td><td>🟡 MU 指引減速是首個訊號</td></tr>
+<tr><td>MU NAND/HBM 供需反轉</td><td><strong>120</strong> (8×3×5)</td><td>🟡 NAND 合約價可能 Q1 轉跌</td></tr>
 </table>
-        
-        <div class="disclaimer">
-            ⚠️ <strong>免責聲明</strong>：本報告僅為模擬交易紀錄與教育用途，不構成投資建議。所有交易均為紙上模擬，不涉及真實資金。投資有風險，請獨立判斷。
-        </div>
-        
-        <p>想看即時信號和完整分析？</p>
-        <a href="/" class="cta">前往 StockIQ 主站 →</a>
-        
-        <p style="margin-top: 32px; font-size: 13px; color: #94a3b8;">
-            更多文章：<a href="/blog/" style="color: #6366f1;">StockIQ Blog</a> · 
-            <a href="/blog/2026-12-18-weekly-report.html" style="color: #6366f1;">分享本文</a>
-        </p>
-    </div>
-    <footer>
-        <p>StockIQ — AI 量化選股平台 · <a href="https://buymeacoffee.com/SmartLifeCalendar">☕ 支持我們</a></p>
-        <p>© 2026 StockIQ. All rights reserved.</p>
-    </footer>
+<p><small>RPN = 嚴重度(S) × 發生度(O) × 偵測度(D)，越高越優先。來源：SEC 10-Q + 產業報告</small></p>
+</div>
+
+<p><strong>廣度分析：</strong>追蹤的 17 檔標的中，本週 <strong>17 檔全數上漲</strong>，漲幅標準差 6.1%（高度分散），前五名 ORCL/DDOG/AMD/CEG 漲幅 >20%，尾端 IWM/SPY <5%。表面全面反彈，實際資金高度集中在 AI + 電力。</p>
+
+<h2>劇本</h2>
+
+<div class="scenario-box bull">
+<div class="s-label">劇本 A：反彈延續（機率 35%）</div>
+<p>→ 核心 PCE 12/23 低於預期 → Fed 升息預期降溫<br>
+→ SPY 站上 200MA ($731) → 技術面翻多<br>
+→ 年底資金歸位 + window dressing<br>
+→ 目標：SPY $740-750，QQQ $700</p>
+</div>
+
+<div class="scenario-box bear">
+<div class="s-label">劇本 B：反彈失敗（機率 45%）</div>
+<p>→ MU 盤後 -8% 效應週一擴散 → 半導體回吐<br>
+→ 核心 PCE 偏高 → 升息預期回升<br>
+→ SPY 被 200MA 壓回 → 測試 $700 支撐<br>
+→ NVDA 量能不足 → 反彈壓力 $145-150 過不去</p>
+</div>
+
+<p style="font-size:12px;color:#6b7280;margin-top:4px">劇本 C（20%）：區間震盪，聖誕節前量縮，SPY $715-735 窄幅盤整。</p>
+
+<h2>下週關鍵事件</h2>
+
+<table>
+<tr><th>日期</th><th>事件</th><th>影響</th></tr>
+<tr><td>12/22（二）</td><td>MU 盤後效應第一個完整交易日</td><td>半導體板塊方向</td></tr>
+<tr><td>12/23（三）</td><td>核心 PCE 公布 ★</td><td>Fed 政策預期</td></tr>
+<tr><td>12/24（四）</td><td>平安夜（半天交易）</td><td>量縮</td></tr>
+<tr><td>12/25（五）</td><td>聖誕節休市</td><td>—</td></tr>
+</table>
+
+<div class="qt-box qt-spc">
+<div class="qt-label">📌 近期關鍵節點</div>
+<ul style="margin:6px 0 0 16px;padding:0">
+<li><strong>12/22（二）</strong>MU 盤後 -8% 效應，觀察半導體是否跟跌</li>
+<li><strong>12/23（三）</strong>核心 PCE ★ — 高於預期 → 升息預期回升 → 反彈終止</li>
+<li><strong>12/24-25</strong> 聖誕節量縮，波動率可能人為壓低</li>
+<li><strong>1/5 週後</strong> 2027 Q1 開始，機構重新配置</li>
+</ul>
+</div>
+
+<h2>模擬組合</h2>
+
+<p>本週操作：12/18 LMT 觸發追蹤停損出場（高點 $657→$578，+0.0%）。現金比重上升。</p>
+
+<table>
+<tr><th>持股</th><th>類型</th><th>狀態</th></tr>
+<tr><td>DHR, PG, NOC, RTX</td><td>防禦</td><td>持有中</td></tr>
+<tr><td>AMZN</td><td>科技</td><td>持有中</td></tr>
+<tr><td>現金</td><td>—</td><td>約 55%</td></tr>
+</table>
+
+<p>NAV $28,635（-4.6%）。高現金比重 = 等待驗證。如果劇本 A 確認（SPY 站穩 200MA），會分批加回科技倉位。</p>
+
+<div class="confidence">
+<div class="c-row"><span class="c-label">信心等級</span><span class="c-val">📊 中等</span></div>
+<div class="c-row"><span class="c-label">SPC</span><span class="c-val">VIX 回到中心線下（17.4 < 20），但 SPY 未站回 200MA</span></div>
+<div class="c-row"><span class="c-label">FMEA</span><span class="c-val">出口管制傳導至 ORCL 預付款退還 — 路徑驗證中</span></div>
+<div class="c-row"><span class="c-label">驗證窗口</span><span class="c-val">5 天（12/22 MU 效應 + 12/23 PCE）</span></div>
+</div>
+
+<div class="disclaimer">
+⚠️ 免責聲明：本文為品質工程分析，不構成投資建議。所有數據來自公開來源（SEC 10-Q、Yahoo Finance、TrendForce）。模擬組合為教學用途，不代表實際交易。投資有風險，請依個人風險承受度決策。
+</div>
+
 </body>
 </html>
