@@ -42,6 +42,7 @@ CIKS = {
     'CRWV': '0001844971', 'SMCI': '0001375365', 'DELL': '0001571996',
     'PLTR': '0001645590', 'MRVL': '0001413329', 'ARM': '0001973239',
     'QCOM': '0000804328', 'INTC': '0000050863',
+    'CEG': '0001868275',  # Constellation Energy Corp
 }
 
 
@@ -698,18 +699,30 @@ def auto_discover_topics():
     topics = []
     
     # Check findings archive
-    findings = load_json('findings_archive/' + datetime.utcnow().strftime('%Y-%m-%d') + '.json')
+    findings_raw = load_json('findings_archive/' + datetime.utcnow().strftime('%Y-%m-%d') + '.json')
+    # findings_raw may be a dict with a 'findings' key, or a plain list
+    if isinstance(findings_raw, dict):
+        findings = findings_raw.get('findings', [])
+    elif isinstance(findings_raw, list):
+        findings = findings_raw
+    else:
+        findings = []
     if findings:
         # Group by sector/theme
-        high_findings = [f for f in findings if f.get('severity') == 'high']
+        high_findings = [f for f in findings if isinstance(f, dict) and f.get('severity') == 'high']
         if high_findings:
-            # Cluster by tickers
+            # Cluster by tickers (support both 'tickers' field and 'cross_references[].ticker')
             ticker_groups = {}
             for f in high_findings:
-                for t in f.get('tickers', []):
+                tickers_in_finding = f.get('tickers', [])
+                if not tickers_in_finding:
+                    # Fall back to cross_references
+                    tickers_in_finding = [cr['ticker'] for cr in f.get('cross_references', []) if isinstance(cr, dict) and cr.get('ticker')]
+                title = f.get('title_zh') or f.get('title', '')
+                for t in tickers_in_finding:
                     if t not in ticker_groups:
                         ticker_groups[t] = []
-                    ticker_groups[t].append(f['title_zh'])
+                    ticker_groups[t].append(title)
             
             # Find tickers with multiple findings
             for ticker, titles in ticker_groups.items():
@@ -747,13 +760,26 @@ def main():
     
     if args.auto:
         topics = auto_discover_topics()
+        # Filter to topics where at least one ticker has a known SEC CIK
+        viable_topics = [t for t in topics if any(tk in CIKS for tk in t['tickers'])]
+        if not viable_topics and topics:
+            print(f"Found {len(topics)} topic(s) but none have SEC-registered tickers ({', '.join(t['topic'] for t in topics)})")
+            print("No topics found")
+            return
+        topics = viable_topics
         if topics:
             print(f"Found {len(topics)} potential topics:")
             for t in topics:
                 print(f"  - {t['topic']} ({', '.join(t['tickers'])}) — {t['reason']}")
-            # Generate first topic
-            t = topics[0]
-            result = generate_deep_article(t['topic'], t['tickers'])
+            # Try topics in order until one succeeds
+            result = None
+            for t in topics:
+                result = generate_deep_article(t['topic'], t['tickers'])
+                if result:
+                    break
+            if not result:
+                print("All topics failed to generate")
+                return
         else:
             print("No topics found")
             return
