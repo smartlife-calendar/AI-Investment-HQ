@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-19",
+  "generated_at": "2026-12-19T08:40:54.695293+08:00",
+  "filter": "vol_ratio >= 2.0",
+  "count": 4,
+  "stocks": [
+    {
+      "symbol": "CSCO",
+      "name": "Cisco Systems, Inc.",
+      "price": 130.97,
+      "change_pct": 4.59,
+      "vol_ratio": 3.7,
+      "volume": 80802919,
+      "avg_volume": 21838626
+    },
+    {
+      "symbol": "ANT",
+      "name": "Anthropic, PBC",
+      "price": 155.07,
+      "change_pct": 12.78,
+      "vol_ratio": 2.5,
+      "volume": 560163127,
+      "avg_volume": 224065250
+    },
+    {
+      "symbol": "CMCSA",
+      "name": "Comcast Corporation",
+      "price": 26.62,
+      "change_pct": 4.23,
+      "vol_ratio": 2.5,
+      "volume": 76013653,
+      "avg_volume": 30405461
+    },
+    {
+      "symbol": "T",
+      "name": "AT&T Inc.",
+      "price": 23.62,
+      "change_pct": 3.78,
+      "vol_ratio": 2.0,
+      "volume": 94322538,
+      "avg_volume": 47161269
+    }
+  ]
+}
