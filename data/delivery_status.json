@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-19T10:56:10Z",
+  "timestamp": "2026-12-19T11:00:23Z",
   "deliveries": {
     "signals_us": {
       "name": "美股訊號 + 模擬交易",
@@ -93,8 +93,8 @@
       "name": "財報日曆",
       "producer": "OpenClaw",
       "schedule": "週六 18:00",
-      "status": "warning",
-      "detail": "2026-12-06T03:06:26+08:00 (328h ago, max=192h)",
+      "status": "ok",
+      "detail": "2026-12-19T11:00:18+08:00 (8h ago)",
       "desc": "earnings_roe.json"
     },
     "earnings_reports": {
@@ -123,14 +123,14 @@
     }
   },
   "summary": {
-    "ok": 13,
-    "warning": 2,
+    "ok": 14,
+    "warning": 1,
     "critical": 0
   },
   "cron_health": {
     "stockiq-tw-daily": {
-      "status": "critical",
-      "errors": 6,
+      "status": "ok",
+      "errors": 0,
       "lastRun": "2026-12-18 07:00",
       "schedule": "0 7 * * 1-5",
       "nextRun": "12/21 15:00 TW"
@@ -144,7 +144,7 @@
     },
     "stockiq-weekly-report": {
       "status": "ok",
-      "errors": 1,
+      "errors": 0,
       "lastRun": "2026-12-12 14:00",
       "schedule": "0 14 * * 6",
       "nextRun": "12/19 22:00 TW"
@@ -157,15 +157,15 @@
       "nextRun": "01/01 14:00 TW"
     },
     "stockiq-market-intelligence": {
-      "status": "critical",
-      "errors": 10,
+      "status": "ok",
+      "errors": 0,
       "lastRun": "2026-12-18 22:00",
       "schedule": "0 22 * * 1-5",
       "nextRun": "12/22 06:00 TW"
     },
     "stockiq-tracking-review": {
       "status": "ok",
-      "errors": 1,
+      "errors": 0,
       "lastRun": "2026-12-15 08:00",
       "schedule": "0 8 1,15 * *",
       "nextRun": "01/01 16:00 TW"
@@ -179,35 +179,35 @@
     },
     "stockiq-weekly-deep-article": {
       "status": "ok",
-      "errors": 1,
+      "errors": 0,
       "lastRun": "2026-12-12 16:00",
       "schedule": "0 16 * * 6",
       "nextRun": "12/20 00:00 TW"
     },
     "stockiq-deep-stock-reports": {
-      "status": "warning",
-      "errors": 2,
+      "status": "ok",
+      "errors": 0,
       "lastRun": "2026-12-19 10:00",
       "schedule": "0 10 * * 6",
       "nextRun": "12/26 18:00 TW"
     },
     "stockiq-delivery-audit": {
-      "status": "critical",
-      "errors": 12,
+      "status": "ok",
+      "errors": 0,
       "lastRun": "2026-12-18 17:00",
       "schedule": "0 17 * * *",
       "nextRun": "12/20 01:00 TW"
     },
     "stockiq-daily-pulse": {
-      "status": "critical",
-      "errors": 7,
+      "status": "ok",
+      "errors": 0,
       "lastRun": "2026-12-19 02:30",
       "schedule": "30 2 * * 2-6",
       "nextRun": "12/22 10:30 TW"
     }
   },
   "interlock": {
-    "pass": 0,
+    "pass": 1,
     "fail": 1
   }
 }
