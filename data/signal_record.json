@@ -3023,12 +3023,120 @@
       "price": 118.74,
       "regime": "CAUTION",
       "confidence": 30
+    },
+    {
+      "date": "2026-12-19",
+      "symbol": "AVGO",
+      "action": "BUY",
+      "score": 8,
+      "price": 391.05,
+      "regime": "CAUTION",
+      "confidence": 91
+    },
+    {
+      "date": "2026-12-19",
+      "symbol": "TXN",
+      "action": "BUY",
+      "score": 8,
+      "price": 299.9,
+      "regime": "CAUTION",
+      "confidence": 85
+    },
+    {
+      "date": "2026-12-19",
+      "symbol": "NXPI",
+      "action": "BUY",
+      "score": 7,
+      "price": 273.59,
+      "regime": "CAUTION",
+      "confidence": 81
+    },
+    {
+      "date": "2026-12-19",
+      "symbol": "HON",
+      "action": "SCALE_IN",
+      "score": 7,
+      "price": 227.5,
+      "regime": "CAUTION",
+      "confidence": 72
+    },
+    {
+      "date": "2026-12-19",
+      "symbol": "CSCO",
+      "action": "SCALE_IN",
+      "score": 8,
+      "price": 130.97,
+      "regime": "CAUTION",
+      "confidence": 59
+    },
+    {
+      "date": "2026-12-19",
+      "symbol": "IBM",
+      "action": "SCALE_IN",
+      "score": 8,
+      "price": 276.58,
+      "regime": "CAUTION",
+      "confidence": 57
+    },
+    {
+      "date": "2026-12-19",
+      "symbol": "AMGN",
+      "action": "SCALE_IN",
+      "score": 8,
+      "price": 475.54,
+      "regime": "CAUTION",
+      "confidence": 53
+    },
+    {
+      "date": "2026-12-19",
+      "symbol": "SNOW",
+      "action": "SCALE_IN",
+      "score": 7,
+      "price": 294.88,
+      "regime": "CAUTION",
+      "confidence": 52
+    },
+    {
+      "date": "2026-12-19",
+      "symbol": "AMZN",
+      "action": "SCALE_IN",
+      "score": 7,
+      "price": 264.38,
+      "regime": "CAUTION",
+      "confidence": 47
+    },
+    {
+      "date": "2026-12-19",
+      "symbol": "VRSK",
+      "action": "SCALE_IN",
+      "score": 10,
+      "price": 206.91,
+      "regime": "CAUTION",
+      "confidence": 47
+    },
+    {
+      "date": "2026-12-19",
+      "symbol": "CRWD",
+      "action": "SCALE_IN",
+      "score": 8,
+      "price": 255.14,
+      "regime": "CAUTION",
+      "confidence": 37
+    },
+    {
+      "date": "2026-12-19",
+      "symbol": "XOVR",
+      "action": "SCALE_IN",
+      "score": 7,
+      "price": 20.95,
+      "regime": "CAUTION",
+      "confidence": 32
     }
   ],
   "metadata": {
     "created": "2026-09-04",
     "description": "每日訊號記錄（真實數據）",
-    "last_updated": "2026-12-18",
-    "total_entries": 336
+    "last_updated": "2026-12-19",
+    "total_entries": 348
   }
 }
