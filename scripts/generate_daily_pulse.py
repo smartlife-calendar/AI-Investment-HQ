@@ -830,7 +830,15 @@ def generate_narrative(context, contradictions, fmea_items, tracker, spc_data, v
 3. 矛盾分析（這是文章的核心。找出今天最大的矛盾，用因果鏈解釋為什麼矛盾）
    必須有量能數據（成交量 vs 20日均量，區分有量漲/無量漲）和分散度（幾漲幾跌）
 
-4. 品質工具分析（至少用 3 種工具，用 div class="qt-box qt-spc/qt-fmea/qt-bcg/qt-vc" 包裝）
+4. 📍 StockIQ 判斷（必備！用紫色框，不能省略）
+   用 <div class="qt-box qt-verdict"><div class="qt-label">📍 StockIQ 判斷</div>...</div>
+   必須包含：
+   - 一句結論（「我們認為 X，因為 Y」）→ 用 <p class="verdict-conclusion"> 包
+   - 失效條件（「如果看到 Z，代表這個判斷錯了」）→ 用 <p class="verdict-fail"> 包
+   - 驗證窗口（幾天/幾週內會知道對錯）
+   ❌ 禁止：「待觀察」「可能漲也可能跌」「信心中低」→ 這些是迴避不是判斷
+
+5. 品質工具分析（至少用 3 種工具，用 div class="qt-box qt-spc/qt-fmea/qt-bcg/qt-vc" 包裝）
    - SPC: 指標在管制圖的位置 + 趨勢
    - FMEA: 引用 RPN + 失效模式 + 查核點
 
@@ -937,6 +945,7 @@ def generate_narrative(context, contradictions, fmea_items, tracker, spc_data, v
             
             # Completeness check: must have FMEA + scenarios + SOP
             missing = []
+            if 'qt-verdict' not in text and '我們認為' not in text: missing.append('StockIQ判斷')
             if 'qt-fmea' not in text and 'FMEA' not in text: missing.append('FMEA')
             if 'scenario-box' not in text and '劇本' not in text: missing.append('劇本')
             if '關鍵節點' not in text and 'SOP' not in text and '近期' not in text: missing.append('SOP')
@@ -1378,6 +1387,10 @@ blockquote{{border-left:3px solid #6366f1;padding:10px 16px;margin:14px 0;backgr
 .qt-action ul{{margin:6px 0 0 16px;padding:0}}.qt-action li{{margin:4px 0;color:#374151}}
 .qt-action .stop{{color:#dc2626;font-weight:600;margin-top:8px}}
 .qt-action .hedge{{color:#2563eb;font-weight:600;margin-top:4px}}
+.qt-verdict{{background:#eef2ff;border:2px solid #6366f1;position:relative}}
+.qt-verdict .qt-label{{color:#4f46e5;font-weight:800;font-size:14px}}
+.qt-verdict .verdict-conclusion{{font-size:16px;font-weight:700;color:#1e1b4b;margin:8px 0}}
+.qt-verdict .verdict-fail{{font-size:12px;color:#6b7280;margin-top:6px;padding-top:6px;border-top:1px solid #c7d2fe}}
 .qt-bcg{{background:#dbeafe;border:1px solid #93c5fd}}
 .qt-bcg .qt-label{{color:#1e40af;font-weight:700}}
 .qt-vc{{background:#f0fdf4;border:1px solid #86efac}}

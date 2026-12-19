@@ -417,6 +417,32 @@ class ArticleQA:
         self._pass('系統洩漏', '無系統內部語言洩漏')
     
     # ========================================
+    # (13.2) StockIQ 判斷
+    # ========================================
+    def check_verdict(self):
+        """文章必須有明確的分析立場"""
+        has_verdict_box = 'qt-verdict' in self.html
+        has_verdict_text = bool(re.search(r'我們認為|StockIQ 判斷|判斷[：:]', self.text))
+        
+        # Check for cop-out phrases
+        copout_phrases = ['待觀察', '可能漲也可能跌', '有待驗證', '尚無法判斷']
+        has_copout = any(p in self.text for p in copout_phrases)
+        
+        if has_verdict_box or has_verdict_text:
+            if has_copout and not has_verdict_text:
+                self._warn('判斷立場',
+                    '有判斷框但結論是迴避語（待觀察/可能漲也可能跌）',
+                    deduct=5,
+                    suggestion='「我們認為 X，因為 Y」才是判斷')
+            else:
+                self._pass('判斷立場', '有明確的分析立場')
+        else:
+            self._fail('判斷立場',
+                '缺少 StockIQ 判斷段 — 讀者不知道你怎麼看',
+                deduct=10,
+                suggestion='加 <div class="qt-box qt-verdict"> 段，寫「我們認為…因為…」')
+    
+    # ========================================
     # (13.3) 時區標籤
     # ========================================
     def check_timezone_labels(self):
@@ -570,6 +596,7 @@ class ArticleQA:
         self.check_title_uniqueness()
         self.check_spy_index_confusion()
         self.check_system_leak()
+        self.check_verdict()
         self.check_timezone_labels()
         self.check_fmea_sources()
         self.check_completeness()
