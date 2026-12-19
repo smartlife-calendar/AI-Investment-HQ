@@ -372,6 +372,36 @@ class ArticleQA:
         self._pass('標題一致', '標題與內文方向一致')
     
     # ========================================
+    # 11.5 標題主角必須有數據
+    # ========================================
+    def check_title_tickers_have_data(self):
+        """標題提到的股票在內文必須有漲跌幅"""
+        title_tickers = re.findall(r'\b([A-Z]{2,5})\b', self.title)
+        # Exclude common non-ticker words
+        exclude = {'VIX', 'SPY', 'QQQ', 'ETF', 'SPC', 'FMEA', 'BCG', 'RPN', 'AI', 'AMD'}
+        # AMD is actually a ticker, keep it
+        exclude.discard('AMD')
+        tickers = [t for t in title_tickers if t not in exclude or t == 'AMD']
+        
+        missing = []
+        for ticker in tickers:
+            # Check if body has this ticker with a percentage
+            has_pct = re.search(rf'{ticker}[^<]{{0,40}}[+-]?\d+\.?\d*\s*%', self.text)
+            if not has_pct:
+                # Also check reversed: percentage then ticker
+                has_pct = re.search(rf'[+-]?\d+\.?\d*\s*%[^<]{{0,40}}{ticker}', self.text)
+            if not has_pct:
+                missing.append(ticker)
+        
+        if missing:
+            self._fail('標題數據',
+                f'標題提到 {", ".join(missing)} 但內文沒有漲跌幅',
+                deduct=10,
+                suggestion=f'讀者點進來找 {", ".join(missing)} 的數據，找不到就走了')
+        elif tickers:
+            self._pass('標題數據', f'標題主角 {", ".join(tickers)} 都有數據')
+    
+    # ========================================
     # 12. SPY vs S&P 500 指數混淆
     # ========================================
     def check_spy_index_confusion(self):
@@ -593,6 +623,7 @@ class ArticleQA:
     def run(self):
         self.check_title_delivers()
         self.check_title_consistency()
+        self.check_title_tickers_have_data()
         self.check_title_uniqueness()
         self.check_spy_index_confusion()
         self.check_system_leak()

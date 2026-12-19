@@ -27,6 +27,8 @@ REPO = 'smartlife-calendar/AI-Investment-HQ'
 BRANCH = 'gh-pages'
 DATA_DIR = '/data/workspace/data'
 
+import calendar as cal_module  # for options expiration detection
+
 BANNED_WORDS = ['大人', '韭菜', '了尾仔', '蘇媽', '老黃', '三爺', '沃大人',
                 '咪小', '首先', '值得注意', '引發關注', '不容忽視',
                 '建議買入', '建議賣出', '強烈推薦', '必買', '必賣', '保證獲利', '穩賺不賠']
@@ -80,6 +82,119 @@ def git_push(message):
     except Exception as e:
         print(f"  ⚠️ Push error: {e}")
         return False
+
+
+# ============================================================
+# Series continuity — cross-day consistency
+# ============================================================
+
+def load_previous_article_context():
+    """Load yesterday's article to maintain series consistency."""
+    today = datetime.utcnow()
+    context = {
+        'vix_yesterday': None,
+        'checkpoints': [],      # key dates/events mentioned as upcoming
+        'ticker_count': None,   # how many stocks were tracked
+        'title': None,
+    }
+    
+    # Try yesterday, then day before (skip weekends)
+    for days_back in [1, 2, 3]:
+        prev_date = (today - timedelta(days=days_back)).strftime('%Y-%m-%d')
+        prev_path = f'/data/workspace/blog/{prev_date}-pulse.html'
+        if os.path.exists(prev_path):
+            try:
+                with open(prev_path) as f:
+                    html = f.read()
+                text = re.sub(r'<[^>]+>', ' ', html)
+                
+                # Extract VIX value — must be near VIX keyword with plausible range (10-80)
+                vix_matches = re.findall(r'VIX\s*(?:收盤|收在|回落|降到|升至|站在|來到|仍在|仍高於|為)?\s*(\d{1,2}\.\d)', text)
+                if not vix_matches:
+                    # Also try "VIX XX.X" standalone 
+                    vix_matches = re.findall(r'VIX\s+(\d{1,2}\.\d)', text)
+                # Filter to plausible VIX range (10-80)
+                vix_matches = [v for v in vix_matches if 10 <= float(v) <= 80]
+                if vix_matches:
+                    context['vix_yesterday'] = vix_matches[-1]  # last mentioned = closing
+                
+                # Extract key dates mentioned as upcoming (12/XX format)
+                date_mentions = re.findall(r'(\d{1,2}/\d{1,2})[^<]*?(財報|央行|會議|到期|公布|PCE|CPI|FOMC|升息)', text)
+                # Deduplicate checkpoints
+                seen = set()
+                checkpoints = []
+                for d in date_mentions:
+                    key = f'{d[0]} {d[1]}'
+                    if key not in seen:
+                        seen.add(key)
+                        checkpoints.append(key)
+                context['checkpoints'] = checkpoints[:5]
+                
+                # Extract ticker count from "X 檔" pattern
+                count_match = re.search(r'(\d+)\s*檔', text)
+                if count_match:
+                    context['ticker_count'] = int(count_match.group(1))
+                
+                # Extract title
+                title_match = re.search(r'<title>([^<]+)</title>', html)
+                if title_match:
+                    context['title'] = title_match.group(1)
+                
+                context['prev_date'] = prev_date
+                print(f'  📎 Loaded previous article: {prev_date}')
+                if context['vix_yesterday']:
+                    print(f'     VIX yesterday: {context["vix_yesterday"]}')
+                if context['checkpoints']:
+                    print(f'     Checkpoints to follow up: {context["checkpoints"]}')
+                break
+            except Exception as e:
+                print(f'  ⚠️ Error loading {prev_path}: {e}')
+    
+    return context
+
+
+def detect_options_expiration(date_str):
+    """Detect if today is options expiration (3rd Friday) or quad witching."""
+    try:
+        dt = datetime.strptime(date_str, '%Y-%m-%d')
+        # 3rd Friday of the month
+        first_day = dt.replace(day=1)
+        # Find first Friday
+        days_to_friday = (4 - first_day.weekday()) % 7
+        first_friday = first_day + timedelta(days=days_to_friday)
+        third_friday = first_friday + timedelta(weeks=2)
+        
+        is_opex = dt.date() == third_friday.date()
+        # Quad witching: 3rd Friday of Mar, Jun, Sep, Dec
+        is_quad = is_opex and dt.month in [3, 6, 9, 12]
+        
+        if is_quad:
+            return 'quad_witching'  # 四巫日
+        elif is_opex:
+            return 'monthly_opex'
+        return None
+    except:
+        return None
+
+
+def filter_stale_tracker_nodes(nodes, today_str):
+    """Remove tracker nodes whose dates have already passed."""
+    filtered = []
+    for n in nodes:
+        deadline = n.get('deadline', '9999-12-31')
+        if deadline >= today_str:
+            filtered.append(n)
+        else:
+            # Keep recently passed (within 2 days) for follow-up
+            try:
+                dl = datetime.strptime(deadline, '%Y-%m-%d')
+                td = datetime.strptime(today_str, '%Y-%m-%d')
+                if (td - dl).days <= 2:
+                    n['_status_note'] = '已發生，待回訪結果'
+                    filtered.append(n)
+            except:
+                pass
+    return filtered
 
 
 # ============================================================
@@ -730,9 +845,89 @@ def _make_calendar_ref():
         parts.append(f'{d.month}/{d.day}（{wd}）')
     return ' '.join(parts)
 
-def generate_narrative(context, contradictions, fmea_items, tracker, spc_data, volume_text=''):
+def _build_series_context(prev_ctx, today_str):
+    """Build series continuity section for Claude prompt."""
+    parts = []
+    if not prev_ctx:
+        return ''
+    
+    parts.append('=== 系列一致性（跨日連續性）===')
+    
+    # VIX cross-day
+    if prev_ctx.get('vix_yesterday'):
+        parts.append(f'昨天文章的 VIX 收盤值: {prev_ctx["vix_yesterday"]}')
+        parts.append(f'今天提到 VIX 時，必須從這個數字開始，例如「VIX 從 {prev_ctx["vix_yesterday"]} 降到 X.X」')
+        parts.append(f'如果數據源給了不同的數字，用數據源的但要解釋差異')
+    
+    # Yesterday's checkpoints to follow up
+    if prev_ctx.get('checkpoints'):
+        try:
+            today_dt = datetime.strptime(today_str, '%Y-%m-%d')
+        except:
+            today_dt = datetime.utcnow()
+        
+        past = []
+        future = []
+        for cp in prev_ctx['checkpoints']:
+            # Extract date from checkpoint
+            date_match = re.match(r'(\d{1,2})/(\d{1,2})', cp)
+            if date_match:
+                try:
+                    m, d = int(date_match.group(1)), int(date_match.group(2))
+                    cp_dt = datetime(today_dt.year, m, d)
+                    if cp_dt.date() <= today_dt.date():
+                        past.append(cp)
+                    else:
+                        future.append(cp)
+                except:
+                    future.append(cp)
+            else:
+                future.append(cp)
+        
+        if past:
+            parts.append(f'\n昨天提到但已發生的事件（必須回訪結果）:')
+            for cp in past:
+                parts.append(f'  - {cp} → 結果如何？寫一句交代')
+            parts.append(f'回訪放在開頭或矛盾分析段，不要忽略')
+        if future:
+            parts.append(f'\n昨天提到的未來事件（仍待觀察，可帶入今天的關鍵節點）:')
+            for cp in future:
+                parts.append(f'  - {cp}')
+    
+    # Ticker count change
+    if prev_ctx.get('ticker_count'):
+        parts.append(f'\n昨天追蹤 {prev_ctx["ticker_count"]} 檔。如果今天追蹤數量不同，必須說明原因')
+        parts.append(f'例如：「今天聚焦 13 檔核心持股（vs 昨天 {prev_ctx["ticker_count"]} 檔全覽）」')
+    
+    # Options expiration
+    opex = detect_options_expiration(today_str)
+    if opex:
+        label = '四巫日' if opex == 'quad_witching' else '月度選擇權到期日'
+        parts.append(f'\n⚠️ 今天是{label}！')
+        parts.append(f'成交量會因到期部位調整而放大，不能直接當買盤/賣盤解讀')
+        parts.append(f'必須在開頭就提醒，不要埋到後面才說「量能訊號要打折」')
+    
+    # Yesterday is options expiration (data we're writing about)
+    # The article date might be for yesterday's trading data
+    prev_trading = prev_ctx.get('prev_date', '')
+    if prev_trading:
+        opex_prev = detect_options_expiration(prev_trading)
+        if opex_prev:
+            label = '四巫日' if opex_prev == 'quad_witching' else '月度選擇權到期日'
+            parts.append(f'\n⚠️ 昨天 ({prev_trading}) 是{label}！')
+            parts.append(f'昨天的成交量因到期部位調整而放大，分析量能時必須在開頭提醒讀者')
+    
+    if len(parts) > 1:
+        return '\n'.join(parts)
+    return ''
+
+
+def generate_narrative(context, contradictions, fmea_items, tracker, spc_data, volume_text='', prev_context=None):
     if not CLAUDE_API_KEY:
         return None
+    
+    if prev_context is None:
+        prev_context = {}
     
     stories_text = ''
     for i, s in enumerate(context['stories'], 1):
@@ -769,14 +964,16 @@ def generate_narrative(context, contradictions, fmea_items, tracker, spc_data, v
             if action.get('hedge'):
                 fmea_text += f"    對沖: {action['hedge']}\n"
     
-    # Followup tracker
+    # Followup tracker — filter stale nodes
     tracker_text = ''
+    today_str = datetime.utcnow().strftime('%Y-%m-%d')
     nodes = tracker.get('nodes', [])
-    upcoming = sorted([n for n in nodes if n.get('status') != 'completed'],
-                     key=lambda x: x.get('deadline', '9999'))[:5]
+    nodes = filter_stale_tracker_nodes(
+        [n for n in nodes if n.get('status') != 'completed'], today_str)
+    upcoming = sorted(nodes, key=lambda x: x.get('deadline', '9999'))[:5]
     if upcoming:
         tracker_text = '\n'.join(
-            f"  {n['deadline']} {n['topic']} (priority={n.get('priority','')})"
+            f"  {n['deadline']} {n['topic']} (priority={n.get('priority','')}) {n.get('_status_note', '')}"
             for n in upcoming
         )
     
@@ -817,6 +1014,8 @@ def generate_narrative(context, contradictions, fmea_items, tracker, spc_data, v
 
 === 品質工具數據 ===
 {qt_text}
+
+{_build_series_context(prev_context, today_str)}
 
 === 文章結構（嚴格按順序，每段必備）===
 
@@ -888,6 +1087,8 @@ def generate_narrative(context, contradictions, fmea_items, tracker, spc_data, v
 8. 不要把「資料備註」或數據不一致說明印在文章裡。查完再發。
 9. 時區：美股事件寫「美東 X/X 盤後（台北 X/X+1 清晨）」，台股事件寫「台北 X/X」。讀者在台灣，不能假設他們知道美東時間。
 10. FMEA 數字要附來源和日期：CoreWeave 殖利率 → 標出報導來源和日期。CapEx 缺口 → 標出推算來源。RPN 拆 S×O×D 讓新讀者理解。
+11. 關鍵節點和行動清單只列未來事件。今天是 {today_str}，已經過的日期不要列為待辦。如果是剛過的事件，改寫為「結果：XX」。
+12. 標題提到的每支股票，內文必須有漲跌幅。標題寫 NVDA、AMD，讀者點進來找這兩支的數字，找不到就走。
 
 === 禁止 ===
 {', '.join(BANNED_WORDS)}
@@ -1490,6 +1691,14 @@ def main():
     today = datetime.utcnow().strftime('%Y-%m-%d')
     print(f'📡 StockIQ Daily Pulse v3 — {today}')
     
+    # Non-trading day guard (skip weekends unless --force)
+    dt_today = datetime.strptime(today, '%Y-%m-%d')
+    if dt_today.weekday() >= 5 and '--force' not in sys.argv:
+        day_name = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][dt_today.weekday()]
+        print(f'  ⚠️ {today} is {day_name} — 非交易日，跳過生成')
+        print(f'     (用 --force 強制生成)')
+        return
+    
     # Load all data sources
     findings = load_findings()
     if not findings:
@@ -1521,6 +1730,9 @@ def main():
     else:
         print(f'  ⚠️ No volume data available')
     
+    # Load previous article for series continuity
+    prev_context = load_previous_article_context()
+    
     # Generate SVG charts (for inline injection, not header dump)
     chart_chain = svg_supply_chain_heatmap(findings)
     chart_vix = svg_vix_spc(spc_data)
@@ -1528,7 +1740,7 @@ def main():
     chart_perf = svg_performance_bars(findings)
     
     # Generate narrative
-    narrative = generate_narrative(context, contradictions, fmea_items, tracker, spc_data, volume_text)
+    narrative = generate_narrative(context, contradictions, fmea_items, tracker, spc_data, volume_text, prev_context)
     if narrative:
         print(f'  ✍️ Claude narrative: {len(narrative)} chars')
         body_html = narrative
