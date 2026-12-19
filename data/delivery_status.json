@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-19T10:54:42Z",
+  "timestamp": "2026-12-19T10:56:10Z",
   "deliveries": {
     "signals_us": {
       "name": "美股訊號 + 模擬交易",
@@ -61,8 +61,8 @@
       "name": "週報",
       "producer": "OpenClaw",
       "schedule": "週六 22:00",
-      "status": "critical",
-      "detail": "blog/2026-12-18-weekly-report.html missing",
+      "status": "ok",
+      "detail": "blog/2026-12-18-weekly-report.html exists",
       "desc": "blog/YYYY-MM-DD-weekly-report.html"
     },
     "deep_article": {
@@ -123,9 +123,9 @@
     }
   },
   "summary": {
-    "ok": 12,
+    "ok": 13,
     "warning": 2,
-    "critical": 1
+    "critical": 0
   },
   "cron_health": {
     "stockiq-tw-daily": {
@@ -208,6 +208,6 @@
   },
   "interlock": {
     "pass": 0,
-    "fail": 0
+    "fail": 1
   }
 }
