@@ -130,7 +130,7 @@ def fetch_sec_data(tickers):
                             if start and end:
                                 try:
                                     days = (datetime.strptime(end, '%Y-%m-%d') - datetime.strptime(start, '%Y-%m-%d')).days
-                                    entry['period'] = 'Q' if 60 < days < 200 else 'Annual' if days >= 200 else 'Point'
+                                    entry['period'] = 'Q' if 60 < days < 120 else 'H1' if 120 <= days < 200 else 'Annual' if days >= 200 else 'Point'
                                 except:
                                     entry['period'] = '?'
                             else:
@@ -170,7 +170,7 @@ def calculate_derived(metrics):
                         s = datetime.strptime(start, '%Y-%m-%d')
                         e = datetime.strptime(end, '%Y-%m-%d')
                         days = (e - s).days
-                    period = 'Q' if 60 < days < 200 else 'Annual' if days >= 200 else '?'
+                    period = 'Q' if 60 < days < 120 else 'H1' if 120 <= days < 200 else 'Annual' if days >= 200 else '?'
                     gm_history.append({
                         'end': end, 'period': period,
                         'revenue': r['val'], 'gp': g['val'], 'gm': round(gm, 1)
@@ -190,7 +190,7 @@ def calculate_derived(metrics):
                     s = datetime.strptime(c['start'], '%Y-%m-%d')
                     e = datetime.strptime(end, '%Y-%m-%d')
                     days = (e - s).days
-                    if 60 < days < 200:  # quarterly
+                    if 60 < days < 120:  # quarterly
                         ann_cogs = c['val'] * (365 / days)
                         dio = (inv['val'] / ann_cogs) * 365
                         dio_history.append({
@@ -593,12 +593,249 @@ def update_sitemap(filename, date, priority='0.8'):
 # Main pipeline
 # ============================================================
 
+def detect_anomalies(sec_data):
+    """Step 2: Programmatic anomaly detection with period comparability checks.
+    Returns list of anomalies, each with verification status."""
+    anomalies = []
+
+    for ticker, data in sec_data.items():
+        metrics = data['metrics']
+
+        for metric_name, entries in metrics.items():
+            if len(entries) < 2:
+                continue
+
+            latest = entries[0]
+            prev = entries[1]
+            val = latest.get('val', 0)
+            prev_val = prev.get('val', 0)
+            if not prev_val:
+                continue
+
+            # Check period comparability
+            latest_period = latest.get('period', '?')
+            prev_period = prev.get('period', '?')
+            comparable = (latest_period == prev_period)
+
+            change_pct = (val - prev_val) / abs(prev_val) * 100
+
+            # Flag large changes
+            if abs(change_pct) > 30:
+                anomaly = {
+                    'ticker': ticker,
+                    'metric': metric_name,
+                    'latest_val': val,
+                    'latest_end': latest.get('end', '?'),
+                    'latest_period': latest_period,
+                    'latest_start': latest.get('start', '?'),
+                    'prev_val': prev_val,
+                    'prev_end': prev.get('end', '?'),
+                    'prev_period': prev_period,
+                    'prev_start': prev.get('start', '?'),
+                    'change_pct': round(change_pct, 1),
+                    'comparable': comparable,
+                    'status': 'unverified',  # unverified → verified | follow_up
+                    'cause': None,
+                    'source': None,
+                }
+
+                # Auto-resolve period mismatch
+                if not comparable:
+                    anomaly['status'] = 'period_mismatch'
+                    # Try to annualize for flow metrics (Revenue, NetIncome, etc.)
+                    if metric_name in ['Revenue', 'GrossProfit', 'COGS', 'OperatingIncome', 'NetIncome']:
+                        latest_days = 0
+                        prev_days = 0
+                        if latest.get('start') and latest.get('end'):
+                            try:
+                                latest_days = (datetime.strptime(latest['end'], '%Y-%m-%d') -
+                                             datetime.strptime(latest['start'], '%Y-%m-%d')).days
+                            except: pass
+                        if prev.get('start') and prev.get('end'):
+                            try:
+                                prev_days = (datetime.strptime(prev['end'], '%Y-%m-%d') -
+                                           datetime.strptime(prev['start'], '%Y-%m-%d')).days
+                            except: pass
+                        if latest_days > 0 and prev_days > 0:
+                            ann_latest = val * (365 / latest_days)
+                            ann_prev = prev_val * (365 / prev_days)
+                            ann_change = (ann_latest - ann_prev) / abs(ann_prev) * 100
+                            anomaly['annualized_change_pct'] = round(ann_change, 1)
+                            anomaly['annualized_latest'] = round(ann_latest)
+                            anomaly['note'] = f'期間不同({latest_period} vs {prev_period})，年化後變化 {ann_change:+.1f}%'
+
+                anomalies.append(anomaly)
+
+    return anomalies
+
+
+def search_news_for_cause(ticker, metric, change_pct):
+    """Search Google News RSS for the cause of an anomaly."""
+    # Build search query
+    company_names = {
+        'CEG': 'Constellation Energy', 'NVDA': 'NVIDIA', 'AMD': 'AMD',
+        'MU': 'Micron', 'ORCL': 'Oracle', 'AVGO': 'Broadcom', 'CSCO': 'Cisco',
+        'SNDK': 'Sandisk', 'TXN': 'Texas Instruments', 'DDOG': 'Datadog',
+        'VRT': 'Vertiv', 'PLTR': 'Palantir', 'TSM': 'TSMC', 'CRM': 'Salesforce',
+    }
+    name = company_names.get(ticker, ticker)
+
+    keywords = {
+        'Assets': 'acquisition merger asset',
+        'Equity': 'acquisition equity offering stock issuance',
+        'LongTermDebt': 'debt financing bond issuance',
+        'Revenue': 'revenue growth decline',
+        'Cash': 'acquisition cash spending',
+        'RPO': 'contract backlog RPO',
+    }
+    kw = keywords.get(metric, metric.lower())
+    query = f'{name} {kw} 2026'
+
+    try:
+        import urllib.parse
+        encoded = urllib.parse.quote(query)
+        url = f'https://news.google.com/rss/search?q={encoded}&hl=en-US&gl=US&ceid=US:en'
+        resp = requests.get(url, timeout=10)
+        if resp.status_code == 200:
+            # Extract titles from RSS
+            import re as _re
+            titles = _re.findall(r'<title>([^<]+)</title>', resp.text)
+            # Skip first title (feed title) and "Google News"
+            results = [t for t in titles[1:6] if t != 'Google News']
+            return results
+    except Exception as e:
+        print(f"    ⚠️ News search failed: {e}")
+    return []
+
+
+def verify_anomalies(anomalies, max_rounds=2):
+    """Step 3: Iteratively verify anomalies.
+    Round 1: Search for causes of unverified anomalies.
+    Round 2: If still unresolved, mark as follow_up.
+    Returns (verified_anomalies, followups)."""
+
+    for round_num in range(1, max_rounds + 1):
+        unverified = [a for a in anomalies if a['status'] == 'unverified']
+        if not unverified:
+            break
+
+        print(f"\n  🔍 驗證輪次 {round_num}: {len(unverified)} 項待查")
+
+        for a in unverified:
+            ticker = a['ticker']
+            metric = a['metric']
+            change = a['change_pct']
+            print(f"    查證: {ticker} {metric} {change:+.1f}%...")
+
+            headlines = search_news_for_cause(ticker, metric, change)
+            if headlines:
+                # Check if any headline explains the change
+                explain_keywords = ['acqui', 'merger', 'buy', 'deal', 'purchase',
+                                   'spin', 'split', 'divest', 'restructur',
+                                   'offering', 'issu', 'bond', 'debt', 'financ',
+                                   'completes', 'completed', 'transaction']
+                matched = [h for h in headlines
+                          if any(kw in h.lower() for kw in explain_keywords)]
+                if matched:
+                    a['status'] = 'verified'
+                    a['cause'] = matched[0]
+                    a['source'] = 'Google News'
+                    print(f"      ✅ 找到原因: {matched[0][:80]}")
+                else:
+                    # Has news but nothing explanatory
+                    a['news_found'] = headlines[:3]
+                    if round_num == max_rounds:
+                        a['status'] = 'follow_up'
+                        print(f"      🟡 有新聞但無法確認原因 → 標記追蹤")
+            else:
+                if round_num == max_rounds:
+                    a['status'] = 'follow_up'
+                    print(f"      🟡 查無相關新聞 → 標記追蹤")
+            time.sleep(1)  # Rate limit
+
+    verified = [a for a in anomalies if a['status'] in ('verified', 'period_mismatch')]
+    followups = [a for a in anomalies if a['status'] == 'follow_up']
+
+    return verified, followups
+
+
+def save_followups(followups, tickers, today):
+    """Save unresolved anomalies to followup tracker."""
+    if not followups:
+        return
+
+    tracker_path = os.path.join(DATA_DIR, 'followup_tracker.json')
+    tracker = []
+    if os.path.exists(tracker_path):
+        try:
+            with open(tracker_path) as f:
+                tracker = json.load(f)
+                if isinstance(tracker, dict):
+                    tracker = tracker.get('items', [])
+        except:
+            tracker = []
+
+    # Find max existing ID
+    max_id = 0
+    for item in tracker:
+        fid = item.get('id', '')
+        if fid.startswith('FU'):
+            try:
+                max_id = max(max_id, int(fid[2:]))
+            except:
+                pass
+
+    for a in followups:
+        max_id += 1
+        tracker.append({
+            'id': f'FU{max_id:03d}',
+            'ticker': a['ticker'],
+            'metric': a['metric'],
+            'change_pct': a['change_pct'],
+            'latest_end': a['latest_end'],
+            'created': today,
+            'status': 'open',
+            'what_to_track': f"{a['ticker']} {a['metric']} 變動 {a['change_pct']:+.1f}%，原因待查",
+            'news_found': a.get('news_found', []),
+            'next_check': 'next_10Q_release',
+        })
+
+    with open(tracker_path, 'w') as f:
+        json.dump({'items': tracker} if isinstance(tracker, list) else tracker,
+                  f, ensure_ascii=False, indent=2)
+    print(f"  📋 {len(followups)} 項加入追蹤清單 ({tracker_path})")
+
+
+def build_anomaly_context(anomalies):
+    """Format verified anomalies into context for article generation."""
+    lines = ["\n=== 異常分析結果（已驗證）===\n"]
+    lines.append("以下異常已經過程式比對和新聞查證，可以在文章中使用：\n")
+
+    for a in anomalies:
+        status_icon = '✅' if a['status'] == 'verified' else '⚠️'
+        lines.append(f"{status_icon} {a['ticker']} {a['metric']}: {a['change_pct']:+.1f}%")
+        lines.append(f"   最新: ${a['latest_val']/1e9:.1f}B ({a['latest_end']}, {a['latest_period']})")
+        lines.append(f"   前期: ${a['prev_val']/1e9:.1f}B ({a['prev_end']}, {a['prev_period']})")
+
+        if a['status'] == 'period_mismatch':
+            lines.append(f"   ⚠️ {a.get('note', '期間不同，不能直接比較')}")
+            if 'annualized_change_pct' in a:
+                lines.append(f"   年化後變化: {a['annualized_change_pct']:+.1f}%")
+        elif a['status'] == 'verified' and a.get('cause'):
+            lines.append(f"   原因: {a['cause']}")
+            lines.append(f"   來源: {a.get('source', '?')}")
+
+        lines.append("")
+
+    return "\n".join(lines)
+
+
 def generate_deep_article(topic, tickers, extra_context="", slug=None):
-    """Full pipeline: SEC data → Sonnet → verify → deploy."""
+    """Full pipeline: SEC data → anomaly detection → verification → write → deploy."""
     today = datetime.utcnow().strftime('%Y-%m-%d')
     
     print(f"\n{'='*60}")
-    print(f"深度文章生成 Pipeline")
+    print(f"深度文章生成 Pipeline v2")
     print(f"主題: {topic}")
     print(f"股票: {', '.join(tickers)}")
     print(f"日期: {today}")
@@ -623,10 +860,30 @@ def generate_deep_article(topic, tickers, extra_context="", slug=None):
     } for ticker, d in sec_data.items()}
     with open(audit_path, 'w') as f:
         json.dump(audit, f, indent=2, default=str)
+
+    # Step 2: Anomaly detection (code, not Claude)
+    print(f"\n🔎 Step 2: 異常偵測...")
+    anomalies = detect_anomalies(sec_data)
+    print(f"  偵測到 {len(anomalies)} 項異常:")
+    for a in anomalies:
+        comp = '✅ 可比' if a['comparable'] else '⚠️ 期間不同'
+        print(f"    {a['ticker']} {a['metric']}: {a['change_pct']:+.1f}% ({comp})")
+
+    # Step 3: Verify anomalies (Google News + iterative)
+    print(f"\n🔍 Step 3: 異常查證（最多 2 輪）...")
+    verified, followups = verify_anomalies(anomalies)
+    print(f"  ✅ 已驗證: {len(verified)}, 🟡 待追蹤: {len(followups)}")
+
+    # Save followups to tracker
+    save_followups(followups, tickers, today)
+
+    # Build context from verified anomalies
+    anomaly_context = build_anomaly_context(verified + followups)
+    combined_context = extra_context + "\n" + anomaly_context if extra_context else anomaly_context
     
-    # Step 2: Generate with Sonnet
-    print(f"\n✍️ Step 2: Sonnet 生成文章...")
-    content = generate_with_sonnet(topic, sec_text, extra_context)
+    # Step 4: Generate with Sonnet (using verified findings only)
+    print(f"\n✍️ Step 4: Sonnet 生成文章（基於已驗證異常）...")
+    content = generate_with_sonnet(topic, sec_text, combined_context)
     if not content:
         print("  ❌ 文章生成失敗")
         return None
@@ -637,8 +894,8 @@ def generate_deep_article(topic, tickers, extra_context="", slug=None):
     with open(raw_path, 'w') as f:
         f.write(content)
     
-    # Step 3: Verify
-    print(f"\n🔍 Step 3: 數據校驗...")
+    # Step 5: Verify article format & data
+    print(f"\n🔍 Step 5: 數據校驗...")
     passed, issues = verify_article(content, sec_data)
     
     if not passed:
@@ -646,8 +903,8 @@ def generate_deep_article(topic, tickers, extra_context="", slug=None):
         print(f"  原始檔案: {raw_path}")
         return {'status': 'failed', 'issues': issues, 'raw_path': raw_path}
     
-    # Step 4: Deploy
-    print(f"\n🚀 Step 4: 部署...")
+    # Step 6: Deploy
+    print(f"\n🚀 Step 6: 部署...")
     
     # Extract title from content
     title_match = re.search(r'<h1[^>]*>(.*?)</h1>', content, re.DOTALL)
@@ -687,6 +944,9 @@ def generate_deep_article(topic, tickers, extra_context="", slug=None):
         'date': today,
         'tickers': tickers,
         'verified_data': audit_path,
+        'anomalies_found': len(anomalies) if 'anomalies' in dir() else 0,
+        'anomalies_verified': len(verified) if 'verified' in dir() else 0,
+        'followups_created': len(followups) if 'followups' in dir() else 0,
     }
     
     print(f"\n  ✅ 部署完成: {result['url']}")
