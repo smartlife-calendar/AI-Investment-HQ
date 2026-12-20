@@ -510,58 +510,31 @@ def wrap_full_page(article_content, title, description, url_path, date):
 
 
 def update_blog_index(filename, title, description, date, category='deep'):
-    """Add article to blog/index.html."""
-    index_path = os.path.join(BLOG_DIR, 'index.html')
-    if not os.path.exists(index_path):
+    """Add article to blog/articles.json (blog index loads dynamically from this file)."""
+    articles_path = os.path.join(BLOG_DIR, 'articles.json')
+    if not os.path.exists(articles_path):
+        print(f"  ⚠️ articles.json not found")
         return
     
-    with open(index_path) as f:
-        content = f.read()
+    with open(articles_path) as f:
+        articles = json.load(f)
     
     # Check if already exists
-    if filename in content:
-        print(f"  Already in blog index: {filename}")
+    if any(a.get('file') == filename for a in articles):
+        print(f"  Already in articles.json: {filename}")
         return
     
-    tag_bg = '#fef2f2' if category == 'deep' else '#dbeafe'
-    tag_color = '#dc2626' if category == 'deep' else '#1e40af'
-    tag_text = '🔥 深度研究' if category == 'deep' else '每日情報'
+    articles.insert(0, {
+        'date': date,
+        'title': title,
+        'file': filename,
+        'type': category,
+        'category': '深度研究' if category == 'deep' else '分析'
+    })
     
-    new_card = f'''
-        <a class="post-card" href="/blog/{filename}">
-            <div class="date">{date}</div>
-            <h2>{title}</h2>
-            <p class="excerpt">{description[:120]}</p>
-            <div class="tags">
-                <span class="tag" style="background:{tag_bg};color:{tag_color}">{tag_text}</span>
-            </div>
-            <div class="read-more">閱讀全文 →</div>
-        </a>
-'''
-    
-    # Insert after appropriate section
-    if category == 'deep':
-        marker = '🔬 深度研究'
-    else:
-        marker = '📰 時事分析'
-    
-    idx = content.find(marker)
-    if idx >= 0:
-        # Find next post-card or section-title after marker
-        next_card = content.find('<a class="post-card"', idx + len(marker))
-        next_section = content.find('section-title', idx + len(marker))
-        
-        if next_card >= 0:
-            content = content[:next_card] + new_card + content[next_card:]
-        elif next_section >= 0:
-            # Insert before next section
-            div_pos = content.rfind('<div', idx, next_section)
-            if div_pos >= 0:
-                content = content[:div_pos] + new_card + content[div_pos:]
-    
-    with open(index_path, 'w') as f:
-        f.write(content)
-    print(f"  Updated blog/index.html")
+    with open(articles_path, 'w') as f:
+        json.dump(articles, f, ensure_ascii=False, indent=2)
+    print(f"  ✅ Added to articles.json (total: {len(articles)})")
 
 
 def update_sitemap(filename, date, priority='0.8'):
