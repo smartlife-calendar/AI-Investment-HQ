@@ -123,6 +123,19 @@ def fetch_sec_data(tickers):
                         # Get recent 10-Q/10-K filings
                         filtered = [d for d in metric_data if d.get('form') in ('10-Q', '10-K')]
                         filtered.sort(key=lambda x: x.get('end', ''), reverse=True)
+                        # Add period classification
+                        for entry in filtered:
+                            start = entry.get('start', '')
+                            end = entry.get('end', '')
+                            if start and end:
+                                try:
+                                    days = (datetime.strptime(end, '%Y-%m-%d') - datetime.strptime(start, '%Y-%m-%d')).days
+                                    entry['period'] = 'Q' if 60 < days < 200 else 'Annual' if days >= 200 else 'Point'
+                                except:
+                                    entry['period'] = '?'
+                            else:
+                                # Balance sheet items (no start date) = point-in-time
+                                entry['period'] = 'Point'
                         result['metrics'][metric_name] = filtered[:8]
                         break
             
@@ -207,7 +220,8 @@ def calculate_derived(metrics):
 
 def format_sec_data_for_prompt(sec_data):
     """Format SEC data into a clear text block for the AI prompt."""
-    lines = ["=== 已驗證數據（全部來自 SEC EDGAR XBRL API，禁止使用其他來源的數字）===\n"]
+    lines = ["=== 已驗證數據（全部來自 SEC EDGAR XBRL API）===\n"]
+    lines.append("⚠️ 比較前先看 period 欄：Annual vs Q 不能直接比！\n")
     
     for ticker, data in sec_data.items():
         cik = data['cik']
@@ -216,36 +230,30 @@ def format_sec_data_for_prompt(sec_data):
         metrics = data['metrics']
         derived = data['derived']
         
-        # Latest quarter data
+        # Show raw data with period type for comparability checking
         for metric_name in ['Revenue', 'GrossProfit', 'COGS', 'OperatingIncome', 'NetIncome',
                            'Cash', 'LongTermDebt', 'Equity', 'Assets', 'AR', 'Inventory', 'RPO']:
             entries = metrics.get(metric_name, [])
             if entries:
-                latest = entries[0]
-                val = latest['val']
-                if abs(val) > 1e9:
-                    display = f"${val/1e9:.1f}B"
-                elif abs(val) > 1e6:
-                    display = f"${val/1e6:.0f}M"
-                else:
-                    display = f"${val:,.0f}"
-                
-                # Show trend if we have history
-                if len(entries) >= 3:
-                    old = entries[min(3, len(entries)-1)]
-                    old_val = old['val']
-                    if old_val and val:
-                        if abs(old_val) > 1e9:
-                            old_display = f"${old_val/1e9:.1f}B"
-                        elif abs(old_val) > 1e6:
-                            old_display = f"${old_val/1e6:.0f}M"
-                        else:
-                            old_display = f"${old_val:,.0f}"
-                        lines.append(f"  {metric_name}: {old_display}({old['end'][:7]}) → {display}({latest['end'][:7]})")
+                # Show all recent entries with full period info
+                entry_strs = []
+                for e in entries[:6]:
+                    val = e['val']
+                    if abs(val) > 1e9:
+                        display = f"${val/1e9:.1f}B"
+                    elif abs(val) > 1e6:
+                        display = f"${val/1e6:.0f}M"
                     else:
-                        lines.append(f"  {metric_name}: {display} ({latest['end']})")
-                else:
-                    lines.append(f"  {metric_name}: {display} ({latest['end']})")
+                        display = f"${val:,.0f}"
+                    start = e.get('start', '?')
+                    end = e.get('end', '?')
+                    period = e.get('period', '?')
+                    form = e.get('form', '?')
+                    entry_strs.append(f"{display} [{start}→{end}, {period}, {form}]")
+                
+                lines.append(f"  {metric_name}:")
+                for s in entry_strs:
+                    lines.append(f"    {s}")
         
         # Derived metrics
         gm = derived.get('gm_history', [])
@@ -291,6 +299,23 @@ def generate_with_sonnet(topic, sec_text, extra_context=""):
 5. 文章必須完整，包含免責聲明，不能中途截斷
 6. 只輸出 <article> 到 </article>，不要 HTML head/style/body
 
+=== 寫作前必須完成的驗證（不做就不寫）===
+
+A. 期間可比性驗證：
+   - 每組比較的兩個數字，必須確認期間類型一致（年 vs 年、季 vs 季）
+   - 數據中有 start/end 和 period 標記，如果一筆是 Annual 另一筆是 Q，不能直接比
+   - 如果期間不可比，必須在比較時年化或說明，不能當作異常寫標題
+   - 標題中的「異常」必須在期間可比的前提下成立
+
+B. 數據時效檢查：
+   - 標記數據最新日期距今幾個月，如果超過 6 個月，開頭就要說明
+   - 優先使用最近一季的數據，不要跳過中間有更新的季度
+
+C. 重大事件識別：
+   - 如果資產或權益發生 >20% 的異常變動，必須嘗試解釋原因（併購、增資、重組）
+   - 「無法從現有數據判斷」可以寫，但僅限於真正查不到的情況
+   - 公開的 8-K、併購新聞、增資公告屬於應查範圍
+
 {sec_text}
 
 {extra_context}
@@ -300,12 +325,12 @@ def generate_with_sonnet(topic, sec_text, extra_context=""):
 主題：{topic}
 
 結構要求：
-1. 開場（引出矛盾或問題）
-2. 市場背景（拆解子市場或不同面向）
-3. 數據深挖（用 SEC 數據逐項分析，每個數字標來源）
-4. 矛盾與風險（指出數據中的矛盾、潛在風險）
-5. 觀察框架（免費追蹤指標）
-6. 投資觀察（明確標注不構成買賣建議）
+1. 開場（引出核心發現，不是未驗證的異常）
+2. 數據全景（期間說明 + 可比基礎，開頭就講清楚）
+3. 財務拆解（用 SEC 數據逐項分析，只比可比期間）
+4. 矛盾與風險（真正的矛盾，不是期間錯覺）
+5. 估值與市場定價（當前股價 vs 基本面，市場是否已反映）
+6. 觀察框架（免費追蹤指標）
 7. 免責聲明
 
 HTML 格式：
@@ -315,7 +340,8 @@ HTML 格式：
 - div class="insight": 關鍵洞察（綠色左邊框）
 - div class="disclaimer": 免責聲明（紅底）
 - table: 財務對比表格
-- 每個財務數字後標 <small style="color:#999">（SEC EDGAR XBRL, CIK XXXXXXX）</small>"""
+- 來源標示：文章開頭標一次「本文數據來源：SEC EDGAR XBRL API」，表格用註腳，內文不逐數標註
+- 金額單位：用「億美元」不要用「十億美元」"""
 
     try:
         resp = requests.post(
