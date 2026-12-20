@@ -139,15 +139,6 @@
                     const excerpt = a.highlights || a.title;
                     const typeLabel = type === 'pulse' ? '市場脈搏' : type === 'deep' ? '深度研究' : type === 'weekly' ? '報告' : '分析';
                     html += `
-        <a class="post-card" href="/blog/2026-12-19-ceg-analysis.html">
-            <div class="date">2026-12-19</div>
-            <h2>CEG 多維度異常:營收下降、利潤率上升、資產暴增 41 十億美元,背後的資產負債表在說什麼?</h2>
-            <p class="excerpt">SEC EDGAR XBRL 一手數據驗證：CEG 深度分析。</p>
-            <div class="tags">
-                <span class="tag" style="background:#fef2f2;color:#dc2626">🔥 深度研究</span>
-            </div>
-            <div class="read-more">閱讀全文 →</div>
-        </a>
 <a class="post-card" href="${href}">
                         <div class="date">${dateStr}${a.date ? ' · ' + typeLabel : ''}</div>
                         <h2>${a.title}</h2>
