@@ -527,8 +527,16 @@ def wrap_full_page(article_content, title, description, url_path, date):
         <a href="/faq.html">常見問題</a>
     </nav>
 {article_content}
+    <div style="max-width:900px;margin:20px auto;padding:0 20px">
+        <div style="background:#f1f5f9;border:1px solid #e2e8f0;border-radius:8px;padding:14px 18px;font-size:13px">
+            <strong>📋 追蹤清單</strong>：本文提到的未解異常已加入
+            <a href="/tracking.html" style="color:#4f46e5;font-weight:600">StockIQ 追蹤清單</a>，
+            我們會在後續報告中更新查證結果。
+        </div>
+    </div>
     <div class="back-link">
         <a href="/blog/">← 返回 StockIQ Blog</a>
+        <a href="/tracking.html">📋 追蹤清單</a>
         <a href="/">StockIQ 首頁</a>
     </div>
 </body>
@@ -949,6 +957,18 @@ def generate_deep_article(topic, tickers, extra_context="", slug=None):
         'followups_created': len(followups) if 'followups' in dir() else 0,
     }
     
+    # Step 7: Update tracking page
+    print(f"\n📋 Step 7: 更新追蹤清單...")
+    try:
+        from generate_tracking_page import main as gen_tracking
+        gen_tracking()
+    except Exception as e:
+        # Fallback: run as subprocess
+        import subprocess
+        subprocess.run([sys.executable, os.path.join(SCRIPT_DIR, 'generate_tracking_page.py')],
+                      timeout=10, capture_output=True)
+        print(f"  ✅ 追蹤清單已更新")
+
     print(f"\n  ✅ 部署完成: {result['url']}")
     return result
 

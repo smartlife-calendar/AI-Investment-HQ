@@ -2,449 +2,145 @@
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>追蹤總覽 — StockIQ 市場情報部</title>
-<meta name="description" content="StockIQ 市場情報追蹤總覽：關鍵人物影響力排名、政策主題、事件觀察清單。數據驅動的追蹤優先級。">
-<link rel="canonical" href="https://stockiq.tw/tracking.html">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StockIQ 追蹤清單 — 我們在追什麼、查到了什麼</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#fff;color:#1e293b;line-height:1.6;max-width:900px;margin:0 auto;padding:20px}
-h1{font-size:24px;font-weight:900;margin-bottom:4px}
-h2{font-size:18px;font-weight:800;margin:28px 0 12px;padding-bottom:8px;border-bottom:2px solid #e2e8f0}
-.nav{display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap;font-size:14px}
-.nav a{color:#2563eb;text-decoration:none}
-.meta{font-size:13px;color:#94a3b8;margin-bottom:16px}
-.review-box{background:linear-gradient(135deg,#eff6ff,#f0fdf4);border:1px solid #bfdbfe;border-radius:12px;padding:16px;margin:16px 0}
-.method{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:16px;margin:16px 0;font-size:13px}
-footer{text-align:center;padding:20px 0;font-size:12px;color:#94a3b8;border-top:1px solid #e2e8f0;margin-top:40px}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;max-width:900px;margin:0 auto;padding:20px;color:#1a1a1a;line-height:1.6;background:#fafafa}
+h1{font-size:1.4em;color:#1e1b4b;border-bottom:3px solid #6366f1;padding-bottom:8px}
+h2{font-size:1.1em;color:#1e1b4b;margin-top:24px}
+.meta{color:#6b7280;font-size:13px;margin-bottom:16px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.stat{background:white;border:1px solid #e2e8f0;border-radius:8px;padding:12px;text-align:center}
+.stat .num{font-size:22px;font-weight:700}.stat .label{font-size:11px;color:#6b7280}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px}
+th{background:#1e1b4b;color:white;padding:8px 10px;text-align:left;font-size:12px}
+td{padding:8px 10px;border-bottom:1px solid #e2e8f0;vertical-align:top}
+tr:nth-child(even){background:#f8fafc}
+.note{background:#f1f5f9;border-radius:8px;padding:12px;font-size:12px;color:#475569;margin-top:20px}
+a{color:#4f46e5;text-decoration:none}
 </style>
 </head>
 <body>
-<nav class="nav">
-    <a href="/">← StockIQ</a>
-    <a href="/intelligence.html">📡 情報雷達</a>
-    <a href="/blog/">Blog</a>
-</nav>
 
-<h1>🎯 追蹤總覽</h1>
-<div class="meta">更新於 2026-12-15 · 下次檢討 2026-12-22 · 建議頻率：weekly（高事件密度（日均 117 則新聞，189 個重大發現））</div>
+<h1>📋 追蹤清單</h1>
+<div class="meta">最後更新：2026-12-20 ｜ 這份清單記錄我們在深度文章中發現但尚未查證完成的異常，以及後續需要追蹤的事件。</div>
 
-<div class="review-box">
-    <strong>📊 影響力評估方法</strong>
-    <p style="font-size:13px;color:#475569;margin-top:4px">
-        每個人物/機構的影響力分數（0-100）由四個維度計算：
-        <strong>新聞量</strong>（過去7天被報導次數）· 
-        <strong>市場反應</strong>（相關標的的平均日波動率）· 
-        <strong>影響廣度</strong>（影響多少支股票和主題）· 
-        <strong>角色權重</strong>（職位本身的制度性影響力）。
-        分數 ≥60 為極高影響力，30-59 為中等，&lt;30 為觀察。
-    </p>
-    <p style="font-size:13px;color:#475569;margin-top:4px">
-        <strong>檢討頻率</strong>自動根據事件密度調整：高密度（日均 200+ 新聞）→ 每週；中密度 → 每兩週；正常 → 每月。
-    </p>
+<div class="stats">
+<div class="stat"><div class="num" style="color:#dc2626">1</div><div class="label">🔴 緊急</div></div>
+<div class="stat"><div class="num" style="color:#d97706">11</div><div class="label">🟡 待查/追蹤</div></div>
+<div class="stat"><div class="num" style="color:#16a34a">0</div><div class="label">✅ 已驗證</div></div>
+<div class="stat"><div class="num" style="color:#475569">0</div><div class="label">⚫ 已結案</div></div>
 </div>
 
-<h2>👤 關鍵人物影響力排名</h2>
+<h2>進行中</h2>
+<table>
+<tr><th>標的</th><th>主題</th><th>狀態</th><th>期限</th><th>追蹤什麼</th><th>來源</th></tr>
+<tr>
+<td><strong>N/A (Nscale)</strong></td>
+<td>Nscale 融資期限</td>
+<td><span style="background:#fef2f2;color:#991b1b;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:600">🔴 緊急</span></td>
+<td>2027-02-28</td>
+<td style="font-size:12px">Nscale 2月前完成 $300B 融資？NVDA 擔保是否到位？</td>
+<td style="font-size:11px;color:#6b7280">FMEA F001</td>
+</tr>
+<tr style="background:#fef2f2">
+<td><strong>MU</strong></td>
+<td>MU 12/18 財報</td>
+<td><span style="background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:600">🟡 待驗證</span></td>
+<td>2026-12-18</td>
+<td style="font-size:12px">MU Q2 財報 beat/miss + 前瞻指引 → 判斷 HBM 需求是否持續</td>
+<td style="font-size:11px;color:#6b7280">supply-chain-1211.html</td>
+</tr>
+<tr style="background:#fef2f2">
+<td><strong>USD/JPY</strong></td>
+<td>日本央行 12/18 是否升息至 1.5%</td>
+<td><span style="background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:600">🟡 待驗證</span></td>
+<td>2026-12-18</td>
+<td style="font-size:12px">BOJ 升息 + 匯市干預 → 亞洲貨幣和亞股喘息空間？日圓升值 → 套利交易平倉風險</td>
+<td style="font-size:11px;color:#6b7280">dc-capex-1211.html</td>
+</tr>
+<tr>
+<td><strong>SPY</strong></td>
+<td>SPY 是否守住 11/20 低點 6,910</td>
+<td><span style="background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:600">🟡 待驗證</span></td>
+<td>2026-12-20</td>
+<td style="font-size:12px">SPY 目前 7,046 離 6,910 只差 2%。如果破 → 正式二次探底</td>
+<td style="font-size:11px;color:#6b7280">supply-chain-1211.html</td>
+</tr>
+<tr>
+<td><strong>SPY</strong></td>
+<td>12/23 核心 PCE 數據</td>
+<td><span style="background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:600">🟡 待驗證</span></td>
+<td>2026-12-23</td>
+<td style="font-size:12px">核心 PCE 月增率 — 是否確認 CPI 的 0.2% 降溫信號</td>
+<td style="font-size:11px;color:#6b7280">supply-chain-1211.html</td>
+</tr>
+<tr>
+<td><strong>SPY</strong></td>
+<td>1月 FOMC 是否升息</td>
+<td><span style="background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:600">🟡 待驗證</span></td>
+<td>2027-01-27</td>
+<td style="font-size:12px">1/26-27 FOMC → 是否連續升息（市場預期 ~80%）</td>
+<td style="font-size:11px;color:#6b7280">FMEA F003 + 大叔美股筆記</td>
+</tr>
+<tr>
+<td><strong>CRM</strong></td>
+<td>CRM Agentforce 下季財報</td>
+<td><span style="background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:600">🟡 待驗證</span></td>
+<td>2027-02-20</td>
+<td style="font-size:12px">CRM 下季財報 Agentforce 採用數據 → 驗證 Agentic AI 是否不只概念</td>
+<td style="font-size:11px;color:#6b7280">ai-app-1211.html</td>
+</tr>
+<tr>
+<td><strong>AVGO</strong></td>
+<td>AVGO FY2027 Q1 財報</td>
+<td><span style="background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:600">🟡 待驗證</span></td>
+<td>2027-03-03</td>
+<td style="font-size:12px">應收帳款天數回落？FCF率回>40%？殘值擔保走向？FY2028透明度？</td>
+<td style="font-size:11px;color:#6b7280">dc-capex-1211.html + 大叔</td>
+</tr>
+<tr>
+<td><strong>NVDA</strong></td>
+<td>2028 AI 高原期驗證</td>
+<td><span style="background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:600">🟡 待驗證</span></td>
+<td>2027-03-31</td>
+<td style="font-size:12px">NVDA + AVGO Q1 財報 → 2028展望是否更透明。大叔考慮 2027Q1 移倉到非AI/AI應用</td>
+<td style="font-size:11px;color:#6b7280">FMEA F009</td>
+</tr>
+<tr>
+<td><strong>NVDA</strong></td>
+<td>騰訊/阿里 NVDA 預算轉國產進度</td>
+<td><span style="background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:600">🟡 待驗證</span></td>
+<td>2027-03-31</td>
+<td style="font-size:12px">騰訊/阿里/字節 Q1 財報: 國產晶片佔比 + NVDA 採購量變化</td>
+<td style="font-size:11px;color:#6b7280">user intel 12/13</td>
+</tr>
+<tr>
+<td><strong>N/A (Anthropic)</strong></td>
+<td>Anthropic 年營收是否破 $100B</td>
+<td><span style="background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:600">🟡 待驗證</span></td>
+<td>2027-06-30</td>
+<td style="font-size:12px">Anthropic ARR 是否從 $65B 突破 $100B → CapEx 回收缺口是否縮小</td>
+<td style="font-size:11px;color:#6b7280">FMEA F008</td>
+</tr>
+<tr>
+<td><strong>MU</strong></td>
+<td>YMTC 產能翻倍 (345K→666K wafers)</td>
+<td><span style="background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:600">🟡 待驗證</span></td>
+<td>2027-06-30</td>
+<td style="font-size:12px">YMTC Q4 2027 是否達到 666K wafers + 灰市價格走勢</td>
+<td style="font-size:11px;color:#6b7280">user intel 12/13</td>
+</tr>
 
-        <div style="background:#fef2f2;border:1px solid #dc2626;border-left:4px solid #dc2626;border-radius:8px;padding:16px;margin:12px 0">
-            <div style="display:flex;justify-content:space-between;align-items:center">
-                <div>
-                    <span style="font-size:20px;font-weight:800;color:#1e293b">1.</span>
-                    <span style="font-size:16px;font-weight:700;color:#1e293b;margin-left:4px">霍華德·盧特尼克</span>
-                    <span style="font-size:12px;color:#64748b;margin-left:8px">Howard Lutnick</span>
-                </div>
-                <div style="text-align:right">
-                    <div style="font-size:24px;font-weight:900;color:#dc2626">95</div>
-                    <div style="font-size:11px;color:#dc2626">極高</div>
-                </div>
-            </div>
-            <div style="font-size:13px;color:#475569;margin:8px 0">商務部長</div>
-            <div style="margin-top:8px"><div style="display:flex;align-items:center;gap:8px;margin:3px 0">
-                <span style="width:60px;font-size:11px;color:#64748b;text-align:right">新聞量</span>
-                <div style="flex:1;background:#e2e8f0;height:8px;border-radius:4px;overflow:hidden">
-                    <div style="width:100%;height:100%;background:#3b82f6;border-radius:4px"></div>
-                </div>
-                <span style="width:30px;font-size:11px;color:#64748b">30</span>
-            </div><div style="display:flex;align-items:center;gap:8px;margin:3px 0">
-                <span style="width:60px;font-size:11px;color:#64748b;text-align:right">市場反應</span>
-                <div style="flex:1;background:#e2e8f0;height:8px;border-radius:4px;overflow:hidden">
-                    <div style="width:100%;height:100%;background:#ef4444;border-radius:4px"></div>
-                </div>
-                <span style="width:30px;font-size:11px;color:#64748b">30</span>
-            </div><div style="display:flex;align-items:center;gap:8px;margin:3px 0">
-                <span style="width:60px;font-size:11px;color:#64748b;text-align:right">影響廣度</span>
-                <div style="flex:1;background:#e2e8f0;height:8px;border-radius:4px;overflow:hidden">
-                    <div style="width:100%;height:100%;background:#10b981;border-radius:4px"></div>
-                </div>
-                <span style="width:30px;font-size:11px;color:#64748b">20</span>
-            </div><div style="display:flex;align-items:center;gap:8px;margin:3px 0">
-                <span style="width:60px;font-size:11px;color:#64748b;text-align:right">角色權重</span>
-                <div style="flex:1;background:#e2e8f0;height:8px;border-radius:4px;overflow:hidden">
-                    <div style="width:75%;height:100%;background:#8b5cf6;border-radius:4px"></div>
-                </div>
-                <span style="width:30px;font-size:11px;color:#64748b">15</span>
-            </div></div>
-        </div>
-        <div style="background:#fef2f2;border:1px solid #dc2626;border-left:4px solid #dc2626;border-radius:8px;padding:16px;margin:12px 0">
-            <div style="display:flex;justify-content:space-between;align-items:center">
-                <div>
-                    <span style="font-size:20px;font-weight:800;color:#1e293b">2.</span>
-                    <span style="font-size:16px;font-weight:700;color:#1e293b;margin-left:4px">黃仁勳</span>
-                    <span style="font-size:12px;color:#64748b;margin-left:8px">Jensen Huang</span>
-                </div>
-                <div style="text-align:right">
-                    <div style="font-size:24px;font-weight:900;color:#dc2626">90</div>
-                    <div style="font-size:11px;color:#dc2626">極高</div>
-                </div>
-            </div>
-            <div style="font-size:13px;color:#475569;margin:8px 0">NVIDIA CEO & Founder</div>
-            <div style="margin-top:8px"><div style="display:flex;align-items:center;gap:8px;margin:3px 0">
-                <span style="width:60px;font-size:11px;color:#64748b;text-align:right">新聞量</span>
-                <div style="flex:1;background:#e2e8f0;height:8px;border-radius:4px;overflow:hidden">
-                    <div style="width:100%;height:100%;background:#3b82f6;border-radius:4px"></div>
-                </div>
-                <span style="width:30px;font-size:11px;color:#64748b">30</span>
-            </div><div style="display:flex;align-items:center;gap:8px;margin:3px 0">
-                <span style="width:60px;font-size:11px;color:#64748b;text-align:right">市場反應</span>
-                <div style="flex:1;background:#e2e8f0;height:8px;border-radius:4px;overflow:hidden">
-                    <div style="width:100%;height:100%;background:#ef4444;border-radius:4px"></div>
-                </div>
-                <span style="width:30px;font-size:11px;color:#64748b">30</span>
-            </div><div style="display:flex;align-items:center;gap:8px;margin:3px 0">
-                <span style="width:60px;font-size:11px;color:#64748b;text-align:right">影響廣度</span>
-                <div style="flex:1;background:#e2e8f0;height:8px;border-radius:4px;overflow:hidden">
-                    <div style="width:100%;height:100%;background:#10b981;border-radius:4px"></div>
-                </div>
-                <span style="width:30px;font-size:11px;color:#64748b">20</span>
-            </div><div style="display:flex;align-items:center;gap:8px;margin:3px 0">
-                <span style="width:60px;font-size:11px;color:#64748b;text-align:right">角色權重</span>
-                <div style="flex:1;background:#e2e8f0;height:8px;border-radius:4px;overflow:hidden">
-                    <div style="width:50%;height:100%;background:#8b5cf6;border-radius:4px"></div>
-                </div>
-                <span style="width:30px;font-size:11px;color:#64748b">10</span>
-            </div></div>
-        </div>
-        <div style="background:#fef2f2;border:1px solid #dc2626;border-left:4px solid #dc2626;border-radius:8px;padding:16px;margin:12px 0">
-            <div style="display:flex;justify-content:space-between;align-items:center">
-                <div>
-                    <span style="font-size:20px;font-weight:800;color:#1e293b">3.</span>
-                    <span style="font-size:16px;font-weight:700;color:#1e293b;margin-left:4px">斯科特·貝森特</span>
-                    <span style="font-size:12px;color:#64748b;margin-left:8px">Scott Bessent</span>
-                </div>
-                <div style="text-align:right">
-                    <div style="font-size:24px;font-weight:900;color:#dc2626">89</div>
-                    <div style="font-size:11px;color:#dc2626">極高</div>
-                </div>
-            </div>
-            <div style="font-size:13px;color:#475569;margin:8px 0">財政部長</div>
-            <div style="margin-top:8px"><div style="display:flex;align-items:center;gap:8px;margin:3px 0">
-                <span style="width:60px;font-size:11px;color:#64748b;text-align:right">新聞量</span>
-                <div style="flex:1;background:#e2e8f0;height:8px;border-radius:4px;overflow:hidden">
-                    <div style="width:100%;height:100%;background:#3b82f6;border-radius:4px"></div>
-                </div>
-                <span style="width:30px;font-size:11px;color:#64748b">30</span>
-            </div><div style="display:flex;align-items:center;gap:8px;margin:3px 0">
-                <span style="width:60px;font-size:11px;color:#64748b;text-align:right">市場反應</span>
-                <div style="flex:1;background:#e2e8f0;height:8px;border-radius:4px;overflow:hidden">
-                    <div style="width:70%;height:100%;background:#ef4444;border-radius:4px"></div>
-                </div>
-                <span style="width:30px;font-size:11px;color:#64748b">21</span>
-            </div><div style="display:flex;align-items:center;gap:8px;margin:3px 0">
-                <span style="width:60px;font-size:11px;color:#64748b;text-align:right">影響廣度</span>
-                <div style="flex:1;background:#e2e8f0;height:8px;border-radius:4px;overflow:hidden">
-                    <div style="width:100%;height:100%;background:#10b981;border-radius:4px"></div>
-                </div>
-                <span style="width:30px;font-size:11px;color:#64748b">20</span>
-            </div><div style="display:flex;align-items:center;gap:8px;margin:3px 0">
-                <span style="width:60px;font-size:11px;color:#64748b;text-align:right">角色權重</span>
-                <div style="flex:1;background:#e2e8f0;height:8px;border-radius:4px;overflow:hidden">
-                    <div style="width:90%;height:100%;background:#8b5cf6;border-radius:4px"></div>
-                </div>
-                <span style="width:30px;font-size:11px;color:#64748b">18</span>
-            </div></div>
-        </div>
-        <div style="background:#fef2f2;border:1px solid #dc2626;border-left:4px solid #dc2626;border-radius:8px;padding:16px;margin:12px 0">
-            <div style="display:flex;justify-content:space-between;align-items:center">
-                <div>
-                    <span style="font-size:20px;font-weight:800;color:#1e293b">4.</span>
-                    <span style="font-size:16px;font-weight:700;color:#1e293b;margin-left:4px">馬斯克</span>
-                    <span style="font-size:12px;color:#64748b;margin-left:8px">Elon Musk</span>
-                </div>
-                <div style="text-align:right">
-                    <div style="font-size:24px;font-weight:900;color:#dc2626">87</div>
-                    <div style="font-size:11px;color:#dc2626">極高</div>
-                </div>
-            </div>
-            <div style="font-size:13px;color:#475569;margin:8px 0">Tesla CEO, SpaceX CEO, xAI CEO, X (Twitter) 老闆</div>
-            <div style="margin-top:8px"><div style="display:flex;align-items:center;gap:8px;margin:3px 0">
-                <span style="width:60px;font-size:11px;color:#64748b;text-align:right">新聞量</span>
-                <div style="flex:1;background:#e2e8f0;height:8px;border-radius:4px;overflow:hidden">
-                    <div style="width:100%;height:100%;background:#3b82f6;border-radius:4px"></div>
-                </div>
-                <span style="width:30px;font-size:11px;color:#64748b">30</span>
-            </div><div style="display:flex;align-items:center;gap:8px;margin:3px 0">
-                <span style="width:60px;font-size:11px;color:#64748b;text-align:right">市場反應</span>
-                <div style="flex:1;background:#e2e8f0;height:8px;border-radius:4px;overflow:hidden">
-                    <div style="width:100%;height:100%;background:#ef4444;border-radius:4px"></div>
-                </div>
-                <span style="width:30px;font-size:11px;color:#64748b">30</span>
-            </div><div style="display:flex;align-items:center;gap:8px;margin:3px 0">
-                <span style="width:60px;font-size:11px;color:#64748b;text-align:right">影響廣度</span>
-                <div style="flex:1;background:#e2e8f0;height:8px;border-radius:4px;overflow:hidden">
-                    <div style="width:85%;height:100%;background:#10b981;border-radius:4px"></div>
-                </div>
-                <span style="width:30px;font-size:11px;color:#64748b">17</span>
-            </div><div style="display:flex;align-items:center;gap:8px;margin:3px 0">
-                <span style="width:60px;font-size:11px;color:#64748b;text-align:right">角色權重</span>
-                <div style="flex:1;background:#e2e8f0;height:8px;border-radius:4px;overflow:hidden">
-                    <div style="width:50%;height:100%;background:#8b5cf6;border-radius:4px"></div>
-                </div>
-                <span style="width:30px;font-size:11px;color:#64748b">10</span>
-            </div></div>
-        </div>
-        <div style="background:#fef2f2;border:1px solid #dc2626;border-left:4px solid #dc2626;border-radius:8px;padding:16px;margin:12px 0">
-            <div style="display:flex;justify-content:space-between;align-items:center">
-                <div>
-                    <span style="font-size:20px;font-weight:800;color:#1e293b">5.</span>
-                    <span style="font-size:16px;font-weight:700;color:#1e293b;margin-left:4px">凱文·華許</span>
-                    <span style="font-size:12px;color:#64748b;margin-left:8px">Kevin Warsh</span>
-                </div>
-                <div style="text-align:right">
-                    <div style="font-size:24px;font-weight:900;color:#dc2626">86</div>
-                    <div style="font-size:11px;color:#dc2626">極高</div>
-                </div>
-            </div>
-            <div style="font-size:13px;color:#475569;margin:8px 0">聯準會主席</div>
-            <div style="margin-top:8px"><div style="display:flex;align-items:center;gap:8px;margin:3px 0">
-                <span style="width:60px;font-size:11px;color:#64748b;text-align:right">新聞量</span>
-                <div style="flex:1;background:#e2e8f0;height:8px;border-radius:4px;overflow:hidden">
-                    <div style="width:100%;height:100%;background:#3b82f6;border-radius:4px"></div>
-                </div>
-                <span style="width:30px;font-size:11px;color:#64748b">30</span>
-            </div><div style="display:flex;align-items:center;gap:8px;margin:3px 0">
-                <span style="width:60px;font-size:11px;color:#64748b;text-align:right">市場反應</span>
-                <div style="flex:1;background:#e2e8f0;height:8px;border-radius:4px;overflow:hidden">
-                    <div style="width:55%;height:100%;background:#ef4444;border-radius:4px"></div>
-                </div>
-                <span style="width:30px;font-size:11px;color:#64748b">16</span>
-            </div><div style="display:flex;align-items:center;gap:8px;margin:3px 0">
-                <span style="width:60px;font-size:11px;color:#64748b;text-align:right">影響廣度</span>
-                <div style="flex:1;background:#e2e8f0;height:8px;border-radius:4px;overflow:hidden">
-                    <div style="width:100%;height:100%;background:#10b981;border-radius:4px"></div>
-                </div>
-                <span style="width:30px;font-size:11px;color:#64748b">20</span>
-            </div><div style="display:flex;align-items:center;gap:8px;margin:3px 0">
-                <span style="width:60px;font-size:11px;color:#64748b;text-align:right">角色權重</span>
-                <div style="flex:1;background:#e2e8f0;height:8px;border-radius:4px;overflow:hidden">
-                    <div style="width:100%;height:100%;background:#8b5cf6;border-radius:4px"></div>
-                </div>
-                <span style="width:30px;font-size:11px;color:#64748b">20</span>
-            </div></div>
-        </div>
-        <div style="background:#fef2f2;border:1px solid #dc2626;border-left:4px solid #dc2626;border-radius:8px;padding:16px;margin:12px 0">
-            <div style="display:flex;justify-content:space-between;align-items:center">
-                <div>
-                    <span style="font-size:20px;font-weight:800;color:#1e293b">6.</span>
-                    <span style="font-size:16px;font-weight:700;color:#1e293b;margin-left:4px">川普</span>
-                    <span style="font-size:12px;color:#64748b;margin-left:8px">Donald Trump</span>
-                </div>
-                <div style="text-align:right">
-                    <div style="font-size:24px;font-weight:900;color:#dc2626">84</div>
-                    <div style="font-size:11px;color:#dc2626">極高</div>
-                </div>
-            </div>
-            <div style="font-size:13px;color:#475569;margin:8px 0">美國總統</div>
-            <div style="margin-top:8px"><div style="display:flex;align-items:center;gap:8px;margin:3px 0">
-                <span style="width:60px;font-size:11px;color:#64748b;text-align:right">新聞量</span>
-                <div style="flex:1;background:#e2e8f0;height:8px;border-radius:4px;overflow:hidden">
-                    <div style="width:100%;height:100%;background:#3b82f6;border-radius:4px"></div>
-                </div>
-                <span style="width:30px;font-size:11px;color:#64748b">30</span>
-            </div><div style="display:flex;align-items:center;gap:8px;margin:3px 0">
-                <span style="width:60px;font-size:11px;color:#64748b;text-align:right">市場反應</span>
-                <div style="flex:1;background:#e2e8f0;height:8px;border-radius:4px;overflow:hidden">
-                    <div style="width:54%;height:100%;background:#ef4444;border-radius:4px"></div>
-                </div>
-                <span style="width:30px;font-size:11px;color:#64748b">16</span>
-            </div><div style="display:flex;align-items:center;gap:8px;margin:3px 0">
-                <span style="width:60px;font-size:11px;color:#64748b;text-align:right">影響廣度</span>
-                <div style="flex:1;background:#e2e8f0;height:8px;border-radius:4px;overflow:hidden">
-                    <div style="width:90%;height:100%;background:#10b981;border-radius:4px"></div>
-                </div>
-                <span style="width:30px;font-size:11px;color:#64748b">18</span>
-            </div><div style="display:flex;align-items:center;gap:8px;margin:3px 0">
-                <span style="width:60px;font-size:11px;color:#64748b;text-align:right">角色權重</span>
-                <div style="flex:1;background:#e2e8f0;height:8px;border-radius:4px;overflow:hidden">
-                    <div style="width:100%;height:100%;background:#8b5cf6;border-radius:4px"></div>
-                </div>
-                <span style="width:30px;font-size:11px;color:#64748b">20</span>
-            </div></div>
-        </div>
-        <div style="background:#fef2f2;border:1px solid #dc2626;border-left:4px solid #dc2626;border-radius:8px;padding:16px;margin:12px 0">
-            <div style="display:flex;justify-content:space-between;align-items:center">
-                <div>
-                    <span style="font-size:20px;font-weight:800;color:#1e293b">7.</span>
-                    <span style="font-size:16px;font-weight:700;color:#1e293b;margin-left:4px">奧特曼</span>
-                    <span style="font-size:12px;color:#64748b;margin-left:8px">Sam Altman</span>
-                </div>
-                <div style="text-align:right">
-                    <div style="font-size:24px;font-weight:900;color:#dc2626">81</div>
-                    <div style="font-size:11px;color:#dc2626">極高</div>
-                </div>
-            </div>
-            <div style="font-size:13px;color:#475569;margin:8px 0">OpenAI CEO</div>
-            <div style="margin-top:8px"><div style="display:flex;align-items:center;gap:8px;margin:3px 0">
-                <span style="width:60px;font-size:11px;color:#64748b;text-align:right">新聞量</span>
-                <div style="flex:1;background:#e2e8f0;height:8px;border-radius:4px;overflow:hidden">
-                    <div style="width:100%;height:100%;background:#3b82f6;border-radius:4px"></div>
-                </div>
-                <span style="width:30px;font-size:11px;color:#64748b">30</span>
-            </div><div style="display:flex;align-items:center;gap:8px;margin:3px 0">
-                <span style="width:60px;font-size:11px;color:#64748b;text-align:right">市場反應</span>
-                <div style="flex:1;background:#e2e8f0;height:8px;border-radius:4px;overflow:hidden">
-                    <div style="width:100%;height:100%;background:#ef4444;border-radius:4px"></div>
-                </div>
-                <span style="width:30px;font-size:11px;color:#64748b">30</span>
-            </div><div style="display:flex;align-items:center;gap:8px;margin:3px 0">
-                <span style="width:60px;font-size:11px;color:#64748b;text-align:right">影響廣度</span>
-                <div style="flex:1;background:#e2e8f0;height:8px;border-radius:4px;overflow:hidden">
-                    <div style="width:55%;height:100%;background:#10b981;border-radius:4px"></div>
-                </div>
-                <span style="width:30px;font-size:11px;color:#64748b">11</span>
-            </div><div style="display:flex;align-items:center;gap:8px;margin:3px 0">
-                <span style="width:60px;font-size:11px;color:#64748b;text-align:right">角色權重</span>
-                <div style="flex:1;background:#e2e8f0;height:8px;border-radius:4px;overflow:hidden">
-                    <div style="width:50%;height:100%;background:#8b5cf6;border-radius:4px"></div>
-                </div>
-                <span style="width:30px;font-size:11px;color:#64748b">10</span>
-            </div></div>
-        </div>
-        <div style="background:#fef2f2;border:1px solid #dc2626;border-left:4px solid #dc2626;border-radius:8px;padding:16px;margin:12px 0">
-            <div style="display:flex;justify-content:space-between;align-items:center">
-                <div>
-                    <span style="font-size:20px;font-weight:800;color:#1e293b">8.</span>
-                    <span style="font-size:16px;font-weight:700;color:#1e293b;margin-left:4px">孫正義</span>
-                    <span style="font-size:12px;color:#64748b;margin-left:8px">Masayoshi Son</span>
-                </div>
-                <div style="text-align:right">
-                    <div style="font-size:24px;font-weight:900;color:#dc2626">68</div>
-                    <div style="font-size:11px;color:#dc2626">極高</div>
-                </div>
-            </div>
-            <div style="font-size:13px;color:#475569;margin:8px 0">SoftBank Group CEO</div>
-            <div style="margin-top:8px"><div style="display:flex;align-items:center;gap:8px;margin:3px 0">
-                <span style="width:60px;font-size:11px;color:#64748b;text-align:right">新聞量</span>
-                <div style="flex:1;background:#e2e8f0;height:8px;border-radius:4px;overflow:hidden">
-                    <div style="width:34%;height:100%;background:#3b82f6;border-radius:4px"></div>
-                </div>
-                <span style="width:30px;font-size:11px;color:#64748b">10</span>
-            </div><div style="display:flex;align-items:center;gap:8px;margin:3px 0">
-                <span style="width:60px;font-size:11px;color:#64748b;text-align:right">市場反應</span>
-                <div style="flex:1;background:#e2e8f0;height:8px;border-radius:4px;overflow:hidden">
-                    <div style="width:100%;height:100%;background:#ef4444;border-radius:4px"></div>
-                </div>
-                <span style="width:30px;font-size:11px;color:#64748b">30</span>
-            </div><div style="display:flex;align-items:center;gap:8px;margin:3px 0">
-                <span style="width:60px;font-size:11px;color:#64748b;text-align:right">影響廣度</span>
-                <div style="flex:1;background:#e2e8f0;height:8px;border-radius:4px;overflow:hidden">
-                    <div style="width:90%;height:100%;background:#10b981;border-radius:4px"></div>
-                </div>
-                <span style="width:30px;font-size:11px;color:#64748b">18</span>
-            </div><div style="display:flex;align-items:center;gap:8px;margin:3px 0">
-                <span style="width:60px;font-size:11px;color:#64748b;text-align:right">角色權重</span>
-                <div style="flex:1;background:#e2e8f0;height:8px;border-radius:4px;overflow:hidden">
-                    <div style="width:50%;height:100%;background:#8b5cf6;border-radius:4px"></div>
-                </div>
-                <span style="width:30px;font-size:11px;color:#64748b">10</span>
-            </div></div>
-        </div>
-        <div style="background:#fffbeb;border:1px solid #f59e0b;border-left:4px solid #f59e0b;border-radius:8px;padding:16px;margin:12px 0">
-            <div style="display:flex;justify-content:space-between;align-items:center">
-                <div>
-                    <span style="font-size:20px;font-weight:800;color:#1e293b">9.</span>
-                    <span style="font-size:16px;font-weight:700;color:#1e293b;margin-left:4px">乖離博士 Michael Burry</span>
-                    <span style="font-size:12px;color:#64748b;margin-left:8px">Michael Burry</span>
-                </div>
-                <div style="text-align:right">
-                    <div style="font-size:24px;font-weight:900;color:#f59e0b">38</div>
-                    <div style="font-size:11px;color:#f59e0b">中等</div>
-                </div>
-            </div>
-            <div style="font-size:13px;color:#475569;margin:8px 0">Scion Asset Management 基金經理</div>
-            <div style="margin-top:8px"><div style="display:flex;align-items:center;gap:8px;margin:3px 0">
-                <span style="width:60px;font-size:11px;color:#64748b;text-align:right">新聞量</span>
-                <div style="flex:1;background:#e2e8f0;height:8px;border-radius:4px;overflow:hidden">
-                    <div style="width:100%;height:100%;background:#3b82f6;border-radius:4px"></div>
-                </div>
-                <span style="width:30px;font-size:11px;color:#64748b">30</span>
-            </div><div style="display:flex;align-items:center;gap:8px;margin:3px 0">
-                <span style="width:60px;font-size:11px;color:#64748b;text-align:right">市場反應</span>
-                <div style="flex:1;background:#e2e8f0;height:8px;border-radius:4px;overflow:hidden">
-                    <div style="width:0%;height:100%;background:#ef4444;border-radius:4px"></div>
-                </div>
-                <span style="width:30px;font-size:11px;color:#64748b">0</span>
-            </div><div style="display:flex;align-items:center;gap:8px;margin:3px 0">
-                <span style="width:60px;font-size:11px;color:#64748b;text-align:right">影響廣度</span>
-                <div style="flex:1;background:#e2e8f0;height:8px;border-radius:4px;overflow:hidden">
-                    <div style="width:0%;height:100%;background:#10b981;border-radius:4px"></div>
-                </div>
-                <span style="width:30px;font-size:11px;color:#64748b">0</span>
-            </div><div style="display:flex;align-items:center;gap:8px;margin:3px 0">
-                <span style="width:60px;font-size:11px;color:#64748b;text-align:right">角色權重</span>
-                <div style="flex:1;background:#e2e8f0;height:8px;border-radius:4px;overflow:hidden">
-                    <div style="width:40%;height:100%;background:#8b5cf6;border-radius:4px"></div>
-                </div>
-                <span style="width:30px;font-size:11px;color:#64748b">8</span>
-            </div></div>
-        </div>
+</table>
 
-<h2>📋 政策主題追蹤</h2>
 
-        <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:12px;margin:8px 0">
-            <div style="font-weight:600;color:#1e293b">中國關稅</div>
-            <div style="font-size:13px;color:#475569;margin:4px 0">川普政府持續加碼關稅</div>
-            <div style="font-size:12px;color:#94a3b8">標的：AAPL, TSLA, NKE, QCOM</div>
-        </div>
-        <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:12px;margin:8px 0">
-            <div style="font-weight:600;color:#1e293b">晶片出口管制</div>
-            <div style="font-size:13px;color:#475569;margin:4px 0">對中國 AI 晶片持續限制</div>
-            <div style="font-size:12px;color:#94a3b8">標的：NVDA, AMD, ASML, LRCX</div>
-        </div>
-        <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:12px;margin:8px 0">
-            <div style="font-weight:600;color:#1e293b">資料中心擴張</div>
-            <div style="font-size:13px;color:#475569;margin:4px 0">德州/維吉尼亞大規模建設中</div>
-            <div style="font-size:12px;color:#94a3b8">標的：VRT, ETN, CEG, VST, PWR</div>
-        </div>
-        <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:12px;margin:8px 0">
-            <div style="font-weight:600;color:#1e293b">AI 監管</div>
-            <div style="font-size:13px;color:#475569;margin:4px 0">美國尚未有全面 AI 法規</div>
-            <div style="font-size:12px;color:#94a3b8">標的：NVDA, MSFT, GOOG, META</div>
-        </div>
-        <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:12px;margin:8px 0">
-            <div style="font-weight:600;color:#1e293b">聯準會利率政策</div>
-            <div style="font-size:13px;color:#475569;margin:4px 0">需更新：當前利率水平和展望</div>
-            <div style="font-size:12px;color:#94a3b8">標的：TLT, XLF, XLRE, QQQ</div>
-        </div>
 
-<h2>🔭 事件觀察清單</h2>
-
-            <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:12px;margin:8px 0">
-                <div style="font-weight:600;color:#1e293b">🟢 黃仁勳訪日本，會見孫正義、豐田章男</div>
-                <div style="font-size:13px;color:#475569;margin:4px 0">
-                    主題：日本AI基建, 機器人, GPU需求 · 41 支標的 · 驗證期限：2026-12-04
-                </div>
-                <div style="font-size:12px;color:#64748b">假設：SoftBank 大額 GPU 訂單 → NVDA 短期利多；機器人概念股連動上漲；台灣 ODM 受惠</div>
-            </div>
-
-<div class="method">
-    <strong>🔄 系統運作方式</strong><br>
-    <strong>每日</strong>（Haiku）：11 位專線記者根據此設定蒐集數據、產出文章<br>
-    <strong>每兩週</strong>（Sonnet）：戰略檢討 — 重新評估誰重要、什麼該追蹤<br>
-    <strong>即時</strong>：你可以隨時修改 tracking_config.json 調整追蹤目標
+<div class="note">
+<strong>這份清單的意義：</strong>我們寫文章時發現的異常，不一定當下就能查到原因。誠實的做法是標記出來、持續追蹤、在後續報告中更新結果。每篇深度文章底部都有該篇的追蹤項目連結。
+<br><br>
+<a href="/blog/index.html">← 回到文章列表</a> ｜ <a href="/">回首頁</a>
 </div>
 
-<footer>
-    <p>© 2026 StockIQ · <a href="/blog/" style="color:#2563eb">Blog</a> · <a href="/intelligence.html" style="color:#2563eb">情報雷達</a></p>
-</footer>
 </body>
 </html>
