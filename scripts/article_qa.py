@@ -587,6 +587,54 @@ class ArticleQA:
             self._pass('數字一致', '同股數字一致')
     
     # ========================================
+    # 14.5 算術驗證
+    # ========================================
+    def check_arithmetic(self):
+        """驗證文中自算的比率、倍數、百分比是否正確"""
+        import re
+        errors = []
+
+        # Pattern: X 億的 RPO 大約是年營收的 N.N 倍（以年化 $YYY 億計）
+        ratio_patterns = [
+            # "X 是 Y 的 N.N 倍"
+            r'(\d+\.?\d*)\s*億[^。]*?是[^。]*?(\d+\.?\d*)\s*億[^。]*?(\d+\.?\d*)\s*倍',
+            # "X / Y = N.N"  
+            r'(\d+\.?\d*)\s*÷\s*(\d+\.?\d*)\s*=\s*(\d+\.?\d*)',
+        ]
+        for pat in ratio_patterns:
+            for m in re.finditer(pat, self.text):
+                try:
+                    a, b, claimed = float(m.group(1)), float(m.group(2)), float(m.group(3))
+                    if b > 0:
+                        actual = a / b
+                        if abs(actual - claimed) / max(claimed, 0.01) > 0.15:  # >15% off
+                            errors.append(f'{a}÷{b}={actual:.2f}，文中寫 {claimed}')
+                except:
+                    pass
+
+        # Pattern: "X × 2 = Y" or "X 乘 2 = Y"
+        mult_patterns = [
+            r'(\d+\.?\d*)\s*[×x]\s*(\d+\.?\d*)\s*=\s*(\d+\.?\d*)',
+        ]
+        for pat in mult_patterns:
+            for m in re.finditer(pat, self.text):
+                try:
+                    a, b, claimed = float(m.group(1)), float(m.group(2)), float(m.group(3))
+                    actual = a * b
+                    if abs(actual - claimed) / max(claimed, 0.01) > 0.05:
+                        errors.append(f'{a}×{b}={actual:.1f}，文中寫 {claimed}')
+                except:
+                    pass
+
+        if errors:
+            self._fail('算術驗證',
+                f'算術錯誤: {"; ".join(errors[:3])}',
+                deduct=15,
+                suggestion='所有自算比率發佈前過一次驗算：倍數、百分比、年化')
+        else:
+            self._pass('算術驗證', '(未偵測到算術錯誤)')
+
+    # ========================================
     # 15. 標題重複檢查
     # ========================================
     def check_title_uniqueness(self):
@@ -632,6 +680,7 @@ class ArticleQA:
         self.check_fmea_sources()
         self.check_completeness()
         self.check_number_consistency()
+        self.check_arithmetic()
         self.check_evidence_chain()
         self.check_trigger_vs_structural()
         self.check_action_items()
