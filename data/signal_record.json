@@ -3131,12 +3131,30 @@
       "price": 20.95,
       "regime": "CAUTION",
       "confidence": 32
+    },
+    {
+      "date": "2026-12-20",
+      "symbol": "ARQQ",
+      "action": "SCALE_IN",
+      "score": 7,
+      "price": 21.18,
+      "regime": "CAUTION",
+      "confidence": 31
+    },
+    {
+      "date": "2026-12-20",
+      "symbol": "RBRK",
+      "action": "SCALE_IN",
+      "score": 7,
+      "price": 131.25,
+      "regime": "CAUTION",
+      "confidence": 30
     }
   ],
   "metadata": {
     "created": "2026-09-04",
     "description": "每日訊號記錄（真實數據）",
-    "last_updated": "2026-12-19",
-    "total_entries": 348
+    "last_updated": "2026-12-20",
+    "total_entries": 350
   }
 }
