@@ -1,12 +1,12 @@
 {
-  "timestamp": "2026-12-19T17:00:03Z",
+  "timestamp": "2026-12-20T17:00:02Z",
   "deliveries": {
     "signals_us": {
       "name": "美股訊號 + 模擬交易",
       "producer": "Railway",
       "schedule": "10:00",
       "status": "ok",
-      "detail": "2026-12-19T08:41:01+08:00 (16h ago) | NAV $28,635 (-4.5%) @ 2026-12-17",
+      "detail": "2026-12-20T08:43:13+08:00 (16h ago) | NAV $28,635 (-4.5%) @ 2026-12-17",
       "desc": "signals.json, paper_portfolio.json"
     },
     "signals_tw": {
@@ -14,7 +14,7 @@
       "producer": "Railway",
       "schedule": "15:00",
       "status": "ok",
-      "detail": "2026-12-17T15:00:07+08:00 (58h ago)",
+      "detail": "2026-12-17T15:00:07+08:00 (82h ago)",
       "desc": "tw_signals.json"
     },
     "daily_report": {
@@ -38,7 +38,7 @@
       "producer": "OpenClaw",
       "schedule": "06:00",
       "status": "ok",
-      "detail": "2026-12-18T22:01:25Z (19h ago)",
+      "detail": "2026-12-18T22:01:25Z (43h ago)",
       "desc": "newsroom_report.json + 11線記者"
     },
     "newsroom_reporters": {
@@ -54,7 +54,7 @@
       "producer": "OpenClaw",
       "schedule": "06:00",
       "status": "ok",
-      "detail": "2026-12-18T22:00:14.303747Z (19h ago)",
+      "detail": "2026-12-18T22:00:14.303747Z (43h ago)",
       "desc": "SPC管制圖 + FMEA風險 + 五力 + SWOT + BCG"
     },
     "weekly_report": {
@@ -69,8 +69,8 @@
       "name": "深度文章",
       "producer": "OpenClaw",
       "schedule": "週日 00:00",
-      "status": "ok",
-      "detail": "1 dates this week (latest 2026-12-19)",
+      "status": "warning",
+      "detail": "No dated articles found in index",
       "desc": "blog/ 產業分析文章"
     },
     "deep_report_us": {
@@ -78,7 +78,7 @@
       "producer": "OpenClaw",
       "schedule": "週六 18:00",
       "status": "ok",
-      "detail": "Latest: 2026-12-19 (0d ago, 1 dates this week)",
+      "detail": "Latest: 2026-12-19 (1d ago, 1 dates this week)",
       "desc": "reports/ 深度分析"
     },
     "deep_report_tw": {
@@ -86,7 +86,7 @@
       "producer": "OpenClaw",
       "schedule": "週六 18:00",
       "status": "ok",
-      "detail": "Latest: 2026-12-19 (0d ago, 1 dates this week)",
+      "detail": "Latest: 2026-12-19 (1d ago, 1 dates this week)",
       "desc": "tw/reports/ 深度分析"
     },
     "earnings_calendar": {
@@ -94,7 +94,7 @@
       "producer": "OpenClaw",
       "schedule": "週六 18:00",
       "status": "ok",
-      "detail": "2026-12-19T11:00:18+08:00 (14h ago)",
+      "detail": "2026-12-19T11:00:18+08:00 (38h ago)",
       "desc": "earnings_roe.json"
     },
     "earnings_reports": {
@@ -123,8 +123,8 @@
     }
   },
   "summary": {
-    "ok": 15,
-    "warning": 0,
+    "ok": 14,
+    "warning": 1,
     "critical": 0
   },
   "cron_health": {
@@ -193,10 +193,10 @@
     },
     "stockiq-delivery-audit": {
       "status": "ok",
-      "errors": 0,
-      "lastRun": "2026-12-18 17:00",
+      "errors": 1,
+      "lastRun": "2026-12-19 17:00",
       "schedule": "0 17 * * *",
-      "nextRun": "12/21 01:00 TW"
+      "nextRun": "12/22 01:00 TW"
     },
     "stockiq-daily-pulse": {
       "status": "ok",
@@ -207,7 +207,7 @@
     }
   },
   "interlock": {
-    "pass": 1,
-    "fail": 1
+    "pass": 0,
+    "fail": 0
   }
 }
