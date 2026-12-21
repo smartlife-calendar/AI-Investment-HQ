@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T08:34:20+08:00",
+  "generated_at": "2026-12-21T08:34:34+08:00",
   "from_cache": false,
   "macro": [
     {
@@ -59,12 +59,12 @@
     {
       "name": "美元指數 DXY",
       "ticker": "DX-Y.NYB",
-      "current": 106.44,
-      "change_1d": 0.23,
+      "current": 106.3,
+      "change_1d": 0.01,
       "volume_1d": 0,
       "avg_volume_5d": 0,
       "fund_flow": 0,
-      "perf_52w": 8.0,
+      "perf_52w": 8.4,
       "flow": "⚪中性",
       "momentum": "➡️ 穩定",
       "wow": [
@@ -104,21 +104,21 @@
           0.7
         ],
         [
-          "12/18",
-          106.44,
-          0.1
+          "12/21",
+          106.3,
+          0.0
         ]
       ]
     },
     {
       "name": "黃金 Gold",
       "ticker": "GC=F",
-      "current": 3677.9,
-      "change_1d": -1.52,
-      "volume_1d": 114616,
-      "avg_volume_5d": 109384,
-      "fund_flow": -421546175,
-      "perf_52w": -16.2,
+      "current": 3699.6,
+      "change_1d": 0.59,
+      "volume_1d": 3980,
+      "avg_volume_5d": 90655,
+      "fund_flow": 14724408,
+      "perf_52w": -18.7,
       "flow": "🔴流出",
       "momentum": "📉 趨緩",
       "wow": [
@@ -158,21 +158,21 @@
           -1.8
         ],
         [
-          "12/18",
-          3677.9,
-          0.0
+          "12/21",
+          3699.6,
+          0.6
         ]
       ]
     },
     {
       "name": "原油WTI",
       "ticker": "CL=F",
-      "current": 80.69,
-      "change_1d": -0.32,
-      "volume_1d": 78113,
-      "avg_volume_5d": 144505,
-      "fund_flow": -6346681,
-      "perf_52w": 42.4,
+      "current": 81.26,
+      "change_1d": 0.01,
+      "volume_1d": 2502,
+      "avg_volume_5d": 105652,
+      "fund_flow": 203313,
+      "perf_52w": 43.2,
       "flow": "🟢流入",
       "momentum": "📈 跌勢趨緩",
       "wow": [
@@ -212,9 +212,9 @@
           5.2
         ],
         [
-          "12/18",
-          80.69,
-          -0.7
+          "12/21",
+          81.26,
+          0.0
         ]
       ]
     },
