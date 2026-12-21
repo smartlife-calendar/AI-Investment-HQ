@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-21",
+  "generated_at": "2026-12-21T08:37:10.991484+08:00",
+  "filter": "vol_ratio >= 2.0",
+  "count": 4,
+  "stocks": [
+    {
+      "symbol": "MOS",
+      "name": "Mosaic Company (The)",
+      "price": 21.41,
+      "change_pct": 3.83,
+      "vol_ratio": 9.8,
+      "volume": 106384177,
+      "avg_volume": 10855528
+    },
+    {
+      "symbol": "ANT",
+      "name": "Anthropic, PBC",
+      "price": 155.07,
+      "change_pct": 12.78,
+      "vol_ratio": 2.4,
+      "volume": 565757769,
+      "avg_volume": 235732403
+    },
+    {
+      "symbol": "NKE",
+      "name": "Nike, Inc.",
+      "price": 31.75,
+      "change_pct": -6.65,
+      "vol_ratio": 2.3,
+      "volume": 73441300,
+      "avg_volume": 31931000
+    },
+    {
+      "symbol": "T",
+      "name": "AT&T Inc.",
+      "price": 23.62,
+      "change_pct": 3.78,
+      "vol_ratio": 2.0,
+      "volume": 94322538,
+      "avg_volume": 47161269
+    }
+  ]
+}
