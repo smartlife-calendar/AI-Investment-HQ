@@ -3149,12 +3149,75 @@
       "price": 131.25,
       "regime": "CAUTION",
       "confidence": 30
+    },
+    {
+      "date": "2026-12-22",
+      "symbol": "AVGO",
+      "action": "BUY",
+      "score": 7,
+      "price": 399.79,
+      "regime": "CAUTION",
+      "confidence": 81
+    },
+    {
+      "date": "2026-12-22",
+      "symbol": "TXN",
+      "action": "SCALE_IN",
+      "score": 7,
+      "price": 299.03,
+      "regime": "CAUTION",
+      "confidence": 70
+    },
+    {
+      "date": "2026-12-22",
+      "symbol": "CSCO",
+      "action": "SCALE_IN",
+      "score": 8,
+      "price": 131.5,
+      "regime": "CAUTION",
+      "confidence": 61
+    },
+    {
+      "date": "2026-12-22",
+      "symbol": "VRSK",
+      "action": "SCALE_IN",
+      "score": 10,
+      "price": 206.69,
+      "regime": "CAUTION",
+      "confidence": 58
+    },
+    {
+      "date": "2026-12-22",
+      "symbol": "IBM",
+      "action": "SCALE_IN",
+      "score": 7,
+      "price": 281.44,
+      "regime": "CAUTION",
+      "confidence": 44
+    },
+    {
+      "date": "2026-12-22",
+      "symbol": "AMZN",
+      "action": "SCALE_IN",
+      "score": 7,
+      "price": 269.62,
+      "regime": "CAUTION",
+      "confidence": 37
+    },
+    {
+      "date": "2026-12-22",
+      "symbol": "XOVR",
+      "action": "SCALE_IN",
+      "score": 7,
+      "price": 21.01,
+      "regime": "CAUTION",
+      "confidence": 32
     }
   ],
   "metadata": {
     "created": "2026-09-04",
     "description": "每日訊號記錄（真實數據）",
-    "last_updated": "2026-12-21",
-    "total_entries": 350
+    "last_updated": "2026-12-22",
+    "total_entries": 357
   }
 }
