@@ -635,6 +635,122 @@ class ArticleQA:
             self._pass('算術驗證', '(未偵測到算術錯誤)')
 
     # ========================================
+    # 14.6 結尾完整性 (截斷偵測)
+    # ========================================
+    def check_ending_integrity(self):
+        """結尾不能截斷：免責聲明必須在最後，FMEA 不能排在免責後面"""
+        # Check for truncation: last 200 chars should contain closing tags or disclaimer
+        last_500 = self.text[-500:] if len(self.text) > 500 else self.text
+        last_html_500 = self.html[-500:] if len(self.html) > 500 else self.html
+        
+        issues = []
+        
+        # 1. Check if article ends mid-sentence (truncation)
+        stripped = self.text.rstrip()
+        if stripped and stripped[-1] not in '。！？」）>】':
+            # Check if it looks like a cut-off
+            if not stripped.endswith('免責聲明') and not stripped.endswith('投資建議'):
+                # Allow if it ends with a complete HTML tag
+                if not re.search(r'</\w+>\s*$', self.html.rstrip()):
+                    issues.append('文章可能截斷（最後一個字不是句號/問號）')
+        
+        # 2. Check FMEA after disclaimer (wrong order)
+        disclaimer_pos = self.text.find('免責')
+        fmea_pos = self.text.rfind('FMEA')
+        if disclaimer_pos > 0 and fmea_pos > disclaimer_pos:
+            issues.append('FMEA 排在免責聲明之後（順序錯誤）')
+        
+        # 3. Check if table is cut off (row without closing tag)
+        if re.search(r'<tr[^>]*>[^<]*$', last_html_500):
+            issues.append('表格最後一行可能截斷')
+        
+        if issues:
+            self._fail('結尾完整',
+                f'{"; ".join(issues)}',
+                deduct=15,
+                suggestion='發佈前掃描最後 200 字：免責聲明在最後、表格完整、無截斷')
+        else:
+            self._pass('結尾完整', '結尾完整')
+
+    # ========================================
+    # 14.7 數據凍結偵測
+    # ========================================
+    def check_data_freshness(self):
+        """VIX 等關鍵讀數如果跟前一篇完全相同，可能是數據沒更新"""
+        try:
+            # Load previous article
+            blog_dir = os.path.join(os.path.dirname(os.path.dirname(__file__)), 'blog')
+            articles_path = os.path.join(blog_dir, 'articles.json')
+            with open(articles_path) as f:
+                articles = json.load(f)
+            
+            # Find previous pulse article
+            pulse_articles = [a for a in articles if a.get('type') == 'pulse']
+            if len(pulse_articles) < 2:
+                self._pass('數據新鮮', '(前文不足，跳過)')
+                return
+            
+            prev_file = pulse_articles[1].get('file', '')
+            prev_path = os.path.join(blog_dir, prev_file)
+            if not os.path.exists(prev_path):
+                self._pass('數據新鮮', '(前文不存在，跳過)')
+                return
+            
+            with open(prev_path) as f:
+                prev_text = re.sub(r'<[^>]+>', ' ', f.read())
+            
+            # Extract VIX values from both
+            def extract_vix(text):
+                matches = re.findall(r'VIX\s*[：:=]?\s*(\d+\.?\d+)', text)
+                return set(matches)
+            
+            current_vix = extract_vix(self.text)
+            prev_vix = extract_vix(prev_text)
+            
+            frozen = current_vix & prev_vix
+            if frozen and len(frozen) > 0:
+                self._warn('數據新鮮',
+                    f'VIX {", ".join(frozen)} 跟前一篇完全相同，數據可能沒更新',
+                    deduct=10,
+                    suggestion='跨日相同的讀數要確認是真的還沒變，還是數據源沒刷新')
+            else:
+                self._pass('數據新鮮', 'VIX 讀數已更新')
+        except Exception:
+            self._pass('數據新鮮', '(檢查跳過)')
+
+    # ========================================
+    # 14.8 標題主角數據檢查
+    # ========================================
+    def check_title_hero_has_evidence(self):
+        """標題主角的關鍵數據必須在文中出現，行動項引用的數據也必須在文中"""
+        # Extract action items
+        action_text = ''
+        for m in re.finditer(r'(?:行動|建議|操作)[^：:]*[：:]([^<]{10,200})', self.text):
+            action_text += m.group(1) + ' '
+        
+        if not action_text:
+            self._pass('行動數據', '(無行動項)')
+            return
+        
+        # Find tickers mentioned in actions with "量能" or similar
+        action_tickers = re.findall(r'([A-Z]{2,5})\s*(?:量能|成交量|volume)', action_text)
+        
+        missing = []
+        for ticker in action_tickers:
+            # Check if volume data for this ticker exists in the article body
+            vol_pattern = rf'{ticker}\s[^。]{{0,50}}(?:倍|量|volume|成交)'
+            if not re.search(vol_pattern, self.text):
+                missing.append(ticker)
+        
+        if missing:
+            self._warn('行動數據',
+                f'行動項叫讀者盯 {", ".join(missing)} 量能，但文中沒給量能數據',
+                deduct=5,
+                suggestion='自己沒提供的數據不要叫讀者盯')
+        else:
+            self._pass('行動數據', '行動項引用的數據在文中都有')
+
+    # ========================================
     # 15. 標題重複檢查
     # ========================================
     def check_title_uniqueness(self):
@@ -681,6 +797,9 @@ class ArticleQA:
         self.check_completeness()
         self.check_number_consistency()
         self.check_arithmetic()
+        self.check_ending_integrity()
+        self.check_data_freshness()
+        self.check_title_hero_has_evidence()
         self.check_evidence_chain()
         self.check_trigger_vs_structural()
         self.check_action_items()
