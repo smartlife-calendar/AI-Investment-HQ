@@ -17,9 +17,9 @@
       "peak_price": 238.46,
       "t1_hit": false,
       "t2_hit": false,
-      "current_price": 231.24,
-      "current_return": 5.22,
-      "last_updated": "2026-12-17",
+      "current_price": 238.5,
+      "current_return": 8.53,
+      "last_updated": "2026-12-22",
       "entry_ohlcv": {
         "symbol": "DHR",
         "date": "2026-10-21",
@@ -65,9 +65,9 @@
       "peak_price": 177.88,
       "t1_hit": true,
       "t2_hit": false,
-      "current_price": 172.78,
-      "current_return": 6.47,
-      "last_updated": "2026-12-17",
+      "current_price": 173.06,
+      "current_return": 6.64,
+      "last_updated": "2026-12-22",
       "entry_ohlcv": {
         "symbol": "PG",
         "date": "2026-10-22",
@@ -114,9 +114,9 @@
       "peak_price": 590.76,
       "t1_hit": false,
       "t2_hit": false,
-      "current_price": 544.36,
-      "current_return": 1.25,
-      "last_updated": "2026-12-17",
+      "current_price": 566.83,
+      "current_return": 5.43,
+      "last_updated": "2026-12-22",
       "entry_ohlcv": {
         "symbol": "NOC",
         "date": "2026-11-10",
@@ -162,9 +162,9 @@
       "peak_price": 207.25,
       "t1_hit": false,
       "t2_hit": false,
-      "current_price": 196.61,
-      "current_return": 0.18,
-      "last_updated": "2026-12-17",
+      "current_price": 205.41,
+      "current_return": 4.66,
+      "last_updated": "2026-12-22",
       "entry_ohlcv": {
         "symbol": "RTX",
         "date": "2026-11-10",
@@ -210,9 +210,9 @@
       "peak_price": 267.0,
       "t1_hit": false,
       "t2_hit": false,
-      "current_price": 250.29,
-      "current_return": -2.7,
-      "last_updated": "2026-12-17",
+      "current_price": 269.62,
+      "current_return": 4.82,
+      "last_updated": "2026-12-22",
       "entry_ohlcv": {
         "symbol": "AMZN",
         "date": "2026-12-01",
@@ -2103,5 +2103,8 @@
       "verifiable": "YF LMT 2026-12-17: O=577.35 H=581.09 L=570.26 C=578.3"
     }
   ],
-  "model_version": "v4"
+  "model_version": "v4",
+  "nav": 29225.78,
+  "last_updated": "2026-12-22",
+  "last_nav_update": "2026-12-22"
 }
