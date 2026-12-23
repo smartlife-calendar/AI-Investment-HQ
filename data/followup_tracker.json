@@ -8,7 +8,7 @@
       "topic": "MU 12/18 財報",
       "ticker": "MU",
       "deadline": "2026-12-18",
-      "status": "pending",
+      "status": "resolved",
       "what_to_watch": "MU Q2 財報 beat/miss + 前瞻指引 → 判斷 HBM 需求是否持續",
       "scenarios": {
         "bull": "Beat + 前瞻持平 → 市場鬆口氣，VIX 回落",
@@ -19,7 +19,9 @@
         "if_bull": "持有半導體 → 加碼或持有。MU beat + HBM 需求確認 → NVDA/AVGO 連動漲",
         "if_bear": "持有半導體 → 設 -5% 停損。MU miss → 整個記憶體鏈下修 (MU/SNDK/WDC)",
         "position": "不要在財報前加碼，等結果出來再動"
-      }
+      },
+      "resolution": "MU FQ2 財報已公布。盤後跌 8%，FQ2 guidance 弱於預期。HBM 營收成長但 DRAM 定價壓力。",
+      "closed_date": "2026-12-23"
     },
     {
       "id": "FU002",
@@ -148,7 +150,7 @@
       "topic": "SPY 是否守住 11/20 低點 6,910",
       "ticker": "SPY",
       "deadline": "2026-12-20",
-      "status": "pending",
+      "status": "resolved",
       "what_to_watch": "SPY 目前 7,046 離 6,910 只差 2%。如果破 → 正式二次探底",
       "scenarios": {
         "bull": "守住 → 雙底確認 → 年底反彈",
@@ -159,7 +161,9 @@
         "if_bull": "守住 6,910 → 雙底確認，年底反彈可加碼",
         "if_bear": "破 6,910 → 減碼至防禦水位，目標 6,255 (-11.2%)",
         "position": "觀察 11/20 低點能否守住，破了就是新趨勢"
-      }
+      },
+      "resolution": "12/22 SPY 收 $728.70，距 11/20 低點 6,910 (≈SPY $691) 已拉開 +5.5%。支撐已確認。新關注點改為 200MA ($731.55)。",
+      "closed_date": "2026-12-23"
     },
     {
       "id": "FU009",
@@ -167,14 +171,16 @@
       "topic": "日本央行 12/18 是否升息至 1.5%",
       "ticker": "USD/JPY",
       "deadline": "2026-12-18",
-      "status": "pending",
+      "status": "resolved",
       "what_to_watch": "BOJ 升息 + 匯市干預 → 亞洲貨幣和亞股喘息空間？日圓升值 → 套利交易平倉風險",
       "priority": "medium",
       "investor_action": {
         "if_bull": "BOJ 升息 + 日圓走強 → 亞股有喘息空間",
         "if_bear": "日圓快速升值 → 套利交易平倉 → 短期全球波動加劇",
         "position": "持有亞股/日股 → 注意匯率風險"
-      }
+      },
+      "resolution": "日本央行 12/18 會議結果：維持利率不變，未升息至 1.5%。",
+      "closed_date": "2026-12-23"
     },
     {
       "id": "FU010",
