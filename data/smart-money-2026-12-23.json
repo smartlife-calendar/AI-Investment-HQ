@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-23",
+  "generated_at": "2026-12-23T08:33:05.410162+08:00",
+  "filter": "vol_ratio >= 2.0",
+  "count": 2,
+  "stocks": [
+    {
+      "symbol": "MP",
+      "name": "MP Materials Corp.",
+      "price": 40.83,
+      "change_pct": 13.95,
+      "vol_ratio": 5.4,
+      "volume": 34098950,
+      "avg_volume": 6314620
+    },
+    {
+      "symbol": "USAR",
+      "name": "USA Rare Earth, Inc.",
+      "price": 5.58,
+      "change_pct": 7.31,
+      "vol_ratio": 3.4,
+      "volume": 60586365,
+      "avg_volume": 17819519
+    }
+  ]
+}
