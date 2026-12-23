@@ -436,7 +436,22 @@ class ArticleQA:
             (r'沒有原文就硬寫', 'Claude 對話回覆洩漏'),
             (r'收到後我會', 'Claude 對話回覆洩漏'),
             (r'純 HTML.*不加.*標記', 'Claude prompt 洩漏'),
+            (r'修正後標題[：:]', '編輯過程洩漏'),
+            (r'原始標題[：:]', '編輯過程洩漏'),
+            (r'編輯註[：:]', '內部編輯註洩漏'),
+            (r'核心判斷[：:]\s*\[', '內部標記洩漏（方括號）'),
+            (r'發佈前請', '內部備忘洩漏'),
+            (r'請與資料源核對', '內部流程洩漏'),
         ]
+        
+        # Also check for HTML comments (should never appear in published article)
+        html_comments = re.findall(r'<!--.*?-->', self.html, re.DOTALL)
+        for comment in html_comments:
+            if '編輯' in comment or '註' in comment or '新增' in comment or 'TODO' in comment.upper():
+                self._fail('系統洩漏',
+                    f'HTML 註解洩漏：{comment[:50]}',
+                    deduct=10,
+                    suggestion='發佈版本不應包含 HTML 編輯註解')
         for pattern, reason in leak_patterns:
             if re.search(pattern, self.text):
                 self._fail('系統洩漏',
@@ -663,6 +678,19 @@ class ArticleQA:
         # 3. Check if table is cut off (row without closing tag)
         if re.search(r'<tr[^>]*>[^<]*$', last_html_500):
             issues.append('表格最後一行可能截斷')
+        
+        # 4. Check for unclosed SVG tags (truncated charts)
+        svg_opens = len(re.findall(r'<svg\b', self.html))
+        svg_closes = len(re.findall(r'</svg>', self.html))
+        if svg_opens > svg_closes:
+            issues.append(f'SVG 未關閉（開 {svg_opens} 個，關 {svg_closes} 個）→ 圖表截斷')
+        
+        # 5. Check for unclosed tags that indicate mid-content truncation
+        for tag in ['table', 'div', 'article']:
+            opens = len(re.findall(rf'<{tag}\b', self.html))
+            closes = len(re.findall(rf'</{tag}>', self.html))
+            if opens > closes + 1:  # allow 1 mismatch for edge cases
+                issues.append(f'<{tag}> 未關閉（開 {opens}，關 {closes}）')
         
         if issues:
             self._fail('結尾完整',

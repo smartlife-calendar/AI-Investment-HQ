@@ -1530,6 +1530,14 @@ def quality_gate(html_body):
 # ============================================================
 
 def wrap_html(date_str, title, body_html, charts_html, stats):
+    # Strip HTML comments (editorial notes should never reach published version)
+    body_html = re.sub(r'<!--.*?-->', '', body_html, flags=re.DOTALL)
+    
+    # Strip editorial prefixes from title
+    for prefix in ['修正後標題：', '修正後標題:', '原始標題：', '原始標題:']:
+        if title.startswith(prefix):
+            title = title[len(prefix):].strip()
+    
     weekdays = ['週一', '週二', '週三', '週四', '週五', '週六', '週日']
     try:
         dt = datetime.strptime(date_str, '%Y-%m-%d')
@@ -1812,6 +1820,24 @@ def main():
     except Exception as e:
         print(f'  ⚠️ QA check skipped: {e}')
     
+    # Use the REAL QA score, not the basic gate
+    final_score = qa_score if qa_score > 0 else score
+    
+    # Hard block: QA < 60 = do not publish
+    if final_score < 60:
+        print(f'  🚫 品質分數 {final_score:.0f}/100 < 60，不發佈。請人工檢查。')
+        # Save draft for review
+        draft_path = os.path.join('/data/workspace/data', f'draft_{today}.html')
+        with open(draft_path, 'w') as f:
+            f.write(body_html)
+        print(f'  📝 草稿存在: {draft_path}')
+        return
+    
+    # Clean title: strip accidental prefixes
+    for prefix in ['修正後標題：', '修正後標題:', '原始標題：', '原始標題:']:
+        if title.startswith(prefix):
+            title = title[len(prefix):].strip()
+    
     stats = {'high': context['high_count'], 'total': context['total_findings']}
     html = wrap_html(today, title, body_html, charts_html, stats)
     filename = f'{today}-pulse.html'
@@ -1824,9 +1850,11 @@ def main():
     
     gh_put(f'blog/{filename}', html, f'📡 {title}')
     update_articles_json(today, title, filename, 'pulse')
-    git_push(f'📡 市場脈搏 {today}: {title} (品質分數: {score:.0f})')
     
-    print(f'  🏁 Done! → blog/{filename} (quality: {score:.0f}/100)')
+    score_emoji = '✅' if final_score >= 80 else '⚠️' if final_score >= 60 else '🚫'
+    git_push(f'📡 市場脈搏 {today}: {title} (QA: {final_score:.0f}/100 {score_emoji})')
+    
+    print(f'  🏁 Done! → blog/{filename} (QA: {final_score:.0f}/100 {score_emoji})')
 
 
 if __name__ == '__main__':
