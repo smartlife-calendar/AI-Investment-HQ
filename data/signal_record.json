@@ -3212,12 +3212,21 @@
       "price": 21.01,
       "regime": "CAUTION",
       "confidence": 32
+    },
+    {
+      "date": "2026-12-23",
+      "symbol": "SONY",
+      "action": "SCALE_IN",
+      "score": 7,
+      "price": 26.4,
+      "regime": "CAUTION",
+      "confidence": 49
     }
   ],
   "metadata": {
     "created": "2026-09-04",
     "description": "每日訊號記錄（真實數據）",
-    "last_updated": "2026-12-22",
-    "total_entries": 357
+    "last_updated": "2026-12-23",
+    "total_entries": 358
   }
 }
