@@ -17,6 +17,12 @@ class EnergyReporter(BaseReporter):
             hist = yf.Ticker(ticker).history(period='5d')
             if len(hist) < 2:
                 return None
+            # Validate data freshness — skip if latest data is >2 days old
+            from datetime import datetime
+            latest_date = hist.index[-1]
+            days_old = (datetime.now(latest_date.tzinfo) - latest_date).days if latest_date.tzinfo else (datetime.now() - latest_date.to_pydatetime()).days
+            if days_old > 2:
+                return None
             last = hist['Close'].iloc[-1]
             prev = hist['Close'].iloc[-2]
             pct = (last - prev) / prev * 100

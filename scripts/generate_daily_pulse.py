@@ -1121,7 +1121,7 @@ def generate_narrative(context, contradictions, fmea_items, tracker, spc_data, v
         }
         payload = {
             'model': 'claude-sonnet-5-5',
-            'max_tokens': 6000,
+            'max_tokens': 8000,
             'messages': [{'role': 'user', 'content': prompt}],
         }
         r = req_lib.post('https://api.anthropic.com/v1/messages',
@@ -1179,7 +1179,7 @@ def generate_narrative(context, contradictions, fmea_items, tracker, spc_data, v
                 try:
                     payload2 = {
                         'model': 'claude-sonnet-5-5',
-                        'max_tokens': 4000,
+                        'max_tokens': 6000,
                         'messages': [{'role': 'user', 'content': complete_prompt}],
                     }
                     r2 = req_lib.post('https://api.anthropic.com/v1/messages',

@@ -224,8 +224,18 @@ def run_newsroom():
             'SPY','QQQ','NVDA','AMD','INTC','ARM','AVGO','TSM','AMAT','LRCX','ASML',
             'MU','SNDK','DELL','SMCI','MSFT','GOOG','AMZN','META','^VIX'
         ]
-        data = yf.download(supply_chain_tickers, period='3d', progress=False)
+        data = yf.download(supply_chain_tickers, period='5d', progress=False)
         close = data['Close']
+        
+        # Date validation: latest data should be from previous trading day
+        from datetime import datetime, timedelta
+        today = datetime.utcnow()
+        latest_date = str(close.index[-1])[:10] if len(close) > 0 else 'unknown'
+        days_old = (today - datetime.strptime(latest_date, '%Y-%m-%d')).days if latest_date != 'unknown' else 99
+        if days_old > 2:
+            print(f'  ⚠️ yfinance 數據可能過期: 最新日期 {latest_date} (距今 {days_old} 天)')
+        else:
+            print(f'  ✅ 數據日期: {latest_date}')
         
         verified = {}
         for t in supply_chain_tickers:
@@ -239,7 +249,8 @@ def run_newsroom():
                     verified[t.replace('^','')] = {
                         'price': round(price, 2),
                         'prev': round(prev, 2),
-                        'change_pct': chg
+                        'change_pct': chg,
+                        'date': latest_date
                     }
             except: pass
         
