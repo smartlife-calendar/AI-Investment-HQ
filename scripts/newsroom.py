@@ -224,18 +224,41 @@ def run_newsroom():
             'SPY','QQQ','NVDA','AMD','INTC','ARM','AVGO','TSM','AMAT','LRCX','ASML',
             'MU','SNDK','DELL','SMCI','MSFT','GOOG','AMZN','META','^VIX'
         ]
-        data = yf.download(supply_chain_tickers, period='5d', progress=False)
-        close = data['Close']
-        
-        # Date validation: latest data should be from previous trading day
+        # Retry logic: if latest data is stale, wait and retry (up to 3 times)
         from datetime import datetime, timedelta
-        today = datetime.utcnow()
-        latest_date = str(close.index[-1])[:10] if len(close) > 0 else 'unknown'
-        days_old = (today - datetime.strptime(latest_date, '%Y-%m-%d')).days if latest_date != 'unknown' else 99
-        if days_old > 2:
-            print(f'  ⚠️ yfinance 數據可能過期: 最新日期 {latest_date} (距今 {days_old} 天)')
-        else:
-            print(f'  ✅ 數據日期: {latest_date}')
+        import calendar as _cal
+        
+        def _expected_trading_date():
+            """Get the most recent trading day before now."""
+            now = datetime.utcnow()
+            d = now - timedelta(hours=6)  # adjust for market close at 21:00 UTC
+            while d.weekday() >= 5:  # skip weekends
+                d -= timedelta(days=1)
+            return d.strftime('%Y-%m-%d')
+        
+        expected_date = _expected_trading_date()
+        data = None
+        latest_date = 'unknown'
+        
+        for attempt in range(3):
+            data = yf.download(supply_chain_tickers, period='5d', progress=False)
+            close = data['Close']
+            latest_date = str(close.index[-1])[:10] if len(close) > 0 else 'unknown'
+            
+            if latest_date >= expected_date:
+                print(f'  ✅ 數據日期: {latest_date} (attempt {attempt+1})')
+                break
+            else:
+                print(f'  ⚠️ 數據過期: {latest_date}，預期 {expected_date} (attempt {attempt+1}/3)')
+                if attempt < 2:
+                    print(f'  ⏳ 等待 120 秒後重試...')
+                    import time as _time
+                    _time.sleep(120)
+        
+        if latest_date < expected_date:
+            print(f'  🔴 3 次重試後數據仍過期 ({latest_date})，使用可用數據但標記警告')
+        
+        close = data['Close']
         
         verified = {}
         for t in supply_chain_tickers:
