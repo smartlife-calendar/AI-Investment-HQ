@@ -251,12 +251,13 @@ def run_newsroom():
             else:
                 print(f'  ⚠️ 數據過期: {latest_date}，預期 {expected_date} (attempt {attempt+1}/3)')
                 if attempt < 2:
-                    print(f'  ⏳ 等待 120 秒後重試...')
+                    print(f'  ⏳ 等待 10 分鐘後重試...')
                     import time as _time
-                    _time.sleep(120)
+                    _time.sleep(600)
         
         if latest_date < expected_date:
-            print(f'  🔴 3 次重試後數據仍過期 ({latest_date})，使用可用數據但標記警告')
+            print(f'  🔴 3 次重試後數據仍過期 ({latest_date})，停止生成，通知主 session')
+            raise RuntimeError(f'yfinance 數據過期: {latest_date}，預期 {expected_date}。請人工確認後重跑。')
         
         close = data['Close']
         
