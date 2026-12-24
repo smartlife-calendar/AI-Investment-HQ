@@ -17,9 +17,9 @@
       "peak_price": 238.46,
       "t1_hit": false,
       "t2_hit": false,
-      "current_price": 238.5,
-      "current_return": 8.53,
-      "last_updated": "2026-12-22",
+      "current_price": 236.64,
+      "current_return": 7.68,
+      "last_updated": "2026-12-23",
       "entry_ohlcv": {
         "symbol": "DHR",
         "date": "2026-10-21",
@@ -65,9 +65,9 @@
       "peak_price": 177.88,
       "t1_hit": true,
       "t2_hit": false,
-      "current_price": 173.06,
-      "current_return": 6.64,
-      "last_updated": "2026-12-22",
+      "current_price": 175.13,
+      "current_return": 7.92,
+      "last_updated": "2026-12-23",
       "entry_ohlcv": {
         "symbol": "PG",
         "date": "2026-10-22",
@@ -114,9 +114,9 @@
       "peak_price": 590.76,
       "t1_hit": false,
       "t2_hit": false,
-      "current_price": 566.83,
-      "current_return": 5.43,
-      "last_updated": "2026-12-22",
+      "current_price": 578.61,
+      "current_return": 7.62,
+      "last_updated": "2026-12-23",
       "entry_ohlcv": {
         "symbol": "NOC",
         "date": "2026-11-10",
@@ -159,12 +159,12 @@
       "stop_loss": 186.45,
       "target_1": 218.34,
       "target_2": 245.32,
-      "peak_price": 207.25,
+      "peak_price": 209.39,
       "t1_hit": false,
       "t2_hit": false,
-      "current_price": 205.41,
-      "current_return": 4.66,
-      "last_updated": "2026-12-22",
+      "current_price": 209.39,
+      "current_return": 6.69,
+      "last_updated": "2026-12-23",
       "entry_ohlcv": {
         "symbol": "RTX",
         "date": "2026-11-10",
@@ -207,12 +207,12 @@
       "stop_loss": 244.37,
       "target_1": 295.81,
       "target_2": 321.54,
-      "peak_price": 267.0,
+      "peak_price": 273.24,
       "t1_hit": false,
       "t2_hit": false,
-      "current_price": 269.62,
-      "current_return": 4.82,
-      "last_updated": "2026-12-22",
+      "current_price": 273.24,
+      "current_return": 6.22,
+      "last_updated": "2026-12-23",
       "entry_ohlcv": {
         "symbol": "AMZN",
         "date": "2026-12-01",
@@ -1193,6 +1193,14 @@
       "positions_value": 12788.31,
       "n_positions": 5,
       "return_pct": -4.55
+    },
+    {
+      "date": "2026-12-23",
+      "nav": 29399.31,
+      "cash": 15847.09,
+      "positions_value": 13552.22,
+      "n_positions": 5,
+      "return_pct": -2.0
     }
   ],
   "cooldown": {
@@ -2104,7 +2112,8 @@
     }
   ],
   "model_version": "v4",
-  "nav": 29225.78,
+  "nav": 29399.31,
   "last_updated": "2026-12-22",
-  "last_nav_update": "2026-12-22"
+  "last_nav_update": "2026-12-22",
+  "total_return_pct": -2.0
 }
