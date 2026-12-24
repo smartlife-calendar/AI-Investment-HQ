@@ -225,7 +225,7 @@ def run_newsroom():
             'MU','SNDK','DELL','SMCI','MSFT','GOOG','AMZN','META','^VIX'
         ]
         # Retry logic: if latest data is stale, wait and retry (up to 3 times)
-        from datetime import datetime, timedelta
+        from datetime import timedelta
         import calendar as _cal
         
         def _expected_trading_date():
