@@ -3230,12 +3230,48 @@
       "price": 290.74,
       "regime": "CAUTION",
       "confidence": 37
+    },
+    {
+      "date": "2026-12-25",
+      "symbol": "AVGO",
+      "action": "BUY",
+      "score": 7,
+      "price": 398.38,
+      "regime": "BULL",
+      "confidence": 63
+    },
+    {
+      "date": "2026-12-25",
+      "symbol": "CSCO",
+      "action": "SCALE_IN",
+      "score": 8,
+      "price": 133.23,
+      "regime": "BULL",
+      "confidence": 40
+    },
+    {
+      "date": "2026-12-25",
+      "symbol": "TXN",
+      "action": "SCALE_IN",
+      "score": 7,
+      "price": 293.69,
+      "regime": "BULL",
+      "confidence": 37
+    },
+    {
+      "date": "2026-12-25",
+      "symbol": "IBM",
+      "action": "SCALE_IN",
+      "score": 7,
+      "price": 284.53,
+      "regime": "BULL",
+      "confidence": 36
     }
   ],
   "metadata": {
     "created": "2026-09-04",
     "description": "每日訊號記錄（真實數據）",
-    "last_updated": "2026-12-24",
-    "total_entries": 359
+    "last_updated": "2026-12-25",
+    "total_entries": 363
   }
 }
