@@ -1,0 +1,47 @@
+{
+  "version": "v1",
+  "name": "技術面+消息面操作組",
+  "strategy": "technical_event",
+  "description": "結合技術分析(SMA/RSI/MACD/支撐壓力)+消息面(記者findings/事件驅動)的短中期操作",
+  "created": "2026-12-26",
+  "initial_capital": 30000,
+  "cash": 30000,
+  "positions": {},
+  "closed_trades": [],
+  "daily_nav": [
+    {"date": "2026-12-26", "nav": 30000, "cash": 30000, "positions_value": 0, "note": "開倉日"}
+  ],
+  "rules": {
+    "position_sizing": "單筆不超過總資金15%，最多8個同時持倉",
+    "entry": {
+      "technical": "RSI<35超賣+支撐位附近 OR 突破關鍵均線+量能確認",
+      "event": "記者findings severity=high + 技術面不矛盾",
+      "both_required": true,
+      "note": "技術+消息必須同向，不做純技術或純消息"
+    },
+    "exit": {
+      "stop_loss": "進場價-5% OR 跌破關鍵支撐",
+      "take_profit": "分批出: 50%在目標1(R:R=2:1), 50%在目標2(R:R=3:1)",
+      "time_stop": "持倉超過20個交易日無進展 → 減半或全出",
+      "event_exit": "消息面轉空(記者findings反向) → 不等技術面直接出"
+    },
+    "risk": {
+      "max_drawdown": "-10% 全部停損重新評估",
+      "correlation": "同產業不超過2檔",
+      "hedge": "VIX>25考慮對沖"
+    }
+  },
+  "watchlist": {
+    "technical_setups": [],
+    "event_driven": [],
+    "note": "12/28開盤後根據記者findings+技術面建立第一批watchlist"
+  },
+  "performance": {
+    "total_trades": 0,
+    "win_rate": null,
+    "avg_win": null,
+    "avg_loss": null,
+    "sharpe": null,
+    "max_drawdown": 0
+  }
+}
