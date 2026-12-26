@@ -114,31 +114,34 @@
   "ai_revenue_reality": {
     "description": "AI實際營收 vs 投入的缺口追蹤",
     "categories": {
-      "infrastructure": {
-        "est_2026": 360,
-        "note": "NVDA為主，本質是別人的capex"
+      "ai_semiconductor": {
+        "est_2026": 200,
+        "note": "NVDA DC ~$170B + AMD/其他 ~$30B。= Hyperscaler capex，循環"
       },
       "cloud_ai_services": {
         "est_2026": 130,
-        "note": "MSFT Azure AI, GOOG Cloud AI, AWS AI"
+        "note": "MSFT Azure AI, GOOG Cloud AI, AWS AI。推估50%是既有雲端換標籤"
       },
       "ai_saas_apps": {
         "est_2026": 50,
-        "note": "零散，ChatGPT/Claude API等"
+        "note": "ChatGPT/Claude API等，終端付費"
       },
       "ai_replacing_bpo": {
         "est_2026": 30,
         "note": "客服自動化，剛開始"
       },
       "ai_ad_optimization": {
-        "est_2026": 20,
+        "est_2026": 24,
         "note": "Meta AI廣告優化增量"
       }
     },
-    "total_ai_output_est": 590,
-    "total_ai_input_est": 400,
-    "net_gap": -200,
-    "note": "產出590B中360B是NVDA(=別人的capex)，淨營收~230B vs 投入400B，缺口~170B由核心業務利潤補貼"
+    "total_ai_output": 434,
+    "circular_portion": 200,
+    "cloud_relabel_est": 65,
+    "net_new_output": 170,
+    "ai_specific_capex": 251,
+    "gap": -81,
+    "note": "淨新增$170B vs AI capex $251B = 缺口$81B。口徑：AI半導體$200B為循環，雲端AI 50%推估為換標籤"
   },
   "displacement_tracker": {
     "description": "AI替代了誰的餅",
