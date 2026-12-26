@@ -1823,6 +1823,17 @@ def main():
     except Exception as e:
         print(f'  ⚠️ QA check skipped: {e}')
     
+    # zh-humanizer pass
+    try:
+        from zh_humanizer import humanize_html
+        body_html, h_changes = humanize_html(body_html)
+        if h_changes:
+            print(f'  🧹 zh-humanizer: {len(h_changes)} 項修正')
+            for c in h_changes[:5]:
+                print(f'    {c}')
+    except Exception as e:
+        print(f'  ⚠️ zh-humanizer skipped: {e}')
+
     # Use the REAL QA score, not the basic gate
     final_score = qa_score if qa_score > 0 else score
     
