@@ -235,6 +235,50 @@
         "position": "12/18 MU 財報先看前瞻指引"
       },
       "priority": "medium"
+    },
+    {
+      "id": "FU013",
+      "ticker": "3037.TW",
+      "topic": "ABF 載板 2027 供不應求驗證",
+      "what_to_track": "欣興/南電載板產能利用率、GPU/ASIC 載板面積趨勢",
+      "status": "pending",
+      "created": "2026-12-26",
+      "deadline": "2027-03-31",
+      "source": "福邦投顧 2026/12 PCB 展望 (內部報告，不可引用)",
+      "notes": "CPU/GPU/ASIC 大面積高層數設計→載板產能排擠。2027-28 預期供不應求。觀察重點：載板單位面積價格變化、客戶端交期。"
+    },
+    {
+      "id": "FU014",
+      "ticker": "2383.TW",
+      "topic": "HVLP4 銅箔 2027 供不應求",
+      "what_to_track": "高階銅箔 (HVLP3/4) 供需、台光電/南亞產能擴張進度",
+      "status": "pending",
+      "created": "2026-12-26",
+      "deadline": "2027-06-30",
+      "source": "福邦投顧 (內部，不可引用)",
+      "notes": "M7 以上 CCL 需求持續增加，供應廠商寡佔。材料端的瓶頸可能比晶片更早浮現。"
+    },
+    {
+      "id": "FU015",
+      "ticker": "COHR",
+      "topic": "SiPh/CPO 量產進度",
+      "what_to_track": "Coherent CPO 量產時程、800G→1.6T 光模組滲透率",
+      "status": "pending",
+      "created": "2026-12-26",
+      "deadline": "2027-06-30",
+      "source": "TrendForce 2026/12 SiPh & CPO/NPO (內部，不可引用)",
+      "notes": "AI Interconnect 市場 2024 $38B→2027F $270B。CPO 是 Scale-Out 的關鍵瓶頸。銅線和光纖共存期，NPO 和 CPO 競爭。"
+    },
+    {
+      "id": "FU016",
+      "ticker": "NVDA",
+      "topic": "GPU 大面積載板產能排擠效應",
+      "what_to_track": "Blackwell/Rubin 載板面積 vs 傳統 GPU、載板廠產品組合變化",
+      "status": "pending",
+      "created": "2026-12-26",
+      "deadline": "2027-03-31",
+      "source": "福邦+TrendForce 綜合判斷",
+      "notes": "排擠邏輯：GPU/ASIC 晶片面積越來越大→載板面積跟著大→同一條產線能做的片數變少→產能被高階產品吃掉→低階產品被排擠。跟 MU HBM 排擠 NAND 是同一個結構。"
     }
   ],
   "timeline_view": [

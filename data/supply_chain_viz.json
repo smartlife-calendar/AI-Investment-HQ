@@ -169,6 +169,104 @@
       "mcap": 106.1,
       "change": 0.2,
       "change_pct": -8.6
+    },
+    {
+      "id": "2368.TW",
+      "ticker_alt": "金像電",
+      "sector": "PCB/HDI",
+      "region": "TW",
+      "note": "NV HDI supplier, AWS PCB. 福邦關注: 高階 HDI 焦點"
+    },
+    {
+      "id": "2313.TW",
+      "ticker_alt": "華通",
+      "sector": "PCB/HDI",
+      "region": "TW",
+      "note": "初期驗證階段"
+    },
+    {
+      "id": "8046.TW",
+      "ticker_alt": "南電",
+      "sector": "ABF載板",
+      "region": "TW",
+      "note": "TPU/AMD substrate. ABF 2027-28 供不應求"
+    },
+    {
+      "id": "3037.TW",
+      "ticker_alt": "欣興",
+      "sector": "ABF載板",
+      "region": "TW",
+      "note": "NV/TPU substrate + PCB. 雙棲"
+    },
+    {
+      "id": "3189.TW",
+      "ticker_alt": "景碩",
+      "sector": "ABF載板",
+      "region": "TW",
+      "note": "NV/AMD substrate"
+    },
+    {
+      "id": "4958.TW",
+      "ticker_alt": "臻鼎KY",
+      "sector": "ABF載板/PCB",
+      "region": "TW",
+      "note": "TPU/NV. PCB+載板雙線"
+    },
+    {
+      "id": "6213.TW",
+      "ticker_alt": "聯茂",
+      "sector": "CCL材料",
+      "region": "TW",
+      "note": "NV 新進 CCL supplier"
+    },
+    {
+      "id": "2383.TW",
+      "ticker_alt": "台光電",
+      "sector": "CCL材料",
+      "region": "TW",
+      "note": "M8+ 龍頭. 高階 CCL 寡佔"
+    },
+    {
+      "id": "1303.TW",
+      "ticker_alt": "南亞",
+      "sector": "CCL材料",
+      "region": "TW",
+      "note": "M7 龍頭. 銅箔+CCL"
+    },
+    {
+      "id": "1802.TW",
+      "ticker_alt": "台玻",
+      "sector": "玻纖布",
+      "region": "TW",
+      "note": "LDK2 緊張. 高階 E-glass"
+    },
+    {
+      "id": "1815.TW",
+      "ticker_alt": "富喬",
+      "sector": "玻纖布",
+      "region": "TW",
+      "note": "LDK2 緊張. 高階玻纖布 L/T 布供需缺口"
+    },
+    {
+      "id": "COHR",
+      "ticker_alt": "Coherent",
+      "sector": "光互連/CPO",
+      "region": "US",
+      "note": "SiPh/CPO 領導者. 800G/1.6T 光模組"
+    },
+    {
+      "id": "LITE",
+      "ticker_alt": "Lumentum",
+      "sector": "光互連",
+      "region": "US",
+      "note": "光模組. 被 Coherent 追趕"
+    },
+    {
+      "id": "AAOI",
+      "ticker_alt": "Applied Optoelectronics",
+      "sector": "光互連",
+      "region": "US",
+      "note": "800G 光模組"
     }
   ],
   "cross_refs": [],
@@ -479,5 +577,115 @@
         "rpn": 192
       }
     ]
-  }
+  },
+  "links": [
+    {
+      "source": "2383.TW",
+      "target": "3037.TW",
+      "label": "CCL→載板",
+      "type": "material"
+    },
+    {
+      "source": "2383.TW",
+      "target": "8046.TW",
+      "label": "CCL→載板",
+      "type": "material"
+    },
+    {
+      "source": "1303.TW",
+      "target": "3037.TW",
+      "label": "CCL/銅箔→載板",
+      "type": "material"
+    },
+    {
+      "source": "6213.TW",
+      "target": "2368.TW",
+      "label": "CCL→PCB",
+      "type": "material"
+    },
+    {
+      "source": "1802.TW",
+      "target": "2383.TW",
+      "label": "玻纖布→CCL",
+      "type": "material"
+    },
+    {
+      "source": "1815.TW",
+      "target": "2383.TW",
+      "label": "玻纖布→CCL",
+      "type": "material"
+    },
+    {
+      "source": "3037.TW",
+      "target": "NVDA",
+      "label": "載板→GPU",
+      "type": "substrate"
+    },
+    {
+      "source": "3037.TW",
+      "target": "GOOG",
+      "label": "載板→TPU",
+      "type": "substrate"
+    },
+    {
+      "source": "8046.TW",
+      "target": "GOOG",
+      "label": "載板→TPU",
+      "type": "substrate"
+    },
+    {
+      "source": "8046.TW",
+      "target": "AMD",
+      "label": "載板→GPU",
+      "type": "substrate"
+    },
+    {
+      "source": "3189.TW",
+      "target": "NVDA",
+      "label": "載板→GPU",
+      "type": "substrate"
+    },
+    {
+      "source": "3189.TW",
+      "target": "AMD",
+      "label": "載板→GPU",
+      "type": "substrate"
+    },
+    {
+      "source": "2368.TW",
+      "target": "DELL",
+      "label": "PCB→伺服器",
+      "type": "component"
+    },
+    {
+      "source": "2368.TW",
+      "target": "SMCI",
+      "label": "PCB→伺服器",
+      "type": "component"
+    },
+    {
+      "source": "COHR",
+      "target": "AVGO",
+      "label": "光模組→交換機",
+      "type": "optical"
+    },
+    {
+      "source": "MU",
+      "target": "TSM",
+      "label": "HBM 晶圓排擠",
+      "type": "squeeze"
+    },
+    {
+      "source": "NVDA",
+      "target": "3037.TW",
+      "label": "GPU大面積→載板排擠",
+      "type": "squeeze"
+    },
+    {
+      "source": "AVGO",
+      "target": "3037.TW",
+      "label": "ASIC大面積→載板排擠",
+      "type": "squeeze"
+    }
+  ]
 }
