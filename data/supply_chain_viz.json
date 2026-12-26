@@ -267,6 +267,44 @@
       "sector": "光互連",
       "region": "US",
       "note": "800G 光模組"
+    },
+    {
+      "id": "AXTI",
+      "sector": "光電材料",
+      "region": "US",
+      "note": "InP/GaAs 晶圓基板供應商。CPO 的 InP laser 需要 InP 基板，全球供應商稀缺。市值 $2.3B"
+    },
+    {
+      "id": "GFS",
+      "sector": "SiPh代工",
+      "region": "US",
+      "note": "GlobalFoundries SiPh 代工。獲 $300M 政府資金開發光互連。300mm SiPh 平台"
+    },
+    {
+      "id": "MRVL",
+      "sector": "光通訊IC/DSP",
+      "region": "US",
+      "note": "PAM4 DSP 龍頭。收購 Lumentum 整合光+電。市值 $144B。1.6T 光模組的 DSP 晶片"
+    },
+    {
+      "id": "CSCO",
+      "sector": "網通設備",
+      "region": "US",
+      "note": "交換機/路由器。Scale-Across 策略。不幫 neocloud 融資。市值 $525B"
+    },
+    {
+      "id": "3661.TW",
+      "ticker_alt": "世芯-KY",
+      "sector": "ASIC設計",
+      "region": "TW",
+      "note": "ASIC 設計服務。Google TPU/ASIC turnkey。CPO 整合 ASIC 趨勢下受惠"
+    },
+    {
+      "id": "3443.TW",
+      "ticker_alt": "創意",
+      "sector": "ASIC設計",
+      "region": "TW",
+      "note": "ASIC 設計服務 (TSM 子公司)。高階 ASIC 設計能力"
     }
   ],
   "cross_refs": [],
@@ -686,6 +724,138 @@
       "target": "3037.TW",
       "label": "ASIC大面積→載板排擠",
       "type": "squeeze"
+    },
+    {
+      "source": "AXTI",
+      "target": "GFS",
+      "label": "InP基板→SiPh代工",
+      "type": "material"
+    },
+    {
+      "source": "AXTI",
+      "target": "COHR",
+      "label": "InP基板→光元件",
+      "type": "material"
+    },
+    {
+      "source": "GFS",
+      "target": "COHR",
+      "label": "SiPh代工→光元件",
+      "type": "foundry"
+    },
+    {
+      "source": "GFS",
+      "target": "MRVL",
+      "label": "SiPh代工→DSP",
+      "type": "foundry"
+    },
+    {
+      "source": "INTC",
+      "target": "INTC",
+      "label": "SiPh內部整合",
+      "type": "internal"
+    },
+    {
+      "source": "COHR",
+      "target": "AAOI",
+      "label": "光元件→光模組",
+      "type": "component"
+    },
+    {
+      "source": "MRVL",
+      "target": "AAOI",
+      "label": "DSP→光模組",
+      "type": "component"
+    },
+    {
+      "source": "MRVL",
+      "target": "COHR",
+      "label": "DSP→光模組",
+      "type": "component"
+    },
+    {
+      "source": "LITE",
+      "target": "MRVL",
+      "label": "光元件→Marvell(收購)",
+      "type": "M&A"
+    },
+    {
+      "source": "COHR",
+      "target": "CSCO",
+      "label": "光模組→交換機",
+      "type": "optical"
+    },
+    {
+      "source": "AAOI",
+      "target": "CSCO",
+      "label": "光模組→交換機",
+      "type": "optical"
+    },
+    {
+      "source": "AAOI",
+      "target": "AVGO",
+      "label": "光模組→交換機ASIC",
+      "type": "optical"
+    },
+    {
+      "source": "CSCO",
+      "target": "MSFT",
+      "label": "網通→雲端DC",
+      "type": "deployment"
+    },
+    {
+      "source": "CSCO",
+      "target": "GOOG",
+      "label": "網通→雲端DC",
+      "type": "deployment"
+    },
+    {
+      "source": "CSCO",
+      "target": "AMZN",
+      "label": "網通→雲端DC",
+      "type": "deployment"
+    },
+    {
+      "source": "AVGO",
+      "target": "MSFT",
+      "label": "交換機ASIC→DC",
+      "type": "deployment"
+    },
+    {
+      "source": "AVGO",
+      "target": "GOOG",
+      "label": "交換機ASIC→DC",
+      "type": "deployment"
+    },
+    {
+      "source": "AVGO",
+      "target": "META",
+      "label": "交換機ASIC→DC",
+      "type": "deployment"
+    },
+    {
+      "source": "3661.TW",
+      "target": "GOOG",
+      "label": "ASIC設計→TPU",
+      "type": "design"
+    },
+    {
+      "source": "3443.TW",
+      "target": "TSM",
+      "label": "ASIC設計→代工",
+      "type": "design"
+    },
+    {
+      "source": "GFS",
+      "target": "GFS",
+      "label": "SiPh vs RF/analog產能排擠",
+      "type": "squeeze"
+    },
+    {
+      "source": "AXTI",
+      "target": "AXTI",
+      "label": "InP基板全球供應稀缺",
+      "type": "bottleneck"
     }
   ]
 }
