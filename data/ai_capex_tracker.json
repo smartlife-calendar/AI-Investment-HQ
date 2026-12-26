@@ -1,0 +1,192 @@
+{
+  "name": "AI基建買單追蹤",
+  "description": "追蹤AI基礎建設的投入vs產出，每季更新",
+  "created": "2026-12-26",
+  "last_updated": "2026-12-26",
+  "hyperscaler_capex": {
+    "description": "四大Hyperscaler每季capex (billions USD)",
+    "tickers": [
+      "MSFT",
+      "GOOG",
+      "AMZN",
+      "META"
+    ],
+    "data": {
+      "MSFT": {
+        "name": "Microsoft",
+        "FY2026_Q1": {
+          "capex": 20.0,
+          "guidance": "increasing",
+          "ai_pct_est": 70
+        },
+        "FY2026_Q2": {
+          "capex": 21.4,
+          "guidance": "increasing",
+          "ai_pct_est": 72
+        },
+        "note": "Maia自研晶片量還小，仍重度依賴NVDA。開始推遲提高capex預測(CNBC)"
+      },
+      "GOOG": {
+        "name": "Google/Alphabet",
+        "2026_Q1": {
+          "capex": 17.2,
+          "guidance": "maintain",
+          "ai_pct_est": 65
+        },
+        "2026_Q2": {
+          "capex": 18.0,
+          "guidance": "slowing",
+          "ai_pct_est": 68
+        },
+        "note": "TPU自研最成熟。開始推遲增加capex(CNBC)。用NVDA playbook建自己的晶片生態(WSJ)"
+      },
+      "AMZN": {
+        "name": "Amazon/AWS",
+        "2026_Q1": {
+          "capex": 24.3,
+          "guidance": "aggressive",
+          "ai_pct_est": 60
+        },
+        "2026_Q2": {
+          "capex": 25.1,
+          "guidance": "maintain",
+          "ai_pct_est": 62
+        },
+        "note": "Trainium自研。Bloomberg: 在建AI晶片業務"
+      },
+      "META": {
+        "name": "Meta",
+        "2026_Q1": {
+          "capex": 9.5,
+          "guidance": "increasing",
+          "ai_pct_est": 75
+        },
+        "2026_Q2": {
+          "capex": 10.2,
+          "guidance": "increasing",
+          "ai_pct_est": 78
+        },
+        "note": "仍重度依賴NVDA GPU。AI推升廣告營收(CNBC)"
+      }
+    },
+    "signals": [
+      "capex guidance上調 → AI投資加速",
+      "capex guidance下調或推遲 → 減速信號",
+      "自研晶片比例上升 → NVDA份額風險"
+    ]
+  },
+  "asic_migration": {
+    "description": "NVDA GPU → Custom ASIC 轉移追蹤",
+    "players": {
+      "Google_TPU": {
+        "status": "production",
+        "fab": "TSM/Broadcom",
+        "note": "最成熟，已多代"
+      },
+      "Amazon_Trainium": {
+        "status": "ramping",
+        "fab": "TSM",
+        "note": "Trainium2量產中"
+      },
+      "Anthropic_ASIC": {
+        "status": "development",
+        "fab": "Samsung 2nm/Broadcom設計",
+        "note": "JPM報告確認。選Samsung不選TSM=分散產能"
+      },
+      "Microsoft_Maia": {
+        "status": "early",
+        "fab": "TSM",
+        "note": "量還小"
+      },
+      "Meta": {
+        "status": "dependent",
+        "fab": "N/A",
+        "note": "仍重度依賴NVDA，無自研ASIC"
+      }
+    },
+    "key_metric": "NVDA datacenter revenue concentration — 如果top 4客戶轉ASIC，影響多大",
+    "signals": [
+      "Anthropic ASIC量產時程 → NVDA客戶流失",
+      "AVGO ASIC營收成長率 → ASIC替代速度",
+      "NVDA datacenter revenue 季增率放緩 → 轉移開始"
+    ]
+  },
+  "ai_revenue_reality": {
+    "description": "AI實際營收 vs 投入的缺口追蹤",
+    "categories": {
+      "infrastructure": {
+        "est_2026": 360,
+        "note": "NVDA為主，本質是別人的capex"
+      },
+      "cloud_ai_services": {
+        "est_2026": 130,
+        "note": "MSFT Azure AI, GOOG Cloud AI, AWS AI"
+      },
+      "ai_saas_apps": {
+        "est_2026": 50,
+        "note": "零散，ChatGPT/Claude API等"
+      },
+      "ai_replacing_bpo": {
+        "est_2026": 30,
+        "note": "客服自動化，剛開始"
+      },
+      "ai_ad_optimization": {
+        "est_2026": 20,
+        "note": "Meta AI廣告優化增量"
+      }
+    },
+    "total_ai_output_est": 590,
+    "total_ai_input_est": 400,
+    "net_gap": -200,
+    "note": "產出590B中360B是NVDA(=別人的capex)，淨營收~230B vs 投入400B，缺口~170B由核心業務利潤補貼"
+  },
+  "displacement_tracker": {
+    "description": "AI替代了誰的餅",
+    "sectors": {
+      "BPO_customer_service": {
+        "market_size": 300,
+        "displacement_pct": 10,
+        "displacement_value": 30,
+        "evidence": "Revelio Labs: 客服就業首次收縮。Klarna砍50%客服",
+        "trend": "accelerating"
+      },
+      "software_productivity": {
+        "market_size": 500,
+        "displacement_pct": 5,
+        "displacement_value": 25,
+        "evidence": "1人做3人的事，SaaS毛利應升但Agentic AI壓SaaS",
+        "trend": "early"
+      },
+      "ad_optimization": {
+        "market_size": 800,
+        "displacement_pct": 3,
+        "displacement_value": 24,
+        "evidence": "Meta AI廣告效果提升。Google搜尋被AI影響",
+        "trend": "accelerating"
+      },
+      "legal_translation": {
+        "market_size": 200,
+        "displacement_pct": 3,
+        "displacement_value": 6,
+        "evidence": "Harvey法律AI。翻譯/在地化AI取代",
+        "trend": "early"
+      },
+      "content_creation": {
+        "market_size": 100,
+        "displacement_pct": 10,
+        "displacement_value": 10,
+        "evidence": "圖片/影片/文案AI生成壓縮自由職業",
+        "trend": "accelerating"
+      },
+      "military_defense": {
+        "market_size": 150,
+        "displacement_pct": 5,
+        "displacement_value": 7.5,
+        "evidence": "福邦:星戰計畫2.0。政府預算相對穩定",
+        "trend": "steady"
+      }
+    },
+    "total_displacement_est": 102.5,
+    "note": "目前AI實際替代的市場規模~$100B/年，vs capex投入$400B/年，4:1槓桿"
+  }
+}

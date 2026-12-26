@@ -279,6 +279,39 @@
       "deadline": "2027-03-31",
       "source": "福邦+TrendForce 綜合判斷",
       "notes": "排擠邏輯：GPU/ASIC 晶片面積越來越大→載板面積跟著大→同一條產線能做的片數變少→產能被高階產品吃掉→低階產品被排擠。跟 MU HBM 排擠 NAND 是同一個結構。"
+    },
+    {
+      "id": "FU017",
+      "ticker": "NVDA",
+      "topic": "四大Hyperscaler capex guidance 季度追蹤",
+      "what_to_track": "MSFT/GOOG/AMZN/META 每季capex金額+guidance措辭變化",
+      "status": "pending",
+      "created": "2026-12-26",
+      "deadline": "2027-01-31",
+      "source": "CNBC: Google/MSFT推遲提高capex",
+      "notes": "觀察重點：guidance從increasing→maintain→slowing。任兩家同時下調=減速確認"
+    },
+    {
+      "id": "FU018",
+      "ticker": "AVGO",
+      "topic": "Anthropic custom ASIC 量產進度",
+      "what_to_track": "Broadcom設計+Samsung 2nm代工進度、Anthropic NVDA採購量變化",
+      "status": "pending",
+      "created": "2026-12-26",
+      "deadline": "2027-06-30",
+      "source": "JPMorgan, Bloomberg, TradingView",
+      "notes": "選Samsung不選TSM=分散產能不跟NVDA搶。如果成功→NVDA客戶集中度風險升高"
+    },
+    {
+      "id": "FU019",
+      "ticker": "NVDA",
+      "topic": "AI營收缺口 (投入vs產出)",
+      "what_to_track": "AI實際營收(扣NVDA)成長率 vs capex成長率",
+      "status": "pending",
+      "created": "2026-12-26",
+      "deadline": "2027-03-31",
+      "source": "Apollo $2T, Sequoia $600B gap, BCG $2.6T",
+      "notes": "淨AI營收~$230B vs 投入$400B，缺口$170B。如果缺口擴大→泡沫風險升高"
     }
   ],
   "timeline_view": [
