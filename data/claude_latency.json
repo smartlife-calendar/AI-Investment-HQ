@@ -1,0 +1,15 @@
+{
+  "name": "Claude Latency Tracker",
+  "description": "記錄每次回應延遲，推估AI使用分佈",
+  "created": "2026-12-26",
+  "entries": [],
+  "analysis": {
+    "note": "需累積2-4週數據才能分析",
+    "dimensions": [
+      "weekday_vs_weekend",
+      "holiday_vs_normal",
+      "time_of_day_utc",
+      "region_holidays"
+    ]
+  }
+}
