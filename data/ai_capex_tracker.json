@@ -191,5 +191,130 @@
     },
     "total_displacement_est": 102.5,
     "note": "目前AI實際替代的市場規模~$100B/年，vs capex投入$400B/年，4:1槓桿"
+  },
+  "market_expansion": {
+    "description": "AI 創造新市場（非替代）的追蹤",
+    "near_term_12_18m": {
+      "coding_agent": {
+        "name": "Coding Agent 軟體生產力",
+        "est_new_market": "50-100",
+        "unit": "B/year",
+        "evidence": "36Kr: 2% achieve 10x, avg 2-3x. GitHub Copilot adoption.",
+        "indicators": [
+          "GitHub Copilot paid users",
+          "enterprise AI coding tool spend"
+        ],
+        "status": "happening"
+      },
+      "ai_ad_expansion": {
+        "name": "AI 廣告市場擴大",
+        "est_new_market": "30-50",
+        "unit": "B/year",
+        "evidence": "Meta AI ad ROI proven. SMB advertisers entering.",
+        "indicators": [
+          "Meta/Google SMB advertiser count",
+          "ad spend per SMB"
+        ],
+        "status": "happening"
+      },
+      "ai_service_baseline": {
+        "name": "AI 客服 24/7 基準線提升",
+        "est_new_market": "10-20",
+        "unit": "B/year",
+        "evidence": "SMBs that couldn't afford 24/7 support now can.",
+        "indicators": [
+          "Zendesk/Intercom AI customer service revenue"
+        ],
+        "status": "early"
+      }
+    },
+    "mid_term_2_3y": {
+      "ai_drug_discovery": {
+        "name": "AI 藥物開發加速",
+        "est_new_market": "30-80",
+        "unit": "B/year",
+        "evidence": "JPM Healthcare Conference, AlphaFold, Ptarmigan-1",
+        "indicators": [
+          "AI-discovered drugs in Phase 2/3"
+        ],
+        "status": "pre-revenue"
+      },
+      "humanoid_robots": {
+        "name": "人形機器人實體自動化",
+        "est_new_market": "50-200",
+        "unit": "B/year (by 2029-30)",
+        "evidence": "Forbes: shipments +432%, China 95% share",
+        "indicators": [
+          "Tesla Optimus/Figure production volume",
+          "unit cost"
+        ],
+        "status": "prototype"
+      },
+      "autonomous_driving": {
+        "name": "自駕/Robotaxi",
+        "est_new_market": "100-300",
+        "unit": "B/year (long term)",
+        "evidence": "Tesla Cybercab $29,990, Waymo SF operations",
+        "indicators": [
+          "Waymo/Tesla autonomous miles",
+          "regulatory approvals"
+        ],
+        "status": "limited_deployment"
+      }
+    },
+    "leverage_scenarios": {
+      "current": {
+        "displacement": 103,
+        "capex": 250,
+        "ratio": 2.4
+      },
+      "optimistic_18m": {
+        "displacement_plus_new": 233,
+        "capex": 250,
+        "ratio": 1.1,
+        "note": "#1-3兌現"
+      },
+      "optimistic_3y": {
+        "displacement_plus_new": 613,
+        "capex": 250,
+        "ratio": 0.4,
+        "note": "#1-6兌現"
+      },
+      "pessimistic": {
+        "displacement_plus_new": 133,
+        "capex": 250,
+        "ratio": 1.9,
+        "note": "只有#2部分兌現"
+      },
+      "negative_loop": {
+        "displacement_plus_new": 80,
+        "capex": 250,
+        "ratio": 3.1,
+        "note": "負迴路啟動,市場萎縮"
+      }
+    }
+  },
+  "deep_article_series": {
+    "series_name": "AI的帳單",
+    "part_1": {
+      "title": "AI的帳單：$250B AI Capex vs $100B 實際替代，2.4:1 槓桿比能撐多久？",
+      "date": "2026-12-26",
+      "file": "blog/2026-12-26-ai-capex-deep.html",
+      "focus": "投入vs替代, 循環論證, ASIC轉移, CPO供需"
+    },
+    "part_2": {
+      "title": "AI的帳單(下)：餅會不會自己縮小？2.4:1能往哪走？",
+      "target_date": "2027-01-02",
+      "status": "outline",
+      "outline": [
+        "Part 1: 負迴路 — AI替代基層→消費萎縮→市場縮小",
+        "Part 2: 金流速度 — 基層$1轉5-7次 vs AI公司$1轉1-2次",
+        "Part 3: 歷史對照 — 汽車成功(創造>消滅) vs 鐵鏽帶失敗",
+        "Part 4: 合理槓桿比 — <1.5健康, 1.5-2.5看乘數, >3泡沫",
+        "Part 5: 2.4能往下嗎 — coding agent/AI廣告/藥物/機器人",
+        "Part 6: 政策工具 — AI稅/縮工時/UBI/公共投資",
+        "Part 7: 追蹤指標 + 劇本更新"
+      ]
+    }
   }
 }
