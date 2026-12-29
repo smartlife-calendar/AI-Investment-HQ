@@ -9,7 +9,13 @@
   "positions": {},
   "closed_trades": [],
   "daily_nav": [
-    {"date": "2026-12-26", "nav": 30000, "cash": 30000, "positions_value": 0, "note": "開倉日"}
+    {
+      "date": "2026-12-26",
+      "nav": 30000,
+      "cash": 30000,
+      "positions_value": 0,
+      "note": "開倉日"
+    }
   ],
   "rules": {
     "position_sizing": "單筆不超過總資金15%，最多8個同時持倉",
@@ -32,9 +38,104 @@
     }
   },
   "watchlist": {
-    "technical_setups": [],
-    "event_driven": [],
-    "note": "12/28開盤後根據記者findings+技術面建立第一批watchlist"
+    "scan_date": "2026-12-28",
+    "technical_setups": [
+      {
+        "ticker": "CRM",
+        "price": 156.03,
+        "rsi": 21.5,
+        "signal": "超賣",
+        "sma20_dist": -7.8,
+        "support_20d": 152.68,
+        "thesis": "RSI 21.5 極度超賣 + 接近20日低點。Agentforce 是 AI 企業採用的關鍵指標 (FU003)。等 RSI 回升確認反轉。",
+        "entry_condition": "RSI 回升至 30+ 且站回 $158 (5日均線)",
+        "stop_loss": "$148 (前低下方)",
+        "target_1": "$168 (R:R 2:1)",
+        "target_2": "$175 (R:R 3:1)",
+        "max_position": "$4,500 (15%)",
+        "status": "watching"
+      },
+      {
+        "ticker": "AAOI",
+        "price": 31.85,
+        "rsi": 41.3,
+        "signal": "接近超賣+CPO題材",
+        "sma20_dist": -11.8,
+        "support_20d": 30.05,
+        "thesis": "CPO 供應鏈核心標的，光模組需求長期看漲。RSI 41 偏低，距 SMA20 -11.8%。但波動極大（5日 -10%），等穩定。",
+        "entry_condition": "連續 2 天守住 $30 + 量能 >1.0x",
+        "stop_loss": "$28.50 (前低下方)",
+        "target_1": "$37 (R:R 2:1)",
+        "target_2": "$40 (R:R 3:1)",
+        "max_position": "$3,000 (10%)",
+        "status": "watching"
+      },
+      {
+        "ticker": "NOW",
+        "price": 79.62,
+        "rsi": 42.6,
+        "signal": "接近超賣+AI SaaS",
+        "sma20_dist": -2.8,
+        "support_20d": 74.35,
+        "thesis": "AI workflow automation 領導者。RSI 42.6 偏低但還沒到超賣。等確認 AI 企業採用是否加速。",
+        "entry_condition": "RSI < 35 或 站穩 $80 + 量能確認",
+        "stop_loss": "$74 (20日低點)",
+        "target_1": "$86 (R:R 2:1)",
+        "target_2": "$90 (R:R 3:1)",
+        "max_position": "$4,500 (15%)",
+        "status": "watching"
+      },
+      {
+        "ticker": "AMAT",
+        "price": 303.99,
+        "rsi": 47.4,
+        "signal": "晶片法案反彈+設備股",
+        "sma20_dist": -3.6,
+        "support_20d": 290.0,
+        "thesis": "12/22-23 晶片法案恐慌被砸最慘 (-9.4% 週跌)，12/28 反彈 +2.2%。上游設備 vs 組裝端分化受益者。",
+        "entry_condition": "站穩 $305 (SMA20) + 量能 >1.2x",
+        "stop_loss": "$288 (12/23 低點)",
+        "target_1": "$325 (R:R 2:1)",
+        "target_2": "$340 (R:R 3:1)",
+        "max_position": "$4,500 (15%)",
+        "status": "watching"
+      }
+    ],
+    "event_driven": [
+      {
+        "ticker": "AVGO",
+        "price": 404.12,
+        "rsi": 88.1,
+        "signal": "ASIC設計龍頭 — 極度超買但趨勢強",
+        "thesis": "Google TPU + Anthropic ASIC 都找 Broadcom 設計。ASIC 替代 GPU 的結構性受益者。但 RSI 88 極度超買。",
+        "entry_condition": "回調至 RSI<70 或 $370 附近",
+        "stop_loss": "$350",
+        "max_position": "$4,500 (15%)",
+        "status": "watching — 等回調"
+      },
+      {
+        "ticker": "MU",
+        "price": 746.26,
+        "rsi": 58.3,
+        "signal": "HBM需求+NAND排擠",
+        "thesis": "HBM 晶圓排擠 NAND 是雙向槓桿。12/28 跌 -1.8% 但技術面中性。等 1 月 guidance 更新。",
+        "entry_condition": "RSI < 45 或 跌至 $700 支撐附近",
+        "stop_loss": "$680",
+        "max_position": "$4,500 (15%)",
+        "status": "watching — 等回調"
+      }
+    ],
+    "do_not_touch": [
+      {
+        "ticker": "SMCI",
+        "reason": "RSI 63 不超賣、從低點已反彈 29%、財報疑慮未解。除非跌回 $22 否則不碰。"
+      },
+      {
+        "ticker": "META",
+        "reason": "RSI 72 超買、AI 廣告 ROI 已 price in。等回調至 RSI<50。"
+      }
+    ],
+    "note": "P2 規則: 技術+消息必須同向。目前 CRM 是最接近進場條件的 (RSI 21.5 極度超賣)，但需要消息面確認 (Agentforce 採用數據)。1/4 開盤觀察量能回歸後再決定。"
   },
   "performance": {
     "total_trades": 0,
