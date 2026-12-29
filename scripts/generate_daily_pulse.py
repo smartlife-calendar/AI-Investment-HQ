@@ -782,6 +782,92 @@ def generate_title(stories, contradictions, findings):
 # Claude narrative generation (v3 prompt)
 # ============================================================
 
+def fetch_news_headlines():
+    """Fetch today's financial news from Google News RSS for cross-referencing with findings."""
+    import urllib.request
+    import xml.etree.ElementTree as ET
+
+    queries = [
+        'stock market today',
+        'NVDA AMD semiconductor',
+        'AI technology stocks',
+        'Federal Reserve economy',
+    ]
+    headlines = []
+    seen = set()
+
+    for q in queries:
+        try:
+            url = f'https://news.google.com/rss/search?q={q.replace(" ","+")}&hl=en-US&gl=US&ceid=US:en'
+            req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+            with urllib.request.urlopen(req, timeout=10) as resp:
+                root = ET.fromstring(resp.read())
+            for item in root.findall('.//item')[:3]:
+                title = item.findtext('title', '').strip()
+                link = item.findtext('link', '').strip()
+                if title and title.lower() not in seen:
+                    seen.add(title.lower())
+                    headlines.append({'title': title, 'url': link})
+        except Exception:
+            continue
+
+    return headlines[:10]
+
+
+def cross_reference_news_findings(headlines, findings):
+    """Find contradictions between news narratives and actual price action."""
+    if not headlines or not findings:
+        return ''
+
+    # Extract tickers mentioned in news
+    news_tickers = set()
+    ticker_pattern = re.compile(r'\b([A-Z]{2,5})\b')
+    for h in headlines:
+        matches = ticker_pattern.findall(h['title'])
+        for m in matches:
+            if m not in ('CEO', 'IPO', 'ETF', 'GDP', 'CPI', 'PCE', 'SEC', 'NYSE',
+                         'FED', 'THE', 'FOR', 'AND', 'ARE', 'BUT', 'NOT', 'ALL',
+                         'HAS', 'ITS', 'NEW', 'NOW', 'OUT', 'TOP', 'WAR', 'BIG',
+                         'HOW', 'WHY', 'CAN', 'MAY', 'SAY', 'VOO', 'CBS', 'NBC'):
+                news_tickers.add(m)
+
+    # Build findings lookup
+    findings_by_ticker = {}
+    for f in findings:
+        t = f.get('ticker', '') or f.get('symbol', '')
+        if t:
+            findings_by_ticker[t.replace('^', '')] = f
+
+    # Build cross-reference text
+    lines = []
+    news_text = '\n'.join(f'  - {h["title"]}' for h in headlines[:8])
+    lines.append(f'=== 今日新聞標題（用於矛盾偵測）===\n{news_text}')
+
+    # Find tickers in both news and findings
+    overlap = news_tickers & set(findings_by_ticker.keys())
+    if overlap:
+        lines.append('\n=== 新聞提及 × 記者發現 交叉 ===')
+        for t in sorted(overlap):
+            f = findings_by_ticker[t]
+            chg = f.get('change_pct') or f.get('change') or 0
+            sev = f.get('severity', '')
+            lines.append(f'  {t}: 新聞有提到 / 實際 {chg:+.1f}% / 嚴重度 {sev}')
+
+    # Tickers in findings but NOT in news (potential blind spots)
+    high_findings = [f for f in findings
+                     if (f.get('severity') in ('high', 'critical'))
+                     and (f.get('ticker') or f.get('symbol', ''))
+                     and (f.get('ticker', f.get('symbol', '')).replace('^', '') not in news_tickers)]
+    if high_findings:
+        lines.append('\n=== 記者發現但新聞沒報（盲區）===')
+        for f in high_findings[:5]:
+            t = f.get('ticker', '') or f.get('symbol', '')
+            chg = f.get('change_pct') or f.get('change') or 0
+            lines.append(f'  {t}: {chg:+.1f}% {f.get("title", f.get("summary",""))[:50]}')
+
+    return '\n'.join(lines)
+
+
 def fetch_volume_context(findings):
     """Fetch volume data for key tickers — gives Claude real numbers to cite"""
     try:
@@ -1012,6 +1098,14 @@ def generate_narrative(context, contradictions, fmea_items, tracker, spc_data, v
 === 成交量與廣度（必須引用！）===
 {volume_text if volume_text else '(成交量數據未取得，請在文中標明此缺漏)'}
 
+=== 新聞×數據矛盾偵測 ===
+如果上方有「今日新聞標題」和「記者發現但新聞沒報（盲區）」，
+這些是重要的矛盾線索：
+- 新聞說漲但實際跌 → 為什麼？
+- 記者發現異動但新聞沒報 → 市場還沒注意到的事
+- 新聞的敘事 vs 實際價格走勢不一致 → 矛盾的核心
+優先用這些矛盾作為文章主軸。
+
 === 品質工具數據 ===
 {qt_text}
 
@@ -1060,6 +1154,10 @@ def generate_narrative(context, contradictions, fmea_items, tracker, spc_data, v
      (每個品質工具結論一行)
      <div class="c-row"><span class="c-label">驗證窗口</span><span class="c-val">X天 (事件)</span></div>
    </div>
+
+=== 價格來源說明 ===
+所有價格使用 **正規交易時段收盤價**（美東 16:00 ET），不含盤後/盤前/24小時交易價格。
+yfinance history() 回傳的是正規時段數據。如果新聞提到盤後走勢，可以提及但要標明「盤後」。
 
 === 風格 ===
 - 品管工程師跟懂股票的朋友解釋異常報告
@@ -1737,6 +1835,19 @@ def main():
     for c in contradictions[:3]:
         print(f'    → {c["desc"]}')
     
+    # Fetch news headlines for cross-referencing
+    print(f'  📰 Fetching news headlines...')
+    try:
+        news_headlines = fetch_news_headlines()
+        news_cross_ref = cross_reference_news_findings(news_headlines, findings)
+        if news_headlines:
+            print(f'  📰 {len(news_headlines)} headlines fetched')
+        else:
+            news_cross_ref = ''
+    except Exception as e:
+        print(f'  ⚠️ News fetch failed: {e}')
+        news_cross_ref = ''
+
     # Fetch volume data for Claude
     print(f'  📊 Fetching volume data...')
     volume_text = fetch_volume_context(findings)
@@ -1745,6 +1856,10 @@ def main():
         print(f'  📊 Volume data: {len(vol_lines)} tickers')
     else:
         print(f'  ⚠️ No volume data available')
+
+    # Append news cross-reference to volume text (both feed into Claude)
+    if news_cross_ref:
+        volume_text = (volume_text or '') + '\n\n' + news_cross_ref
     
     # Load previous article for series continuity
     prev_context = load_previous_article_context()
