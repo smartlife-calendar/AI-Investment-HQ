@@ -217,6 +217,7 @@ def generate_tw_report_html(report, sig):
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<link rel="canonical" href="https://stockiq.tw/tw/reports/{code}.html">
 <title>{code} {name} 深度分析 — StockIQ 台股</title>
 <meta name="description" content="{report.get('title','')} — StockIQ AI 台股深度分析">
 <style>
