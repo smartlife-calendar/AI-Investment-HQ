@@ -183,7 +183,9 @@
                         el.style.color = ret >= 0 ? '#16a34a' : '#dc2626';
                         el.textContent = '$' + (last.nav||0).toLocaleString() + ' (' + (ret>=0?'+':'') + ret.toFixed(1) + '%)';
                         var posCount = Array.isArray(p.positions) ? p.positions.length : Object.keys(p.positions||{}).length;
-                        if (det) det.textContent = '持倉 ' + posCount + ' 檔 · 勝率 ' + ((p.stats||{}).win_rate||0).toFixed(0) + '%';
+                        var winRate = (p.stats||{}).win_rate;
+                        var wrText = (winRate !== null && winRate !== undefined) ? ' · 勝率 ' + winRate.toFixed(0) + '%' : '';
+                        if (det) det.textContent = '持倉 ' + posCount + ' 檔' + wrText;
                     }
                 }
             } catch(e) {}
@@ -205,7 +207,9 @@
                         var posCount2 = Object.keys(p2.positions||{}).length;
                         var wl = p2.watchlist || {};
                         var wlCount = (wl.technical_setups||[]).length + (wl.event_driven||[]).length;
-                        if (det2) det2.textContent = '持倉 ' + posCount2 + ' 檔 · 觀察 ' + wlCount + ' 檔';
+                        var winRate2 = (p2.performance||p2.stats||{}).win_rate;
+                        var wrText2 = (winRate2 !== null && winRate2 !== undefined) ? ' · 勝率 ' + Number(winRate2).toFixed(0) + '%' : '';
+                        if (det2) det2.textContent = '持倉 ' + posCount2 + ' 檔 · 觀察 ' + wlCount + ' 檔' + wrText2;
                     }
                 }
             } catch(e) {}
@@ -379,7 +383,7 @@
             <div id="regimeSummaryDetail" style="font-size:11px;color:#94a3b8;margin-top:4px"></div>
         </div>
         <div id="paperSummaryWidget" style="background:white;border-radius:12px;padding:14px;box-shadow:0 1px 3px rgba(0,0,0,0.08);border:1px solid #e2e8f0;cursor:pointer" onclick="showTab('paper')">
-            <div style="font-size:11px;color:#94a3b8;margin-bottom:4px">💰 模擬投資組合</div>
+            <div style="font-size:11px;color:#94a3b8;margin-bottom:4px">💰 模擬 1 倉（品質因子）</div>
             <div id="paperSummaryText" style="font-size:16px;font-weight:700;color:#64748b">載入中...</div>
             <div id="paperSummaryDetail" style="font-size:11px;color:#94a3b8;margin-top:4px"></div>
             <div id="paper2SummaryRow" style="margin-top:8px;padding-top:8px;border-top:1px solid #f1f5f9;display:none">
