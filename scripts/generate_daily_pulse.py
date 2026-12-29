@@ -1960,6 +1960,20 @@ def main():
         with open(draft_path, 'w') as f:
             f.write(body_html)
         print(f'  📝 草稿存在: {draft_path}')
+        # Write alert for heartbeat/main session to pick up
+        alert_path = os.path.join('/data/workspace/data', 'pulse_alert.json')
+        import json as _json
+        alert = {
+            'date': today,
+            'score': final_score,
+            'draft': draft_path,
+            'title': title,
+            'message': f'🚫 {today} pulse QA {final_score:.0f}/100 < 60，草稿已存。請人工檢查: {draft_path}'
+        }
+        with open(alert_path, 'w') as f:
+            _json.dump(alert, f, ensure_ascii=False, indent=2)
+        # Also raise error so cron reports failure
+        raise RuntimeError(f'QA {final_score:.0f}/100 < 60 — 草稿存於 {draft_path}，需人工檢查')
         return
     
     # Clean title: strip accidental prefixes

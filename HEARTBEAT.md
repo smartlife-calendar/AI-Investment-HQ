@@ -68,7 +68,19 @@ When overdue items found:
 - If still open → update `deadline` to next logical check date
 - Regenerate `tracking.html` after any changes
 
-## 5. DO NOT
+## 5. Pulse QA Alert Check
+Check if `data/pulse_alert.json` exists:
+```python
+import json, os
+alert_path = 'data/pulse_alert.json'
+if os.path.exists(alert_path):
+    with open(alert_path) as f:
+        alert = json.load(f)
+    REPORT(alert['message'])
+```
+If alert exists → notify user with score + draft path. After user reviews, delete the alert file.
+
+## 6. DO NOT
 - Do NOT run pipeline scripts locally
 - Do NOT run full data collection
 - Do NOT generate health alerts for non-critical items during night (23:00-08:00 UTC)
