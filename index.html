@@ -6301,8 +6301,11 @@ function gtGo(lang){window.open('https://translate.google.com/translate?sl=zh-TW
                 var wl = pf.watchlist || {};
                 var closed = pf.closed_trades || [];
                 var pk = Object.keys(pos);
-                var navVal = pf.cash + (pf.stats||{}).positions_value || pf.initial_capital;
-                var ret = ((navVal - pf.initial_capital) / pf.initial_capital * 100);
+                var posVal = (pf.stats||{}).positions_value || 0;
+                var navVal = pf.cash + posVal;
+                if (!navVal || isNaN(navVal)) navVal = pf.initial_capital || 30000;
+                var initCap = pf.initial_capital || 30000;
+                var ret = ((navVal - initCap) / initCap * 100);
                 var pnl = navVal - pf.initial_capital;
                 var rc = ret >= 0 ? '#22c55e' : '#ef4444';
                 var h = '';
