@@ -143,17 +143,30 @@
         // Load regime + paper widgets for today tab
         async function loadTodayWidgets() {
             try {
-                var r1 = await fetch('\u002Fdata\u002Fsignals.json?t=' + Date.now());
-                if (r1.ok) {
-                    var d = await r1.json();
-                    var m = d.market_regime || {};
+                // Try market_regime.json first (more detailed), fallback to signals.json
+                var m = null;
+                try {
+                    var rr = await fetch('/data/market_regime.json?t=' + Date.now());
+                    if (rr.ok) {
+                        var rd = await rr.json();
+                        m = rd.current_assessment || {};
+                    }
+                } catch(e) {}
+                if (!m || !m.regime) {
+                    var r1 = await fetch('/data/signals.json?t=' + Date.now());
+                    if (r1.ok) {
+                        var d = await r1.json();
+                        m = d.market_regime || {};
+                    }
+                }
+                if (m) {
                     var el = document.getElementById('regimeSummaryText');
                     var det = document.getElementById('regimeSummaryDetail');
                     if (el && m.regime) {
-                        var colors = {'STRONG_BULL':'#16a34a','BULL':'#22c55e','NEUTRAL':'#eab308','CAUTION':'#f97316','BEAR':'#dc2626'};
+                        var colors = {'STRONG_BULL':'#16a34a','BULL':'#22c55e','cyclical_bull':'#22c55e','secular_bull':'#16a34a','NEUTRAL':'#eab308','correction':'#f97316','CAUTION':'#f97316','technical_bear':'#dc2626','fundamental_bear':'#dc2626','BEAR':'#dc2626'};
                         el.style.color = colors[m.regime] || '#64748b';
                         el.textContent = m.regime_zh || m.regime;
-                        if (det) det.textContent = (m.action_note || '全面防守，現金為王，等待反轉').slice(0,30);
+                        if (det) det.textContent = (m.action_note || m.summary || '').slice(0,40);
                     }
                 }
             } catch(e) {}
