@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-29",
+  "generated_at": "2026-12-29T08:34:13.311178+08:00",
+  "filter": "vol_ratio >= 2.0",
+  "count": 2,
+  "stocks": [
+    {
+      "symbol": "USAR",
+      "name": "USA Rare Earth, Inc.",
+      "price": 6.89,
+      "change_pct": 13.13,
+      "vol_ratio": 6.6,
+      "volume": 143978862,
+      "avg_volume": 21814979
+    },
+    {
+      "symbol": "STLA",
+      "name": "Stellantis N.V.",
+      "price": 3.1,
+      "change_pct": -3.73,
+      "vol_ratio": 2.4,
+      "volume": 104659704,
+      "avg_volume": 43608210
+    }
+  ]
+}
