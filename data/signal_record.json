@@ -3266,12 +3266,75 @@
       "price": 284.53,
       "regime": "BULL",
       "confidence": 36
+    },
+    {
+      "date": "2026-12-29",
+      "symbol": "NXPI",
+      "action": "BUY",
+      "score": 7,
+      "price": 271.95,
+      "regime": "BULL",
+      "confidence": 69
+    },
+    {
+      "date": "2026-12-29",
+      "symbol": "AVGO",
+      "action": "BUY",
+      "score": 7,
+      "price": 404.12,
+      "regime": "BULL",
+      "confidence": 60
+    },
+    {
+      "date": "2026-12-29",
+      "symbol": "IBM",
+      "action": "SCALE_IN",
+      "score": 8,
+      "price": 281.79,
+      "regime": "BULL",
+      "confidence": 56
+    },
+    {
+      "date": "2026-12-29",
+      "symbol": "ABT",
+      "action": "SCALE_IN",
+      "score": 7,
+      "price": 107.52,
+      "regime": "BULL",
+      "confidence": 53
+    },
+    {
+      "date": "2026-12-29",
+      "symbol": "CSCO",
+      "action": "SCALE_IN",
+      "score": 8,
+      "price": 132.2,
+      "regime": "BULL",
+      "confidence": 50
+    },
+    {
+      "date": "2026-12-29",
+      "symbol": "SNOW",
+      "action": "SCALE_IN",
+      "score": 7,
+      "price": 302.31,
+      "regime": "BULL",
+      "confidence": 39
+    },
+    {
+      "date": "2026-12-29",
+      "symbol": "TXN",
+      "action": "SCALE_IN",
+      "score": 7,
+      "price": 295.19,
+      "regime": "BULL",
+      "confidence": 37
     }
   ],
   "metadata": {
     "created": "2026-09-04",
     "description": "每日訊號記錄（真實數據）",
-    "last_updated": "2026-12-28",
-    "total_entries": 363
+    "last_updated": "2026-12-29",
+    "total_entries": 370
   }
 }
