@@ -174,6 +174,28 @@
                     }
                 }
             } catch(e) {}
+            // P2 summary
+            try {
+                var r3 = await fetch('/data/paper_portfolio_2.json?t=' + Date.now());
+                if (r3.ok) {
+                    var p2 = await r3.json();
+                    var nav2 = p2.daily_nav || [];
+                    var row = document.getElementById('paper2SummaryRow');
+                    var el2 = document.getElementById('paper2SummaryText');
+                    var det2 = document.getElementById('paper2SummaryDetail');
+                    if (row && el2 && nav2.length) {
+                        row.style.display = 'block';
+                        var last2 = nav2[nav2.length-1];
+                        var ret2 = last2.return_pct || 0;
+                        el2.style.color = ret2 >= 0 ? '#16a34a' : '#dc2626';
+                        el2.textContent = '$' + (last2.nav||0).toLocaleString() + ' (' + (ret2>=0?'+':'') + ret2.toFixed(1) + '%)';
+                        var posCount2 = Object.keys(p2.positions||{}).length;
+                        var wl = p2.watchlist || {};
+                        var wlCount = (wl.technical_setups||[]).length + (wl.event_driven||[]).length;
+                        if (det2) det2.textContent = '持倉 ' + posCount2 + ' 檔 · 觀察 ' + wlCount + ' 檔';
+                    }
+                }
+            } catch(e) {}
         }
         loadTodayWidgets();
     </script>
@@ -347,6 +369,11 @@
             <div style="font-size:11px;color:#94a3b8;margin-bottom:4px">💰 模擬投資組合</div>
             <div id="paperSummaryText" style="font-size:16px;font-weight:700;color:#64748b">載入中...</div>
             <div id="paperSummaryDetail" style="font-size:11px;color:#94a3b8;margin-top:4px"></div>
+            <div id="paper2SummaryRow" style="margin-top:8px;padding-top:8px;border-top:1px solid #f1f5f9;display:none">
+                <div style="font-size:11px;color:#94a3b8;margin-bottom:2px">💰 模擬 2 倉（技術+消息面）</div>
+                <div id="paper2SummaryText" style="font-size:14px;font-weight:700;color:#64748b">載入中...</div>
+                <div id="paper2SummaryDetail" style="font-size:11px;color:#94a3b8;margin-top:2px"></div>
+            </div>
         </div>
     </div>
 
@@ -3237,7 +3264,14 @@ async function loadSmartBacktest() {
         <!-- Paper Trading Tab -->
         <div id="paperSection" class="tab-content" style="display:none">
             <div class="max-w-5xl mx-auto px-4 py-3">
+                <div style="display:flex;gap:8px;margin-bottom:12px">
+                    <button onclick="switchPaper(1)" id="paperTab1" style="padding:6px 14px;border-radius:8px;border:1px solid #6366f1;background:#6366f1;color:white;font-size:12px;font-weight:600;cursor:pointer">1 倉 · 品質因子</button>
+                    <button onclick="switchPaper(2)" id="paperTab2" style="padding:6px 14px;border-radius:8px;border:1px solid #e2e8f0;background:white;color:#64748b;font-size:12px;font-weight:600;cursor:pointer">2 倉 · 技術+消息</button>
+                </div>
                 <div id="paperContent">
+                    <div style="text-align:center;color:#94a3b8;padding:40px;font-size:13px">載入中...</div>
+                </div>
+                <div id="paper2Content" style="display:none">
                     <div style="text-align:center;color:#94a3b8;padding:40px;font-size:13px">載入中...</div>
                 </div>
             </div>
@@ -6242,6 +6276,111 @@ function gtGo(lang){window.open('https://translate.google.com/translate?sl=zh-TW
 
 
         // ============ Paper Trading Tab ============
+        var currentPaper = 1;
+        function switchPaper(n) {
+            currentPaper = n;
+            document.getElementById('paperContent').style.display = n===1?'block':'none';
+            document.getElementById('paper2Content').style.display = n===2?'block':'none';
+            document.getElementById('paperTab1').style.background = n===1?'#6366f1':'white';
+            document.getElementById('paperTab1').style.color = n===1?'white':'#64748b';
+            document.getElementById('paperTab1').style.borderColor = n===1?'#6366f1':'#e2e8f0';
+            document.getElementById('paperTab2').style.background = n===2?'#6366f1':'white';
+            document.getElementById('paperTab2').style.color = n===2?'white':'#64748b';
+            document.getElementById('paperTab2').style.borderColor = n===2?'#6366f1':'#e2e8f0';
+            if (n===2) loadPaper2Tab();
+        }
+        
+        async function loadPaper2Tab() {
+            var el = document.getElementById('paper2Content');
+            if (!el || el.dataset.loaded) return;
+            try {
+                var r = await fetch('/data/paper_portfolio_2.json?t=' + Date.now());
+                var pf = await r.json();
+                var nav = pf.daily_nav || [];
+                var pos = pf.positions || {};
+                var wl = pf.watchlist || {};
+                var closed = pf.closed_trades || [];
+                var pk = Object.keys(pos);
+                var navVal = pf.cash + (pf.stats||{}).positions_value || pf.initial_capital;
+                var ret = ((navVal - pf.initial_capital) / pf.initial_capital * 100);
+                var pnl = navVal - pf.initial_capital;
+                var rc = ret >= 0 ? '#22c55e' : '#ef4444';
+                var h = '';
+                
+                // Header
+                h += '<div style="background:#1a1a2e;border-radius:12px;padding:14px 16px;color:white;margin-bottom:10px">';
+                h += '<div style="display:flex;justify-content:space-between;align-items:baseline">';
+                h += '<div><span style="font-size:10px;color:#818cf8">模擬 2 倉 · 技術+消息面</span><br>';
+                h += '<span style="font-size:24px;font-weight:900;letter-spacing:-1px">$' + navVal.toLocaleString() + '</span></div>';
+                h += '<div style="text-align:right"><span style="font-size:20px;font-weight:800;color:' + rc + '">' + (ret >= 0 ? '+' : '') + ret.toFixed(2) + '%</span><br>';
+                h += '<span style="font-size:10px;color:#818cf8">' + (pnl >= 0 ? '+' : '') + '$' + pnl.toFixed(0) + '</span></div></div>';
+                h += '<div style="display:flex;justify-content:space-between;margin-top:10px;padding-top:8px;border-top:1px solid #2d2b55;font-size:11px">';
+                [['持倉',pk.length+'/8'],['現金','$'+pf.cash.toLocaleString(undefined,{maximumFractionDigits:0})],['交易',(pf.performance||{}).total_trades||0],['勝率',(pf.performance||{}).win_rate||'—']].forEach(function(it){
+                    h+='<div style="text-align:center"><div style="color:#818cf8;font-size:9px">'+it[0]+'</div><div style="font-weight:700">'+it[1]+'</div></div>';
+                });
+                h += '</div></div>';
+                
+                // Positions
+                if (pk.length > 0) {
+                    h+='<div style="font-size:12px;font-weight:700;margin:8px 0 4px">📦 持倉</div>';
+                    pk.forEach(function(sym){
+                        var p=pos[sym];var rt=p.current_return||0;var c=rt>0?'#22c55e':rt<0?'#ef4444':'#64748b';
+                        h+='<div style="padding:5px 6px;font-size:11px;border-bottom:1px solid #f1f5f9">';
+                        h+='<strong>'+sym+'</strong> '+p.shares+'股 $'+p.entry_price+'→$'+(p.current_price||p.entry_price);
+                        h+=' <span style="color:'+c+';font-weight:700">'+(rt>=0?'+':'')+rt.toFixed(1)+'%</span></div>';
+                    });
+                } else {
+                    h+='<div style="text-align:center;color:#94a3b8;padding:12px 0;font-size:12px;border:1px dashed #e2e8f0;border-radius:8px;margin:10px 0">📭 尚無持倉 — 等待進場條件</div>';
+                }
+                
+                // Watchlist
+                var techSetups = wl.technical_setups || [];
+                var eventSetups = wl.event_driven || [];
+                if (techSetups.length + eventSetups.length > 0) {
+                    h+='<div style="font-size:12px;font-weight:700;margin:12px 0 4px">👀 觀察清單</div>';
+                    techSetups.forEach(function(w){
+                        h+='<div style="padding:5px 6px;font-size:11px;border-bottom:1px solid #f1f5f9;border-left:3px solid #6366f1">';
+                        h+='<div style="display:flex;justify-content:space-between"><strong>'+w.ticker+'</strong> <span style="color:#6366f1;font-size:10px">RSI '+w.rsi+'</span></div>';
+                        h+='<div style="font-size:10px;color:#64748b;margin-top:2px">'+w.thesis.substring(0,60)+'...</div>';
+                        h+='<div style="font-size:9px;color:#94a3b8;margin-top:1px">進場: '+w.entry_condition+'</div>';
+                        h+='</div>';
+                    });
+                    eventSetups.forEach(function(w){
+                        h+='<div style="padding:5px 6px;font-size:11px;border-bottom:1px solid #f1f5f9;border-left:3px solid #f59e0b">';
+                        h+='<div style="display:flex;justify-content:space-between"><strong>'+w.ticker+'</strong> <span style="color:#f59e0b;font-size:10px">事件驅動</span></div>';
+                        h+='<div style="font-size:10px;color:#64748b;margin-top:2px">'+(w.thesis||'').substring(0,60)+'...</div>';
+                        h+='<div style="font-size:9px;color:#94a3b8;margin-top:1px">進場: '+w.entry_condition+'</div>';
+                        h+='</div>';
+                    });
+                }
+                
+                // Closed trades
+                if (closed.length > 0) {
+                    h+='<div style="font-size:12px;font-weight:700;margin:12px 0 4px">📋 交易記錄</div>';
+                    closed.slice().reverse().forEach(function(t){
+                        var rt=t.return_pct||0;var c=rt>0?'#22c55e':'#ef4444';var icon=rt>0?'✅':'❌';
+                        h+='<div style="padding:4px 6px;font-size:11px;border-bottom:1px solid #f8fafc">';
+                        h+=icon+' <strong>'+(t.symbol||'?')+'</strong> '+(t.return_pct||0).toFixed(1)+'% · '+(t.entry_date||'')+'→'+(t.exit_date||'')+'</div>';
+                    });
+                }
+                
+                // Rules
+                h+='<details style="margin-top:10px"><summary style="font-size:10px;color:#94a3b8;cursor:pointer">📐 規則: $30K · ≤8支 · 技術+消息同向 · -5%停損 · 分批停利 · 20天時間停損</summary>';
+                h+='<div style="font-size:10px;color:#64748b;padding:4px 6px">';
+                var rules = pf.rules || {};
+                h+='<div>進場: '+(rules.entry||{}).note||''+'</div>';
+                h+='<div>停損: '+(rules.exit||{}).stop_loss||''+'</div>';
+                h+='<div>停利: '+(rules.exit||{}).take_profit||''+'</div>';
+                h+='<div>風控: '+(rules.risk||{}).max_drawdown||''+'</div>';
+                h+='</div></details>';
+                
+                h+='<div style="text-align:right;margin-top:6px"><a href="/data/paper_portfolio_2.json" target="_blank" style="font-size:9px;color:#6366f1">JSON ↗</a></div>';
+                
+                el.innerHTML = h;
+                el.dataset.loaded = '1';
+            } catch(e) { el.innerHTML = '<div style="color:#ef4444;padding:20px;text-align:center;font-size:12px">'+e.message+'</div>'; }
+        }
+        
         async function loadPaperTab() {
             var el = document.getElementById('paperContent');
             if (!el) return;
