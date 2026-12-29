@@ -2123,5 +2123,56 @@
   "nav": 29399.31,
   "last_updated": "2026-12-22",
   "last_nav_update": "2026-12-22",
-  "total_return_pct": -2.0
+  "total_return_pct": -2.0,
+  "watchlist": {
+    "scan_date": "2026-12-28",
+    "candidates": [
+      {
+        "ticker": "LLY",
+        "price": 1346.24,
+        "rsi": 24.7,
+        "signal": "超賣",
+        "thesis": "GLP-1 藥物龍頭，營收高速成長。RSI 24.7 極度超賣。品質因子：高毛利 + 護城河。",
+        "entry_condition": "RSI>30 反轉確認 + 守住 $1,300 支撐",
+        "status": "watching"
+      },
+      {
+        "ticker": "JNJ",
+        "price": 259.13,
+        "rsi": 33.1,
+        "signal": "接近超賣",
+        "thesis": "醫療品質股，防禦性。RSI 33 偏低。與 P1 現有持倉 (DHR/PG/NOC/RTX) 策略一致。",
+        "entry_condition": "RSI<30 超賣 或 站穩 $260 + 量能",
+        "status": "watching"
+      },
+      {
+        "ticker": "COST",
+        "price": 1053.08,
+        "rsi": 35.4,
+        "signal": "接近超賣",
+        "thesis": "零售品質股，會員經濟護城河。3M +17% 但近期回調至 RSI 35。",
+        "entry_condition": "RSI<30 或 守住 $1,040 支撐",
+        "status": "watching"
+      },
+      {
+        "ticker": "MSFT",
+        "price": 463.73,
+        "rsi": 52.1,
+        "signal": "中性偏低",
+        "thesis": "AI+Cloud 領導者，1月底財報是 capex guidance 關鍵。3M -8.7% 有回調空間。",
+        "entry_condition": "RSI<40 + 1月財報前布局",
+        "status": "watching"
+      },
+      {
+        "ticker": "UNH",
+        "price": 355.21,
+        "rsi": 47.0,
+        "signal": "中性",
+        "thesis": "健康保險龍頭，穩定成長。3M -4.7% 修正中。",
+        "entry_condition": "RSI<35 或 $340 支撐附近",
+        "status": "watching"
+      }
+    ],
+    "note": "品質因子策略：高毛利、護城河、穩定成長。偏好 RSI<35 超賣入場。"
+  }
 }

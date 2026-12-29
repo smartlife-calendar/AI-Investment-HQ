@@ -183,9 +183,12 @@
                         el.style.color = ret >= 0 ? '#16a34a' : '#dc2626';
                         el.textContent = '$' + (last.nav||0).toLocaleString() + ' (' + (ret>=0?'+':'') + ret.toFixed(1) + '%)';
                         var posCount = Array.isArray(p.positions) ? p.positions.length : Object.keys(p.positions||{}).length;
+                        var wl1 = p.watchlist || {};
+                        var wlCount1 = (wl1.candidates||[]).length;
                         var winRate = (p.stats||{}).win_rate;
                         var wrText = (winRate !== null && winRate !== undefined) ? ' · 勝率 ' + winRate.toFixed(0) + '%' : '';
-                        if (det) det.textContent = '持倉 ' + posCount + ' 檔' + wrText;
+                        var wlText1 = wlCount1 > 0 ? ' · 觀察 ' + wlCount1 + ' 檔' : '';
+                        if (det) det.textContent = '持倉 ' + posCount + ' 檔' + wlText1 + wrText;
                     }
                 }
             } catch(e) {}
@@ -6481,6 +6484,21 @@ function gtGo(lang){window.open('https://translate.google.com/translate?sl=zh-TW
                         h+='<div style="font-weight:800;color:'+c+'">'+(rt>=0?'+':'')+rt.toFixed(1)+'%</div></div>';
                         h+='<div style="font-size:9px;color:#94a3b8">'+(t.entry_date||'')+'→'+(t.exit_date||'')+' ('+(t.hold_days||'?')+'天) · '+(t.reason||'')+'</div>';
                         if(t.exit_ohlcv){h+='<div style="font-size:8px;color:#cbd5e1;font-family:monospace">O=$'+t.exit_ohlcv.open+' H=$'+t.exit_ohlcv.high+' L=$'+t.exit_ohlcv.low+' C=$'+t.exit_ohlcv.close+'</div>';}
+                        h+='</div>';
+                    });
+                }
+                
+                // Watchlist
+                var wl1 = pf.watchlist || {};
+                var candidates = wl1.candidates || [];
+                if (candidates.length > 0) {
+                    h+='<div style="font-size:12px;font-weight:700;margin:12px 0 4px">👀 觀察清單</div>';
+                    candidates.forEach(function(w){
+                        var rsiColor = w.rsi < 30 ? '#dc2626' : w.rsi < 40 ? '#f97316' : '#64748b';
+                        h+='<div style="padding:5px 6px;font-size:11px;border-bottom:1px solid #f1f5f9;border-left:3px solid #6366f1">';
+                        h+='<div style="display:flex;justify-content:space-between"><strong>'+w.ticker+'</strong> <span style="color:'+rsiColor+';font-size:10px">RSI '+w.rsi+'</span></div>';
+                        h+='<div style="font-size:10px;color:#64748b;margin-top:2px">'+(w.thesis||'').substring(0,60)+'...</div>';
+                        h+='<div style="font-size:9px;color:#94a3b8;margin-top:1px">進場: '+(w.entry_condition||'')+'</div>';
                         h+='</div>';
                     });
                 }
