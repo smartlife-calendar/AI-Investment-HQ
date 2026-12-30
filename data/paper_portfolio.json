@@ -17,8 +17,8 @@
       "peak_price": 238.46,
       "t1_hit": false,
       "t2_hit": false,
-      "current_price": 239.1,
-      "current_return": 7.68,
+      "current_price": 239.68,
+      "current_return": 9.06,
       "last_updated": "2026-12-23",
       "entry_ohlcv": {
         "symbol": "DHR",
@@ -65,8 +65,8 @@
       "peak_price": 177.88,
       "t1_hit": true,
       "t2_hit": false,
-      "current_price": 175.35,
-      "current_return": 7.92,
+      "current_price": 175.31,
+      "current_return": 8.03,
       "last_updated": "2026-12-23",
       "entry_ohlcv": {
         "symbol": "PG",
@@ -114,8 +114,8 @@
       "peak_price": 590.76,
       "t1_hit": false,
       "t2_hit": false,
-      "current_price": 580.26,
-      "current_return": 7.62,
+      "current_price": 582.75,
+      "current_return": 8.39,
       "last_updated": "2026-12-23",
       "entry_ohlcv": {
         "symbol": "NOC",
@@ -162,8 +162,8 @@
       "peak_price": 209.39,
       "t1_hit": false,
       "t2_hit": false,
-      "current_price": 210.25,
-      "current_return": 6.69,
+      "current_price": 208.96,
+      "current_return": 6.47,
       "last_updated": "2026-12-23",
       "entry_ohlcv": {
         "symbol": "RTX",
@@ -210,8 +210,8 @@
       "peak_price": 273.24,
       "t1_hit": false,
       "t2_hit": false,
-      "current_price": 274.04,
-      "current_return": 6.22,
+      "current_price": 273.99,
+      "current_return": 6.52,
       "last_updated": "2026-12-23",
       "entry_ohlcv": {
         "symbol": "AMZN",
@@ -1209,6 +1209,14 @@
       "positions_value": 13612.04,
       "n_positions": 5,
       "return_pct": -1.8
+    },
+    {
+      "date": "2026-12-29",
+      "nav": 29457.14,
+      "cash": 15847.09,
+      "positions_value": 13610.05,
+      "n_positions": 5,
+      "return_pct": -1.81
     }
   ],
   "cooldown": {
@@ -1226,12 +1234,12 @@
     "avg_win": 8.24,
     "avg_loss": -6.25,
     "total_pnl": -1494.89,
-    "nav": 29459.13,
-    "nav_return_pct": -1.8,
+    "nav": 29457.14,
+    "nav_return_pct": -1.81,
     "cash": 15847.09,
-    "positions_value": 13612.04,
+    "positions_value": 13610.05,
     "regime": "🔴空手",
-    "last_updated": "2026-12-28"
+    "last_updated": "2026-12-29"
   },
   "audit_log": [
     {
