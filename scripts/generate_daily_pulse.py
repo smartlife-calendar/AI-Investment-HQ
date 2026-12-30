@@ -782,36 +782,70 @@ def generate_title(stories, contradictions, findings):
 # Claude narrative generation (v3 prompt)
 # ============================================================
 
-def fetch_news_headlines():
-    """Fetch today's financial news from Google News RSS for cross-referencing with findings."""
+def fetch_news_headlines(big_movers=None):
+    """Fetch today's financial news from Google News RSS for cross-referencing with findings.
+    
+    Args:
+        big_movers: list of ticker strings with |change| > 2% to search individually
+    """
     import urllib.request
     import xml.etree.ElementTree as ET
+    import time
 
+    # General market queries
     queries = [
         'stock market today',
         'NVDA AMD semiconductor',
         'AI technology stocks',
         'Federal Reserve economy',
     ]
+    
+    # Add per-ticker queries for big movers
+    ticker_to_name = {
+        'MU': 'Micron', 'NVDA': 'Nvidia', 'AMD': 'AMD', 'AVGO': 'Broadcom',
+        'AMAT': 'Applied Materials', 'LRCX': 'Lam Research', 'ASML': 'ASML',
+        'DELL': 'Dell', 'SMCI': 'Super Micro', 'TSM': 'TSMC',
+        'META': 'Meta', 'AMZN': 'Amazon', 'MSFT': 'Microsoft', 'CRM': 'Salesforce',
+        'CEG': 'Constellation Energy', 'VST': 'Vistra', 'AAOI': 'AAOI',
+        'AXTI': 'AXT', 'COHR': 'Coherent', 'AAPL': 'Apple', 'GOOG': 'Google',
+    }
+    
+    if big_movers:
+        for ticker in big_movers[:5]:  # limit to top 5 movers
+            name = ticker_to_name.get(ticker, ticker)
+            queries.append(f'{ticker} {name} stock')
+    
     headlines = []
     seen = set()
 
-    for q in queries:
+    for i, q in enumerate(queries):
         try:
             url = f'https://news.google.com/rss/search?q={q.replace(" ","+")}&hl=en-US&gl=US&ceid=US:en'
             req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
             with urllib.request.urlopen(req, timeout=10) as resp:
                 root = ET.fromstring(resp.read())
-            for item in root.findall('.//item')[:3]:
+            
+            max_items = 5 if i >= len(queries) - len(big_movers or []) else 3
+            for item in root.findall('.//item')[:max_items]:
                 title = item.findtext('title', '').strip()
                 link = item.findtext('link', '').strip()
+                source_el = item.find('source')
+                source = source_el.text if source_el is not None else ''
+                pubdate = item.findtext('pubDate', '')
                 if title and title.lower() not in seen:
                     seen.add(title.lower())
-                    headlines.append({'title': title, 'url': link})
+                    headlines.append({
+                        'title': title, 'url': link,
+                        'source': source, 'date': pubdate[:16] if pubdate else '',
+                        'query': q
+                    })
+            # Rate limit: small delay between requests
+            if i < len(queries) - 1:
+                time.sleep(0.3)
         except Exception:
             continue
 
-    return headlines[:10]
+    return headlines[:25]
 
 
 def cross_reference_news_findings(headlines, findings):
@@ -1172,6 +1206,14 @@ yfinance history() 回傳的是正規時段數據。如果新聞提到盤後走�
 - 不要猜原因。如果不確定為什麼，寫 "原因待查證"
 - 兩件事同時發生 ≠ 因果。要有來源。
 - 新聞來源用 <small> 標籤引用
+
+=== 個股新聞驗證規則（必須遵守）===
+- 每檔漲跌幅 >2% 的個股，必須用上方新聞標題確認下跌/上漲的原因
+- 如果新聞有提到該股票：引用新聞來源，說明市場共識是什麼
+- 如果新聞沒有提到：標明「新聞未報導」，這本身就是一個盲區信號
+- 禁止用純技術面（RSI/均線）解釋大跌——先查新聞有沒有基本面事件
+- 對照組驗證：如果說「A 因為 X 而跌」，檢查同行業的 B 是否也跌。
+  如果 B 沒跌，X 可能不是真正原因（例：MU 跌但 SNDK 沒跌 → 問題不在 NAND）
 
 === 發佈前檢查清單（違反任何一條 = 重寫）===
 1. 標題承諾 = 內文事實：標題說「反彈」→ 文中必須有反彈數據。標題跟內文矛盾，讀者第一秒就走。
@@ -1835,13 +1877,28 @@ def main():
     for c in contradictions[:3]:
         print(f'    → {c["desc"]}')
     
+    # Identify big movers (|change| > 2%) for per-ticker news search
+    big_movers = []
+    for f in findings:
+        chg = abs(f.get('change_pct') or f.get('change') or 0)
+        ticker = (f.get('ticker') or f.get('symbol', '')).replace('^', '')
+        if chg > 2.0 and ticker and ticker not in big_movers:
+            big_movers.append(ticker)
+    
     # Fetch news headlines for cross-referencing
-    print(f'  📰 Fetching news headlines...')
+    print(f'  📰 Fetching news headlines (big movers: {big_movers[:5]})...')
     try:
-        news_headlines = fetch_news_headlines()
+        news_headlines = fetch_news_headlines(big_movers=big_movers[:5])
         news_cross_ref = cross_reference_news_findings(news_headlines, findings)
         if news_headlines:
             print(f'  📰 {len(news_headlines)} headlines fetched')
+            # Show per-ticker news found
+            for ticker in big_movers[:5]:
+                ticker_news = [h for h in news_headlines if ticker in h.get('query', '')]
+                if ticker_news:
+                    print(f'    {ticker}: {len(ticker_news)} articles')
+                    for n in ticker_news[:2]:
+                        print(f'      → {n["source"]}: {n["title"][:60]}')
         else:
             news_cross_ref = ''
     except Exception as e:
