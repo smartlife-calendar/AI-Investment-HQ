@@ -8,6 +8,11 @@ from datetime import datetime, timedelta
 import yfinance as yf
 
 GH_TOKEN = os.environ.get('GH_TOKEN', '')
+if not GH_TOKEN:
+    _gh_key_path = '/data/.openclaw/secrets/gh_token'
+    if os.path.exists(_gh_key_path):
+        with open(_gh_key_path) as _f:
+            GH_TOKEN = _f.read().strip()
 REPO = 'smartlife-calendar/AI-Investment-HQ'
 BRANCH = 'gh-pages'
 HEADERS = {'Authorization': f'token {GH_TOKEN}'}
