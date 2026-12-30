@@ -1,12 +1,12 @@
 {
-  "timestamp": "2026-12-30T12:14:22Z",
+  "timestamp": "2026-12-30T17:00:15Z",
   "deliveries": {
     "signals_us": {
       "name": "美股訊號 + 模擬交易",
       "producer": "Railway",
       "schedule": "10:00",
       "status": "ok",
-      "detail": "2026-12-30T08:38:00+08:00 (12h ago) | NAV $29,457 (-1.8%) @ 2026-12-29",
+      "detail": "2026-12-30T08:38:00+08:00 (16h ago) | NAV $29,457 (-1.8%) @ 2026-12-29",
       "desc": "signals.json, paper_portfolio.json"
     },
     "signals_tw": {
@@ -14,7 +14,7 @@
       "producer": "Railway",
       "schedule": "15:00",
       "status": "ok",
-      "detail": "2026-12-29T15:00:08+08:00 (29h ago)",
+      "detail": "2026-12-29T15:00:08+08:00 (34h ago)",
       "desc": "tw_signals.json"
     },
     "daily_report": {
@@ -38,7 +38,7 @@
       "producer": "OpenClaw",
       "schedule": "06:00",
       "status": "ok",
-      "detail": "2026-12-29T22:01:59Z (14h ago)",
+      "detail": "2026-12-29T22:01:59Z (19h ago)",
       "desc": "newsroom_report.json + 11線記者"
     },
     "newsroom_reporters": {
@@ -54,7 +54,7 @@
       "producer": "OpenClaw",
       "schedule": "06:00",
       "status": "ok",
-      "detail": "2026-12-29T22:00:22.219123Z (14h ago)",
+      "detail": "2026-12-29T22:00:22.219123Z (19h ago)",
       "desc": "SPC管制圖 + FMEA風險 + 五力 + SWOT + BCG"
     },
     "weekly_report": {
@@ -94,7 +94,7 @@
       "producer": "OpenClaw",
       "schedule": "週六 18:00",
       "status": "warning",
-      "detail": "2026-12-19T11:00:18+08:00 (273h ago, max=192h)",
+      "detail": "2026-12-19T11:00:18+08:00 (278h ago, max=192h)",
       "desc": "earnings_roe.json"
     },
     "earnings_reports": {
@@ -129,8 +129,8 @@
   },
   "cron_health": {
     "stockiq-tw-daily": {
-      "status": "critical",
-      "errors": 5,
+      "status": "ok",
+      "errors": 0,
       "lastRun": "2026-12-30 07:00",
       "schedule": "0 7 * * 1-5",
       "nextRun": "12/31 15:00 TW"
@@ -138,7 +138,7 @@
     "market-monitor": {
       "status": "ok",
       "errors": 0,
-      "lastRun": "2026-12-30 12:00",
+      "lastRun": "2026-12-30 16:45",
       "schedule": "*/15 8-23 * * 1-5",
       "nextRun": "—"
     },
@@ -157,8 +157,8 @@
       "nextRun": "01/01 14:00 TW"
     },
     "stockiq-market-intelligence": {
-      "status": "critical",
-      "errors": 5,
+      "status": "ok",
+      "errors": 0,
       "lastRun": "2026-12-29 22:00",
       "schedule": "0 22 * * 1-5",
       "nextRun": "12/31 06:00 TW"
@@ -192,15 +192,15 @@
       "nextRun": "01/02 18:00 TW"
     },
     "stockiq-delivery-audit": {
-      "status": "critical",
-      "errors": 6,
+      "status": "ok",
+      "errors": 0,
       "lastRun": "2026-12-29 17:00",
       "schedule": "0 17 * * *",
-      "nextRun": "12/31 01:00 TW"
+      "nextRun": "01/01 01:00 TW"
     },
     "stockiq-daily-pulse": {
-      "status": "critical",
-      "errors": 5,
+      "status": "ok",
+      "errors": 0,
       "lastRun": "2026-12-30 02:30",
       "schedule": "30 2 * * 2-6",
       "nextRun": "12/31 10:30 TW"
@@ -208,6 +208,6 @@
   },
   "interlock": {
     "pass": 0,
-    "fail": 0
+    "fail": 1
   }
 }
