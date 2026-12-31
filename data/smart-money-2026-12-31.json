@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-31",
+  "generated_at": "2026-12-31T08:37:06.419262+08:00",
+  "filter": "vol_ratio >= 2.0",
+  "count": 4,
+  "stocks": [
+    {
+      "symbol": "BB",
+      "name": "BlackBerry Limited",
+      "price": 14.46,
+      "change_pct": 11.66,
+      "vol_ratio": 3.0,
+      "volume": 43888495,
+      "avg_volume": 14629498
+    },
+    {
+      "symbol": "S",
+      "name": "SentinelOne, Inc.",
+      "price": 39.41,
+      "change_pct": 7.74,
+      "vol_ratio": 2.7,
+      "volume": 33031146,
+      "avg_volume": 12233757
+    },
+    {
+      "symbol": "USAR",
+      "name": "USA Rare Earth, Inc.",
+      "price": 6.63,
+      "change_pct": -8.38,
+      "vol_ratio": 2.7,
+      "volume": 69967810,
+      "avg_volume": 25914003
+    },
+    {
+      "symbol": "IONQ",
+      "name": "IonQ, Inc.",
+      "price": 33.92,
+      "change_pct": 5.83,
+      "vol_ratio": 2.4,
+      "volume": 64318537,
+      "avg_volume": 26799390
+    }
+  ]
+}
