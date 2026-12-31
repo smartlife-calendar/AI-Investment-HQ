@@ -1,18 +1,17 @@
 {
-  "generated_at": "2026-12-31T02:31:40Z",
+  "generated_at": "2026-12-31T22:01:29Z",
   "reporter_count": 15,
-  "total_findings": 31,
-  "high_severity": 3,
+  "total_findings": 32,
+  "high_severity": 2,
   "cross_reference_summary": {
-    "corroborations": 6,
+    "corroborations": 5,
     "contradictions": 0,
     "confirmed_tickers": [
-      "TSM",
-      "2330.TW",
+      "AMD",
       "AMAT",
       "NVDA",
-      "TLT",
-      "GLD"
+      "GLD",
+      "TLT"
     ],
     "contradiction_tickers": []
   },
@@ -20,7 +19,7 @@
     "semiconductor": {
       "status": "ok",
       "findings": 0,
-      "elapsed": 5.4
+      "elapsed": 5.7
     },
     "sentiment": {
       "status": "ok",
@@ -30,12 +29,12 @@
     "events": {
       "status": "ok",
       "findings": 6,
-      "elapsed": 12.1
+      "elapsed": 11.9
     },
     "news_heat": {
       "status": "ok",
       "findings": 8,
-      "elapsed": 16.4
+      "elapsed": 15.4
     },
     "ai_infra": {
       "status": "ok",
@@ -44,18 +43,18 @@
     },
     "energy": {
       "status": "ok",
-      "findings": 0,
-      "elapsed": 2.5
+      "findings": 1,
+      "elapsed": 2.4
     },
     "taiwan": {
       "status": "ok",
-      "findings": 0,
-      "elapsed": 2.0
+      "findings": 1,
+      "elapsed": 2.1
     },
     "political": {
       "status": "ok",
-      "findings": 7,
-      "elapsed": 19.0
+      "findings": 6,
+      "elapsed": 17.7
     },
     "options_flow": {
       "status": "ok",
@@ -64,7 +63,7 @@
     },
     "tw_institutional": {
       "status": "ok",
-      "findings": 0,
+      "findings": 1,
       "elapsed": 2.5
     },
     "tw_supply_chain": {
@@ -74,23 +73,23 @@
     },
     "anomaly_detective": {
       "status": "ok",
-      "findings": 1,
-      "elapsed": 2.7
+      "findings": 0,
+      "elapsed": 0.1
     },
     "datacenter": {
       "status": "ok",
-      "findings": 5,
-      "elapsed": 2.5
+      "findings": 2,
+      "elapsed": 2.4
     },
     "optical": {
       "status": "ok",
-      "findings": 1,
-      "elapsed": 7.7
+      "findings": 4,
+      "elapsed": 6.5
     },
     "ai_capex": {
       "status": "ok",
       "findings": 1,
-      "elapsed": 9.8
+      "elapsed": 9.5
     }
   },
   "findings": [
@@ -99,14 +98,14 @@
       "emoji": "🏛",
       "beat": "政治政策",
       "title": "[政治] 對中制裁動態",
-      "detail": "• Google News\n• Having become Washington's bête noire and the prime target of US sanctions, Chinese giant Huawei is emerging as the linchpin of China's AI revolution - Le Temps\n• China Lifts Sanctions on German Company in ASML Supply Chain - Bloomberg\n• China Proposes Expanded Export Controls on AI, Biopharma and Solar Energy Technologies - Global Sanctions and Export Controls Blog\n📌 關注標的: NVDA, AMD, AMAT, LRCX, ASML",
+      "detail": "• Google News\n• Having become Washington's bête noire and the prime target of US sanctions, Chinese giant Huawei is emerging as the linchpin of China's AI revolution - Le Temps\n• China Lifts Sanctions on German Company in ASML Supply Chain - Bloomberg.com\n• China Proposes Expanded Export Controls on AI, Biopharma and Solar Energy Technologies - Global Sanctions and Export Controls Blog\n📌 關注標的: NVDA, AMD, AMAT, LRCX, ASML",
       "severity": "high",
       "category": "對中制裁",
       "data": {
         "headlines": [
           "Google News",
           "Having become Washington's bête noire and the prime target of US sanctions, Chinese giant Huawei is emerging as the linchpin of China's AI revolution - Le Temps",
-          "China Lifts Sanctions on German Company in ASML Supply Chain - Bloomberg",
+          "China Lifts Sanctions on German Company in ASML Supply Chain - Bloomberg.com",
           "China Proposes Expanded Export Controls on AI, Biopharma and Solar Energy Technologies - Global Sanctions and Export Controls Blog"
         ],
         "query": "sanctions China technology",
@@ -126,8 +125,17 @@
           "ASML"
         ]
       },
-      "timestamp": "2026-12-31T02:30:56Z",
+      "timestamp": "2026-12-31T22:00:49Z",
       "cross_references": [
+        {
+          "ticker": "AMD",
+          "appears_in": [
+            "political"
+          ],
+          "reporter_count": 2,
+          "confidence": "medium",
+          "is_contradiction": false
+        },
         {
           "ticker": "AMAT",
           "appears_in": [
@@ -142,79 +150,27 @@
           "appears_in": [
             "political"
           ],
-          "reporter_count": 2,
-          "confidence": "medium",
+          "reporter_count": 3,
+          "confidence": "high",
           "is_contradiction": false
         }
       ]
     },
     {
-      "reporter": "political",
-      "emoji": "🏛",
-      "beat": "政治政策",
-      "title": "[政治] 貝森特(Bessent)財政部長動態",
-      "detail": "• Google News\n• Scoop: Vance and Bessent told Iran direct talks needed \"to avoid escalation\" - Axios\n• Bessent, citing Musk’s deposits, says 4 million more Trump Accounts claimed - The Hill\n• Scott Bessent - Britannica\n📌 關注標的: TLT(長債), DXY(美元), GLD(黃金)",
+      "reporter": "optical",
+      "emoji": "🔬",
+      "beat": "光互連/CPO",
+      "title": "[光互連] AXT（AXTI）下跌 -5.1%",
+      "detail": "AXT (InP/GaAs晶圓基板) 下跌 -5.1%，現價 $30.65（前收 $32.31），量能 1.3x",
       "severity": "high",
-      "category": "財政政策",
+      "category": "光互連/CPO",
       "data": {
-        "headlines": [
-          "Google News",
-          "Scoop: Vance and Bessent told Iran direct talks needed \"to avoid escalation\" - Axios",
-          "Bessent, citing Musk’s deposits, says 4 million more Trump Accounts claimed - The Hill",
-          "Scott Bessent - Britannica"
-        ],
-        "figure": "Scott Bessent",
-        "cross_ref_tickers": [
-          "TLT",
-          "GLD",
-          "DX-Y.NYB"
-        ]
+        "ticker": "AXTI",
+        "pct_change": -5.14,
+        "price": 30.65,
+        "volume_ratio": 1.3
       },
-      "timestamp": "2026-12-31T02:31:11Z",
-      "cross_references": [
-        {
-          "ticker": "TLT",
-          "appears_in": [
-            "political"
-          ],
-          "reporter_count": 3,
-          "confidence": "high",
-          "is_contradiction": false
-        },
-        {
-          "ticker": "GLD",
-          "appears_in": [
-            "political"
-          ],
-          "reporter_count": 3,
-          "confidence": "high",
-          "is_contradiction": false
-        }
-      ],
-      "severity_note": "升級: TLT 在 3 個記者中同時出現"
-    },
-    {
-      "reporter": "anomaly_detective",
-      "emoji": "🔍",
-      "beat": "異常偵探",
-      "title": "MRNA 異常大漲 +6.9%",
-      "detail": "MRNA 大漲 +6.9% (超額 +7.2% )\n\n\n📰 可能原因:\n  • MRNA Stock Jumps 7%: How Big a Deal Is the Patent Win? - Nasdaq\n  • CSPC Pharmaceutical's Mpox mRNA Vaccine Wins FDA Approval to Begin U.S. Clinical Trials - BigGo Finance\n  • Pharmalittle: We're reading about a nearing AstraZeneca deal, U.K. rules on mRNA cancer therapies, and more - STAT\n\n🏷️ 主題: FDA/醫藥",
-      "severity": "high",
-      "category": "價格異常",
-      "data": {
-        "ticker": "MRNA",
-        "change": 6.9,
-        "excess": 7.2,
-        "volume_ratio": null,
-        "reason_headlines": [
-          "MRNA Stock Jumps 7%: How Big a Deal Is the Patent Win? - Nasdaq",
-          "CSPC Pharmaceutical's Mpox mRNA Vaccine Wins FDA Approval to Begin U.S. Clinical Trials - BigGo Finance",
-          "Pharmalittle: We're reading about a nearing AstraZeneca deal, U.K. rules on mRNA cancer therapies, and more - STAT"
-        ],
-        "reason_theme": "FDA/醫藥",
-        "reason_query": "MRNA buyback OR upgrade OR beat OR approval OR deal"
-      },
-      "timestamp": "2026-12-31T02:31:20Z"
+      "timestamp": "2026-12-31T22:01:14Z"
     },
     {
       "reporter": "news_heat",
@@ -229,7 +185,7 @@
         "count": 101,
         "query": "stock market crash"
       },
-      "timestamp": "2026-12-31T02:30:29Z"
+      "timestamp": "2026-12-31T22:00:23Z"
     },
     {
       "reporter": "news_heat",
@@ -244,7 +200,7 @@
         "count": 101,
         "query": "stock market rally bull"
       },
-      "timestamp": "2026-12-31T02:30:31Z"
+      "timestamp": "2026-12-31T22:00:25Z"
     },
     {
       "reporter": "news_heat",
@@ -259,7 +215,7 @@
         "count": 101,
         "query": "recession economy"
       },
-      "timestamp": "2026-12-31T02:30:33Z"
+      "timestamp": "2026-12-31T22:00:27Z"
     },
     {
       "reporter": "news_heat",
@@ -274,22 +230,22 @@
         "count": 101,
         "query": "AI artificial intelligence stocks"
       },
-      "timestamp": "2026-12-31T02:30:35Z"
+      "timestamp": "2026-12-31T22:00:29Z"
     },
     {
       "reporter": "news_heat",
       "emoji": "🔥",
       "beat": "新聞熱度",
-      "title": "🔥 加密貨幣 新聞熱度極高 (102篇)",
+      "title": "🔥 加密貨幣 新聞熱度極高 (105篇)",
       "detail": "「bitcoin crypto」相關新聞密度極高，可能為反向訊號。當所有人都在討論同一件事時，市場往往已 price in。",
       "severity": "medium",
       "category": "新聞熱度",
       "data": {
         "topic": "加密貨幣",
-        "count": 102,
+        "count": 105,
         "query": "bitcoin crypto"
       },
-      "timestamp": "2026-12-31T02:30:37Z"
+      "timestamp": "2026-12-31T22:00:32Z"
     },
     {
       "reporter": "news_heat",
@@ -304,7 +260,7 @@
         "count": 101,
         "query": "inflation CPI"
       },
-      "timestamp": "2026-12-31T02:30:39Z"
+      "timestamp": "2026-12-31T22:00:33Z"
     },
     {
       "reporter": "news_heat",
@@ -319,7 +275,7 @@
         "count": 101,
         "query": "China economy trade"
       },
-      "timestamp": "2026-12-31T02:30:41Z"
+      "timestamp": "2026-12-31T22:00:35Z"
     },
     {
       "reporter": "news_heat",
@@ -334,179 +290,184 @@
         "count": 101,
         "query": "earnings season results"
       },
-      "timestamp": "2026-12-31T02:30:43Z"
+      "timestamp": "2026-12-31T22:00:37Z"
+    },
+    {
+      "reporter": "political",
+      "emoji": "🏛",
+      "beat": "政治政策",
+      "title": "[政治] 貝森特(Bessent)財政部長動態",
+      "detail": "• Google News\n• Treasury Secretary Scott Bessent moved to a military base, sources say - ABC13 Houston\n• Scott Bessent, Secretary of Treasury - The Presidential Prayer Team\n• Scoop: Vance and Bessent told Iran direct talks needed \"to avoid escalation\" - Axios\n📌 關注標的: TLT(長債), DXY(美元), GLD(黃金)",
+      "severity": "medium",
+      "category": "財政政策",
+      "data": {
+        "headlines": [
+          "Google News",
+          "Treasury Secretary Scott Bessent moved to a military base, sources say - ABC13 Houston",
+          "Scott Bessent, Secretary of Treasury - The Presidential Prayer Team",
+          "Scoop: Vance and Bessent told Iran direct talks needed \"to avoid escalation\" - Axios"
+        ],
+        "figure": "Scott Bessent",
+        "cross_ref_tickers": [
+          "TLT",
+          "GLD",
+          "DX-Y.NYB"
+        ]
+      },
+      "timestamp": "2026-12-31T22:01:04Z",
+      "cross_references": [
+        {
+          "ticker": "GLD",
+          "appears_in": [
+            "political"
+          ],
+          "reporter_count": 2,
+          "confidence": "medium",
+          "is_contradiction": false
+        },
+        {
+          "ticker": "TLT",
+          "appears_in": [
+            "political"
+          ],
+          "reporter_count": 2,
+          "confidence": "medium",
+          "is_contradiction": false
+        }
+      ]
     },
     {
       "reporter": "datacenter",
       "emoji": "🏗️",
       "beat": "Datacenter/AI應用",
-      "title": "[Datacenter] 基建股平均 -0.9%",
-      "detail": "🔴 DLR(Datacenter REIT) -2.3% $171.59\n🔴 VRT(冷卻/電力管理(Vertiv)) -2.2% $183.45\n🔴 VST(電力(Vistra)) -0.8% $146.81\n🔴 EQIX(Datacenter REIT) -0.5% $1072.01\n🟢 CEG(核電(Constellation)) +1.4% $278.82",
+      "title": "[Datacenter] 基建股平均 -1.9%",
+      "detail": "🔴 VST(電力(Vistra)) -2.7% $138.68\n🔴 VRT(冷卻/電力管理(Vertiv)) -2.5% $176.13\n🔴 EQIX(Datacenter REIT) -1.5% $1049.22\n🔴 DLR(Datacenter REIT) -1.4% $167.53\n🔴 CEG(核電(Constellation)) -1.4% $267.2",
       "severity": "medium",
       "category": "Datacenter/AI應用",
       "data": {
         "sector": "datacenter_infra",
-        "avg_change": -0.8939999999999999,
+        "avg_change": -1.8820000000000001,
         "stocks": [
           {
             "ticker": "CEG",
             "desc": "核電(Constellation)",
-            "price": 278.82,
-            "change_pct": 1.37,
-            "vol_ratio": 1.1
+            "price": 267.2,
+            "change_pct": -1.4,
+            "vol_ratio": 0.8
           },
           {
             "ticker": "VST",
             "desc": "電力(Vistra)",
-            "price": 146.81,
-            "change_pct": -0.8,
+            "price": 138.68,
+            "change_pct": -2.67,
             "vol_ratio": 1.3
           },
           {
             "ticker": "EQIX",
             "desc": "Datacenter REIT",
-            "price": 1072.01,
-            "change_pct": -0.52,
-            "vol_ratio": 1.1
+            "price": 1049.22,
+            "change_pct": -1.47,
+            "vol_ratio": 1.2
           },
           {
             "ticker": "DLR",
             "desc": "Datacenter REIT",
-            "price": 171.59,
-            "change_pct": -2.32,
+            "price": 167.53,
+            "change_pct": -1.41,
             "vol_ratio": 1.3
           },
           {
             "ticker": "VRT",
             "desc": "冷卻/電力管理(Vertiv)",
-            "price": 183.45,
-            "change_pct": -2.2,
+            "price": 176.13,
+            "change_pct": -2.46,
             "vol_ratio": 1.2
           }
         ],
         "ticker": "CEG",
-        "change_pct": -0.8939999999999999
+        "change_pct": -1.8820000000000001
       },
-      "timestamp": "2026-12-31T02:31:21Z"
+      "timestamp": "2026-12-31T22:01:11Z"
     },
     {
       "reporter": "datacenter",
       "emoji": "🏗️",
       "beat": "Datacenter/AI應用",
-      "title": "[AI應用] 軟體股平均 +0.5%",
-      "detail": "🟢 CRM(Salesforce(AI Agent)) +0.2% $156.29\n🟢 DDOG(Datadog(監控)) +0.3% $195.04\n🟢 SNOW(Snowflake(AI數據)) +0.4% $303.62\n🟢 NOW(ServiceNow(AI)) +0.8% $80.25\n🟢 PLTR(Palantir(AI平台)) +0.8% $208.53",
+      "title": "[AI應用] 軟體股平均 +0.1%",
+      "detail": "🔴 PLTR(Palantir(AI平台)) -1.1% $210.54\n🔴 DDOG(Datadog(監控)) -0.8% $200.73\n🔴 CRM(Salesforce(AI Agent)) -0.3% $152.53\n🟢 NOW(ServiceNow(AI)) +0.8% $81.63\n🟢 SNOW(Snowflake(AI數據)) +1.9% $312.8",
       "severity": "medium",
       "category": "Datacenter/AI應用",
       "data": {
         "sector": "ai_application",
-        "avg_change": 0.4960000000000001,
+        "avg_change": 0.08999999999999997,
         "stocks": [
           {
             "ticker": "CRM",
             "desc": "Salesforce(AI Agent)",
-            "price": 156.29,
-            "change_pct": 0.17,
-            "vol_ratio": 1.1
+            "price": 152.53,
+            "change_pct": -0.27,
+            "vol_ratio": 0.9
           },
           {
             "ticker": "NOW",
             "desc": "ServiceNow(AI)",
-            "price": 80.25,
-            "change_pct": 0.79,
-            "vol_ratio": 1.2
+            "price": 81.63,
+            "change_pct": 0.75,
+            "vol_ratio": 1.4
           },
           {
             "ticker": "PLTR",
             "desc": "Palantir(AI平台)",
-            "price": 208.53,
-            "change_pct": 0.83,
-            "vol_ratio": 1.5
+            "price": 210.54,
+            "change_pct": -1.12,
+            "vol_ratio": 1.1
           },
           {
             "ticker": "SNOW",
             "desc": "Snowflake(AI數據)",
-            "price": 303.62,
-            "change_pct": 0.43,
-            "vol_ratio": 1.2
+            "price": 312.8,
+            "change_pct": 1.93,
+            "vol_ratio": 1.5
           },
           {
             "ticker": "DDOG",
             "desc": "Datadog(監控)",
-            "price": 195.04,
-            "change_pct": 0.26,
-            "vol_ratio": 1.9
+            "price": 200.73,
+            "change_pct": -0.84,
+            "vol_ratio": 2.0
           }
         ],
         "ticker": "CRM",
-        "change_pct": 0.4960000000000001
+        "change_pct": 0.08999999999999997
       },
-      "timestamp": "2026-12-31T02:31:21Z"
+      "timestamp": "2026-12-31T22:01:11Z"
     },
     {
-      "reporter": "datacenter",
-      "emoji": "🏗️",
-      "beat": "Datacenter/AI應用",
-      "title": "[Datacenter] 電力/能源供應動態",
-      "detail": "• Google News\n• The grid will fall short of AI’s power needs. These 6 resources can close the gap. - Utility Dive\n• US restarts three shut-down nuclear reactors to feed AI data centers — 2.25 GW coming online with backing from Microsoft and Google - Tom's Hardware",
+      "reporter": "optical",
+      "emoji": "🔬",
+      "beat": "光互連/CPO",
+      "title": "[光互連] Applied Optoelectronics（AAOI）下跌 -3.2%",
+      "detail": "Applied Optoelectronics (800G光模組) 下跌 -3.2%，現價 $29.13（前收 $30.1），量能 1.2x",
       "severity": "medium",
-      "category": "Datacenter/AI應用",
+      "category": "光互連/CPO",
       "data": {
-        "headlines": [
-          {
-            "title": "Google News",
-            "category": "power"
-          },
-          {
-            "title": "The grid will fall short of AI’s power needs. These 6 resources can close the gap. - Utility Dive",
-            "category": "power"
-          },
-          {
-            "title": "US restarts three shut-down nuclear reactors to feed AI data centers — 2.25 GW coming online with backing from Microsoft and Google - Tom's Hardware",
-            "category": "power"
-          }
-        ],
-        "category": "power"
+        "ticker": "AAOI",
+        "pct_change": -3.22,
+        "price": 29.13,
+        "volume_ratio": 1.2
       },
-      "timestamp": "2026-12-31T02:31:23Z"
+      "timestamp": "2026-12-31T22:01:14Z"
     },
     {
-      "reporter": "datacenter",
-      "emoji": "🏗️",
-      "beat": "Datacenter/AI應用",
-      "title": "[AI應用] 營收/採用動態",
-      "detail": "• Google News\n• OpenAI annualized revenue $20 billion less than previously reported - Axios\n• Exclusive | OpenAI Trails Internal Targets in Year-End Push to Increase Revenue - WSJ\n• Google News\n• Agentic AI to disrupt $234B in SaaS spending: Gartner - CIO Dive\n• Agentic AI puts $234B in enterprise SaaS spending at risk, Gartner says - CIO",
+      "reporter": "optical",
+      "emoji": "🔬",
+      "beat": "光互連/CPO",
+      "title": "[光互連] 新聞：TrendForce says component shortages are driving up 1.6T opti",
+      "detail": "TrendForce says component shortages are driving up 1.6T optical transceiver costs - Crypto Briefing",
       "severity": "medium",
-      "category": "Datacenter/AI應用",
-      "data": {
-        "headlines": [
-          {
-            "title": "Google News",
-            "category": "ai_revenue"
-          },
-          {
-            "title": "OpenAI annualized revenue $20 billion less than previously reported - Axios",
-            "category": "ai_revenue"
-          },
-          {
-            "title": "Exclusive | OpenAI Trails Internal Targets in Year-End Push to Increase Revenue - WSJ",
-            "category": "ai_revenue"
-          },
-          {
-            "title": "Google News",
-            "category": "ai_agent"
-          },
-          {
-            "title": "Agentic AI to disrupt $234B in SaaS spending: Gartner - CIO Dive",
-            "category": "ai_agent"
-          },
-          {
-            "title": "Agentic AI puts $234B in enterprise SaaS spending at risk, Gartner says - CIO",
-            "category": "ai_agent"
-          }
-        ],
-        "category": "ai_app"
-      },
-      "timestamp": "2026-12-31T02:31:23Z"
+      "category": "光互連新聞",
+      "data": {},
+      "timestamp": "2026-12-31T22:01:19Z"
     },
     {
       "reporter": "ai_capex",
@@ -517,54 +478,54 @@
       "severity": "medium",
       "category": "AI capex 減速",
       "data": {},
-      "timestamp": "2026-12-31T02:31:40Z"
+      "timestamp": "2026-12-31T22:01:29Z"
     },
     {
       "reporter": "events",
       "emoji": "📰",
       "beat": "事件",
       "title": "半導體 最新動態",
-      "detail": "• Google News\n• Semiconductor Engineering’s Top Tech Videos - Semiconductor Engineering\n• The Top 5 Semiconductor Stories of 2026 - IEEE Spectrum\n• Analog Devices will expand 2 plants near Portland, buy former Hynix factory in Eugene - OregonLive.com\n• Germany is betting billions on semiconductors in a region once known for shuttered factories - www.marketplace.org",
+      "detail": "• Google News\n• Analog Devices will expand 2 plants near Portland, buy former Hynix factory in Eugene - OregonLive.com\n• The Top 5 Semiconductor Stories of 2026 - IEEE Spectrum\n• Germany is betting billions on semiconductors in a region once known for shuttered factories - www.marketplace.org\n• China Set to Start With Measured Retaliation Over US Chip Curbs - Bloomberg",
       "severity": "low",
       "category": "半導體",
       "data": {
         "headlines": [
           "Google News",
-          "Semiconductor Engineering’s Top Tech Videos - Semiconductor Engineering",
-          "The Top 5 Semiconductor Stories of 2026 - IEEE Spectrum",
           "Analog Devices will expand 2 plants near Portland, buy former Hynix factory in Eugene - OregonLive.com",
-          "Germany is betting billions on semiconductors in a region once known for shuttered factories - www.marketplace.org"
+          "The Top 5 Semiconductor Stories of 2026 - IEEE Spectrum",
+          "Germany is betting billions on semiconductors in a region once known for shuttered factories - www.marketplace.org",
+          "China Set to Start With Measured Retaliation Over US Chip Curbs - Bloomberg"
         ],
         "query": "semiconductor chip"
       },
-      "timestamp": "2026-12-31T02:30:17Z"
+      "timestamp": "2026-12-31T22:00:12Z"
     },
     {
       "reporter": "events",
       "emoji": "📰",
       "beat": "事件",
       "title": "AI晶片 最新動態",
-      "detail": "• Google News\n• [News] CES 2027 Preview: NVIDIA May Outline Server Rental Plans, AMD, Intel CPU Updates, Samsung Humanoid Debut - TrendForce\n• After Years of AI Dominance, NVIDIA, AMD and Intel Turn Their Attention Back to Supercomputing - Data Center Frontier\n• After AMD And NVIDIA, Intel’s Optional Telemetry Software Is Reportedly Writing 11.5 GB Of Data To SSDs Every Day - Wccftech\n• US markets today: Why Nvidia, AMD, Intel and other AI chip stocks will remain in focus amid AI-related cyberattacks buzz - Livemint",
+      "detail": "• Google News\n• AMD Could Steal The Spotlight From Nvidia And Intel In 2027, Says SemiAnalysis — Sees AI’s ‘Most Underappreciated’ Trade Taking Off - Stocktwits\n• Why Nvidia, AMD and Intel stocks are falling in premarket today - Invezz\n• [News] CES 2027 Preview: NVIDIA May Outline Server Rental Plans, AMD, Intel CPU Updates, Samsung Humanoid Debut - TrendForce\n• After Years of AI Dominance, NVIDIA, AMD and Intel Turn Their Attention Back to Supercomputing - Data Center Frontier",
       "severity": "low",
       "category": "AI晶片",
       "data": {
         "headlines": [
           "Google News",
+          "AMD Could Steal The Spotlight From Nvidia And Intel In 2027, Says SemiAnalysis — Sees AI’s ‘Most Underappreciated’ Trade Taking Off - Stocktwits",
+          "Why Nvidia, AMD and Intel stocks are falling in premarket today - Invezz",
           "[News] CES 2027 Preview: NVIDIA May Outline Server Rental Plans, AMD, Intel CPU Updates, Samsung Humanoid Debut - TrendForce",
-          "After Years of AI Dominance, NVIDIA, AMD and Intel Turn Their Attention Back to Supercomputing - Data Center Frontier",
-          "After AMD And NVIDIA, Intel’s Optional Telemetry Software Is Reportedly Writing 11.5 GB Of Data To SSDs Every Day - Wccftech",
-          "US markets today: Why Nvidia, AMD, Intel and other AI chip stocks will remain in focus amid AI-related cyberattacks buzz - Livemint"
+          "After Years of AI Dominance, NVIDIA, AMD and Intel Turn Their Attention Back to Supercomputing - Data Center Frontier"
         ],
         "query": "NVIDIA AMD Intel"
       },
-      "timestamp": "2026-12-31T02:30:19Z"
+      "timestamp": "2026-12-31T22:00:14Z"
     },
     {
       "reporter": "events",
       "emoji": "📰",
       "beat": "事件",
       "title": "聯準會 最新動態",
-      "detail": "• Google News\n• Fed December meeting minutes show strong lean to more rate hikes, heightened inflation concern - Reuters\n• Fed officials see more rate hikes ahead, with some open to bigger moves, minutes show - CNBC\n• Fed officials see 'gradual' rate hikes, but jumbo hikes are on the table for 2027 - Yahoo Finance\n• Fed Minutes Show All Officials Supported December Rate Hike - Bloomberg.com",
+      "detail": "• Google News\n• Fed December meeting minutes show strong lean to more rate hikes, heightened inflation concern - Reuters\n• Fed officials see more rate hikes ahead, with some open to bigger moves, minutes show - CNBC\n• Fed officials see further rate hikes amid US inflation concern, minutes show - The Guardian\n• Key questions facing the Federal Reserve in 2027, from inflation to interest rates - CBS News",
       "severity": "low",
       "category": "聯準會",
       "data": {
@@ -572,87 +533,116 @@
           "Google News",
           "Fed December meeting minutes show strong lean to more rate hikes, heightened inflation concern - Reuters",
           "Fed officials see more rate hikes ahead, with some open to bigger moves, minutes show - CNBC",
-          "Fed officials see 'gradual' rate hikes, but jumbo hikes are on the table for 2027 - Yahoo Finance",
-          "Fed Minutes Show All Officials Supported December Rate Hike - Bloomberg.com"
+          "Fed officials see further rate hikes amid US inflation concern, minutes show - The Guardian",
+          "Key questions facing the Federal Reserve in 2027, from inflation to interest rates - CBS News"
         ],
         "query": "Federal Reserve FOMC rate"
       },
-      "timestamp": "2026-12-31T02:30:21Z"
+      "timestamp": "2026-12-31T22:00:16Z"
     },
     {
       "reporter": "events",
       "emoji": "📰",
       "beat": "事件",
       "title": "關稅貿易 最新動態",
-      "detail": "• Google News\n• Looking back: The lasting effects of Trump's tariff war with China - NPR\n• What Has Trump’s Trade War Ever Done For Us? - Foreign Policy\n• Trump could soon double Canada's auto tariff. Why is no one panicking? - Politico\n• Democrats Eye Ways to Repeal Trump’s Tariffs and Restrict Trade War - The New York Times",
+      "detail": "• Google News\n• New US tariffs on Canadian autos, steel set to go into effect on New Year’s Day - The Hill\n• U.S. tariff uncertainty looms over Canadian auto, steel sectors - Global News\n• Looking back: The lasting effects of Trump's tariff war with China - NPR\n• From trade tensions to trade war: How the Canada-U.S. relationship blew up in 2026 - 980 CJME",
       "severity": "low",
       "category": "關稅貿易",
       "data": {
         "headlines": [
           "Google News",
+          "New US tariffs on Canadian autos, steel set to go into effect on New Year’s Day - The Hill",
+          "U.S. tariff uncertainty looms over Canadian auto, steel sectors - Global News",
           "Looking back: The lasting effects of Trump's tariff war with China - NPR",
-          "What Has Trump’s Trade War Ever Done For Us? - Foreign Policy",
-          "Trump could soon double Canada's auto tariff. Why is no one panicking? - Politico",
-          "Democrats Eye Ways to Repeal Trump’s Tariffs and Restrict Trade War - The New York Times"
+          "From trade tensions to trade war: How the Canada-U.S. relationship blew up in 2026 - 980 CJME"
         ],
         "query": "tariff trade war"
       },
-      "timestamp": "2026-12-31T02:30:23Z"
+      "timestamp": "2026-12-31T22:00:18Z"
     },
     {
       "reporter": "events",
       "emoji": "📰",
       "beat": "事件",
       "title": "台灣半導體 最新動態",
-      "detail": "• Google News\n• Nvidia, TSMC flat as Taiwan 'just became a riskier bet' for the AI boom - Yahoo Finance\n• Trump: “Almost All Chips Are Made in China (Taiwan!).” Here’s the Downside Scenario for TSMC and Nvidia - TIKR.com\n• SK Hynix eyes AI partners in Taiwan beyond TSMC - digitimes\n• Taiwan Semiconductor Manufacturing (TSMC) Just Posted Another Monster Month of Sales. Here's What It Says About 2027. - The Motley Fool",
+      "detail": "• Google News\n• Record TSMC spending estimate signals the $1.4 trillion AI capex bonanza will continue in 2027 - Fortune\n• China Says US Chip Curbs Could Hurt Taiwan’s Chip Supply Chain — TSM, NVDA Gain Overnight In Relief Pump - Yahoo Finance\n• Notes from Central Taiwan: The ‘hollowing out’ of tech production as an anti-US claim - Taipei Times\n• Cathie Wood's ARK boosts TSMC stake while halving Nvidia holding - Proactive financial news",
       "severity": "low",
       "category": "台灣半導體",
       "data": {
         "headlines": [
           "Google News",
-          "Nvidia, TSMC flat as Taiwan 'just became a riskier bet' for the AI boom - Yahoo Finance",
-          "Trump: “Almost All Chips Are Made in China (Taiwan!).” Here’s the Downside Scenario for TSMC and Nvidia - TIKR.com",
-          "SK Hynix eyes AI partners in Taiwan beyond TSMC - digitimes",
-          "Taiwan Semiconductor Manufacturing (TSMC) Just Posted Another Monster Month of Sales. Here's What It Says About 2027. - The Motley Fool"
+          "Record TSMC spending estimate signals the $1.4 trillion AI capex bonanza will continue in 2027 - Fortune",
+          "China Says US Chip Curbs Could Hurt Taiwan’s Chip Supply Chain — TSM, NVDA Gain Overnight In Relief Pump - Yahoo Finance",
+          "Notes from Central Taiwan: The ‘hollowing out’ of tech production as an anti-US claim - Taipei Times",
+          "Cathie Wood's ARK boosts TSMC stake while halving Nvidia holding - Proactive financial news"
         ],
         "query": "Taiwan TSMC"
       },
-      "timestamp": "2026-12-31T02:30:25Z"
+      "timestamp": "2026-12-31T22:00:20Z"
     },
     {
       "reporter": "events",
       "emoji": "📰",
       "beat": "事件",
       "title": "能源 最新動態",
-      "detail": "• Google News\n• Oil down 3% as US inventories rise, prices still up sharply for year - Reuters\n• Occidental Oil Prices Jump as Supply Concerns Lift Crude - EnergyNow.com\n• Pipelines bypassing Strait of Hormuz provide critical outlets for Middle East crude oil - U.S. Energy Information Administration (EIA) (.gov)\n• Energy Aspects warns of crude oil volatility in 2027 - Transport Topics",
+      "detail": "• Google News\n• Strategic Oil Reserve Buying Set to Support Crude Demand Through 2028 - EnergyNow.com\n• Fire at GulfMex Energy Service facility housing crude oil tanks extinguished in Brazos County, BCSO says - ABC13 Houston\n• Energy Aspects warns of crude oil volatility in 2027 - Transport Topics\n• Pipelines bypassing Strait of Hormuz provide critical outlets for Middle East crude oil - U.S. Energy Information Administration (EIA) (.gov)",
       "severity": "low",
       "category": "能源",
       "data": {
         "headlines": [
           "Google News",
-          "Oil down 3% as US inventories rise, prices still up sharply for year - Reuters",
-          "Occidental Oil Prices Jump as Supply Concerns Lift Crude - EnergyNow.com",
-          "Pipelines bypassing Strait of Hormuz provide critical outlets for Middle East crude oil - U.S. Energy Information Administration (EIA) (.gov)",
-          "Energy Aspects warns of crude oil volatility in 2027 - Transport Topics"
+          "Strategic Oil Reserve Buying Set to Support Crude Demand Through 2028 - EnergyNow.com",
+          "Fire at GulfMex Energy Service facility housing crude oil tanks extinguished in Brazos County, BCSO says - ABC13 Houston",
+          "Energy Aspects warns of crude oil volatility in 2027 - Transport Topics",
+          "Pipelines bypassing Strait of Hormuz provide critical outlets for Middle East crude oil - U.S. Energy Information Administration (EIA) (.gov)"
         ],
         "query": "oil energy crude"
       },
-      "timestamp": "2026-12-31T02:30:27Z"
+      "timestamp": "2026-12-31T22:00:22Z"
+    },
+    {
+      "reporter": "energy",
+      "emoji": "⚡",
+      "beat": "能源",
+      "title": "[能源] 化石燃料強於核電 (+3.3%差距)",
+      "detail": "化石燃料均漲 +1.2%，核電均漲 -2.0%。傳統能源需求重燃，可能與地緣政治或冬季需求有關",
+      "severity": "low",
+      "category": "能源",
+      "data": {
+        "nuclear_avg": -2.04,
+        "fossil_avg": 1.24
+      },
+      "timestamp": "2026-12-31T22:00:44Z"
+    },
+    {
+      "reporter": "taiwan",
+      "emoji": "🇹🇼",
+      "beat": "台股",
+      "title": "[台股] 新台幣貶值 USD/TWD=33.123",
+      "detail": "美元兌新台幣 33.123（+0.354%），新台幣貶值，有利台灣出口商獲利。交叉驗證: 若DXY(美元指數)同步走強，外資匯出壓力加大",
+      "severity": "low",
+      "category": "台股",
+      "data": {
+        "usd_twd": 33.123,
+        "twd_pct": 0.354,
+        "cross_ref": "DXY"
+      },
+      "timestamp": "2026-12-31T22:00:46Z"
     },
     {
       "reporter": "political",
       "emoji": "🏛",
       "beat": "政治政策",
       "title": "[政治] 關稅政策動態",
-      "detail": "• Google News\n• Section 301 Tariffs of 15 to 40 Percent Proposed on 14 Trading Partners - Sandler, Travis & Rosenberg, P.A.\n• What goes duty-free under the Thailand-EFTA deal from Jan 1 - Nation Thailand\n• Vietnam–US Trade Talks Conclude: US Tariff Update - Vietnam Briefing\n📌 關注標的: XLI, XRT, TSM, 2330.TW",
+      "detail": "• Google News\n• Trump hits refined copper imports with 15% tariff - Reuters\n• Türkiye enacts tariff cuts under Ukraine free trade deal - Anadolu Ajansı\n• India revises customs duties on multiple imports from Australia and Norway - The Economic Times\n📌 關注標的: XLI, XRT, TSM, 2330.TW",
       "severity": "low",
       "category": "關稅政策",
       "data": {
         "headlines": [
           "Google News",
-          "Section 301 Tariffs of 15 to 40 Percent Proposed on 14 Trading Partners - Sandler, Travis & Rosenberg, P.A.",
-          "What goes duty-free under the Thailand-EFTA deal from Jan 1 - Nation Thailand",
-          "Vietnam–US Trade Talks Conclude: US Tariff Update - Vietnam Briefing"
+          "Trump hits refined copper imports with 15% tariff - Reuters",
+          "Türkiye enacts tariff cuts under Ukraine free trade deal - Anadolu Ajansı",
+          "India revises customs duties on multiple imports from Australia and Norway - The Economic Times"
         ],
         "query": "tariff import duty trade",
         "affected_tickers": [
@@ -669,10 +659,42 @@
           "2330.TW"
         ]
       },
-      "timestamp": "2026-12-31T02:30:53Z",
+      "timestamp": "2026-12-31T22:00:47Z"
+    },
+    {
+      "reporter": "political",
+      "emoji": "🏛",
+      "beat": "政治政策",
+      "title": "[政治] 晶片出口管制動態",
+      "detail": "• Google News\n• What to know about how new U.S. chip export controls may affect China and the world - PBS\n• Trump leaves open whether he’ll sign AI chip export control bill - CNBC\n• House Unanimously Votes to Tighten Chip Export Restrictions - The New York Times\n📌 關注標的: NVDA, AMD, MU, AMAT",
+      "severity": "low",
+      "category": "晶片出口管制",
+      "data": {
+        "headlines": [
+          "Google News",
+          "What to know about how new U.S. chip export controls may affect China and the world - PBS",
+          "Trump leaves open whether he’ll sign AI chip export control bill - CNBC",
+          "House Unanimously Votes to Tighten Chip Export Restrictions - The New York Times"
+        ],
+        "query": "export controls chip semiconductor",
+        "affected_tickers": [
+          "NVDA",
+          "AMD",
+          "MU",
+          "AMAT"
+        ],
+        "sector": "半導體",
+        "cross_ref_tickers": [
+          "NVDA",
+          "AMD",
+          "MU",
+          "AMAT"
+        ]
+      },
+      "timestamp": "2026-12-31T22:00:52Z",
       "cross_references": [
         {
-          "ticker": "TSM",
+          "ticker": "AMD",
           "appears_in": [
             "political"
           ],
@@ -681,12 +703,21 @@
           "is_contradiction": false
         },
         {
-          "ticker": "2330.TW",
+          "ticker": "AMAT",
           "appears_in": [
             "political"
           ],
           "reporter_count": 2,
           "confidence": "medium",
+          "is_contradiction": false
+        },
+        {
+          "ticker": "NVDA",
+          "appears_in": [
+            "political"
+          ],
+          "reporter_count": 3,
+          "confidence": "high",
           "is_contradiction": false
         }
       ]
@@ -696,15 +727,15 @@
       "emoji": "🏛",
       "beat": "政治政策",
       "title": "[政治] 聯準會利率動態",
-      "detail": "• Google News\n• Key questions facing the Federal Reserve in 2027, from inflation to interest rates - CBS News\n• Trump says Federal Reserve is the 'biggest and most dangerous enemy' of the US - ABC News - Breaking News, Latest News and Videos\n• Short-term Treasury yields inch lower as investors assess Fed minutes - CNBC\n📌 關注標的: SPY, QQQ, TLT, GLD",
+      "detail": "• Google News\n• Trump says Federal Reserve is the 'biggest and most dangerous enemy' of the US - ABC News - Breaking News, Latest News and Videos\n• Key questions facing the Federal Reserve in 2027, from inflation to interest rates - CBS News\n• Traders expect three Fed rate hikes by June as inflation risks rise - Reuters\n📌 關注標的: SPY, QQQ, TLT, GLD",
       "severity": "low",
       "category": "聯準會利率",
       "data": {
         "headlines": [
           "Google News",
-          "Key questions facing the Federal Reserve in 2027, from inflation to interest rates - CBS News",
           "Trump says Federal Reserve is the 'biggest and most dangerous enemy' of the US - ABC News - Breaking News, Latest News and Videos",
-          "Short-term Treasury yields inch lower as investors assess Fed minutes - CNBC"
+          "Key questions facing the Federal Reserve in 2027, from inflation to interest rates - CBS News",
+          "Traders expect three Fed rate hikes by June as inflation risks rise - Reuters"
         ],
         "query": "Federal Reserve rate cut interest",
         "affected_tickers": [
@@ -721,112 +752,10 @@
           "GLD"
         ]
       },
-      "timestamp": "2026-12-31T02:31:00Z",
+      "timestamp": "2026-12-31T22:00:54Z",
       "cross_references": [
-        {
-          "ticker": "TLT",
-          "appears_in": [
-            "political"
-          ],
-          "reporter_count": 3,
-          "confidence": "high",
-          "is_contradiction": false
-        },
         {
           "ticker": "GLD",
-          "appears_in": [
-            "political"
-          ],
-          "reporter_count": 3,
-          "confidence": "high",
-          "is_contradiction": false
-        }
-      ]
-    },
-    {
-      "reporter": "political",
-      "emoji": "🏛",
-      "beat": "政治政策",
-      "title": "[政治] 財政部貝森特動態",
-      "detail": "• Google News\n• Scott Bessent - Britannica\n• Bessent’s Moves Test Boundaries Between Treasury and Fed - WSJ\n• Bessent Says Fed Risks Jeopardizing Economy by Overtightening - Bloomberg\n📌 關注標的: TLT, DXY, GLD",
-      "severity": "low",
-      "category": "財政部貝森特",
-      "data": {
-        "headlines": [
-          "Google News",
-          "Scott Bessent - Britannica",
-          "Bessent’s Moves Test Boundaries Between Treasury and Fed - WSJ",
-          "Bessent Says Fed Risks Jeopardizing Economy by Overtightening - Bloomberg"
-        ],
-        "query": "Treasury Bessent fiscal policy",
-        "affected_tickers": [
-          "TLT",
-          "DXY",
-          "GLD"
-        ],
-        "sector": "財政/美元",
-        "cross_ref_tickers": [
-          "TLT",
-          "DXY",
-          "GLD"
-        ]
-      },
-      "timestamp": "2026-12-31T02:31:03Z",
-      "cross_references": [
-        {
-          "ticker": "TLT",
-          "appears_in": [
-            "political"
-          ],
-          "reporter_count": 3,
-          "confidence": "high",
-          "is_contradiction": false
-        },
-        {
-          "ticker": "GLD",
-          "appears_in": [
-            "political"
-          ],
-          "reporter_count": 3,
-          "confidence": "high",
-          "is_contradiction": false
-        }
-      ]
-    },
-    {
-      "reporter": "political",
-      "emoji": "🏛",
-      "beat": "政治政策",
-      "title": "[政治] 台海情勢動態",
-      "detail": "• Google News\n• Pentagon Report Reveals China’s Expanding Options to Pressure Taiwan - https://dominotheory.com/\n• Pentagon Says China’s Military Skills Advance Amid Taiwan Fears - Bloomberg.com\n• Lai says China seeking to unilaterally change Taiwan Strait status quo - Focus Taiwan\n📌 關注標的: TSM, 2330.TW, AMAT, XSD",
-      "severity": "low",
-      "category": "台海情勢",
-      "data": {
-        "headlines": [
-          "Google News",
-          "Pentagon Report Reveals China’s Expanding Options to Pressure Taiwan - https://dominotheory.com/",
-          "Pentagon Says China’s Military Skills Advance Amid Taiwan Fears - Bloomberg.com",
-          "Lai says China seeking to unilaterally change Taiwan Strait status quo - Focus Taiwan"
-        ],
-        "query": "Taiwan strait China military",
-        "affected_tickers": [
-          "TSM",
-          "2330.TW",
-          "AMAT",
-          "XSD"
-        ],
-        "sector": "台灣半導體",
-        "cross_ref_tickers": [
-          "TSM",
-          "2330.TW",
-          "AMAT",
-          "XSD"
-        ]
-      },
-      "timestamp": "2026-12-31T02:31:06Z",
-      "cross_references": [
-        {
-          "ticker": "TSM",
           "appears_in": [
             "political"
           ],
@@ -835,16 +764,7 @@
           "is_contradiction": false
         },
         {
-          "ticker": "2330.TW",
-          "appears_in": [
-            "political"
-          ],
-          "reporter_count": 2,
-          "confidence": "medium",
-          "is_contradiction": false
-        },
-        {
-          "ticker": "AMAT",
+          "ticker": "TLT",
           "appears_in": [
             "political"
           ],
@@ -859,15 +779,15 @@
       "emoji": "🏛",
       "beat": "政治政策",
       "title": "[政治] AI監管動態",
-      "detail": "• Google News\n• Congressional Research Service Examines Current Issues in Artificial Intelligence and AI Regulation, Including Implications for Financial Services - Consumer Finance Monitor\n• House to Examine AI Safety as States Move to Regulate Technology - Legis1\n• Va. General Assembly embraces flexible approach for AI regulation - Virginia Mercury\n📌 關注標的: NVDA, MSFT, GOOG, META",
+      "detail": "• Google News\n• Congressional Research Service Examines Current Issues in Artificial Intelligence and AI Regulation, Including Implications for Financial Services - Consumer Finance Monitor\n• AI Today: Colorado, New York and California AI rules start on New Year’s Day - TechBullion\n• House Judiciary Panel Weighs Federal AI Regulation and State Laws - Legis1\n📌 關注標的: NVDA, MSFT, GOOG, META",
       "severity": "low",
       "category": "AI監管",
       "data": {
         "headlines": [
           "Google News",
           "Congressional Research Service Examines Current Issues in Artificial Intelligence and AI Regulation, Including Implications for Financial Services - Consumer Finance Monitor",
-          "House to Examine AI Safety as States Move to Regulate Technology - Legis1",
-          "Va. General Assembly embraces flexible approach for AI regulation - Virginia Mercury"
+          "AI Today: Colorado, New York and California AI rules start on New Year’s Day - TechBullion",
+          "House Judiciary Panel Weighs Federal AI Regulation and State Laws - Legis1"
         ],
         "query": "AI regulation artificial intelligence policy",
         "affected_tickers": [
@@ -884,15 +804,15 @@
           "META"
         ]
       },
-      "timestamp": "2026-12-31T02:31:09Z",
+      "timestamp": "2026-12-31T22:01:01Z",
       "cross_references": [
         {
           "ticker": "NVDA",
           "appears_in": [
             "political"
           ],
-          "reporter_count": 2,
-          "confidence": "medium",
+          "reporter_count": 3,
+          "confidence": "high",
           "is_contradiction": false
         }
       ]
@@ -901,218 +821,204 @@
       "reporter": "options_flow",
       "emoji": "📊",
       "beat": "選擇權",
-      "title": "[選擇權] VIX期限結構正常 VIX=16.8, VIX3M=19.1",
-      "detail": "期限結構正斜率（差距 -2.3），市場恐慌情緒無短期異常",
+      "title": "[選擇權] VIX期限結構正常 VIX=17.7, VIX3M=19.8",
+      "detail": "期限結構正斜率（差距 -2.1），市場恐慌情緒無短期異常",
       "severity": "low",
       "category": "選擇權",
       "data": {
-        "vix": 16.82,
-        "vix3m": 19.12,
-        "spread": -2.3
+        "vix": 17.69,
+        "vix3m": 19.8,
+        "spread": -2.11
       },
-      "timestamp": "2026-12-31T02:31:12Z"
+      "timestamp": "2026-12-31T22:01:04Z"
+    },
+    {
+      "reporter": "tw_institutional",
+      "emoji": "🏦",
+      "beat": "台股法人",
+      "title": "[法人] 新台幣貶值 USD/TWD +0.354%",
+      "detail": "新台幣貶值，可能影響外資持股成本與匯出意願",
+      "severity": "low",
+      "category": "台股法人",
+      "data": {
+        "twd_pct": 0.354
+      },
+      "timestamp": "2026-12-31T22:01:08Z"
     },
     {
       "reporter": "tw_supply_chain",
       "emoji": "🏭",
       "beat": "供應鏈",
       "title": "[供應鏈] 伺服器供應鏈訊號分歧",
-      "detail": "AI伺服器供應鏈走勢分歧: NVIDIA +nan%, Dell +nan%, SuperMicro +nan%。供應鏈內部不一致，可能反映個股特定事件而非整體週期",
+      "detail": "AI伺服器供應鏈走勢分歧: NVIDIA -1.3%, Dell -0.5%, SuperMicro -1.6%。供應鏈內部不一致，可能反映個股特定事件而非整體週期",
       "severity": "low",
       "category": "供應鏈",
       "data": {
         "server_chain_pcts": {
-          "NVIDIA": NaN,
-          "Dell": NaN,
-          "SuperMicro": NaN
+          "NVIDIA": -1.33,
+          "Dell": -0.49,
+          "SuperMicro": -1.61
         }
       },
-      "timestamp": "2026-12-31T02:31:18Z"
-    },
-    {
-      "reporter": "datacenter",
-      "emoji": "🏗️",
-      "beat": "Datacenter/AI應用",
-      "title": "[Datacenter] 全球擴張動態",
-      "detail": "• Google News\n• China's Open-Source AI Models Become the Global Backbone: Saudi Arabia, Japan, and Europe 'Wrap' Chinese Weights - BigGo Finance\n• What the Teradata, Dell and NEXTDC sovereign AI deal means for Malaysian enterprises - Tech Wire Asia",
-      "severity": "low",
-      "category": "Datacenter/AI應用",
-      "data": {
-        "headlines": [
-          {
-            "title": "Google News",
-            "category": "global_dc"
-          },
-          {
-            "title": "China's Open-Source AI Models Become the Global Backbone: Saudi Arabia, Japan, and Europe 'Wrap' Chinese Weights - BigGo Finance",
-            "category": "global_dc"
-          },
-          {
-            "title": "What the Teradata, Dell and NEXTDC sovereign AI deal means for Malaysian enterprises - Tech Wire Asia",
-            "category": "global_dc"
-          }
-        ],
-        "category": "global_dc"
-      },
-      "timestamp": "2026-12-31T02:31:23Z"
+      "timestamp": "2026-12-31T22:01:10Z"
     },
     {
       "reporter": "optical",
       "emoji": "🔬",
       "beat": "光互連/CPO",
-      "title": "[光互連] CPO供應鏈：COHR +nan%, AAOI +nan%, MRVL +nan%, AXTI +nan%",
-      "detail": "光互連供應鏈日報：COHR +nan%, AAOI +nan%, MRVL +nan%, AXTI +nan%",
+      "title": "[光互連] CPO供應鏈：COHR -2.1%, AAOI -3.2%, MRVL -1.5%, AXTI -5.1%",
+      "detail": "光互連供應鏈日報：COHR -2.1%, AAOI -3.2%, MRVL -1.5%, AXTI -5.1%",
       "severity": "low",
       "category": "光互連/CPO",
       "data": {
         "COHR": {
-          "price": NaN,
-          "prev": 248.2,
-          "change_pct": NaN,
-          "volume_ratio": 0.9
+          "price": 239.46,
+          "prev": 244.52,
+          "change_pct": -2.07,
+          "volume_ratio": 1.0
         },
         "AAOI": {
-          "price": NaN,
-          "prev": 30.82,
-          "change_pct": NaN,
+          "price": 29.13,
+          "prev": 30.1,
+          "change_pct": -3.22,
           "volume_ratio": 1.2
         },
         "MRVL": {
-          "price": NaN,
-          "prev": 159.62,
-          "change_pct": NaN,
-          "volume_ratio": 1.3
+          "price": 155.54,
+          "prev": 157.96,
+          "change_pct": -1.53,
+          "volume_ratio": 1.1
         },
         "AXTI": {
-          "price": NaN,
-          "prev": 32.82,
-          "change_pct": NaN,
-          "volume_ratio": 1.0
+          "price": 30.65,
+          "prev": 32.31,
+          "change_pct": -5.14,
+          "volume_ratio": 1.3
         }
       },
-      "timestamp": "2026-12-31T02:31:31Z"
+      "timestamp": "2026-12-31T22:01:19Z"
     }
   ],
   "verified_prices": {
     "SPY": {
-      "price": 736.27,
-      "prev": 738.58,
-      "change_pct": -0.31,
-      "date": "2026-12-30"
+      "price": 723.41,
+      "prev": 729.61,
+      "change_pct": -0.85,
+      "date": "2026-12-31"
     },
     "QQQ": {
-      "price": 674.72,
-      "prev": 678.67,
-      "change_pct": -0.58,
-      "date": "2026-12-30"
+      "price": 662.52,
+      "prev": 669.63,
+      "change_pct": -1.06,
+      "date": "2026-12-31"
     },
     "NVDA": {
-      "price": 140.11,
-      "prev": 141.85,
-      "change_pct": -1.23,
-      "date": "2026-12-30"
+      "price": 134.85,
+      "prev": 136.67,
+      "change_pct": -1.33,
+      "date": "2026-12-31"
     },
     "AMD": {
-      "price": 476.95,
-      "prev": 484.13,
-      "change_pct": -1.48,
-      "date": "2026-12-30"
+      "price": 466.37,
+      "prev": 473.05,
+      "change_pct": -1.41,
+      "date": "2026-12-31"
     },
     "INTC": {
-      "price": 57.5,
-      "prev": 58.44,
-      "change_pct": -1.61,
-      "date": "2026-12-30"
+      "price": 55.52,
+      "prev": 56.57,
+      "change_pct": -1.86,
+      "date": "2026-12-31"
     },
     "ARM": {
-      "price": 179.79,
-      "prev": 187.12,
-      "change_pct": -3.92,
-      "date": "2026-12-30"
+      "price": 171.56,
+      "prev": 175.4,
+      "change_pct": -2.19,
+      "date": "2026-12-31"
     },
     "AVGO": {
-      "price": 397.98,
-      "prev": 404.12,
-      "change_pct": -1.52,
-      "date": "2026-12-30"
+      "price": 386.85,
+      "prev": 393.69,
+      "change_pct": -1.74,
+      "date": "2026-12-31"
     },
     "TSM": {
-      "price": 342.59,
-      "prev": 348.03,
-      "change_pct": -1.56,
-      "date": "2026-12-30"
+      "price": 339.09,
+      "prev": 341.38,
+      "change_pct": -0.67,
+      "date": "2026-12-31"
     },
     "AMAT": {
-      "price": 298.04,
-      "prev": 303.99,
-      "change_pct": -1.96,
-      "date": "2026-12-30"
+      "price": 286.24,
+      "prev": 291.13,
+      "change_pct": -1.68,
+      "date": "2026-12-31"
     },
     "LRCX": {
-      "price": 181.22,
-      "prev": 185.93,
-      "change_pct": -2.53,
-      "date": "2026-12-30"
+      "price": 172.29,
+      "prev": 175.84,
+      "change_pct": -2.02,
+      "date": "2026-12-31"
     },
     "ASML": {
-      "price": 1375.28,
-      "prev": 1402.11,
-      "change_pct": -1.91,
-      "date": "2026-12-30"
+      "price": 1354.29,
+      "prev": 1367.67,
+      "change_pct": -0.98,
+      "date": "2026-12-31"
     },
     "MU": {
-      "price": 712.35,
-      "prev": 746.26,
-      "change_pct": -4.54,
-      "date": "2026-12-30"
+      "price": 680.03,
+      "prev": 698.22,
+      "change_pct": -2.61,
+      "date": "2026-12-31"
     },
     "SNDK": {
-      "price": 86.52,
-      "prev": 87.7,
-      "change_pct": -1.35,
-      "date": "2026-12-30"
+      "price": 83.77,
+      "prev": 85.55,
+      "change_pct": -2.08,
+      "date": "2026-12-31"
     },
     "DELL": {
-      "price": 357.18,
-      "prev": 357.63,
-      "change_pct": -0.13,
-      "date": "2026-12-30"
+      "price": 357.6,
+      "prev": 359.36,
+      "change_pct": -0.49,
+      "date": "2026-12-31"
     },
     "SMCI": {
-      "price": 26.34,
-      "prev": 26.73,
-      "change_pct": -1.46,
-      "date": "2026-12-30"
+      "price": 25.65,
+      "prev": 26.07,
+      "change_pct": -1.61,
+      "date": "2026-12-31"
     },
     "MSFT": {
-      "price": 461.84,
-      "prev": 463.73,
-      "change_pct": -0.41,
-      "date": "2026-12-30"
+      "price": 457.31,
+      "prev": 462.17,
+      "change_pct": -1.05,
+      "date": "2026-12-31"
     },
     "GOOG": {
-      "price": 281.75,
-      "prev": 285.76,
-      "change_pct": -1.4,
-      "date": "2026-12-30"
+      "price": 277.68,
+      "prev": 278.39,
+      "change_pct": -0.26,
+      "date": "2026-12-31"
     },
     "AMZN": {
-      "price": 273.99,
-      "prev": 274.04,
-      "change_pct": -0.02,
-      "date": "2026-12-30"
+      "price": 270.02,
+      "prev": 271.84,
+      "change_pct": -0.67,
+      "date": "2026-12-31"
     },
     "META": {
-      "price": 722.07,
-      "prev": 729.11,
-      "change_pct": -0.97,
-      "date": "2026-12-30"
+      "price": 703.13,
+      "prev": 705.19,
+      "change_pct": -0.29,
+      "date": "2026-12-31"
     },
     "VIX": {
-      "price": 16.82,
-      "prev": 15.55,
-      "change_pct": 8.17,
-      "date": "2026-12-30"
+      "price": 17.69,
+      "prev": 16.82,
+      "change_pct": 5.17,
+      "date": "2026-12-31"
     }
   }
 }
