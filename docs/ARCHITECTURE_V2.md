@@ -404,3 +404,59 @@ check_probability_budget()    # 機率總和 = 100% (含殘差)
 | 非價格確認 | 0% | 100% |
 | 數據更新延遲 | 手動(0-48h) | 自動(<1h) |
 | 文章生成時間 | ~5min (常超時) | ~90s |
+| 物理量覆蓋率 | 0% | >80% (每篇≥1個) |
+| 行動可執行度 | 「留意風險」 | 部位%+停損+加碼條件 |
+| 樣本可稽核 | 21檔畫11檔 | 21檔全列 |
+
+---
+
+## 付費級前置條件（與架構對應）
+
+| 前置條件 | 需要的模組 | Phase |
+|----------|-----------|-------|
+| 連續 30 篇結算無誤 | scenario_engine.py | 2 |
+| 機率校準公開 | scenarios_history.json | 2 |
+| 每篇≥1 物理量 | supply_chain_db.json | 3 |
+| 行動框架可執行 | position_sizing (新增) | 4 |
+| hyperscaler capex 對帳表 | capex_tracker.json (新增) | 3 |
+
+### 新增: `data/capex_tracker.json`
+
+逐季追蹤 12 家 hyperscaler 的 capex guidance vs 實際:
+
+```json
+{
+  "last_updated": "2027-01-01",
+  "hyperscalers": {
+    "MSFT": {
+      "quarters": [
+        {
+          "quarter": "FY2027-Q1",
+          "guidance_capex_bn": 15.8,
+          "actual_capex_bn": null,
+          "earnings_date": "2027-01-28",
+          "commentary": "Azure capacity constrained, guided acceleration",
+          "source": "Q4 FY2026 earnings call",
+          "vs_previous": "+12% QoQ guided"
+        }
+      ]
+    }
+  }
+}
+```
+
+### 新增: position_sizing 模組
+
+```python
+def calculate_position(signal, portfolio_value, risk_budget_pct=2):
+    """
+    輸入: 信號強度、組合總值、風險預算
+    輸出: 部位金額、股數、停損價、加碼條件
+    
+    規則:
+    - 單一部位 ≤ 風險預算 (預設 2% of portfolio)
+    - 停損距離決定部位大小 (ATR-based)
+    - 加碼條件: 必須有新的確認信號
+    - 總曝險 ≤ 80% of portfolio
+    """
+```
