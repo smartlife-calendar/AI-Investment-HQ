@@ -1,13 +1,22 @@
 {
+<<<<<<< Updated upstream
   "generated_at": "2026-12-15T08:00:31Z",
   "review_frequency": {
     "frequency": "weekly",
     "interval_days": 7,
     "reason": "高事件密度（日均 117 則新聞，189 個重大發現）",
+=======
+  "generated_at": "2027-01-01T08:00:31Z",
+  "review_frequency": {
+    "frequency": "weekly",
+    "interval_days": 7,
+    "reason": "高事件密度（日均 91 則新聞，365 個重大發現）",
+>>>>>>> Stashed changes
     "model": "claude-sonnet-5-5"
   },
   "ranked_figures": [
     {
+<<<<<<< Updated upstream
       "key": "howard_lutnick",
       "name": "Howard Lutnick",
       "zh": "霍華德·盧特尼克",
@@ -22,6 +31,56 @@
         "role_weight": 15,
         "raw_news_volume": 100,
         "raw_market_reaction": 4.07
+=======
+      "key": "scott_bessent",
+      "name": "Scott Bessent",
+      "zh": "斯科特·貝森特",
+      "roles": [
+        "財政部長"
+      ],
+      "score": {
+        "total": 81.0,
+        "news_volume": 30,
+        "market_reaction": 13.0,
+        "breadth": 20,
+        "role_weight": 18,
+        "raw_news_volume": 100,
+        "raw_market_reaction": 0.865
+      }
+    },
+    {
+      "key": "kevin_warsh",
+      "name": "Kevin Warsh",
+      "zh": "凱文·華許",
+      "roles": [
+        "聯準會主席"
+      ],
+      "score": {
+        "total": 79.2,
+        "news_volume": 30,
+        "market_reaction": 9.2,
+        "breadth": 20,
+        "role_weight": 20,
+        "raw_news_volume": 100,
+        "raw_market_reaction": 0.615
+      }
+    },
+    {
+      "key": "masayoshi_son",
+      "name": "Masayoshi Son",
+      "zh": "孫正義",
+      "roles": [
+        "SoftBank Group CEO"
+      ],
+      "score": {
+        "total": 79.2,
+        "news_volume": 24.0,
+        "market_reaction": 27.2,
+        "breadth": 18,
+        "role_weight": 10,
+        "raw_news_volume": 40,
+        "raw_market_reaction": 1.815
+>>>>>>> Stashed changes
       }
     },
     {
@@ -32,6 +91,7 @@
         "NVIDIA CEO & Founder"
       ],
       "score": {
+<<<<<<< Updated upstream
         "total": 90,
         "news_volume": 30,
         "market_reaction": 30,
@@ -56,6 +116,32 @@
         "role_weight": 18,
         "raw_news_volume": 100,
         "raw_market_reaction": 1.409
+=======
+        "total": 78.9,
+        "news_volume": 30,
+        "market_reaction": 18.9,
+        "breadth": 20,
+        "role_weight": 10,
+        "raw_news_volume": 100,
+        "raw_market_reaction": 1.257
+      }
+    },
+    {
+      "key": "trump",
+      "name": "Donald Trump",
+      "zh": "川普",
+      "roles": [
+        "美國總統"
+      ],
+      "score": {
+        "total": 76.6,
+        "news_volume": 30,
+        "market_reaction": 8.6,
+        "breadth": 18,
+        "role_weight": 20,
+        "raw_news_volume": 100,
+        "raw_market_reaction": 0.572
+>>>>>>> Stashed changes
       }
     },
     {
@@ -69,6 +155,7 @@
         "X (Twitter) 老闆"
       ],
       "score": {
+<<<<<<< Updated upstream
         "total": 87,
         "news_volume": 30,
         "market_reaction": 30,
@@ -110,6 +197,15 @@
         "role_weight": 20,
         "raw_news_volume": 100,
         "raw_market_reaction": 1.089
+=======
+        "total": 71.5,
+        "news_volume": 30,
+        "market_reaction": 14.5,
+        "breadth": 17,
+        "role_weight": 10,
+        "raw_news_volume": 100,
+        "raw_market_reaction": 0.964
+>>>>>>> Stashed changes
       }
     },
     {
@@ -120,6 +216,7 @@
         "OpenAI CEO"
       ],
       "score": {
+<<<<<<< Updated upstream
         "total": 81,
         "news_volume": 30,
         "market_reaction": 30,
@@ -144,6 +241,32 @@
         "role_weight": 10,
         "raw_news_volume": 17,
         "raw_market_reaction": 4.115
+=======
+        "total": 59.1,
+        "news_volume": 30,
+        "market_reaction": 8.1,
+        "breadth": 11,
+        "role_weight": 10,
+        "raw_news_volume": 100,
+        "raw_market_reaction": 0.538
+      }
+    },
+    {
+      "key": "howard_lutnick",
+      "name": "Howard Lutnick",
+      "zh": "霍華德·盧特尼克",
+      "roles": [
+        "商務部長"
+      ],
+      "score": {
+        "total": 56.1,
+        "news_volume": 0.0,
+        "market_reaction": 21.1,
+        "breadth": 20,
+        "role_weight": 15,
+        "raw_news_volume": 0,
+        "raw_market_reaction": 1.404
+>>>>>>> Stashed changes
       }
     },
     {
@@ -154,18 +277,28 @@
         "Scion Asset Management 基金經理"
       ],
       "score": {
+<<<<<<< Updated upstream
         "total": 38,
         "news_volume": 30,
         "market_reaction": 0,
         "breadth": 0,
         "role_weight": 8,
         "raw_news_volume": 100,
+=======
+        "total": 8.0,
+        "news_volume": 0.0,
+        "market_reaction": 0,
+        "breadth": 0,
+        "role_weight": 8,
+        "raw_news_volume": 0,
+>>>>>>> Stashed changes
         "raw_market_reaction": 0
       }
     }
   ],
   "recommendations": {
     "top_tier": [
+<<<<<<< Updated upstream
       "howard_lutnick",
       "jensen_huang",
       "scott_bessent",
@@ -180,5 +313,24 @@
     ],
     "low_tier": [],
     "consider_deactivate": []
+=======
+      "scott_bessent",
+      "kevin_warsh",
+      "masayoshi_son",
+      "jensen_huang",
+      "trump",
+      "elon_musk"
+    ],
+    "mid_tier": [
+      "sam_altman",
+      "howard_lutnick"
+    ],
+    "low_tier": [
+      "michael_burry"
+    ],
+    "consider_deactivate": [
+      "michael_burry"
+    ]
+>>>>>>> Stashed changes
   }
 }
