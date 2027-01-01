@@ -1,14 +1,200 @@
-{
-  "articles": [
-    {
-      "date": "2027-01-01",
-      "title": "半導體跌幅超廣指數，VIX低位反彈暗示年末換股",
-      "file": "2027-01-01-pulse.html",
-      "type": "pulse",
-      "qa_score": 100,
-      "findings_count": 8,
-      "contradictions_count": 2,
-      "pipeline": "v2"
-    }
-  ]
-}
+[
+  {
+    "date": "2027-01-01",
+    "title": "【v2】半導體跌幅超廣指數，VIX低位反彈暗示年末換股",
+    "file": "2027-01-01-pulse-v2.html",
+    "type": "pulse",
+    "qa_score": 100,
+    "pipeline": "v2"
+  },
+  {
+    "date": "2027-01-01",
+    "title": "2026 收官全跌：SPY 連 4 日下跌、設備 D3 確認、MU 觸停損線",
+    "file": "2027-01-01-pulse.html",
+    "type": "pulse",
+    "qa_score": 75
+  },
+  {
+    "file": "2026-12-31-pulse.html",
+    "title": "SPY 跌破 200MA、MU 破 $700：劇本 A 失效、B 升級",
+    "date": "2026-12-31",
+    "type": "pulse",
+    "highlights": "大盤縮量下跌、MRNA 逆勢 +6.9%",
+    "qa_score": 75
+  },
+  {
+    "date": "2026-12-30",
+    "title": "MU -4.5% 領跌、21 檔僅 2 檔收紅：CXMT 解禁壓力 + 年末縮量普跌",
+    "file": "2026-12-30-pulse.html",
+    "type": "pulse",
+    "qa_score": 62
+  },
+  {
+    "file": "2026-12-29-pulse.html",
+    "title": "DELL -3.3%、SMCI -3.4%：上游設備與台廠走強，伺服器組裝單獨走弱",
+    "date": "2026-12-29",
+    "type": "pulse",
+    "highlights": "上游設備與台廠走強，伺服器組裝單獨走弱"
+  },
+  {
+    "date": "2026-12-26",
+    "title": "AI 的帳單：$250B AI Capex vs $100B 實際替代，2.5:1 槓桿比能撐多久？",
+    "url": "blog/2026-12-26-ai-capex-deep.html",
+    "type": "deep",
+    "summary": "四大 Hyperscaler 總 capex ~$394B，AI 佔 ~$250B。AI 實際替代的市場 ~$100B/年。2.5:1 的槓桿比，要多快回本才能持續？",
+    "reporters": [
+      "ai_capex",
+      "optical",
+      "semiconductor"
+    ],
+    "tickers": [
+      "NVDA",
+      "AVGO",
+      "MSFT",
+      "GOOG",
+      "AMZN",
+      "META",
+      "COHR",
+      "AXTI"
+    ],
+    "file": "2026-12-26-ai-capex-deep.html"
+  },
+  {
+    "file": "2026-12-25-weekly-report.html",
+    "title": "StockIQ 週報 12/18-24：晶片法案三日劇、半導體分歧浮現",
+    "date": "2026-12-25",
+    "type": "weekly",
+    "highlights": "法案恐慌→消化只花三天。NVDA +0.4% vs AMAT -9.4%。VIX -14.8%"
+  },
+  {
+    "file": "2026-12-25-pulse.html",
+    "title": "川普確認簽署晶片法案：NVDA +0.7% 抗跌、AMAT -1.5%，半導體分歧加大",
+    "date": "2026-12-25",
+    "type": "pulse",
+    "highlights": "川普簽法案+貿易休戰對沖，半導體分歧加大"
+  },
+  {
+    "file": "2026-12-24-pulse.html",
+    "title": "NVDA +3.6% 反彈、VIX -9.7%：川普暗示不簽晶片法案，PCE 偏高但市場不理",
+    "date": "2026-12-24",
+    "type": "pulse",
+    "highlights": "半導體反彈，VIX 恐慌消退，昨日劇本①觸發中"
+  },
+  {
+    "file": "2026-12-23-pulse.html",
+    "title": "晶片管制法案衝擊：NVDA -5.1%、AMAT -5.1%，台股加權指數 -5.1%",
+    "date": "2026-12-23",
+    "type": "pulse",
+    "highlights": "國會通過晶片出口管制法案，半導體板塊下殺，台股超跌放大"
+  },
+  {
+    "file": "2026-12-22-pulse.html",
+    "title": "VST +6.5%、設備股 AMAT -3.2%：電力題材輪動，SPY 量能僅 0.8x 不算全面轉強",
+    "date": "2026-12-22",
+    "type": "pulse",
+    "highlights": "電力題材輪動，SPY 量能僅 0.8x 不算全面轉強"
+  },
+  {
+    "date": "2026-12-19",
+    "title": "CEG 併購 Calpine 後的資產負債表：一筆 266 億美元的交易改變了什麼？",
+    "file": "2026-12-19-ceg-analysis.html",
+    "type": "deep",
+    "category": "深度研究"
+  },
+  {
+    "date": "2026-12-18",
+    "title": "StockIQ 週報 12/14-12/18",
+    "file": "2026-12-18-weekly-report.html",
+    "type": "weekly",
+    "category": "週報"
+  },
+  {
+    "file": "2026-12-19-pulse.html",
+    "title": "VIX 回落至 17.4、13 檔中 12 檔上漲，但 NVDA 與 AMD 量能沒跟上",
+    "date": "2026-12-19",
+    "type": "pulse",
+    "highlights": ""
+  },
+  {
+    "file": "2026-12-18-pulse.html",
+    "title": "NVDA、AMD 單日大漲逾 11%，但 VIX 23.8 仍高於 20.0 中心線",
+    "date": "2026-12-18",
+    "type": "pulse",
+    "highlights": ""
+  },
+  {
+    "file": "2026-12-17-pulse.html",
+    "title": "半導體反彈但恐慌沒消：SNDK +11.9% 但 VIX 25.4 (>20.0 中心線)",
+    "date": "2026-12-17",
+    "type": "pulse",
+    "highlights": "SNDK +11.9% 但 VIX 25.4 (>20.0 中心線)"
+  },
+  {
+    "file": "2026-12-16-pulse.html",
+    "title": "NVDA、台積電、日月光一起跌，DDOG 卻漲 6.4%：AI 錢在換邊站",
+    "date": "2026-12-16",
+    "type": "pulse",
+    "highlights": "DDOG +6.4% 但 VIX 24.6 (>20.0 中心線)"
+  },
+  {
+    "file": "2026-12-15-pulse.html",
+    "title": "晶片跌軟體漲：不是恐慌，是 AI 財報週前的輪動",
+    "date": "2026-12-15",
+    "type": "pulse",
+    "highlights": "不是恐慌，是 AI 財報週前的輪動"
+  },
+  {
+    "file": "../supply-chain-1212.html",
+    "title": "AI 供應鏈重定價：上游漲下游跌、記憶體見頂、中國替代加速",
+    "date": "2026-12-12",
+    "type": "pulse"
+  },
+  {
+    "file": "../macro-stress-1212.html",
+    "title": "宏觀壓力測試：Fed 4.25% 壓銀行、DC 建設篩選、VIX 矛盾",
+    "date": "2026-12-12",
+    "type": "pulse"
+  },
+  {
+    "file": "../supply-chain-1211.html",
+    "title": "聯準會升息 + 關稅 + 出口管制：三條線同時收緊",
+    "date": "2026-12-11",
+    "type": "pulse"
+  },
+  {
+    "file": "../dc-capex-1211.html",
+    "title": "$1.2 兆蓋得完嗎？Datacenter CapEx 的加速度問題",
+    "date": "2026-12-11",
+    "type": "deep"
+  },
+  {
+    "file": "../ai-app-1211.html",
+    "title": "Anthropic $65B vs OpenAI 落後 $20B：AI 應用的需求端分歧",
+    "date": "2026-12-11",
+    "type": "deep"
+  },
+  {
+    "file": "../supply-chain.html",
+    "title": "SPY 破 200MA，但半導體全線漲 — 誰在說謊？",
+    "date": "2026-12-10",
+    "type": "pulse"
+  },
+  {
+    "file": "2026-12-04-weekly-report.html",
+    "title": "StockIQ 週報 — 11/30 - 12/04",
+    "date": "2026-12-04",
+    "type": "weekly"
+  },
+  {
+    "file": "2026-11-30-monthly-report.html",
+    "title": "StockIQ 2026年11月 績效報告",
+    "date": "2026-11-30",
+    "type": "weekly"
+  },
+  {
+    "file": "2026-11-30-csp-custom-silicon.html",
+    "title": "為什麼科技巨頭都在自己做晶片？CSP 自研晶片完整地圖",
+    "date": "2026-11-30",
+    "type": "article"
+  }
+]
