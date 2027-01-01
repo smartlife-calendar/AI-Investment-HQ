@@ -76,12 +76,35 @@ def render_finding_tag(finding_id, quality):
 # v2 零件：熱力圖 (逐檔量比)
 # ═══════════════════════════════════════
 
-def render_heatmap(findings):
-    """Compact heatmap with vol ratios — replaces per-ticker sections."""
-    movers = [f for f in findings 
-              if f['signal']['type'] == 'price_move'
-              and f['signal']['ticker'] not in ('MARKET',)
-              and f['signal'].get('close')]
+def render_heatmap(findings, snapshot=None):
+    """Compact heatmap with vol ratios — shows ALL tracked stocks."""
+    # Build from snapshot (all 21 stocks) if available, otherwise from findings
+    movers = []
+    if snapshot and snapshot.get('tracked'):
+        for ticker, data in snapshot['tracked'].items():
+            if ticker in ('SPY', 'QQQ', 'VIX'):
+                continue  # Market-level, not individual stocks
+            # Find matching finding for quality info
+            quality = 'none'
+            for f in findings:
+                if f['signal']['ticker'] == ticker:
+                    quality = f['attribution']['quality']
+                    break
+            movers.append({
+                'signal': {
+                    'ticker': ticker,
+                    'change_pct': data.get('change_pct') or 0,
+                    'vol_ratio': data.get('vol_ratio') or 0,
+                    'close': data.get('close')
+                },
+                'attribution': {'quality': quality}
+            })
+    else:
+        movers = [f for f in findings 
+                  if f['signal']['type'] == 'price_move'
+                  and f['signal']['ticker'] not in ('MARKET',)
+                  and f['signal'].get('close')]
+    
     if not movers:
         return ''
     
@@ -171,16 +194,23 @@ def render_new_findings_section(findings):
         for cc in f.get('lifecycle', {}).get('close_conditions', []):
             html += f'<p style="margin:2px 0;font-size:11px;color:#6b7280">→ {cc.get("label", "")}</p>\n'
         
-        # Sources
+        # Sources (full titles, no truncation)
         news = f.get('attribution', {}).get('news', [])
         sc = f.get('attribution', {}).get('supply_chain')
-        sources = []
-        for n in news[:2]:
-            sources.append(n.get('title', '')[:40])
+        if news:
+            html += f'<p style="margin:2px 0;font-size:10px;color:#94a3b8">新聞: '
+            for j, n in enumerate(news[:3]):
+                title = n.get('title', '').strip()
+                url = n.get('url', '')
+                if url:
+                    html += f'<a href="{url}" style="color:#94a3b8">{title}</a>'
+                else:
+                    html += title
+                if j < min(2, len(news) - 1):
+                    html += ' ｜ '
+            html += '</p>\n'
         if sc and sc.get('source'):
-            sources.append(sc['source'])
-        if sources:
-            html += f'<p style="margin:2px 0;font-size:10px;color:#94a3b8">來源: {" | ".join(sources)}</p>\n'
+            html += f'<p style="margin:2px 0;font-size:10px;color:#94a3b8">供應鏈: {sc["source"]}</p>\n'
         
         html += '</div>\n'
     
@@ -188,14 +218,14 @@ def render_new_findings_section(findings):
     return html
 
 
-def inject_v2_into_v1(v1_html, findings_db, contradictions):
+def inject_v2_into_v1(v1_html, findings_db, contradictions, snapshot=None):
     """Take a v1 article and inject v2 structured components.
     
     Injection points (5 sections from FINDING_SPEC):
       S1: Settlement table → after <h1> title, before existing content
       S2: Contradictions → after settlement, before story
       S3: New findings list → after contradictions
-      S4: Scenario probability trace → inside existing scenario section
+      S4: Scenario probability trace → inside existing scenario section  
       S5: SOP Finding ID links → inline in action items
     """
     html = v1_html
@@ -228,7 +258,7 @@ def inject_v2_into_v1(v1_html, findings_db, contradictions):
         html = html.replace(story_marker, combined_insert + story_marker)
     
     # 2. Inject heatmap AFTER the story section's first paragraph
-    heatmap = render_heatmap(findings)
+    heatmap = render_heatmap(findings, snapshot)
     if heatmap:
         # Insert after the supply chain heatmap SVG if it exists, or after story h3
         if '</svg>' in html and story_marker in html:
@@ -242,53 +272,11 @@ def inject_v2_into_v1(v1_html, findings_db, contradictions):
                     insert_pos = div_end + len('</div>')
                     html = html[:insert_pos] + '\n' + heatmap + html[insert_pos:]
     
-    # 3. Inject Finding ID tags — collect all insertions first, then apply from end to start
-    insertions = []  # (position, tag_html)
+    # Finding IDs are shown in the Finding list section (S3) — no inline injection needed
+    # This avoids duplication and SVG/table corruption
     
-    for f in findings:
-        ticker = f['signal']['ticker']
-        if ticker in ('MARKET', 'SPY', 'QQQ', 'VIX'):
-            continue
-        if f['signal']['type'] in ('broad_decline', 'sma200_breach'):
-            continue
-        
-        finding_id = f['id']
-        quality = f['attribution']['quality']
-        tag = render_finding_tag(finding_id, quality)
-        
-        # Find first mention of ticker with price in article body (after <article>)
-        body_start = html.find('<article>')
-        if body_start < 0:
-            body_start = 0
-        
-        # Search ONLY inside <p>...</p> blocks (3-group capture for safe insertion)
-        # NEVER inject into SVG, table, or script elements
-        found = False
-        for block_match in re.finditer(r'(<p[^>]*>)(.*?)(</p>)', html[body_start:], re.DOTALL):
-            block_content = block_match.group(2)
-            # Skip blocks containing SVG/table/script elements
-            if any(x in block_content for x in ['<svg', '<td', '<text ', '<tr', '<table', '<script']):
-                continue
-            if re.search(f'\\b{ticker}\\b', block_content):
-                close_pos = body_start + block_match.start(3)
-                insertions.append((close_pos, tag))
-                found = True
-                break
-        if not found:
-            # Try <li> blocks as fallback
-            for block_match in re.finditer(r'(<li[^>]*>)(.*?)(</li>)', html[body_start:], re.DOTALL):
-                block_content = block_match.group(2)
-                if any(x in block_content for x in ['<svg', '<td', '<text ', '<tr']):
-                    continue
-                if re.search(f'\\b{ticker}\\b', block_content):
-                    close_pos = body_start + block_match.start(3)
-                    insertions.append((close_pos, tag))
-                    break
-    
-    # Apply insertions from end to start (so positions don't shift)
-    insertions.sort(key=lambda x: x[0], reverse=True)
-    for pos, tag in insertions:
-        html = html[:pos] + tag + html[pos:]
+    # Count rendered findings for badge
+    insertions = []  # empty — no inline tags
     
     # 4. Add pipeline transparency badge before disclaimer
     disclaimer_marker = '<div class="disclaimer">'
@@ -336,13 +324,16 @@ def main():
     
     # Load v2 data
     findings_db = load_json(os.path.join(DATA_DIR, 'findings_db.json'), {'active': []})
+    snapshot = load_json(os.path.join(DATA_DIR, 'market_snapshot.json'))
     contradictions = collect_contradictions(findings_db)
     
+    tracked_count = len(snapshot.get('tracked', {})) if snapshot else 0
     print(f'  📋 Active findings: {len(findings_db.get("active", []))}')
+    print(f'  📊 Tracked tickers: {tracked_count}')
     print(f'  ⚡ Contradictions: {len(contradictions)}')
     
     # Merge
-    merged = inject_v2_into_v1(v1_html, findings_db, contradictions)
+    merged = inject_v2_into_v1(v1_html, findings_db, contradictions, snapshot)
     
     # Save
     output = args.output or args.v1_html

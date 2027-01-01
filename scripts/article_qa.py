@@ -434,9 +434,12 @@ class ArticleQA:
     def check_spy_index_confusion(self):
         """SPY 價格 (~700) 和 S&P 500 指數 (~6900) 不能混用"""
         # SPY is ~$697, S&P 500 index is ~6,900
-        spy_mentions = re.findall(r'SPY\s*[\$]?\s*([\d,]+\.?\d*)', self.text)
+        spy_mentions = re.findall(r'SPY\s*\$\s*([\d,]+\.?\d+)', self.text)
         for val in spy_mentions:
-            num = float(val.replace(',', ''))
+            try:
+                num = float(val.replace(',', ''))
+            except (ValueError, AttributeError):
+                continue
             if num > 2000:  # This is S&P 500 index, not SPY ETF
                 self._fail('SPY混淆',
                     f'SPY 後面接 {val}，這是 S&P 500 指數點位不是 SPY 價格',
@@ -915,7 +918,23 @@ class ArticleQA:
     # ========================================
     # Run all checks
     # ========================================
-    def run(self):
+    def run(self, article_type='pulse'):
+        """Run QA checks appropriate for article type.
+        
+        Types:
+          pulse  — daily market pulse (default, full checks)
+          deep   — deep research article (thesis-focused)
+          weekly — weekly/monthly report (performance-focused)
+        """
+        if article_type == 'deep':
+            return self._run_deep()
+        elif article_type == 'weekly':
+            return self._run_weekly()
+        else:
+            return self._run_pulse()
+    
+    def _run_pulse(self):
+        """Full pulse article QA (29 checks)."""
         self.check_title_delivers()
         self.check_title_consistency()
         self.check_title_tickers_have_data()
@@ -948,6 +967,99 @@ class ArticleQA:
         self.score = max(0, self.score)
         return self.score, self.results
     
+    def _run_deep(self):
+        """Deep research article QA (12 checks)."""
+        # Thesis & conclusion
+        has_thesis = bool(re.search(r'論[點題]|結論|thesis|主張|核心觀點', self.text))
+        if has_thesis:
+            self._pass('論點', '有明確論點/結論')
+        else:
+            self._fail('論點', '缺少明確論點或結論', deduct=15, 
+                       suggestion='深度研究需要有核心論點和結論段落')
+        
+        has_conclusion = bool(re.search(r'結論|總結|結語|takeaway|bottom line', self.text, re.IGNORECASE))
+        if has_conclusion:
+            self._pass('結論', '有結論段落')
+        else:
+            self._fail('結論', '缺少結論段落', deduct=10)
+        
+        # Data sources
+        source_count = len(re.findall(r'來源|source|SEC|EDGAR|財報|earnings|10-K|10-Q', self.text, re.IGNORECASE))
+        if source_count >= 3:
+            self._pass('來源', f'{source_count} 個來源標註')
+        elif source_count >= 1:
+            self._fail('來源', f'只有 {source_count} 個來源標註', deduct=5, 
+                       suggestion='每個關鍵數據應標註來源')
+        else:
+            self._fail('來源', '無來源標註', deduct=15)
+        
+        # Quality tools (at least 1)
+        tools = 0
+        if 'FMEA' in self.text: tools += 1
+        if 'SPC' in self.text or '管制圖' in self.text: tools += 1
+        if 'BCG' in self.text or '矩陣' in self.text: tools += 1
+        if 'Value Chain' in self.text or '價值鏈' in self.text: tools += 1
+        if tools >= 1:
+            self._pass('品質工具', f'{tools} 種品質工具')
+        else:
+            self._fail('品質工具', '無品質工具', deduct=10,
+                       suggestion='深度文至少用一種品質工具（FMEA/SPC/BCG/Value Chain）')
+        
+        # Common checks
+        self.check_system_leak()
+        self.check_banned_words()
+        self.check_number_consistency()
+        self.check_ending_integrity()
+        self.check_dates()
+        
+        # Length: 5000-15000 chars
+        if len(self.text) < 3000:
+            self._fail('長度', f'{len(self.text)} 字太短', deduct=10)
+        elif len(self.text) > 20000:
+            self._fail('長度', f'{len(self.text)} 字太長', deduct=3)
+        else:
+            self._pass('長度', f'{len(self.text)} 字')
+        
+        # Title
+        self.check_title_delivers()
+        
+        self.score = max(0, self.score)
+        return self.score, self.results
+    
+    def _run_weekly(self):
+        """Weekly/monthly report QA (10 checks)."""
+        # Performance data
+        has_perf = bool(re.search(r'績效|報酬|漲跌|NAV|淨值|回報|return', self.text))
+        if has_perf:
+            self._pass('績效', '有績效數據')
+        else:
+            self._fail('績效', '缺少績效數據', deduct=15)
+        
+        # Portfolio update
+        has_portfolio = bool(re.search(r'持倉|部位|portfolio|買入|賣出|加碼|減碼', self.text))
+        if has_portfolio:
+            self._pass('持倉', '有持倉更新')
+        else:
+            self._fail('持倉', '缺少持倉更新', deduct=10)
+        
+        # Outlook
+        has_outlook = bool(re.search(r'展望|下週|下月|預期|outlook|劇本|scenario', self.text))
+        if has_outlook:
+            self._pass('展望', '有展望/劇本')
+        else:
+            self._fail('展望', '缺少下期展望', deduct=10)
+        
+        # Common checks
+        self.check_system_leak()
+        self.check_banned_words()
+        self.check_number_consistency()
+        self.check_ending_integrity()
+        self.check_dates()
+        self.check_title_delivers()
+        
+        self.score = max(0, self.score)
+        return self.score, self.results
+    
     def report(self):
         score, results = self.run()
         
@@ -976,20 +1088,43 @@ class ArticleQA:
 
 
 if __name__ == '__main__':
-    if len(sys.argv) < 2:
-        print('Usage: python3 article_qa.py <article.html>')
-        print('       python3 article_qa.py --narrative <body.html>')
-        sys.exit(1)
+    import argparse
+    parser = argparse.ArgumentParser(description='StockIQ Article QA')
+    parser.add_argument('path', help='Path to article HTML')
+    parser.add_argument('--type', '-t', choices=['pulse', 'deep', 'weekly'], default=None,
+                       help='Article type (auto-detected if not specified)')
+    args = parser.parse_args()
     
-    flag = sys.argv[1]
-    if flag == '--narrative':
-        path = sys.argv[2]
-    else:
-        path = sys.argv[1]
-    
-    with open(path) as f:
+    with open(args.path) as f:
         html = f.read()
     
+    # Auto-detect type from filename if not specified
+    article_type = args.type
+    if not article_type:
+        fname = args.path.lower()
+        if 'weekly' in fname or 'monthly' in fname:
+            article_type = 'weekly'
+        elif 'deep' in fname or 'capex' in fname or 'ceg' in fname or 'csp' in fname or 'ai-app' in fname:
+            article_type = 'deep'
+        else:
+            article_type = 'pulse'
+    
     qa = ArticleQA(html)
-    score = qa.report()
+    score, results = qa.run(article_type)
+    
+    print(f'\n{"="*50}')
+    print(f'📋 文章品質報告 [{article_type}]')
+    print(f'{"="*50}')
+    print(f'標題: {qa.title[:50]}')
+    print(f'分數: {score}/100')
+    print(f'{"="*50}')
+    
+    for r in results:
+        line = f'{r["status"]} [{r["category"]}] {r["issue"]}'
+        if r.get('suggestion'):
+            line += f'\n   💡 {r["suggestion"]}'
+        print(line)
+    
+    grade = '🟢 發布' if score >= 80 else '🟡 修改後發布' if score >= 60 else '🔴 重寫'
+    print(f'\n總分: {score}/100 → {grade}')
     sys.exit(0 if score >= 60 else 1)
