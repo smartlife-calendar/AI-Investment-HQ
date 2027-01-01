@@ -1,0 +1,866 @@
+{
+  "active": [
+    {
+      "id": "F-2026-12-31-LRCX-001",
+      "created_at": "2026-12-31",
+      "updated_at": "2026-12-31",
+      "status": "open",
+      "signal": {
+        "ticker": "LRCX",
+        "type": "price_move",
+        "change_pct": -2.02,
+        "close": 172.29,
+        "vol_ratio": 0.74,
+        "vol_note": null,
+        "direction": "down"
+      },
+      "attribution": {
+        "quality": "price_only",
+        "news": [],
+        "supply_chain": {
+          "sector": "equipment",
+          "physical_quantities": {},
+          "source": "需補 — Q4 earnings ~1月下旬",
+          "last_verified": null
+        },
+        "macro_confirmation": {
+          "confirmations": [
+            "廣度 very_weak → 全面賣壓確認",
+            "10Y 殖利率 +0.17 → 利率壓力確認",
+            "DXY +1.4 → 強美元壓力"
+          ],
+          "contradictions": [
+            "信用利差正常 → 非信用事件"
+          ]
+        }
+      },
+      "contradictions": [
+        {
+          "id": "C01",
+          "label": "SPY 跌但 VIX 17.7 < 20",
+          "implication": "機械賣壓（稅損/再平衡），非恐慌性拋售",
+          "signals": [
+            "broad_decline",
+            "vix_normal"
+          ]
+        },
+        {
+          "id": "C04",
+          "label": "SPY 在 200MA 下方 -1.5% 但信用利差正常",
+          "implication": "技術面破線但基本面未惡化；可能是假跌破",
+          "signals": [
+            "sma200_breach",
+            "credit_normal"
+          ]
+        }
+      ],
+      "interpretation": {
+        "our_view": null,
+        "confidence": null,
+        "missing_data": [
+          "無新聞來源"
+        ]
+      },
+      "action": {
+        "portfolio_impact": null,
+        "stop_loss": null,
+        "next_catalyst": null
+      },
+      "lifecycle": {
+        "close_conditions": [
+          {
+            "type": "price_above",
+            "ticker": "LRCX",
+            "value": 177.46,
+            "consecutive_days": 2,
+            "consecutive_count": 0,
+            "result": "confirmed",
+            "label": "LRCX >$177.46 連 2 天 → 反彈確認"
+          },
+          {
+            "type": "price_below",
+            "ticker": "LRCX",
+            "value": 167.12,
+            "consecutive_days": 1,
+            "consecutive_count": 0,
+            "result": "dismissed",
+            "label": "LRCX <$167.12 → 下行確認"
+          }
+        ],
+        "next_check": "2026-12-31",
+        "max_age_days": 14,
+        "evidence_trail": [
+          {
+            "date": "2026-12-31",
+            "event": "created",
+            "price": 172.29,
+            "note": "LRCX -2.02% → price_move"
+          },
+          {
+            "date": "2026-12-31",
+            "event": "daily_update",
+            "price": 172.29,
+            "change": -2.02
+          }
+        ]
+      }
+    },
+    {
+      "id": "F-2026-12-31-MU-002",
+      "created_at": "2026-12-31",
+      "updated_at": "2026-12-31",
+      "status": "open",
+      "signal": {
+        "ticker": "MU",
+        "type": "price_move",
+        "change_pct": -2.61,
+        "close": 680.03,
+        "vol_ratio": 0.73,
+        "vol_note": null,
+        "direction": "down"
+      },
+      "attribution": {
+        "quality": "full",
+        "news": [
+          {
+            "title": "Should You Buy Micron Stock After Its Longest Losing Streak Since 2015? - The Motley Fool",
+            "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQWE5pdVA3dnRDb2NEMDgxbkVnWTUwakxIajZVRG5lSzFicW92X0M5N01zT0lmeXdkWHM3UGtYSE90bUVJaFRXY0ZoOGwzS3RMVFZ1RGFBMG5nbzNoSmJNS0ZTM0l1ZFBVaEpYSS1NZlhvYkRSQlg4QmxibmJiS0lDRFkzc3ktMmZJVDkyb0xqUWxQeEtmbW1RSUdvc0V5MDF4ZTlPcG1Jek05dzhEQllDNUlvZw?oc=5",
+            "date": "Fri, 01 Jan 2027 04:41:00 GMT"
+          },
+          {
+            "title": "Did AI Demand And Export Curbs Just Shift Micron's (MU) Investment Narrative? - Yahoo Finance",
+            "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQREhiM2NOU2xPbGhXNmxlLVMtaVJPNFNVUmFjYTF4dHdUQlpZbEJrT2NKY2JRcHBJZmV3NnVSbTloYUlnSl9OLWotMkpDSjIycVVlTXVlSER3akVkOG1fdnVPM2s3R0w2S0ZXUkFlUGNDdkxvNUYzWk1xU24xZS1HOGZmVG43cXVMODhFRXJIMEhSSU5DY2c?oc=5",
+            "date": "Fri, 01 Jan 2027 05:09:00 GMT"
+          },
+          {
+            "title": "Micron Stock: SK Hynix’s ASML Deal Isn’t Memory Chip Maker’s Only Problem - Barron's",
+            "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5sN25CQ0dabXhoUldER25QbFd6aDF5OWRoOXU5TWJkUks5SkV6Zzk4UDFCdGJtOVJvdDI5Nk9CSVJfRkVST2ZJeWQyYUM3bl8yOVI0ekx1NXlzaHpraThkWUJoX1BXOVVWUGJYQVlRM2lCZ05vNF9JVUQ0V2dNaEk?oc=5",
+            "date": "Wed, 30 Dec 2026 18:39:00 GMT"
+          }
+        ],
+        "supply_chain": {
+          "sector": "memory",
+          "physical_quantities": {
+            "revenue_quarterly_bn": 63.6,
+            "revenue_growth_yoy_pct": 366,
+            "hbm_market_share_pct": 25,
+            "gross_margin_pct": 84.6,
+            "forward_pe": 3.43,
+            "trailing_pe": 6.43,
+            "q2_guidance": "below expectations"
+          },
+          "source": "FY2027 Q1 earnings 12/17",
+          "last_verified": "2026-12-17"
+        },
+        "macro_confirmation": {
+          "confirmations": [
+            "廣度 very_weak → 全面賣壓確認",
+            "10Y 殖利率 +0.17 → 利率壓力確認",
+            "DXY +1.4 → 強美元壓力"
+          ],
+          "contradictions": [
+            "信用利差正常 → 非信用事件"
+          ]
+        }
+      },
+      "contradictions": [
+        {
+          "id": "C01",
+          "label": "SPY 跌但 VIX 17.7 < 20",
+          "implication": "機械賣壓（稅損/再平衡），非恐慌性拋售",
+          "signals": [
+            "broad_decline",
+            "vix_normal"
+          ]
+        },
+        {
+          "id": "C04",
+          "label": "SPY 在 200MA 下方 -1.5% 但信用利差正常",
+          "implication": "技術面破線但基本面未惡化；可能是假跌破",
+          "signals": [
+            "sma200_breach",
+            "credit_normal"
+          ]
+        }
+      ],
+      "interpretation": {
+        "our_view": null,
+        "confidence": null,
+        "missing_data": []
+      },
+      "action": {
+        "portfolio_impact": null,
+        "stop_loss": null,
+        "next_catalyst": null
+      },
+      "lifecycle": {
+        "close_conditions": [
+          {
+            "type": "price_above",
+            "ticker": "MU",
+            "value": 700.43,
+            "consecutive_days": 2,
+            "consecutive_count": 0,
+            "result": "confirmed",
+            "label": "MU >$700.43 連 2 天 → 反彈確認"
+          },
+          {
+            "type": "price_below",
+            "ticker": "MU",
+            "value": 659.63,
+            "consecutive_days": 1,
+            "consecutive_count": 0,
+            "result": "dismissed",
+            "label": "MU <$659.63 → 下行確認"
+          }
+        ],
+        "next_check": "2026-12-31",
+        "max_age_days": 14,
+        "evidence_trail": [
+          {
+            "date": "2026-12-31",
+            "event": "created",
+            "price": 680.03,
+            "note": "MU -2.61% → price_move"
+          },
+          {
+            "date": "2026-12-31",
+            "event": "daily_update",
+            "price": 680.03,
+            "change": -2.61
+          }
+        ]
+      }
+    },
+    {
+      "id": "F-2026-12-31-COHR-003",
+      "created_at": "2026-12-31",
+      "updated_at": "2026-12-31",
+      "status": "open",
+      "signal": {
+        "ticker": "COHR",
+        "type": "price_move",
+        "change_pct": -2.07,
+        "close": 239.46,
+        "vol_ratio": 0.54,
+        "vol_note": "low_volume",
+        "direction": "down"
+      },
+      "attribution": {
+        "quality": "partial",
+        "news": [
+          {
+            "title": "What Is The True Hidden Price Of Coherent Stock? - Trefis",
+            "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOSzRlWl80Z0VETDhwbXhUVnViYXNmX2F6RFNyMmVIOFJLWXJOMkVTVWo5WkJYUWVPUGk0YjhhYm5yMnVJeXhjbnp0N2cwZVdzVDFJT1MwaGRlQ2pjZlVzS3A0U0phbU5fVVJMWUdBWkxSejFyWU44UjNWTVdmdUd6dDY4WmRjaFJlTFlBUHc3MnJGSUhLZHQ3V2tfSWhGWV9TdFE0SlprVG8xYlJi?oc=5",
+            "date": "Tue, 08 Dec 2026 08:00:00 GMT"
+          },
+          {
+            "title": "Can Coherent's $3.34B Inventory Build Fuel Future Revenue Growth? - Nasdaq",
+            "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOT2E4ak9JUmhoUXJETC1aTGJjekp1Wkk0SERFN3EtdTJxR2x2MXZGY1hXcGhaUTBkQi1Vbmc5V1laMkRoVWF1VW1SSXQ0eFQ4b2ZCdXlTcm14ZTFWSkZSOFFWN2V3UTVkaV9RTF83cjNtMDdsWVRUWVJ2YllmclhjR0lHb1EwMkFrdENvQ24zS0xYcGVsRTZCbQ?oc=5",
+            "date": "Wed, 30 Dec 2026 17:41:00 GMT"
+          },
+          {
+            "title": "Is Coherent (COHR) Trading At A Premium After AI Demand Swings? - Yahoo Finance",
+            "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOU1dQUFlZa2JqR2ZjRGV4eG4wNlM2SEY0ajJ4RU5uV191ZWFhckZ5czlXeXg5aFhwODJDd0JxUzRaenUzSk1iaHMzeVB3dDd0UHJyVGp2V2ZsMHVYaDV5QVFIMDk4YnhTdTRKRDMxRHRPZ0tyN1ZFWnp5Nkc3SEstZEM1Mzh6V0RJeURfMm9sMkZjdGxUaXdDdW1IRVRiUQ?oc=5",
+            "date": "Wed, 30 Dec 2026 00:12:00 GMT"
+          }
+        ],
+        "supply_chain": null,
+        "macro_confirmation": {
+          "confirmations": [
+            "廣度 very_weak → 全面賣壓確認",
+            "10Y 殖利率 +0.17 → 利率壓力確認",
+            "DXY +1.4 → 強美元壓力"
+          ],
+          "contradictions": [
+            "信用利差正常 → 非信用事件"
+          ]
+        }
+      },
+      "contradictions": [
+        {
+          "id": "C01",
+          "label": "SPY 跌但 VIX 17.7 < 20",
+          "implication": "機械賣壓（稅損/再平衡），非恐慌性拋售",
+          "signals": [
+            "broad_decline",
+            "vix_normal"
+          ]
+        },
+        {
+          "id": "C04",
+          "label": "SPY 在 200MA 下方 -1.5% 但信用利差正常",
+          "implication": "技術面破線但基本面未惡化；可能是假跌破",
+          "signals": [
+            "sma200_breach",
+            "credit_normal"
+          ]
+        }
+      ],
+      "interpretation": {
+        "our_view": null,
+        "confidence": null,
+        "missing_data": [
+          "COHR 不在供應鏈資料庫"
+        ]
+      },
+      "action": {
+        "portfolio_impact": null,
+        "stop_loss": null,
+        "next_catalyst": null
+      },
+      "lifecycle": {
+        "close_conditions": [
+          {
+            "type": "price_above",
+            "ticker": "COHR",
+            "value": 246.64,
+            "consecutive_days": 2,
+            "consecutive_count": 0,
+            "result": "confirmed",
+            "label": "COHR >$246.64 連 2 天 → 反彈確認"
+          },
+          {
+            "type": "price_below",
+            "ticker": "COHR",
+            "value": 232.28,
+            "consecutive_days": 1,
+            "consecutive_count": 0,
+            "result": "dismissed",
+            "label": "COHR <$232.28 → 下行確認"
+          }
+        ],
+        "next_check": "2026-12-31",
+        "max_age_days": 14,
+        "evidence_trail": [
+          {
+            "date": "2026-12-31",
+            "event": "created",
+            "price": 239.46,
+            "note": "COHR -2.07% → price_move"
+          },
+          {
+            "date": "2026-12-31",
+            "event": "daily_update",
+            "price": 239.46,
+            "change": -2.07
+          }
+        ]
+      }
+    },
+    {
+      "id": "F-2026-12-31-AAOI-004",
+      "created_at": "2026-12-31",
+      "updated_at": "2026-12-31",
+      "status": "open",
+      "signal": {
+        "ticker": "AAOI",
+        "type": "price_move",
+        "change_pct": -3.22,
+        "close": 29.13,
+        "vol_ratio": 0.87,
+        "vol_note": null,
+        "direction": "down"
+      },
+      "attribution": {
+        "quality": "price_only",
+        "news": [],
+        "supply_chain": null,
+        "macro_confirmation": {
+          "confirmations": [
+            "廣度 very_weak → 全面賣壓確認",
+            "10Y 殖利率 +0.17 → 利率壓力確認",
+            "DXY +1.4 → 強美元壓力"
+          ],
+          "contradictions": [
+            "信用利差正常 → 非信用事件"
+          ]
+        }
+      },
+      "contradictions": [
+        {
+          "id": "C01",
+          "label": "SPY 跌但 VIX 17.7 < 20",
+          "implication": "機械賣壓（稅損/再平衡），非恐慌性拋售",
+          "signals": [
+            "broad_decline",
+            "vix_normal"
+          ]
+        },
+        {
+          "id": "C04",
+          "label": "SPY 在 200MA 下方 -1.5% 但信用利差正常",
+          "implication": "技術面破線但基本面未惡化；可能是假跌破",
+          "signals": [
+            "sma200_breach",
+            "credit_normal"
+          ]
+        }
+      ],
+      "interpretation": {
+        "our_view": null,
+        "confidence": null,
+        "missing_data": [
+          "AAOI 不在供應鏈資料庫",
+          "無新聞來源"
+        ]
+      },
+      "action": {
+        "portfolio_impact": null,
+        "stop_loss": null,
+        "next_catalyst": null
+      },
+      "lifecycle": {
+        "close_conditions": [
+          {
+            "type": "price_above",
+            "ticker": "AAOI",
+            "value": 30.0,
+            "consecutive_days": 2,
+            "consecutive_count": 0,
+            "result": "confirmed",
+            "label": "AAOI >$30.0 連 2 天 → 反彈確認"
+          },
+          {
+            "type": "price_below",
+            "ticker": "AAOI",
+            "value": 28.26,
+            "consecutive_days": 1,
+            "consecutive_count": 0,
+            "result": "dismissed",
+            "label": "AAOI <$28.26 → 下行確認"
+          }
+        ],
+        "next_check": "2026-12-31",
+        "max_age_days": 14,
+        "evidence_trail": [
+          {
+            "date": "2026-12-31",
+            "event": "created",
+            "price": 29.13,
+            "note": "AAOI -3.22% → price_move"
+          },
+          {
+            "date": "2026-12-31",
+            "event": "daily_update",
+            "price": 29.13,
+            "change": -3.22
+          }
+        ]
+      }
+    },
+    {
+      "id": "F-2026-12-31-AXTI-005",
+      "created_at": "2026-12-31",
+      "updated_at": "2026-12-31",
+      "status": "open",
+      "signal": {
+        "ticker": "AXTI",
+        "type": "price_move",
+        "change_pct": -5.14,
+        "close": 30.65,
+        "vol_ratio": 1.02,
+        "vol_note": null,
+        "direction": "down"
+      },
+      "attribution": {
+        "quality": "partial",
+        "news": [
+          {
+            "title": "$AXT Inc (AXTI.US)$ it just doesn't make sense for axt to go this low when the performance is excellent - Moomoo",
+            "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOM0FEOGVEMDVYemVOUXBPVnNlLVJVRUJwWTZrRXl0S2VkcV9Qb0lhMU9USXprSnNlTzNxZGkxNFQycEJ1cEJVX2xYang1TWxSSHRuWnIzc04xbDg2T3NrTmhQTVk1RDZkQVBYcTBEaW53aHhvMUhRQVpEWWZmMXNWa1JBMTJqdDZjUHE4OE93QnloczFiR1VvM0hwLU8?oc=5",
+            "date": "Fri, 01 Jan 2027 04:51:14 GMT"
+          },
+          {
+            "title": "AXT Inc (AXTI) Stock forecasts - Yahoo Finance Australia",
+            "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQQWtveUk0SkpiQWEzNGdpN0xhRU1WNWUxc1BWM1Q5UnVLeXQ2QVZ0VXJ4R3pEaU1ZTTFINDhzMlk4eDNlb0o0VU9ZX2NMWVpYX0o5Um1nRUV3UzRVeTgydkpfVEJPcjFicHZMZ2Vkbzk3ak1jblhaOWRqX2tUODk1eEk1QnJhUzF4Wlp3Y2dxTGpGQms?oc=5",
+            "date": "Thu, 31 Dec 2026 22:08:47 GMT"
+          },
+          {
+            "title": "AXT: The Coming Wave Of Supply (Rating Upgrade) (NASDAQ:AXTI) - Seeking Alpha",
+            "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNRnl1Uzc1TGJmcHJ5RmJ1dy1CTUREVkdDWE9LSk5IZ0l6bjBNbWxzNDZYVkdzWG53TmxYQWZLTVFOeEJ0ejdFSTBqT0g4TU9FYXNaNWJlUC1zTEp5TDRHVUNCTnFFb3NQRFBuaEVuUm1JRXFOTkRiekYxandUWFhiV1B2ZUxVRzZwSFFsb1FR?oc=5",
+            "date": "Mon, 28 Dec 2026 14:36:19 GMT"
+          }
+        ],
+        "supply_chain": null,
+        "macro_confirmation": {
+          "confirmations": [
+            "廣度 very_weak → 全面賣壓確認",
+            "10Y 殖利率 +0.17 → 利率壓力確認",
+            "DXY +1.4 → 強美元壓力"
+          ],
+          "contradictions": [
+            "信用利差正常 → 非信用事件"
+          ]
+        }
+      },
+      "contradictions": [
+        {
+          "id": "C01",
+          "label": "SPY 跌但 VIX 17.7 < 20",
+          "implication": "機械賣壓（稅損/再平衡），非恐慌性拋售",
+          "signals": [
+            "broad_decline",
+            "vix_normal"
+          ]
+        },
+        {
+          "id": "C04",
+          "label": "SPY 在 200MA 下方 -1.5% 但信用利差正常",
+          "implication": "技術面破線但基本面未惡化；可能是假跌破",
+          "signals": [
+            "sma200_breach",
+            "credit_normal"
+          ]
+        }
+      ],
+      "interpretation": {
+        "our_view": null,
+        "confidence": null,
+        "missing_data": [
+          "AXTI 不在供應鏈資料庫"
+        ]
+      },
+      "action": {
+        "portfolio_impact": null,
+        "stop_loss": null,
+        "next_catalyst": null
+      },
+      "lifecycle": {
+        "close_conditions": [
+          {
+            "type": "price_above",
+            "ticker": "AXTI",
+            "value": 31.57,
+            "consecutive_days": 2,
+            "consecutive_count": 0,
+            "result": "confirmed",
+            "label": "AXTI >$31.57 連 2 天 → 反彈確認"
+          },
+          {
+            "type": "price_below",
+            "ticker": "AXTI",
+            "value": 29.73,
+            "consecutive_days": 1,
+            "consecutive_count": 0,
+            "result": "dismissed",
+            "label": "AXTI <$29.73 → 下行確認"
+          }
+        ],
+        "next_check": "2026-12-31",
+        "max_age_days": 14,
+        "evidence_trail": [
+          {
+            "date": "2026-12-31",
+            "event": "created",
+            "price": 30.65,
+            "note": "AXTI -5.14% → price_move"
+          },
+          {
+            "date": "2026-12-31",
+            "event": "daily_update",
+            "price": 30.65,
+            "change": -5.14
+          }
+        ]
+      }
+    },
+    {
+      "id": "F-2026-12-31-VST-006",
+      "created_at": "2026-12-31",
+      "updated_at": "2026-12-31",
+      "status": "open",
+      "signal": {
+        "ticker": "VST",
+        "type": "price_move",
+        "change_pct": -2.67,
+        "close": 138.68,
+        "vol_ratio": 0.74,
+        "vol_note": null,
+        "direction": "down"
+      },
+      "attribution": {
+        "quality": "partial",
+        "news": [
+          {
+            "title": "CEG vs. VST: Which Nuclear Power Stock Has More Room to Run in 2027? - Yahoo Finance",
+            "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQR1RFM1VTUjBSLTRhenVKa0IwdU5LalVqRnd3SjJXd2U2YnpodU5DLUR6OHd2R0xkQUtPQjhkZnBncUlaTkYyamkweC1UY29icXVIM3NwZ1lTTG9Xb1lRc0t3VHlidVotdmgtRl9lOS1nYXozdHk4QVRvUlY5MXJWaHVBT1pZTTFZ?oc=5",
+            "date": "Wed, 30 Dec 2026 14:23:00 GMT"
+          },
+          {
+            "title": "Amazon Just Locked Up 20 Years of Nuclear Power. Here's the Stock to Research Before Investing More in AMZN - 24/7 Wall St.",
+            "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPWWNxZF9iNmlNdE5NMkY4YXA4MGtQLVZPdXNMcU9PYTQxWjhwaFpCdkk1elRuTWdZTGI4ajhiWk1NYUN0Z3BFeWhMNjNFLXNsbWdXQWpSWFVRaGF3YnExLWpndF9mVGRiQ0MxNkxHQnlyREF6YmNESkFmQTZjS080ZTJCYTVSMlpJNDBScDhIdHRTUjItSHVKSXcza2lxRHNzR0dLSWEyOUthbGZFSzVRbGp5SnhjSFU3ZEpNNDF6TXhnTVNwY2tSNkFwRnNRQ2drZV9oQlByY0I0YzBYVWh2NHl0dw?oc=5",
+            "date": "Wed, 30 Dec 2026 12:33:00 GMT"
+          },
+          {
+            "title": "GE Vernova vs. Vistra: Which Power Stock Should You Buy for 2027? - The Motley Fool",
+            "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxORXUwVndlYVUtdEw3MVJFUlZOTDdFeFhZV2hlc2pDMkUxYkJ5aW1kWmJRc093ZW5oUTN5UHc1b25pUDJ3VGl4UVFxbUNTXzZCZXFTUm1BUnpWcnA0a2dVOEtaM1lyNEY1VFlIY0tGSXExeURGMng1VGZWdmREeHM0LTVrRWh1TzNDWGw0UXM1aEtuTFMzZ1dnZlBUUGVOUnpJWEo4R1E2U18?oc=5",
+            "date": "Wed, 30 Dec 2026 14:45:01 GMT"
+          }
+        ],
+        "supply_chain": null,
+        "macro_confirmation": {
+          "confirmations": [
+            "廣度 very_weak → 全面賣壓確認",
+            "10Y 殖利率 +0.17 → 利率壓力確認",
+            "DXY +1.4 → 強美元壓力"
+          ],
+          "contradictions": [
+            "信用利差正常 → 非信用事件"
+          ]
+        }
+      },
+      "contradictions": [
+        {
+          "id": "C01",
+          "label": "SPY 跌但 VIX 17.7 < 20",
+          "implication": "機械賣壓（稅損/再平衡），非恐慌性拋售",
+          "signals": [
+            "broad_decline",
+            "vix_normal"
+          ]
+        },
+        {
+          "id": "C04",
+          "label": "SPY 在 200MA 下方 -1.5% 但信用利差正常",
+          "implication": "技術面破線但基本面未惡化；可能是假跌破",
+          "signals": [
+            "sma200_breach",
+            "credit_normal"
+          ]
+        }
+      ],
+      "interpretation": {
+        "our_view": null,
+        "confidence": null,
+        "missing_data": [
+          "VST 不在供應鏈資料庫"
+        ]
+      },
+      "action": {
+        "portfolio_impact": null,
+        "stop_loss": null,
+        "next_catalyst": null
+      },
+      "lifecycle": {
+        "close_conditions": [
+          {
+            "type": "price_above",
+            "ticker": "VST",
+            "value": 142.84,
+            "consecutive_days": 2,
+            "consecutive_count": 0,
+            "result": "confirmed",
+            "label": "VST >$142.84 連 2 天 → 反彈確認"
+          },
+          {
+            "type": "price_below",
+            "ticker": "VST",
+            "value": 134.52,
+            "consecutive_days": 1,
+            "consecutive_count": 0,
+            "result": "dismissed",
+            "label": "VST <$134.52 → 下行確認"
+          }
+        ],
+        "next_check": "2026-12-31",
+        "max_age_days": 14,
+        "evidence_trail": [
+          {
+            "date": "2026-12-31",
+            "event": "created",
+            "price": 138.68,
+            "note": "VST -2.67% → price_move"
+          },
+          {
+            "date": "2026-12-31",
+            "event": "daily_update",
+            "price": 138.68,
+            "change": -2.67
+          }
+        ]
+      }
+    },
+    {
+      "id": "F-2026-12-31-SPY-007",
+      "created_at": "2026-12-31",
+      "updated_at": "2026-12-31",
+      "status": "open",
+      "signal": {
+        "ticker": "SPY",
+        "type": "sma200_breach",
+        "change_pct": null,
+        "close": 723.41,
+        "vol_ratio": null,
+        "vol_note": null,
+        "direction": "below"
+      },
+      "attribution": {
+        "quality": "price_only",
+        "news": [],
+        "supply_chain": null,
+        "macro_confirmation": {
+          "confirmations": [],
+          "contradictions": []
+        }
+      },
+      "contradictions": [
+        {
+          "id": "C01",
+          "label": "SPY 跌但 VIX 17.7 < 20",
+          "implication": "機械賣壓（稅損/再平衡），非恐慌性拋售",
+          "signals": [
+            "broad_decline",
+            "vix_normal"
+          ]
+        },
+        {
+          "id": "C04",
+          "label": "SPY 在 200MA 下方 -1.5% 但信用利差正常",
+          "implication": "技術面破線但基本面未惡化；可能是假跌破",
+          "signals": [
+            "sma200_breach",
+            "credit_normal"
+          ]
+        }
+      ],
+      "interpretation": {
+        "our_view": null,
+        "confidence": null,
+        "missing_data": [
+          "SPY 不在供應鏈資料庫",
+          "無新聞來源"
+        ]
+      },
+      "action": {
+        "portfolio_impact": null,
+        "stop_loss": null,
+        "next_catalyst": null
+      },
+      "lifecycle": {
+        "close_conditions": [
+          {
+            "type": "price_below",
+            "ticker": "SPY",
+            "value": 701.71,
+            "consecutive_days": 2,
+            "consecutive_count": 0,
+            "result": "dismissed",
+            "label": "SPY <$701.71 連 2 天 → 反轉確認"
+          }
+        ],
+        "next_check": "2026-12-31",
+        "max_age_days": 14,
+        "evidence_trail": [
+          {
+            "date": "2026-12-31",
+            "event": "created",
+            "price": 723.41,
+            "note": "SPY +0.00% → sma200_breach"
+          },
+          {
+            "date": "2026-12-31",
+            "event": "daily_update",
+            "price": 723.41,
+            "change": -0.85
+          }
+        ]
+      }
+    },
+    {
+      "id": "F-2026-12-31-MARKET-008",
+      "created_at": "2026-12-31",
+      "updated_at": "2026-12-31",
+      "status": "open",
+      "signal": {
+        "ticker": "MARKET",
+        "type": "broad_decline",
+        "change_pct": null,
+        "close": null,
+        "vol_ratio": null,
+        "vol_note": null,
+        "direction": null
+      },
+      "attribution": {
+        "quality": "price_only",
+        "news": [],
+        "supply_chain": null,
+        "macro_confirmation": {
+          "confirmations": [
+            "廣度 very_weak → 全面賣壓確認",
+            "10Y 殖利率 +0.17 → 利率壓力確認",
+            "DXY +1.4 → 強美元壓力"
+          ],
+          "contradictions": [
+            "信用利差正常 → 非信用事件"
+          ]
+        }
+      },
+      "contradictions": [
+        {
+          "id": "C01",
+          "label": "SPY 跌但 VIX 17.7 < 20",
+          "implication": "機械賣壓（稅損/再平衡），非恐慌性拋售",
+          "signals": [
+            "broad_decline",
+            "vix_normal"
+          ]
+        },
+        {
+          "id": "C04",
+          "label": "SPY 在 200MA 下方 -1.5% 但信用利差正常",
+          "implication": "技術面破線但基本面未惡化；可能是假跌破",
+          "signals": [
+            "sma200_breach",
+            "credit_normal"
+          ]
+        }
+      ],
+      "interpretation": {
+        "our_view": null,
+        "confidence": null,
+        "missing_data": [
+          "MARKET 不在供應鏈資料庫",
+          "無新聞來源"
+        ]
+      },
+      "action": {
+        "portfolio_impact": null,
+        "stop_loss": null,
+        "next_catalyst": null
+      },
+      "lifecycle": {
+        "close_conditions": [],
+        "next_check": "2026-12-31",
+        "max_age_days": 14,
+        "evidence_trail": [
+          {
+            "date": "2026-12-31",
+            "event": "created",
+            "price": null,
+            "note": "MARKET +0.00% → broad_decline"
+          },
+          {
+            "date": "2026-12-31",
+            "event": "daily_update",
+            "price": null,
+            "change": null
+          }
+        ]
+      }
+    }
+  ],
+  "archive": [],
+  "stats": {
+    "last_run": "2026-12-31",
+    "total_created": 8,
+    "active_count": 8,
+    "archive_count": 0,
+    "attribution_quality": {
+      "full": 1,
+      "partial": 3,
+      "news_only": 0,
+      "price_only": 4
+    }
+  }
+}
