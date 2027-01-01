@@ -17,8 +17,8 @@
       "peak_price": 238.46,
       "t1_hit": false,
       "t2_hit": false,
-      "current_price": 239.68,
-      "current_return": 9.06,
+      "current_price": 237.42,
+      "current_return": 8.04,
       "last_updated": "2026-12-23",
       "entry_ohlcv": {
         "symbol": "DHR",
@@ -65,8 +65,8 @@
       "peak_price": 177.88,
       "t1_hit": true,
       "t2_hit": false,
-      "current_price": 175.31,
-      "current_return": 8.03,
+      "current_price": 173.88,
+      "current_return": 7.15,
       "last_updated": "2026-12-23",
       "entry_ohlcv": {
         "symbol": "PG",
@@ -114,8 +114,8 @@
       "peak_price": 590.76,
       "t1_hit": false,
       "t2_hit": false,
-      "current_price": 582.75,
-      "current_return": 8.39,
+      "current_price": 574.86,
+      "current_return": 6.92,
       "last_updated": "2026-12-23",
       "entry_ohlcv": {
         "symbol": "NOC",
@@ -162,8 +162,8 @@
       "peak_price": 209.39,
       "t1_hit": false,
       "t2_hit": false,
-      "current_price": 208.96,
-      "current_return": 6.47,
+      "current_price": 206.25,
+      "current_return": 5.09,
       "last_updated": "2026-12-23",
       "entry_ohlcv": {
         "symbol": "RTX",
@@ -210,8 +210,8 @@
       "peak_price": 273.24,
       "t1_hit": false,
       "t2_hit": false,
-      "current_price": 273.99,
-      "current_return": 6.52,
+      "current_price": 270.02,
+      "current_return": 4.97,
       "last_updated": "2026-12-23",
       "entry_ohlcv": {
         "symbol": "AMZN",
@@ -1217,6 +1217,22 @@
       "positions_value": 13610.05,
       "n_positions": 5,
       "return_pct": -1.81
+    },
+    {
+      "date": "2026-12-30",
+      "nav": 29286.34,
+      "cash": 15847.09,
+      "positions_value": 13439.25,
+      "n_positions": 5,
+      "return_pct": -2.38
+    },
+    {
+      "date": "2026-12-31",
+      "nav": 29286.34,
+      "cash": 15847.09,
+      "positions_value": 13439.25,
+      "n_positions": 5,
+      "return_pct": -2.38
     }
   ],
   "cooldown": {
@@ -1234,12 +1250,12 @@
     "avg_win": 8.24,
     "avg_loss": -6.25,
     "total_pnl": -1494.89,
-    "nav": 29457.14,
-    "nav_return_pct": -1.81,
+    "nav": 29286.34,
+    "nav_return_pct": -2.38,
     "cash": 15847.09,
-    "positions_value": 13610.05,
+    "positions_value": 13439.25,
     "regime": "🔴空手",
-    "last_updated": "2026-12-29"
+    "last_updated": "2026-12-31"
   },
   "audit_log": [
     {
@@ -2133,7 +2149,7 @@
   "last_nav_update": "2026-12-22",
   "total_return_pct": -2.0,
   "watchlist": {
-    "scan_date": "2026-12-28",
+    "scan_date": "2026-12-31",
     "candidates": [
       {
         "ticker": "LLY",
@@ -2142,7 +2158,8 @@
         "signal": "超賣",
         "thesis": "GLP-1 藥物龍頭，營收高速成長。RSI 24.7 極度超賣。品質因子：高毛利 + 護城河。",
         "entry_condition": "RSI>30 反轉確認 + 守住 $1,300 支撐",
-        "status": "watching"
+        "status": "watching",
+        "current_price": 1326.73
       },
       {
         "ticker": "JNJ",
@@ -2151,7 +2168,8 @@
         "signal": "接近超賣",
         "thesis": "醫療品質股，防禦性。RSI 33 偏低。與 P1 現有持倉 (DHR/PG/NOC/RTX) 策略一致。",
         "entry_condition": "RSI<30 超賣 或 站穩 $260 + 量能",
-        "status": "watching"
+        "status": "watching",
+        "current_price": 257.09
       },
       {
         "ticker": "COST",
@@ -2160,7 +2178,8 @@
         "signal": "接近超賣",
         "thesis": "零售品質股，會員經濟護城河。3M +17% 但近期回調至 RSI 35。",
         "entry_condition": "RSI<30 或 守住 $1,040 支撐",
-        "status": "watching"
+        "status": "watching",
+        "current_price": 1051.37
       },
       {
         "ticker": "MSFT",
@@ -2169,7 +2188,8 @@
         "signal": "中性偏低",
         "thesis": "AI+Cloud 領導者，1月底財報是 capex guidance 關鍵。3M -8.7% 有回調空間。",
         "entry_condition": "RSI<40 + 1月財報前布局",
-        "status": "watching"
+        "status": "watching",
+        "current_price": 457.31
       },
       {
         "ticker": "UNH",
@@ -2178,7 +2198,8 @@
         "signal": "中性",
         "thesis": "健康保險龍頭，穩定成長。3M -4.7% 修正中。",
         "entry_condition": "RSI<35 或 $340 支撐附近",
-        "status": "watching"
+        "status": "watching",
+        "current_price": 350.1
       }
     ],
     "note": "品質因子策略：高毛利、護城河、穩定成長。偏好 RSI<35 超賣入場。"

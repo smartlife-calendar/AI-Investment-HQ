@@ -242,63 +242,36 @@
     }
   },
   "current_assessment": {
-    "date": "2026-12-28",
-    "regime": "cyclical_bull",
-    "regime_zh": "循環性牛市",
-    "confidence": "medium",
+    "date": "2026-12-31",
+    "regime": "correction",
+    "regime_zh": "修正",
+    "confidence": "high",
     "data": {
-      "spy": {
-        "current": 738.58,
-        "ath": 779.08,
-        "from_ath": -5.2,
-        "above_200ma": true,
-        "above_50ma": true,
-        "sma50": 735.83,
-        "sma200": 733.25,
-        "death_cross": false,
-        "golden_cross": true
-      },
-      "qqq": {
-        "current": 678.67,
-        "from_ath": -10.7,
-        "above_200ma": true
-      },
-      "iwm": {
-        "current": 267.21,
-        "from_ath": -11.8
-      },
-      "vix": 15.8,
-      "10y_yield": 4.59,
-      "credit_stress": "low",
-      "defensive_rotation": false
+      "spy_close": 723.41,
+      "spy_200ma": 734.29,
+      "spy_50ma": 736,
+      "spy_vs_200ma_pct": -1.48,
+      "vix": 17.69,
+      "fear_greed": 41,
+      "spy_from_ath_pct": -7.2
     },
-    "summary": "SPY 回到 200MA 上方，VIX 回落至 16 以下，golden cross 維持。從 12/15 修正區回升至循環性牛市",
-    "action_note": "板塊輪動中，選股重於擇時",
+    "summary": "SPY 跌破 200MA ($734.29)，確認修正。VIX 升至 17.69，恐懼與貪婪指數 41（恐懼區間）。",
+    "action_note": "減少曝險，停損紀律，等待止穩信號",
     "change_from_last": {
-      "previous_regime": "correction",
-      "previous_date": "2026-12-15",
-      "spy_change": "+5.9% ($697→$739)",
-      "vix_change": "24.6→15.8 (-35.8%)",
-      "trigger": "晶片法案簽署+VIX回落+SPY站回200MA"
+      "previous_regime": "cyclical_bull",
+      "previous_date": "2026-12-28",
+      "trigger": "SPY 12/30-12/31 連跌破 $735 警戒 + $733.66 200MA"
     },
     "risk_factors": [
-      "SPY 距 ATH 仍 -5.2%，尚未完全收復",
-      "QQQ -10.7% from ATH，科技股恢復較慢",
-      "1/10 中國稀土出口禁令到期",
-      "1月底 MSFT/GOOG 財報 — capex guidance 是關鍵",
-      "PCE 年增 3.8%，通膨仍偏高"
+      "SPY 連 3 日下跌 ($736→$729→$723)",
+      "MU 跌至 $680 觸及 12 月低點停損線",
+      "VIX 從 15.55 升至 17.69 (+13.7%)",
+      "稀土管制 1/10 到期不確定性"
     ],
     "support_factors": [
-      "SPY 站穩 200MA ($733) + 50MA ($736)",
-      "Golden cross 維持 (50MA > 200MA)",
-      "VIX 15.8 — 低波動區間",
-      "晶片法案+貿易休戰6個月 — 政策風險暫緩",
-      "失業率仍低 (4.1%)"
-    ],
-    "threshold_to_correction": {
-      "spy": "跌破 $733 (200MA) 連續 3 天",
-      "vix": "回升至 20+ 並維持",
-      "trigger": "北京報復 or 財報集體 miss"
-    }
+      "VIX 17.69 仍低於歷史恐慌線 25",
+      "年末縮量環境（信號可靠性降低）",
+      "1/4 量能回歸後需重新評估"
+    ]
   }
 }

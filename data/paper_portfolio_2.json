@@ -38,11 +38,11 @@
     }
   },
   "watchlist": {
-    "scan_date": "2026-12-28",
+    "scan_date": "2026-12-31",
     "technical_setups": [
       {
         "ticker": "CRM",
-        "price": 156.03,
+        "price": 152.53,
         "rsi": 21.5,
         "signal": "超賣",
         "sma20_dist": -7.8,
@@ -57,7 +57,7 @@
       },
       {
         "ticker": "AAOI",
-        "price": 31.85,
+        "price": 29.13,
         "rsi": 41.3,
         "signal": "接近超賣+CPO題材",
         "sma20_dist": -11.8,
@@ -87,42 +87,48 @@
       },
       {
         "ticker": "AMAT",
-        "price": 303.99,
+        "price": 286.24,
         "rsi": 47.4,
         "signal": "晶片法案反彈+設備股",
         "sma20_dist": -3.6,
         "support_20d": 290.0,
         "thesis": "12/22-23 晶片法案恐慌被砸最慘 (-9.4% 週跌)，12/28 反彈 +2.2%。上游設備 vs 組裝端分化受益者。",
         "entry_condition": "站穩 $305 (SMA20) + 量能 >1.2x",
-        "stop_loss": "$288 (12/23 低點)",
+        "stop_loss": "$275 (12月低點下方)",
         "target_1": "$325 (R:R 2:1)",
         "target_2": "$340 (R:R 3:1)",
         "max_position": "$4,500 (15%)",
-        "status": "watching"
+        "status": "watching",
+        "note": "⚠️ 原停損 $288 已破，下修至 $275。設備股回調中。"
       }
     ],
     "event_driven": [
       {
         "ticker": "AVGO",
-        "price": 404.12,
+        "price": 386.85,
         "rsi": 88.1,
         "signal": "ASIC設計龍頭 — 極度超買但趨勢強",
         "thesis": "Google TPU + Anthropic ASIC 都找 Broadcom 設計。ASIC 替代 GPU 的結構性受益者。但 RSI 88 極度超買。",
         "entry_condition": "回調至 RSI<70 或 $370 附近",
         "stop_loss": "$350",
         "max_position": "$4,500 (15%)",
-        "status": "watching — 等回調"
+        "status": "watching — 等回調",
+        "target_1": "$430 (R:R 2:1)",
+        "target_2": "$460 (R:R 3:1)"
       },
       {
         "ticker": "MU",
-        "price": 746.26,
+        "price": 680.03,
         "rsi": 58.3,
         "signal": "HBM需求+NAND排擠",
         "thesis": "HBM 晶圓排擠 NAND 是雙向槓桿。12/28 跌 -1.8% 但技術面中性。等 1 月 guidance 更新。",
         "entry_condition": "RSI < 45 或 跌至 $700 支撐附近",
         "stop_loss": "$680",
         "max_position": "$4,500 (15%)",
-        "status": "watching — 等回調"
+        "status": "hold_off",
+        "target_1": "$780 (R:R 2:1)",
+        "target_2": "$850 (財報前高點)",
+        "note": "⚠️ 觸及 $680 停損線，暫不進場。等 CXMT + Q2 guidance 釐清。"
       }
     ],
     "do_not_touch": [
