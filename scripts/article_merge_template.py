@@ -170,20 +170,29 @@ def inject_v2_into_v1(v1_html, findings_db, contradictions):
         if body_start < 0:
             body_start = 0
         
-        # Search for TICKER in <p> or <li> tags (skip SVG/title/meta)
-        # Find all <p>...</p> and <li>...</li> blocks, search inside those
-        for block_match in re.finditer(r'<(?:p|li)[^>]*>(.*?)</(?:p|li)>', html[body_start:], re.DOTALL):
-            block_text = block_match.group(0)
-            block_start = body_start + block_match.start()
-            
-            ticker_match = re.search(f'{ticker}\\s*(\\$\\d|\\()', block_text)
-            if ticker_match:
-                # Found ticker in a paragraph/list item
-                # Insert tag at end of block, before closing tag
-                close_tag = '</p>' if '<p' in block_text[:5] else '</li>'
-                close_pos = block_start + block_match.end() - len(close_tag)
+        # Search ONLY inside <p>...</p> blocks (3-group capture for safe insertion)
+        # NEVER inject into SVG, table, or script elements
+        found = False
+        for block_match in re.finditer(r'(<p[^>]*>)(.*?)(</p>)', html[body_start:], re.DOTALL):
+            block_content = block_match.group(2)
+            # Skip blocks containing SVG/table/script elements
+            if any(x in block_content for x in ['<svg', '<td', '<text ', '<tr', '<table', '<script']):
+                continue
+            if re.search(f'\\b{ticker}\\b', block_content):
+                close_pos = body_start + block_match.start(3)
                 insertions.append((close_pos, tag))
-                break  # Only first mention per ticker
+                found = True
+                break
+        if not found:
+            # Try <li> blocks as fallback
+            for block_match in re.finditer(r'(<li[^>]*>)(.*?)(</li>)', html[body_start:], re.DOTALL):
+                block_content = block_match.group(2)
+                if any(x in block_content for x in ['<svg', '<td', '<text ', '<tr']):
+                    continue
+                if re.search(f'\\b{ticker}\\b', block_content):
+                    close_pos = body_start + block_match.start(3)
+                    insertions.append((close_pos, tag))
+                    break
     
     # Apply insertions from end to start (so positions don't shift)
     insertions.sort(key=lambda x: x[0], reverse=True)
@@ -199,8 +208,9 @@ def inject_v2_into_v1(v1_html, findings_db, contradictions):
                       and f['signal']['type'] not in ('broad_decline', 'sma200_breach'))
         full_partial = sum(1 for f in findings if f['attribution']['quality'] in ('full', 'partial'))
         
+        tagged = len(insertions)
         badge = f"""<div class="pipeline-badge" style="background:#f0fdf4;border:1px solid #86efac;border-radius:8px;padding:8px 12px;font-size:11px;color:#166534;margin:20px 0;text-align:center">
-🤖 Pipeline v2 結構化追蹤 ｜ 個股 Findings: {rendered} ｜ 矛盾: {len(contradictions)} ｜ 歸因品質: {full_partial}/{len(findings)} 有來源
+🤖 Pipeline v2 結構化追蹤 ｜ 文中標記: {tagged} findings ｜ 矛盾: {len(contradictions)} ｜ 全部追蹤: {rendered} 檔（含熱力圖）
 </div>\n"""
         html = html.replace(disclaimer_marker, badge + disclaimer_marker)
     
