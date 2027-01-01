@@ -232,13 +232,24 @@ class ArticleQA:
         for src_m in re.finditer(r'(?:報導|來源)[^，。]*?(\d{1,2})/(\d{1,2})', self.text):
             tz_dates.add((src_m.group(1), src_m.group(2)))
         
+        # Detect year from article
+        year_match_wd = re.search(r'(202[0-9])-\d{2}-\d{2}', self.html)
+        base_year = int(year_match_wd.group(1)) if year_match_wd else datetime.now().year
+        base_month = int(year_match_wd.group(0).split('-')[1]) if year_match_wd else 1
+        
         for m, d in dates_short:
             try:
                 mi, di = int(m), int(d)
                 if 1 <= mi <= 12 and 1 <= di <= 31:
                     if (m, d) in tz_dates or (str(mi), str(di)) in tz_dates:
                         continue  # Skip timezone conversions and source dates
-                    dt = datetime(2026, mi, di)
+                    # Year inference
+                    check_year = base_year
+                    if base_month <= 2 and mi >= 11:
+                        check_year = base_year - 1  # Article Jan, ref Dec → prev year
+                    elif base_month >= 11 and mi <= 2:
+                        check_year = base_year + 1  # Article Dec, ref Jan → next year
+                    dt = datetime(check_year, mi, di)
                     if dt.weekday() >= 5:
                         weekend_dates.append(f'{m}/{d} ({calendar.day_name[dt.weekday()]})')
             except:
@@ -255,10 +266,26 @@ class ArticleQA:
         # Check weekday labels match actual day
         weekday_map = {'一': 0, '二': 1, '三': 2, '四': 3, '五': 4, '六': 5, '日': 6}
         weekday_labels = re.findall(r'(\d{1,2})/(\d{1,2})\s*[（(](?:週|星期)?([一二三四五六日])[）)]', self.text)
+        
+        # Detect year from article date (look for YYYY-MM-DD or YYYY pattern)
+        year_match = re.search(r'(202[0-9])-\d{2}-\d{2}', self.html)
+        year = int(year_match.group(1)) if year_match else datetime.now().year
+        
         wrong_days = []
         for m, d, day_char in weekday_labels:
             try:
-                dt = datetime(2026, int(m), int(d))
+                # Year inference: the article date gives us context
+                check_year = year
+                if year_match:
+                    article_month = int(year_match.group(0).split('-')[1])
+                    ref_month = int(m)
+                    # If article is Jan and ref is Dec → previous year
+                    if article_month <= 2 and ref_month >= 11:
+                        check_year = year - 1
+                    # If article is Dec and ref is Jan → next year
+                    elif article_month >= 11 and ref_month <= 2:
+                        check_year = year + 1
+                dt = datetime(check_year, int(m), int(d))
                 expected = dt.weekday()
                 actual = weekday_map.get(day_char, -1)
                 if actual != expected:
@@ -669,11 +696,14 @@ class ArticleQA:
                 if not re.search(r'</\w+>\s*$', self.html.rstrip()):
                     issues.append('文章可能截斷（最後一個字不是句號/問號）')
         
-        # 2. Check FMEA after disclaimer (wrong order)
+        # 2. Check substantial content after disclaimer (wrong order)
+        # Allow quality tools (SPC/FMEA/信心卡) in a compact footer after disclaimer
         disclaimer_pos = self.text.find('免責')
-        fmea_pos = self.text.rfind('FMEA')
-        if disclaimer_pos > 0 and fmea_pos > disclaimer_pos:
-            issues.append('FMEA 排在免責聲明之後（順序錯誤）')
+        if disclaimer_pos > 0:
+            after_disclaimer = self.text[disclaimer_pos:]
+            # Only flag if there's a full narrative section (h2/h3 with paragraphs) after disclaimer
+            if re.search(r'今天的故事|劇本結算|市場概覽', after_disclaimer):
+                issues.append('敘事段落排在免責聲明之後（順序錯誤）')
         
         # 3. Check if table is cut off (row without closing tag)
         if re.search(r'<tr[^>]*>[^<]*$', last_html_500):
