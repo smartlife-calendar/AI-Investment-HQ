@@ -3356,12 +3356,66 @@
       "price": 33.92,
       "regime": "CAUTION",
       "confidence": 31
+    },
+    {
+      "date": "2027-01-01",
+      "symbol": "ABT",
+      "action": "SCALE_IN",
+      "score": 7,
+      "price": 110.01,
+      "regime": "CAUTION",
+      "confidence": 48
+    },
+    {
+      "date": "2027-01-01",
+      "symbol": "IBM",
+      "action": "SCALE_IN",
+      "score": 7,
+      "price": 279.22,
+      "regime": "CAUTION",
+      "confidence": 46
+    },
+    {
+      "date": "2027-01-01",
+      "symbol": "NOC",
+      "action": "SCALE_IN",
+      "score": 7,
+      "price": 586.22,
+      "regime": "CAUTION",
+      "confidence": 46
+    },
+    {
+      "date": "2027-01-01",
+      "symbol": "CSCO",
+      "action": "SCALE_IN",
+      "score": 7,
+      "price": 134.31,
+      "regime": "CAUTION",
+      "confidence": 35
+    },
+    {
+      "date": "2027-01-01",
+      "symbol": "AMZN",
+      "action": "SCALE_IN",
+      "score": 7,
+      "price": 270.02,
+      "regime": "CAUTION",
+      "confidence": 32
+    },
+    {
+      "date": "2027-01-01",
+      "symbol": "RTX",
+      "action": "SCALE_IN",
+      "score": 7,
+      "price": 207.66,
+      "regime": "CAUTION",
+      "confidence": 30
     }
   ],
   "metadata": {
     "created": "2026-09-04",
     "description": "每日訊號記錄（真實數據）",
-    "last_updated": "2026-12-31",
-    "total_entries": 373
+    "last_updated": "2027-01-01",
+    "total_entries": 379
   }
 }
