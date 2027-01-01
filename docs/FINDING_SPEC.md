@@ -132,6 +132,103 @@ open → watching → triggered → closed
 }
 ```
 
+## 五個必要層（v1.1 補充，2027-01-01）
+
+### Layer 1: 物理量層（品牌承諾）
+每個 Finding 強制一個 `physical` 欄位：
+```json
+{
+  "physical": {
+    "metric": "CXMT 月產能",
+    "value": "100K wafers/month",
+    "period": "2026-Q3",
+    "source": "TrendForce 2026-11",
+    "url": "https://..."
+  }
+}
+```
+- 填不了 → `attribution_quality` 自動降為 `price_only`
+- `price_only` 的 Finding 不能進付費版
+- 沒有物理量 = 普通股評，有物理量 = 品管工程師
+
+### Layer 2: 校準層（機率有價格）
+Close 的 Finding 按機率區間分桶：
+```json
+{
+  "calibration": {
+    "buckets": {
+      "0-20": {"predicted": 5, "actual_hit": 1, "rate": 20.0},
+      "20-40": {"predicted": 8, "actual_hit": 3, "rate": 37.5},
+      "40-60": {"predicted": 12, "actual_hit": 5, "rate": 41.7},
+      "60-80": {"predicted": 4, "actual_hit": 3, "rate": 75.0},
+      "80-100": {"predicted": 2, "actual_hit": 2, "rate": 100.0}
+    },
+    "brier_score": null,
+    "last_updated": "2027-01-04"
+  }
+}
+```
+- 每次 close → 自動更新 bucket
+- 公開校準曲線 = 付費信任基礎
+- 目標：predicted 40% 的事，actual hit ~40%
+
+### Layer 3: 部位層（可直接執行）
+每個 SOP 行動附部位規格：
+```json
+{
+  "position": {
+    "action": "stop_loss",
+    "finding_id": "F-2026-12-31-MU-002",
+    "ticker": "MU",
+    "trigger_price": 680,
+    "position_pct": 5.0,
+    "max_loss_pct": 1.5,
+    "max_loss_usd": 440,
+    "note": "P1 持倉 $29,286 × 5% = $1,464 部位, 停損 $680→$660 = -2.9% = $42"
+  }
+}
+```
+- 讀者不用自己換算
+- 部位比例 + 最大損失 = 可執行
+
+### Layer 4: 反證層（系統化認錯）
+每個劇本強制列「認錯條件」：
+```json
+{
+  "scenario": "B: 修正擴散",
+  "probability": 45,
+  "falsification": [
+    {
+      "condition": "SPY 站回 $734 (200MA) 連 2 天",
+      "finding_ids": ["F-2026-12-31-SPY-007"],
+      "action": "B 降至 20%, A 升至 40%"
+    },
+    {
+      "condition": "VIX 回落 <15 且成交量 >1.2x",
+      "finding_ids": [],
+      "action": "B 降至 25%"
+    }
+  ]
+}
+```
+- 失效條件 ≠ 觸發條件，不能混寫
+- 認錯條件出現 → 自動降機率 + 記錄
+
+### Layer 5: 時間層（帳目乾淨）
+每個 Finding 必填 `review_date`：
+```json
+{
+  "review_date": "2027-01-10",
+  "max_age_days": 14,
+  "extend_count": 0,
+  "extend_history": []
+}
+```
+- `review_date` 到期 → 強制 close 或 extend
+- extend 必須寫原因，最多 2 次
+- 第 3 次到期 → 強制 close，寫結案報告
+- 無限期拖的 Finding = 帳目不乾淨
+
 ## 付費價值推導
 
 ```

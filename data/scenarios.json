@@ -32,7 +32,14 @@
         }
       ],
       "physical_basis": "VIX 17.69 < 25 恐慌線；年末稅損賣壓到期",
-      "non_price_check": "信用利差未大幅擴大 → 支持機械賣壓假說"
+      "non_price_check": "信用利差未大幅擴大 → 支持機械賣壓假說",
+      "falsification": [
+        {
+          "condition": "SPY 跌破 $720 且量能 >1.2x",
+          "finding_ids": [],
+          "action": "年末稅損賣壓結束反彈 降至 5%"
+        }
+      ]
     },
     {
       "id": "2027W01-B",
@@ -78,7 +85,14 @@
         }
       ],
       "physical_basis": "設備股 D3 確認 + MU $680.03 觸停損線 + SPY 連 4 日下跌",
-      "non_price_check": "廣度 0/21 very_weak 確認非個股事件"
+      "non_price_check": "廣度 0/21 very_weak 確認非個股事件",
+      "falsification": [
+        {
+          "condition": "SPY 站回 $730 + MU 站回 $700",
+          "finding_ids": [],
+          "action": "修正擴散至大盤 降至 25%"
+        }
+      ]
     },
     {
       "id": "2027W01-C",
@@ -113,7 +127,14 @@
         }
       ],
       "physical_basis": "稀土管制 1/10 到期 + 1 月 earnings 可能低於預期 → 下行風險",
-      "non_price_check": "DXY +1.38 強勢美元壓力"
+      "non_price_check": "DXY +1.38 強勢美元壓力",
+      "falsification": [
+        {
+          "condition": "SPY 站回 $730 + 稀土恢復出口",
+          "finding_ids": [],
+          "action": "稀土+財報雙重風險擴大 降至 5%"
+        }
+      ]
     }
   ],
   "probability_budget": {

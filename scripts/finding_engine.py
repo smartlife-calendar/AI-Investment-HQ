@@ -439,20 +439,48 @@ def create_finding(signal, attribution, contradictions, date_str, seq):
                 'label': f'{ticker} <${pullback_price} 連 2 天 → 反轉確認'
             })
     
-    # Build interpretation placeholder (Claude fills in Stage 4)
-    missing_data = []
-    if not attribution.get('supply_chain'):
-        missing_data.append(f'{ticker} 不在供應鏈資料庫')
-    if attribution['quality'] == 'price_only':
-        missing_data.append('無新聞來源')
-    
+    # ─── Layer 1: Physical quantity ───
     sc = attribution.get('supply_chain') or {}
-    physical = {}
+    physical = None
     if sc:
         pd = sc.get('player_data', {})
+        # Extract any physical quantity (capacity, contract price, etc.)
         for k, v in pd.items():
             if isinstance(v, (int, float, str)) and k not in ('source', 'last_verified'):
-                physical[k] = v
+                physical = {
+                    'metric': k,
+                    'value': v,
+                    'period': sc.get('last_verified', ''),
+                    'source': sc.get('source', ''),
+                    'url': None
+                }
+                break  # Take first physical quantity found
+    
+    # If no physical quantity, quality cannot be 'full'
+    quality = attribution['quality']
+    missing_data = []
+    if not physical:
+        missing_data.append(f'{ticker} 無物理量（產能/合約/交期）')
+        if quality == 'full':
+            quality = 'partial'  # Downgrade: no physical = not full
+    if not attribution.get('supply_chain'):
+        missing_data.append(f'{ticker} 不在供應鏈資料庫')
+    if quality == 'price_only':
+        missing_data.append('無新聞來源')
+    
+    # ─── Layer 5: Time layer — review date ───
+    try:
+        created = datetime.strptime(date_str, '%Y-%m-%d')
+        # Review in 7 trading days (~10 calendar days)
+        review_date = (created + timedelta(days=10)).strftime('%Y-%m-%d')
+    except ValueError:
+        review_date = date_str
+    
+    # ─── Build direction ───
+    chg = signal.get('change_pct') or 0
+    direction = signal.get('direction')
+    if not direction:
+        direction = 'short' if chg < 0 else 'long' if chg > 0 else 'neutral'
     
     return {
         'id': make_finding_id(date_str, ticker, seq),
@@ -467,15 +495,17 @@ def create_finding(signal, attribution, contradictions, date_str, seq):
             'close': signal.get('close'),
             'vol_ratio': signal.get('vol_ratio'),
             'vol_note': signal.get('vol_note'),
-            'direction': signal.get('direction')
+            'direction': direction
         },
         
+        # Layer 1: Physical quantity (mandatory field)
+        'physical': physical,  # None = price_only downgrade
+        
         'attribution': {
-            'quality': attribution['quality'],
+            'quality': quality,
             'news': attribution.get('news', []),
             'supply_chain': {
                 'sector': sc.get('sector'),
-                'physical_quantities': physical,
                 'source': sc.get('source', ''),
                 'last_verified': sc.get('last_verified', '')
             } if sc else None,
@@ -489,7 +519,20 @@ def create_finding(signal, attribution, contradictions, date_str, seq):
         'interpretation': {
             'our_view': None,  # Claude fills in Stage 4
             'confidence': None,
+            'confidence_pct': None,  # Layer 2: numeric for calibration
             'missing_data': missing_data
+        },
+        
+        # Layer 3: Position sizing (template, Claude/user fills)
+        'position': {
+            'action': None,  # stop_loss / add / reduce / hold
+            'finding_id': make_finding_id(date_str, ticker, seq),
+            'ticker': ticker,
+            'trigger_price': signal.get('close'),
+            'position_pct': None,  # % of portfolio
+            'max_loss_pct': None,  # max drawdown %
+            'max_loss_usd': None,  # max loss in $
+            'note': None
         },
         
         'action': {
@@ -500,17 +543,28 @@ def create_finding(signal, attribution, contradictions, date_str, seq):
         
         'lifecycle': {
             'close_conditions': close_conditions,
-            'next_check': date_str,  # will be set to next trading day
+            # Layer 5: Time layer
+            'review_date': review_date,
             'max_age_days': MAX_FINDING_AGE_DAYS,
+            'extend_count': 0,
+            'extend_history': [],
             'evidence_trail': [
                 {
                     'date': date_str,
                     'event': 'created',
                     'price': signal.get('close'),
-                    'note': f'{ticker} {signal.get("change_pct", 0):+.2f}% → {signal.get("type")}'
+                    'note': f'{ticker} {chg:+.2f}% → {signal.get("type")}'
                 }
             ]
-        }
+        },
+        
+        # Layer 4: Falsification (per-finding, scenarios aggregate these)
+        'falsification': {
+            'conditions': close_conditions,  # reuse close conditions as falsification
+            'note': None  # Human-written: "什麼證據出現就認錯"
+        },
+        
+        'close_report': None  # Layer 2+4: filled on close
     }
 
 
@@ -673,7 +727,49 @@ def update_existing_findings(findings_db, snapshot):
                     transition_state(finding, 'open', date_str, 
                                    f'條件未持續，回到 open')
         
-        # 3. Check expiry
+        # 3. Check review_date (Layer 5: Time)
+        review_date = finding.get('lifecycle', {}).get('review_date', '')
+        extend_count = finding.get('lifecycle', {}).get('extend_count', 0)
+        
+        if review_date and date_str >= review_date and finding['status'] in ('open', 'watching'):
+            if extend_count >= 2:
+                # 3rd time → forced close
+                old = finding['status']
+                transition_state(finding, 'expired', date_str,
+                               f'review_date 到期第 {extend_count + 1} 次，強制結案')
+                finding['lifecycle']['closed_date'] = date_str
+                finding['close_report'] = make_close_report(
+                    finding, date_str, f'review_date 到期 {extend_count + 1} 次，強制結案')
+                transitions.append({
+                    'id': finding['id'], 'ticker': ticker,
+                    'from': old, 'to': 'expired',
+                    'note': f'review_date 到期（第 {extend_count + 1} 次），強制結案',
+                    'close_report': finding['close_report']
+                })
+            else:
+                # Auto-extend by 7 days, record
+                new_review = (datetime.strptime(review_date, '%Y-%m-%d') + timedelta(days=7)).strftime('%Y-%m-%d')
+                finding['lifecycle']['review_date'] = new_review
+                finding['lifecycle']['extend_count'] = extend_count + 1
+                finding['lifecycle'].setdefault('extend_history', []).append({
+                    'date': date_str,
+                    'old_review': review_date,
+                    'new_review': new_review,
+                    'reason': f'自動展延（第 {extend_count + 1} 次），待人工確認'
+                })
+                finding['lifecycle']['evidence_trail'].append({
+                    'date': date_str,
+                    'event': f'extend:{extend_count + 1}',
+                    'note': f'review_date {review_date}→{new_review}'
+                })
+                transitions.append({
+                    'id': finding['id'], 'ticker': ticker,
+                    'from': finding['status'], 'to': finding['status'],
+                    'note': f'review 展延 → {new_review}（第 {extend_count + 1} 次）',
+                    'price': current_price
+                })
+        
+        # 4. Check max age expiry (hard limit)
         age = days_between(finding['created_at'], date_str)
         if age > finding['lifecycle']['max_age_days'] and finding['status'] in ('open', 'watching'):
             old = finding['status']
@@ -702,16 +798,53 @@ def update_existing_findings(findings_db, snapshot):
     # 5. Store transitions for settlement rendering
     findings_db['last_transitions'] = transitions
     
-    # 6. Update cumulative stats
+    # 6. Update cumulative stats + calibration (Layer 2)
     archive = findings_db.get('archive', [])
     with_report = [f for f in archive if f.get('close_report')]
     hits = sum(1 for f in with_report if f['close_report'].get('hit'))
-    findings_db.setdefault('stats', {})['hit_rate'] = {
-        'total_closed': len(with_report),
-        'hits': hits,
-        'rate': round(hits / len(with_report) * 100, 1) if with_report else None,
-        'last_updated': date_str
-    }
+    
+    # Calibration buckets: group by confidence_pct
+    buckets = {'0-20': [0, 0], '20-40': [0, 0], '40-60': [0, 0], 
+               '60-80': [0, 0], '80-100': [0, 0]}
+    for f in with_report:
+        conf = f.get('interpretation', {}).get('confidence_pct')
+        if conf is None:
+            continue
+        if conf < 20: bucket = '0-20'
+        elif conf < 40: bucket = '20-40'
+        elif conf < 60: bucket = '40-60'
+        elif conf < 80: bucket = '60-80'
+        else: bucket = '80-100'
+        buckets[bucket][0] += 1  # predicted
+        if f['close_report'].get('hit'):
+            buckets[bucket][1] += 1  # actual hit
+    
+    calibration = {}
+    for k, (predicted, actual) in buckets.items():
+        calibration[k] = {
+            'predicted': predicted,
+            'actual_hit': actual,
+            'rate': round(actual / predicted * 100, 1) if predicted > 0 else None
+        }
+    
+    # Physical quantity coverage
+    active_with_physical = sum(1 for f in findings_db['active'] if f.get('physical'))
+    total_active = len(findings_db['active'])
+    
+    findings_db.setdefault('stats', {}).update({
+        'hit_rate': {
+            'total_closed': len(with_report),
+            'hits': hits,
+            'rate': round(hits / len(with_report) * 100, 1) if with_report else None,
+            'last_updated': date_str
+        },
+        'calibration': calibration,
+        'physical_coverage': {
+            'with_physical': active_with_physical,
+            'total': total_active,
+            'rate': round(active_with_physical / total_active * 100, 1) if total_active > 0 else None
+        }
+    })
     
     return findings_db
 
