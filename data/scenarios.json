@@ -1,0 +1,129 @@
+{
+  "active_date": "2027-01-01",
+  "source_article": "2027-01-01-pulse.html",
+  "active": [
+    {
+      "id": "2027W01-A",
+      "label": "年末稅損賣壓結束反彈",
+      "probability": 20,
+      "prev_probability": 15,
+      "created_date": "2027-01-01",
+      "settlement_rules": [
+        {
+          "metric": "spy_close",
+          "op": ">",
+          "value": 734,
+          "consecutive_days": 2,
+          "consecutive_count": 0,
+          "result": "upgrade",
+          "target_prob": 40,
+          "label": "SPY 連 2 天收在 $734+ (200MA 上方)"
+        },
+        {
+          "metric": "spy_down_with_volume",
+          "op": "true",
+          "conditions": {
+            "spy_close_below": 720,
+            "vol_ratio_above": 1.2
+          },
+          "result": "downgrade",
+          "target_prob": 5,
+          "label": "SPY 跌破 $720 且量能 >1.2x"
+        }
+      ],
+      "physical_basis": "VIX 17.69 < 25 恐慌線；年末稅損賣壓到期",
+      "non_price_check": "信用利差未大幅擴大 → 支持機械賣壓假說"
+    },
+    {
+      "id": "2027W01-B",
+      "label": "修正擴散至大盤",
+      "probability": 45,
+      "prev_probability": 40,
+      "created_date": "2027-01-01",
+      "settlement_rules": [
+        {
+          "metric": "spy_close",
+          "op": "<",
+          "value": 715,
+          "result": "upgrade",
+          "target_prob": 60,
+          "label": "SPY 跌破 $715"
+        },
+        {
+          "metric": "vix_close",
+          "op": ">",
+          "value": 20,
+          "result": "upgrade",
+          "target_prob": 55,
+          "label": "VIX 突破 20"
+        },
+        {
+          "metric": "mu_close",
+          "op": "<",
+          "value": 680,
+          "result": "upgrade",
+          "target_prob": 55,
+          "label": "MU 跌破 $680 停損線"
+        },
+        {
+          "metric": "spy_close",
+          "op": ">",
+          "value": 730,
+          "conditions": {
+            "mu_close_above": 700
+          },
+          "result": "downgrade",
+          "target_prob": 25,
+          "label": "SPY 站回 $730 + MU 站回 $700"
+        }
+      ],
+      "physical_basis": "設備股 D3 確認 + MU $680.03 觸停損線 + SPY 連 4 日下跌",
+      "non_price_check": "廣度 0/21 very_weak 確認非個股事件"
+    },
+    {
+      "id": "2027W01-C",
+      "label": "1 月效應反轉",
+      "probability": 20,
+      "prev_probability": 20,
+      "created_date": "2027-01-01",
+      "settlement_rules": [
+        {
+          "metric": "vix_close",
+          "op": ">",
+          "value": 22,
+          "result": "upgrade",
+          "target_prob": 35,
+          "label": "VIX 突破 22"
+        },
+        {
+          "metric": "spy_close",
+          "op": "<",
+          "value": 700,
+          "result": "upgrade",
+          "target_prob": 40,
+          "label": "SPY 跌破 $700"
+        },
+        {
+          "metric": "spy_close",
+          "op": ">",
+          "value": 730,
+          "result": "downgrade",
+          "target_prob": 5,
+          "label": "SPY 站回 $730 + 稀土恢復出口"
+        }
+      ],
+      "physical_basis": "稀土管制 1/10 到期 + 1 月 earnings 前可能搶先定價",
+      "non_price_check": "DXY +1.38 強勢美元壓力"
+    }
+  ],
+  "probability_budget": {
+    "allocated": 85,
+    "unallocated": 15,
+    "unallocated_reason": "地緣事件、突發政策"
+  },
+  "meta": {
+    "version": "v2",
+    "engine": "scenario_engine.py",
+    "rules": "純規則結算，不用 Claude"
+  }
+}

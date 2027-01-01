@@ -1,0 +1,59 @@
+{
+  "history": [
+    {
+      "id": "2026W52-A",
+      "label": "板塊輪動 1 月回歸",
+      "initial_prob": 50,
+      "final_prob": 15,
+      "outcome": "failed",
+      "outcome_date": "2026-12-31",
+      "settled_by": "SPY 破 200MA ($734.29)，跌至 $723.41",
+      "days_to_settle": 3,
+      "source_article": "2026-12-30-pulse.html"
+    },
+    {
+      "id": "2026W52-B",
+      "label": "記憶體帶動半導體修正",
+      "initial_prob": 30,
+      "final_prob": 40,
+      "outcome": "partial",
+      "outcome_date": "2026-12-31",
+      "settled_by": "MU 破 $700 ($698.22 12/30)，觸及 $680 停損線 ($680.03 12/31)",
+      "days_to_settle": 3,
+      "source_article": "2026-12-30-pulse.html"
+    },
+    {
+      "id": "2026W52-C",
+      "label": "全面降溫確認",
+      "initial_prob": 25,
+      "final_prob": 45,
+      "outcome": "triggered",
+      "outcome_date": "2026-12-31",
+      "settled_by": "設備股 D3 確認 (LRCX -2.0%, ASML -1.0%, AMAT -1.7%) + VIX 17.69 > 17",
+      "days_to_settle": 2,
+      "source_article": "2026-12-30-pulse.html"
+    }
+  ],
+  "calibration": {
+    "total_settled": 3,
+    "outcomes": {
+      "failed": 1,
+      "partial": 1,
+      "triggered": 1
+    },
+    "high_prob_hit_rate": null,
+    "mid_prob_hit_rate": null,
+    "low_prob_hit_rate": null,
+    "last_calibration_date": "2027-01-01",
+    "note": "需累積 30+ 個已結算劇本才有統計意義。目前 3 個劇本中: A(50%初始)失效、B(30%初始)部分觸發、C(25%初始)全觸發。"
+  },
+  "calibration_rules": {
+    "high_prob": ">= 50%",
+    "mid_prob": "25-49%",
+    "low_prob": "< 25%",
+    "ideal_high_hit_rate": "50-70%",
+    "ideal_mid_hit_rate": "25-49%",
+    "ideal_low_hit_rate": "< 25%",
+    "recalibration_trigger": "任一區間偏離理想值 >15pp"
+  }
+}

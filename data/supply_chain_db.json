@@ -1,0 +1,154 @@
+{
+  "last_updated": "2027-01-01",
+  "update_schedule": "財報季後手動更新，每月 TrendForce 報告後更新合約價",
+  "rules": {
+    "every_number_needs": ["value", "source", "last_verified"],
+    "null_means": "文章中標「⚠️ 待查」",
+    "estimate_means": "文章中標「推估: [方法]，誤差 ±X%」"
+  },
+  "sectors": {
+    "memory": {
+      "market_data": {
+        "global_dram_capacity_kwpm": 1500,
+        "global_nand_capacity_kwpm": 800,
+        "source": "TrendForce 2026/12",
+        "last_verified": "2026-12-15"
+      },
+      "players": {
+        "MU": {
+          "revenue_quarterly_bn": 63.6,
+          "revenue_growth_yoy_pct": 366,
+          "revenue_breakdown_pct": {"DRAM": 65, "HBM": 25, "NAND": 10},
+          "hbm_market_share_pct": 25,
+          "gross_margin_pct": 84.6,
+          "forward_pe": 3.43,
+          "trailing_pe": 6.43,
+          "q2_guidance": "below expectations",
+          "source": "FY2027 Q1 earnings 12/17",
+          "last_verified": "2026-12-17"
+        },
+        "CXMT": {
+          "dram_capacity_kwpm": 120,
+          "global_dram_share_pct": 5,
+          "hbm_capable": false,
+          "pentagon_delisted": "2026-12-28",
+          "pentagon_source": "Reuters 2026-12-28",
+          "apple_procurement": {
+            "status": "unconfirmed",
+            "source": "24/7 Wall St. 2026-12-29",
+            "note": "單一來源未經Apple確認"
+          },
+          "source": "TrendForce 2026/12 + Reuters 2026-12-28",
+          "last_verified": "2026-12-28"
+        },
+        "SK_Hynix": {
+          "hbm_market_share_pct": 50,
+          "source": "TrendForce 2026/12 estimate",
+          "last_verified": "2026-12-15"
+        },
+        "Samsung": {
+          "hbm_market_share_pct": 25,
+          "source": "TrendForce 2026/12 estimate",
+          "last_verified": "2026-12-15"
+        }
+      },
+      "contract_prices": {
+        "ddr5_8gb": {
+          "price_usd": 2.85,
+          "trend": "flat",
+          "q1_forecast": "decline expected",
+          "source": "TrendForce 2026/12"
+        },
+        "hbm3e_8hi": {
+          "price_usd": null,
+          "trend": "firm",
+          "note": "合約價未公開",
+          "estimate": {
+            "method": "封裝成本(CoWoS) + 良率(~60%) + margin推估",
+            "range_usd": "15-20/unit",
+            "confidence": "low"
+          }
+        },
+        "nand_512gb": {
+          "price_usd": null,
+          "trend": "declining",
+          "source": "TrendForce Q1 forecast: consumer NAND oversupply"
+        }
+      }
+    },
+    "equipment": {
+      "wfe_forecast": {
+        "2027_bn": 105,
+        "2027_yoy_pct": 5,
+        "2028_bn": 110,
+        "2028_yoy_pct": 5,
+        "source": "SEMI Nov 2026",
+        "last_verified": "2026-11-15"
+      },
+      "players": {
+        "ASML": {
+          "backlog_bn": 39,
+          "backlog_book_to_bill": null,
+          "euv_demand": "strong",
+          "source": "Q3 2026 earnings 2026-10-16",
+          "last_verified": "2026-10-16"
+        },
+        "LRCX": {
+          "backlog_bn": null,
+          "wfe_share_pct": null,
+          "source": "需補 — Q4 earnings ~1月下旬",
+          "last_verified": null
+        },
+        "AMAT": {
+          "backlog_bn": null,
+          "wfe_share_pct": null,
+          "source": "需補 — Q1 FY27 earnings ~2月中",
+          "last_verified": null
+        }
+      }
+    },
+    "ai_infra": {
+      "capex_tracker": {
+        "last_updated": "2027-01-01",
+        "total_q4_guided_bn": 55.3,
+        "trend": "acceleration",
+        "hyperscalers": {
+          "MSFT": {
+            "latest_quarter": "FY27-Q1",
+            "guided_capex_bn": 15.8,
+            "actual_capex_bn": null,
+            "earnings_date": "2027-01-28",
+            "vs_prev_qoq": "+12%",
+            "commentary": "Azure capacity constrained",
+            "source": "FY26 Q4 call"
+          },
+          "GOOGL": {
+            "latest_quarter": "CY26-Q4",
+            "guided_capex_bn": 13.0,
+            "actual_capex_bn": null,
+            "earnings_date": "2027-02-04",
+            "commentary": "AI infra investment sustained",
+            "source": "CY26 Q3 call"
+          },
+          "META": {
+            "latest_quarter": "CY26-Q4",
+            "guided_capex_bn": 10.5,
+            "actual_capex_bn": null,
+            "earnings_date": "2027-01-29",
+            "vs_prev_qoq": "+8%",
+            "source": "CY26 Q3 call"
+          },
+          "AMZN": {
+            "latest_quarter": "CY26-Q4",
+            "guided_capex_bn": 16.0,
+            "actual_capex_bn": null,
+            "earnings_date": "2027-02-06",
+            "source": "CY26 Q3 call"
+          }
+        },
+        "consensus_risk": "revenue growth不足以支撐capex增速 → 4:1槓桿比",
+        "next_update_trigger": "2027-01-28 MSFT earnings"
+      }
+    }
+  }
+}
