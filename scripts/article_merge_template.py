@@ -294,15 +294,112 @@ def render_new_findings_section(findings):
     return html
 
 
+def render_opener(claude_judgment, scenarios, snapshot):
+    """三行開頭：結論、門檻、結算。新讀者三行決定去留。"""
+    conclusion = claude_judgment.get('one_liner', '') if claude_judgment else ''
+    
+    # Tomorrow's threshold — most critical from highest-probability scenario
+    threshold = ''
+    sorted_sc = sorted(
+        (scenarios.get('active', scenarios.get('scenarios', []))),
+        key=lambda s: s.get('probability', 0),
+        reverse=True
+    )
+    if sorted_sc:
+        top = sorted_sc[0]
+        rules = top.get('settlement_rules', [])
+        # Pick the first upgrade rule as the key threshold
+        for rule in rules:
+            if rule.get('result') == 'upgrade':
+                threshold = rule.get('label', '')
+                break
+        if not threshold and rules:
+            threshold = rules[0].get('label', '')
+    
+    # Settlement record
+    stats = {}
+    try:
+        fdb = load_json(os.path.join(DATA_DIR, 'findings_db.json'), {})
+        stats = fdb.get('stats', {}).get('hit_rate', {})
+    except:
+        pass
+    
+    total = stats.get('total_closed', 0)
+    hits = stats.get('hits', 0)
+    rate = stats.get('rate')
+    
+    if total > 0:
+        settlement_line = f'結算紀錄：{hits}/{total} 命中'
+        if total < 30:
+            settlement_line += f'（小樣本，累積中）'
+        if rate is not None:
+            settlement_line += f' = {rate}%'
+    else:
+        settlement_line = '結算紀錄：累積中（2027-01-01 起追蹤）'
+    
+    if not conclusion and not threshold:
+        return ''
+    
+    html = '<div style="background:#f0f9ff;border-left:4px solid #0284c7;padding:12px 16px;margin:10px 0 16px;border-radius:0 8px 8px 0">\n'
+    if conclusion:
+        html += f'<p style="margin:0 0 4px;font-size:14px;font-weight:700;color:#0c4a6e">{conclusion}</p>\n'
+    if threshold:
+        html += f'<p style="margin:0 0 4px;font-size:12px;color:#0369a1">📌 明天看：{threshold}</p>\n'
+    html += f'<p style="margin:0;font-size:11px;color:#64748b">📊 {settlement_line}</p>\n'
+    html += '</div>\n'
+    return html
+
+
+def render_trust_bar(findings_db):
+    """固定信任欄：結算次數、命中率、校準、訂閱連結。每篇結尾，位置不變。"""
+    stats = findings_db.get('stats', {}).get('hit_rate', {})
+    total = stats.get('total_closed', 0)
+    hits = stats.get('hits', 0)
+    rate = stats.get('rate')
+    
+    active = len(findings_db.get('active', []))
+    archive = len(findings_db.get('archive', []))
+    
+    html = '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:14px 18px;margin:20px 0">\n'
+    html += '<p style="margin:0 0 6px;font-size:13px;font-weight:700;color:#334155">📊 StockIQ 追蹤紀錄</p>\n'
+    
+    html += '<div style="display:flex;gap:20px;flex-wrap:wrap;font-size:12px;color:#475569">\n'
+    html += f'<span>追蹤中: {active} findings</span>\n'
+    html += f'<span>已結案: {archive}</span>\n'
+    
+    if total > 0:
+        sample_note = '（小樣本）' if total < 30 else ''
+        html += f'<span>命中率: {hits}/{total}{sample_note}'
+        if rate is not None:
+            html += f' = {rate}%'
+        html += '</span>\n'
+    else:
+        html += '<span>命中率: 累積中</span>\n'
+    
+    html += '</div>\n'
+    
+    # Calibration one-liner
+    calibration = findings_db.get('stats', {}).get('calibration', {})
+    if calibration:
+        html += '<p style="margin:6px 0 0;font-size:11px;color:#64748b">校準: 數據累積中，需 ≥50 筆結案報告</p>\n'
+    else:
+        html += '<p style="margin:6px 0 0;font-size:11px;color:#64748b">校準曲線：累積中（目標 ≥50 close reports）</p>\n'
+    
+    html += '<p style="margin:4px 0 0;font-size:11px;color:#94a3b8">自 2027-01-01 起每日追蹤 ｜ 每個判斷有結案報告</p>\n'
+    html += '</div>\n'
+    return html
+
+
 def inject_v2_into_v1(v1_html, findings_db, contradictions, snapshot=None):
     """Take a v1 article and inject v2 structured components.
     
-    Injection points (5 sections from FINDING_SPEC):
-      S1: Settlement table → after <h1> title, before existing content
-      S2: Contradictions → after settlement, before story
+    Injection points:
+      S0: Three-line opener → after <h1> title, before everything
+      S1: Settlement table → after opener
+      S2: Contradictions → after settlement
       S3: New findings list → after contradictions
-      S4: Scenario probability trace → inside existing scenario section  
-      S5: SOP Finding ID links → inline in action items
+      S4: Physical quantity table → after findings list
+      Trust bar → before disclaimer (fixed position every article)
     """
     html = v1_html
     
@@ -318,15 +415,28 @@ def inject_v2_into_v1(v1_html, findings_db, contradictions, snapshot=None):
     findings_list_html = render_new_findings_section(findings)
     
     # Physical quantity table (from supply_chain_db)
+    # L1 is MANDATORY — errors in numbers should be fixed, not by deleting the table
     supply_chain_db = load_json(os.path.join(DATA_DIR, 'supply_chain_db.json'))
     physical_html = render_physical_table(supply_chain_db)
+    if not physical_html:
+        # Fallback: minimal physical table so L1 is never empty
+        physical_html = '''<div style="background:#fffbeb;border:1px solid #fcd34d;border-radius:8px;padding:12px 16px;margin:14px 0">
+<p style="font-size:13px;font-weight:700;color:#92400e;margin:0 0 6px">📐 物理量參照（非價格數據）</p>
+<p style="font-size:11px;color:#b45309">⚠️ supply_chain_db.json 無結構化數據 — 請手動補充物理量</p>
+</div>\n'''
+    
+    # S0: Three-line opener (after title, before everything)
+    scenarios = load_json(os.path.join(DATA_DIR, 'scenarios.json'), {})
+    claude_judgment = load_json(os.path.join(DATA_DIR, 'claude_judgment.json'))
+    opener_html = render_opener(claude_judgment, scenarios, snapshot)
     
     # Find the story section
     story_marker = '<h3>今天的故事</h3>'
     
-    # Insert Section 1 (settlement) + Section 2 (contradictions) + Section 3 (findings list)
-    # before the story, after the existing v1 settlement
+    # Insert opener + S1-S3 before the story
     combined_insert = ''
+    if opener_html:
+        combined_insert += opener_html
     if settlement_html:
         combined_insert += settlement_html
     if contra_html:
@@ -356,19 +466,21 @@ def inject_v2_into_v1(v1_html, findings_db, contradictions, snapshot=None):
     
     # Finding IDs are shown in the Finding list section (S3) — no inline injection
     
-    # 4. Add pipeline transparency badge before disclaimer
+    # Trust bar + pipeline badge before disclaimer
     disclaimer_marker = '<div class="disclaimer">'
     if disclaimer_marker in html:
-        # Count rendered findings (exclude MARKET, SPY sma200, broad_decline)
+        # Trust bar (fixed position every article)
+        trust_html = render_trust_bar(findings_db)
+        
+        # Pipeline badge
         rendered = sum(1 for f in findings 
                       if f['signal']['ticker'] not in ('MARKET',)
                       and f['signal']['type'] not in ('broad_decline', 'sma200_breach'))
-        full_partial = sum(1 for f in findings if f['attribution']['quality'] in ('full', 'partial'))
         
         badge = f"""<div class="pipeline-badge" style="background:#f0fdf4;border:1px solid #86efac;border-radius:8px;padding:8px 12px;font-size:11px;color:#166534;margin:20px 0;text-align:center">
 🤖 Pipeline v2 結構化追蹤 ｜ 個股 Findings: {rendered} ｜ 矛盾: {len(contradictions)} ｜ 全部追蹤: {len(findings)} 檔
 </div>\n"""
-        html = html.replace(disclaimer_marker, badge + disclaimer_marker)
+        html = html.replace(disclaimer_marker, trust_html + badge + disclaimer_marker)
     
     return html
 
