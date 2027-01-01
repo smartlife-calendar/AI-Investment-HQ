@@ -160,6 +160,82 @@ def render_heatmap(findings, snapshot=None):
 # Inject v2 components into v1 HTML
 # ═══════════════════════════════════════
 
+def render_physical_table(supply_chain_db):
+    """Render physical quantity reference table from supply_chain_db."""
+    if not supply_chain_db or not supply_chain_db.get('sectors'):
+        return ''
+    
+    rows = []
+    
+    # Extract from memory sector
+    mem = supply_chain_db.get('sectors', {}).get('memory', {})
+    if isinstance(mem, dict):
+        md = mem.get('market_data', {})
+        if md.get('global_dram_capacity_kwpm'):
+            rows.append(('DRAM 全球月產能', f'{md["global_dram_capacity_kwpm"]:,}K wpm',
+                        md.get('source', ''), md.get('last_verified', '')))
+        
+        players = mem.get('players', {})
+        if isinstance(players, dict):
+            cxmt = players.get('CXMT', {})
+            if isinstance(cxmt, dict) and cxmt.get('dram_capacity_kwpm'):
+                cap = cxmt['dram_capacity_kwpm']
+                share = cxmt.get('global_dram_share_pct')
+                if not share and md.get('global_dram_capacity_kwpm'):
+                    share = round(cap / md['global_dram_capacity_kwpm'] * 100, 0)
+                val = f'{cap}K wpm'
+                if share:
+                    val += f' (全球 {int(share)}%)'
+                rows.append(('CXMT 月產能', val, cxmt.get('source', ''), cxmt.get('last_verified', '')))
+            
+            mu = players.get('MU', {})
+            if isinstance(mu, dict):
+                if mu.get('hbm_market_share_pct'):
+                    rows.append(('MU HBM 市佔', f'{mu["hbm_market_share_pct"]}%',
+                                mu.get('source', ''), mu.get('last_verified', '')))
+                if mu.get('revenue_quarterly_bn'):
+                    rows.append(('MU 季營收', f'${mu["revenue_quarterly_bn"]}B',
+                                mu.get('source', ''), mu.get('last_verified', '')))
+                if mu.get('gross_margin_pct'):
+                    rows.append(('MU 毛利率', f'{mu["gross_margin_pct"]}%',
+                                mu.get('source', ''), mu.get('last_verified', '')))
+        
+        # Contract prices
+        cp = mem.get('contract_prices', {})
+        if isinstance(cp, dict):
+            ddr5 = cp.get('ddr5_8gb', {})
+            if isinstance(ddr5, dict) and ddr5.get('price_usd'):
+                rows.append(('DDR5 8Gb 合約價', f'${ddr5["price_usd"]} ({ddr5.get("trend","?")})',
+                            ddr5.get('source', ''), ''))
+            hbm = cp.get('hbm3e_8hi', {})
+            if isinstance(hbm, dict):
+                est = hbm.get('estimate', {})
+                if est.get('range_usd'):
+                    rows.append(('HBM3e 合約價', f'<em>${est["range_usd"]}</em> (推估)',
+                                '封裝+良率推算', f'⚠️ {est.get("confidence","low")}信心'))
+    
+    if not rows:
+        return ''
+    
+    html = '<div style="background:#fffbeb;border:1px solid #fcd34d;border-radius:8px;padding:12px 16px;margin:14px 0">\n'
+    html += '<p style="font-size:13px;font-weight:700;color:#92400e;margin:0 0 6px">📐 物理量參照（非價格數據）</p>\n'
+    html += '<table style="width:100%;border-collapse:collapse;font-size:11px">\n'
+    html += '<tr style="background:#fef3c7"><th style="padding:4px 6px;text-align:left">指標</th>'
+    html += '<th style="padding:4px 6px">數值</th><th style="padding:4px 6px">來源</th>'
+    html += '<th style="padding:4px 6px">驗證日</th></tr>\n'
+    
+    for metric, value, source, verified in rows:
+        html += f'<tr><td style="padding:4px 6px;border-top:1px solid #fcd34d">{metric}</td>'
+        html += f'<td style="padding:4px 6px;border-top:1px solid #fcd34d;text-align:center">{value}</td>'
+        html += f'<td style="padding:4px 6px;border-top:1px solid #fcd34d">{source}</td>'
+        html += f'<td style="padding:4px 6px;border-top:1px solid #fcd34d">{verified}</td></tr>\n'
+    
+    html += '</table>\n'
+    html += '<p style="font-size:10px;color:#b45309;margin:6px 0 0">⚠️ <em>斜體</em>為推估值。</p>\n'
+    html += '</div>\n'
+    return html
+
+
 def render_new_findings_section(findings):
     """Section 3: New Finding list with ID, threshold, invalidation, sources."""
     stock_findings = [f for f in findings
@@ -241,6 +317,10 @@ def inject_v2_into_v1(v1_html, findings_db, contradictions, snapshot=None):
     # Section 3: New findings list
     findings_list_html = render_new_findings_section(findings)
     
+    # Physical quantity table (from supply_chain_db)
+    supply_chain_db = load_json(os.path.join(DATA_DIR, 'supply_chain_db.json'))
+    physical_html = render_physical_table(supply_chain_db)
+    
     # Find the story section
     story_marker = '<h3>今天的故事</h3>'
     
@@ -253,6 +333,8 @@ def inject_v2_into_v1(v1_html, findings_db, contradictions, snapshot=None):
         combined_insert += contra_html
     if findings_list_html:
         combined_insert += findings_list_html
+    if physical_html:
+        combined_insert += physical_html
     
     if story_marker in html and combined_insert:
         html = html.replace(story_marker, combined_insert + story_marker)
@@ -272,11 +354,7 @@ def inject_v2_into_v1(v1_html, findings_db, contradictions, snapshot=None):
                     insert_pos = div_end + len('</div>')
                     html = html[:insert_pos] + '\n' + heatmap + html[insert_pos:]
     
-    # Finding IDs are shown in the Finding list section (S3) — no inline injection needed
-    # This avoids duplication and SVG/table corruption
-    
-    # Count rendered findings for badge
-    insertions = []  # empty — no inline tags
+    # Finding IDs are shown in the Finding list section (S3) — no inline injection
     
     # 4. Add pipeline transparency badge before disclaimer
     disclaimer_marker = '<div class="disclaimer">'
@@ -287,9 +365,8 @@ def inject_v2_into_v1(v1_html, findings_db, contradictions, snapshot=None):
                       and f['signal']['type'] not in ('broad_decline', 'sma200_breach'))
         full_partial = sum(1 for f in findings if f['attribution']['quality'] in ('full', 'partial'))
         
-        tagged = len(insertions)
         badge = f"""<div class="pipeline-badge" style="background:#f0fdf4;border:1px solid #86efac;border-radius:8px;padding:8px 12px;font-size:11px;color:#166534;margin:20px 0;text-align:center">
-🤖 Pipeline v2 結構化追蹤 ｜ 文中標記: {tagged} findings ｜ 矛盾: {len(contradictions)} ｜ 全部追蹤: {rendered} 檔（含熱力圖）
+🤖 Pipeline v2 結構化追蹤 ｜ 個股 Findings: {rendered} ｜ 矛盾: {len(contradictions)} ｜ 全部追蹤: {len(findings)} 檔
 </div>\n"""
         html = html.replace(disclaimer_marker, badge + disclaimer_marker)
     
