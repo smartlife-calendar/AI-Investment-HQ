@@ -108,6 +108,8 @@ def detect_signals(snapshot, scenarios=None):
                 'close': spy.get('close'),
                 'sma200': spy.get('sma200'),
                 'vs_sma200_pct': vs_200,
+                'change_pct': spy.get('change_pct', 0),
+                'vol_ratio': spy.get('vol_ratio'),
                 'direction': 'below'
             })
     

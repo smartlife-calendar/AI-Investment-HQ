@@ -810,6 +810,79 @@ class ArticleQA:
             self._pass('標題重複', '(跳過)')
     
     # ========================================
+    # v2 Merge Validation (4 hard error checks)
+    # ========================================
+    
+    def check_vix_calculation(self):
+        """#QA-V2-01: VIX 漲幅口徑必須統一。
+        如果頁首寫 VIX +X%，內文也寫 VIX 漲幅，兩者必須一致。
+        日漲跌 vs 多日漲跌必須標明期間。"""
+        import re
+        # Only match VIX followed closely by a percentage (within 30 chars, no other tickers)
+        vix_pcts = re.findall(r'VIX\s+\d+\.?\d*[^%]{0,10}([+-]\d+\.?\d*)%', self.html)
+        if len(vix_pcts) >= 2:
+            values = [float(v) for v in vix_pcts]
+            # Check if there are contradicting values (different by >2pp)
+            for i in range(len(values)):
+                for j in range(i+1, len(values)):
+                    if abs(values[i] - values[j]) > 2.0:
+                        self._fail('VIX口徑不一致', f'VIX 漲幅出現 {values[i]}% 和 {values[j]}%，差異 >{abs(values[i]-values[j]):.1f}pp', deduct=15, suggestion='統一為日漲跌或週漲跌，並標明期間（日/週）')
+                        return
+        self._pass('VIX口徑', 'VIX 漲幅一致')
+    
+    def check_finding_count_match(self):
+        """#QA-V2-02: Findings 宣稱數量必須跟內文列出的數量一致。"""
+        import re
+        # Look for "Findings: N" in pipeline badge
+        badge_match = re.search(r'Findings:\s*(\d+)', self.html)
+        if badge_match:
+            claimed = int(badge_match.group(1))
+            # Count actual finding sections (F-YYYY-MM-DD-TICKER-NNN)
+            actual_ids = re.findall(r'F-\d{4}-\d{2}-\d{2}-\w+-\d{3}', self.html)
+            unique_ids = len(set(actual_ids))
+            if unique_ids > 0 and abs(claimed - unique_ids) > 0:
+                self._fail('Finding數量不符', f'Pipeline badge 宣稱 {claimed} findings，內文只列 {unique_ids} 個', deduct=10, suggestion='移除 MARKET 等非個股 finding，或修正 badge 數字')
+                return
+        self._pass('Finding數量', '數量一致')
+    
+    def check_zero_values(self):
+        """#QA-V2-03: 不能出現 +0.0% 量比 0.00x 這種缺失值偽裝成數據。"""
+        import re
+        # Check for suspicious zero patterns
+        zero_patterns = [
+            (r'[A-Z]{2,5}\s+\+0\.0%\s+→\s+\$\d', 'ticker +0.0% 缺漲跌數據'),
+            (r'量比:\s*0\.00x', '量比 0.00x 缺成交量數據'),
+            (r'\$0\.00[^0-9]', '價格 $0.00 缺收盤價'),
+        ]
+        for pattern, msg in zero_patterns:
+            if re.search(pattern, self.html):
+                self._fail('零值偽裝', f'偵測到 {msg} — 缺失值應攔截不應顯示', deduct=15, suggestion='signal type 非 price_move 時不顯示漲跌%和量比')
+                return
+        self._pass('零值檢查', '無缺失值偽裝')
+    
+    def check_scenario_direction(self):
+        """#QA-V2-04: 劇本名稱方向必須跟門檻條件一致。
+        例：「反彈」劇本的升級門檻應該是偏多條件，不是偏空。"""
+        import re
+        # Find scenario boxes — check that bullish scenarios have at least one upward threshold
+        scenarios = re.findall(r'(反彈|回升|多頭|牛市).*?門檻[：:](.*?)(?:</p>|$)', self.html, re.DOTALL)
+        for label, threshold in scenarios:
+            has_up = '站回' in threshold or '收在' in threshold or '突破' in threshold
+            if not has_up:
+                self._fail('劇本方向矛盾', f'「{label}」劇本缺少向上門檻（{threshold[:40]}）', deduct=10, suggestion='反彈劇本的升級門檻應包含向上條件')
+                return
+        
+        # Check that bearish scenarios have at least one downward threshold
+        scenarios_bear = re.findall(r'(修正|下跌|空頭|熊市).*?門檻[：:](.*?)(?:</p>|$)', self.html, re.DOTALL)
+        for label, threshold in scenarios_bear:
+            has_down = '跌破' in threshold or '突破' in threshold  # VIX 突破 is bearish
+            if not has_down:
+                self._fail('劇本方向矛盾', f'「{label}」劇本缺少向下門檻（{threshold[:40]}）', deduct=10, suggestion='修正劇本的升級門檻應包含向下條件')
+                return
+        
+        self._pass('劇本方向', '名稱與門檻方向一致')
+    
+    # ========================================
     # Run all checks
     # ========================================
     def run(self):
@@ -837,6 +910,10 @@ class ArticleQA:
         self.check_confidence()
         self.check_length()
         self.check_banned_words()
+        self.check_vix_calculation()
+        self.check_finding_count_match()
+        self.check_zero_values()
+        self.check_scenario_direction()
         
         self.score = max(0, self.score)
         return self.score, self.results

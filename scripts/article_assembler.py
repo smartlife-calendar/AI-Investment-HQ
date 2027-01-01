@@ -159,7 +159,7 @@ def generate_fallback_analysis(findings, contradictions, snapshot):
     # Auto-generate title from top mover
     top_movers = sorted(
         [f for f in findings if f['signal']['ticker'] not in ('MARKET', 'VIX')],
-        key=lambda x: abs(x['signal'].get('change_pct', 0)),
+        key=lambda x: abs(x['signal'].get('change_pct') or 0),
         reverse=True
     )
     
@@ -177,7 +177,7 @@ def generate_fallback_analysis(findings, contradictions, snapshot):
         ticker = f['signal']['ticker']
         if ticker in ('MARKET',):
             continue
-        chg = f['signal'].get('change_pct', 0)
+        chg = f['signal'].get('change_pct') or 0
         if chg < -3:
             interpretations[ticker] = {"our_view": "大幅下跌，需觀察後續是否止穩", "confidence": "low"}
         elif chg < -1:
@@ -376,13 +376,23 @@ def assemble_article(analysis, findings, contradictions, snapshot, macro, scenar
     
     for f in findings:
         ticker = f['signal']['ticker']
+        # Skip non-individual-stock findings (MARKET, broad_decline, sma200_breach for SPY)
         if ticker in ('MARKET',):
+            continue
+        if f['signal']['type'] in ('broad_decline',):
+            continue
+        # For SPY sma200_breach, don't show as finding section (it's in market overview)
+        if ticker == 'SPY' and f['signal']['type'] == 'sma200_breach':
             continue
         
         chg = f['signal'].get('change_pct') or 0
         close = f['signal'].get('close') or 0
         vol = f['signal'].get('vol_ratio') or 0
         quality = f['attribution']['quality']
+        
+        # Validate: don't render if critical data missing
+        if close == 0 or (chg == 0 and f['signal']['type'] == 'price_move'):
+            continue
         
         # News
         news_html = ''
@@ -598,7 +608,7 @@ blockquote{{border-left:3px solid #6366f1;padding:10px 16px;margin:14px 0;backgr
 </div>
 
 <div class="pipeline-badge">
-🤖 Pipeline v2 自動生成 ｜ Stage 1→2→3→4→5 ｜ Findings: {len(findings)} ｜ 矛盾: {len(contradictions)} ｜ 歸因品質: {sum(1 for f in findings if f['attribution']['quality'] in ('full','partial'))}/{len(findings)}
+🤖 Pipeline v2 自動生成 ｜ Stage 1→2→3→4→5 ｜ 個股 Findings: {sum(1 for f in findings if f['signal']['ticker'] not in ('MARKET',) and f['signal']['type'] not in ('broad_decline', 'sma200_breach'))} ｜ 矛盾: {len(contradictions)} ｜ 歸因品質: {sum(1 for f in findings if f['attribution']['quality'] in ('full','partial'))}/{len(findings)}
 </div>
 
 <div class="disclaimer">
@@ -770,14 +780,21 @@ def main():
     size_kb = len(html.encode()) / 1024
     print(f'  💾 {output_path} ({size_kb:.1f}KB)')
     
-    # Update articles.json
+    # Update articles.json (flat array format for homepage JS)
     articles_path = os.path.join(BLOG_DIR, 'articles.json')
-    articles = load_json(articles_path, {'articles': []})
+    articles_raw = load_json(articles_path, [])
+    # Handle both formats: flat array or {"articles": [...]}
+    if isinstance(articles_raw, dict) and 'articles' in articles_raw:
+        articles = articles_raw['articles']
+    elif isinstance(articles_raw, list):
+        articles = articles_raw
+    else:
+        articles = []
     
-    # Remove existing entry for same date
-    articles['articles'] = [a for a in articles['articles'] if a.get('file') != f'{pub_date}-pulse.html']
+    # Remove existing entry for same file
+    articles = [a for a in articles if a.get('file') != f'{pub_date}-pulse.html']
     
-    articles['articles'].insert(0, {
+    articles.insert(0, {
         'date': pub_date,
         'title': title,
         'file': f'{pub_date}-pulse.html',
@@ -788,7 +805,7 @@ def main():
         'pipeline': 'v2'
     })
     
-    save_json(articles_path, articles)
+    save_json(articles_path, articles)  # Save as flat array
     print(f'  💾 articles.json updated')
     
     print(f'\n✅ Article published: {title}')
