@@ -28,6 +28,19 @@ VIX_SPIKE_THRESHOLD = 10.0      # VIX change >= 10%
 CONSECUTIVE_DAYS_THRESHOLD = 3   # same direction >= 3 days
 MAX_FINDING_AGE_DAYS = 14        # default max age
 
+# ─── State Machine ───
+# Allowed transitions:
+#   open → watching → triggered → closed
+#                   ↘ invalidated → closed
+#   open → expired (age > max_age_days)
+VALID_TRANSITIONS = {
+    'open': ['watching', 'triggered', 'invalidated', 'expired'],
+    'watching': ['triggered', 'invalidated', 'expired'],
+    'triggered': ['closed'],
+    'invalidated': ['closed'],
+    'expired': ['closed'],
+}
+
 # ─── Helpers ───
 
 def load_json(path, default=None):
@@ -505,10 +518,87 @@ def create_finding(signal, attribution, contradictions, date_str, seq):
 # Node 5: LIFECYCLE
 # ═══════════════════════════════════════
 
+def make_close_report(finding, date_str, condition_label):
+    """Generate the mandatory 3-line close report."""
+    ticker = finding['signal']['ticker']
+    created = finding['created_at']
+    original_price = finding['signal'].get('close')
+    original_chg = finding['signal'].get('change_pct', 0)
+    direction = finding['signal'].get('direction', 'short' if original_chg < 0 else 'long')
+    
+    # Line 1: What was predicted
+    predicted = f"{finding['id']}: {ticker} {direction}"
+    for cc in finding['lifecycle'].get('close_conditions', []):
+        if cc.get('type') == 'price_below':
+            predicted += f" 跌破 ${cc['value']}"
+            break
+        elif cc.get('type') == 'price_above':
+            predicted += f" 站回 ${cc['value']}"
+            break
+    
+    # Line 2: What actually happened
+    trail = finding['lifecycle'].get('evidence_trail', [])
+    last_price = None
+    for e in reversed(trail):
+        if e.get('price'):
+            last_price = e['price']
+            break
+    actual = f"{date_str}: {ticker} "
+    if last_price:
+        actual += f"${last_price}"
+    actual += f" ({condition_label})"
+    
+    # Line 3: Error attribution
+    age = days_between(created, date_str)
+    direction_correct = (direction == 'short' and last_price and original_price and last_price < original_price) or \
+                       (direction == 'long' and last_price and original_price and last_price > original_price)
+    
+    if direction_correct:
+        error_attr = f"方向正確，持續 {age} 天"
+    else:
+        error_attr = f"方向錯誤（預測 {direction}，實際反向），持續 {age} 天"
+    
+    mag_error = None
+    if last_price and original_price and original_price > 0:
+        mag_error = round((last_price - original_price) / original_price * 100, 2)
+    
+    return {
+        'closed_date': date_str,
+        'predicted': predicted,
+        'actual': actual,
+        'error_attribution': error_attr,
+        'hit': direction_correct,
+        'direction_correct': direction_correct,
+        'magnitude_error_pct': mag_error,
+        'age_days': age
+    }
+
+
+def transition_state(finding, new_status, date_str, note=''):
+    """Transition a finding to a new state, validating the transition."""
+    old_status = finding['status']
+    valid = VALID_TRANSITIONS.get(old_status, [])
+    if new_status not in valid:
+        return False  # Invalid transition, skip silently
+    
+    finding['status'] = new_status
+    finding['updated_at'] = date_str
+    finding['lifecycle']['evidence_trail'].append({
+        'date': date_str,
+        'event': f'state:{old_status}→{new_status}',
+        'note': note
+    })
+    return True
+
+
 def update_existing_findings(findings_db, snapshot):
-    """Update active findings with new data, check close conditions."""
+    """Update active findings with new data, check close conditions.
+    
+    State machine: open → watching → triggered → closed
+                                   ↘ invalidated → closed
+    """
     date_str = snapshot.get('date', '')
-    closed_findings = []
+    transitions = []  # Track all transitions for settlement output
     
     for finding in findings_db.get('active', []):
         ticker = finding['signal']['ticker']
@@ -536,56 +626,92 @@ def update_existing_findings(findings_db, snapshot):
             c_type = condition.get('type')
             c_value = condition.get('value')
             
-            triggered = False
+            met = False
             if c_type == 'price_above' and current_price > c_value:
-                triggered = True
+                met = True
             elif c_type == 'price_below' and current_price < c_value:
-                triggered = True
+                met = True
             
-            if triggered:
-                # Check consecutive days
-                if 'consecutive_days' in condition:
-                    condition['consecutive_count'] = condition.get('consecutive_count', 0) + 1
-                    if condition['consecutive_count'] >= condition['consecutive_days']:
-                        finding['status'] = condition['result']
-                        finding['lifecycle']['closed_date'] = date_str
-                        finding['lifecycle']['evidence_trail'].append({
-                            'date': date_str,
-                            'event': 'closed',
-                            'note': condition['label']
-                        })
-                else:
-                    finding['status'] = condition['result']
+            if met:
+                condition['consecutive_count'] = condition.get('consecutive_count', 0) + 1
+                required = condition.get('consecutive_days', 1)
+                
+                if condition['consecutive_count'] == 1 and finding['status'] == 'open':
+                    # First day meeting condition → watching
+                    transition_state(finding, 'watching', date_str,
+                                   f'{condition["label"]} (1/{required} 天)')
+                    transitions.append({
+                        'id': finding['id'], 'ticker': ticker,
+                        'from': 'open', 'to': 'watching',
+                        'note': condition['label'],
+                        'price': current_price
+                    })
+                
+                if condition['consecutive_count'] >= required:
+                    # Enough consecutive days → triggered or invalidated
+                    result = condition.get('result', 'triggered')
+                    old = finding['status']
+                    transition_state(finding, result, date_str, condition['label'])
                     finding['lifecycle']['closed_date'] = date_str
-                    finding['lifecycle']['evidence_trail'].append({
-                        'date': date_str,
-                        'event': 'closed',
-                        'note': condition['label']
+                    
+                    # Generate close report
+                    finding['close_report'] = make_close_report(
+                        finding, date_str, condition['label'])
+                    
+                    transitions.append({
+                        'id': finding['id'], 'ticker': ticker,
+                        'from': old, 'to': result,
+                        'note': condition['label'],
+                        'price': current_price,
+                        'close_report': finding['close_report']
                     })
             else:
                 # Reset consecutive count
-                if 'consecutive_days' in condition:
-                    condition['consecutive_count'] = 0
+                condition['consecutive_count'] = 0
+                # If was watching, go back to open
+                if finding['status'] == 'watching':
+                    transition_state(finding, 'open', date_str, 
+                                   f'條件未持續，回到 open')
         
         # 3. Check expiry
         age = days_between(finding['created_at'], date_str)
-        if age > finding['lifecycle']['max_age_days'] and finding['status'] == 'open':
-            finding['status'] = 'expired'
+        if age > finding['lifecycle']['max_age_days'] and finding['status'] in ('open', 'watching'):
+            old = finding['status']
+            transition_state(finding, 'expired', date_str,
+                           f'超過 {finding["lifecycle"]["max_age_days"]} 天')
             finding['lifecycle']['closed_date'] = date_str
-            finding['lifecycle']['evidence_trail'].append({
-                'date': date_str,
-                'event': 'expired',
-                'note': f'超過 {finding["lifecycle"]["max_age_days"]} 天未結算'
+            finding['close_report'] = make_close_report(
+                finding, date_str, f'超過 {finding["lifecycle"]["max_age_days"]} 天未結算')
+            transitions.append({
+                'id': finding['id'], 'ticker': ticker,
+                'from': old, 'to': 'expired',
+                'note': f'超過 {finding["lifecycle"]["max_age_days"]} 天',
+                'close_report': finding['close_report']
             })
     
-    # 4. Move closed to archive
-    still_open = []
+    # 4. Move closed/triggered/invalidated/expired to archive
+    terminal = ('triggered', 'invalidated', 'expired', 'confirmed', 'dismissed')
+    still_active = []
     for f in findings_db.get('active', []):
-        if f['status'] == 'open':
-            still_open.append(f)
-        else:
+        if f['status'] in terminal:
             findings_db.setdefault('archive', []).append(f)
-    findings_db['active'] = still_open
+        else:
+            still_active.append(f)
+    findings_db['active'] = still_active
+    
+    # 5. Store transitions for settlement rendering
+    findings_db['last_transitions'] = transitions
+    
+    # 6. Update cumulative stats
+    archive = findings_db.get('archive', [])
+    with_report = [f for f in archive if f.get('close_report')]
+    hits = sum(1 for f in with_report if f['close_report'].get('hit'))
+    findings_db.setdefault('stats', {})['hit_rate'] = {
+        'total_closed': len(with_report),
+        'hits': hits,
+        'rate': round(hits / len(with_report) * 100, 1) if with_report else None,
+        'last_updated': date_str
+    }
     
     return findings_db
 
@@ -593,6 +719,108 @@ def update_existing_findings(findings_db, snapshot):
 # ═══════════════════════════════════════
 # Main
 # ═══════════════════════════════════════
+
+def render_settlement_section(findings_db):
+    """Render Section 1: Yesterday's Finding Settlement Table.
+    
+    Returns HTML string showing all state transitions that happened.
+    """
+    transitions = findings_db.get('last_transitions', [])
+    active = findings_db.get('active', [])
+    hit_rate = findings_db.get('stats', {}).get('hit_rate', {})
+    
+    html = '<h3>📊 Finding 結算表</h3>\n'
+    
+    if not transitions:
+        # No transitions — show current active status
+        html += '<p style="font-size:13px;color:#6b7280">今日無狀態轉換。</p>\n'
+    else:
+        html += '<table style="width:100%;border-collapse:collapse;font-size:12px;margin:10px 0">\n'
+        html += '<tr style="background:#f1f5f9"><th style="padding:6px;text-align:left">Finding ID</th>'
+        html += '<th style="padding:6px">前狀態</th><th style="padding:6px">→</th>'
+        html += '<th style="padding:6px">新狀態</th><th style="padding:6px">觸發條件</th>'
+        html += '<th style="padding:6px">價格</th></tr>\n'
+        
+        status_color = {
+            'open': '#3b82f6', 'watching': '#f59e0b', 'triggered': '#16a34a',
+            'invalidated': '#ef4444', 'expired': '#94a3b8',
+            'confirmed': '#16a34a', 'dismissed': '#ef4444'
+        }
+        
+        for t in transitions:
+            from_c = status_color.get(t['from'], '#374151')
+            to_c = status_color.get(t['to'], '#374151')
+            price = f"${t['price']}" if t.get('price') else ''
+            html += f'<tr><td style="padding:6px;border-top:1px solid #e2e8f0">{t["id"]}</td>'
+            html += f'<td style="padding:6px;border-top:1px solid #e2e8f0;text-align:center;color:{from_c}">{t["from"]}</td>'
+            html += f'<td style="padding:6px;border-top:1px solid #e2e8f0;text-align:center">→</td>'
+            html += f'<td style="padding:6px;border-top:1px solid #e2e8f0;text-align:center;font-weight:700;color:{to_c}">{t["to"]}</td>'
+            html += f'<td style="padding:6px;border-top:1px solid #e2e8f0;font-size:11px">{t.get("note","")}</td>'
+            html += f'<td style="padding:6px;border-top:1px solid #e2e8f0;text-align:right">{price}</td></tr>\n'
+            
+            # Close report row if triggered/invalidated
+            cr = t.get('close_report')
+            if cr:
+                html += f'<tr style="background:#fefce8"><td colspan="6" style="padding:4px 6px;font-size:11px;color:#854d0e">'
+                html += f'結案：{cr["predicted"]} → {cr["actual"]} → {cr["error_attribution"]}'
+                html += f'</td></tr>\n'
+        
+        html += '</table>\n'
+    
+    # Active findings summary
+    html += f'<p style="font-size:12px;color:#6b7280;margin-top:8px">'
+    html += f'追蹤中: {len(active)} findings'
+    if hit_rate.get('total_closed'):
+        html += f' ｜ 歷史命中率: {hit_rate["hits"]}/{hit_rate["total_closed"]}'
+        if hit_rate.get('rate') is not None:
+            html += f' ({hit_rate["rate"]}%)'
+    html += '</p>\n'
+    
+    return html
+
+
+def aggregate_scenario_probability(scenarios, findings_db):
+    """Trace scenario probability back to Finding trigger ratios.
+    
+    Returns updated scenarios with probability_trace showing which 
+    Findings contributed to each probability change.
+    """
+    active = findings_db.get('active', [])
+    transitions = findings_db.get('last_transitions', [])
+    
+    for scenario in scenarios.get('active', scenarios.get('scenarios', [])):
+        scenario_id = scenario.get('id', '')
+        tickers = scenario.get('tracked_tickers', [])
+        conditions = scenario.get('conditions', [])
+        
+        # Find which Findings relate to this scenario
+        related = []
+        for f in active:
+            ticker = f['signal']['ticker']
+            if ticker in tickers or ticker in ('SPY', 'MARKET', 'VIX'):
+                related.append({
+                    'finding_id': f['id'],
+                    'ticker': ticker,
+                    'status': f['status'],
+                    'direction': f['signal'].get('direction', ''),
+                    'change_pct': f['signal'].get('change_pct')
+                })
+        
+        # Find relevant transitions
+        relevant_transitions = [t for t in transitions 
+                               if t.get('ticker') in tickers 
+                               or t.get('ticker') in ('SPY', 'MARKET', 'VIX')]
+        
+        scenario['probability_trace'] = {
+            'related_findings': related,
+            'transitions_today': relevant_transitions,
+            'finding_count': len(related),
+            'triggered_count': sum(1 for r in related if r['status'] in ('triggered', 'watching')),
+            'note': f'機率追溯: {len(related)} findings 相關, {sum(1 for r in related if r["status"] in ("triggered", "watching"))} 已觸發/觀察中'
+        }
+    
+    return scenarios
+
 
 def main():
     print('🔍 Stage 3: FINDINGS — Finding Engine')

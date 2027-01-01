@@ -2,16 +2,31 @@
 """
 Merged Article Template — v1 主幹 + v2 零件
 
-v1 保留：結算表、FMEA、SOP、停損、時間軸、VIX SPC
-v2 移植：矛盾框架、Finding ID、歸因品質標籤、熱力圖
+Architecture: FINDING_SPEC v1.0 (2027-01-01)
+  1. Finding = 最小單位 (ID + 方向 + 門檻 + 失效 + 歸因 + 來源)
+  2. Tracking = 狀態機 (open→watching→triggered→closed)
+  3. Scenario = Finding 聚合 (機率追溯到 Finding 觸發比例)
+  4. Close = 結案報告 (預測/實際/誤差)
 
-Output: blog/YYYY-MM-DD-pulse.html (v1 格式 + v2 結構化)
+Output: 固定五段
+  Section 1: Finding 結算表 (狀態轉換一覽)
+  Section 2: 矛盾信號 (C 編號)
+  Section 3: 新 Finding 清單 (ID + 門檻 + 來源)
+  Section 4: 劇本聚合 (機率 + 追溯)
+  Section 5: SOP 行動 (停損對應 Finding ID)
+
+Validation: 4 gates (數量/算術/方向/渲染)
 """
 
 import json
 import os
 import re
+import sys
 from datetime import datetime
+
+# Allow importing finding_engine from same directory
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from finding_engine import render_settlement_section, aggregate_scenario_probability
 
 WORKSPACE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(WORKSPACE, 'data')
@@ -122,19 +137,95 @@ def render_heatmap(findings):
 # Inject v2 components into v1 HTML
 # ═══════════════════════════════════════
 
+def render_new_findings_section(findings):
+    """Section 3: New Finding list with ID, threshold, invalidation, sources."""
+    stock_findings = [f for f in findings
+                     if f['signal']['ticker'] not in ('MARKET',)
+                     and f['signal']['type'] not in ('broad_decline', 'sma200_breach')]
+    if not stock_findings:
+        return ''
+    
+    html = '<div style="margin:18px 0">\n'
+    html += '<h3 style="font-size:14px;font-weight:800;color:#1e1b4b;margin-bottom:8px">🔍 Finding 追蹤清單</h3>\n'
+    
+    for f in stock_findings:
+        ticker = f['signal']['ticker']
+        fid = f['id']
+        chg = f['signal'].get('change_pct') or 0
+        close = f['signal'].get('close')
+        quality = f['attribution']['quality']
+        badge = {'full': '🟢', 'partial': '🟡', 'news_only': '🟠', 'price_only': '🔴'}.get(quality, '⚪')
+        status = f.get('status', 'open')
+        
+        html += f'<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:10px 14px;margin:6px 0;font-size:12px">\n'
+        html += f'<div style="display:flex;justify-content:space-between;align-items:center">\n'
+        html += f'<span style="font-weight:700;color:#1e293b">{fid} {badge}</span>\n'
+        html += f'<span style="color:#64748b">{status}</span>\n'
+        html += f'</div>\n'
+        html += f'<p style="margin:4px 0;color:#374151">{ticker} {chg:+.1f}%'
+        if close:
+            html += f' → ${close}'
+        html += '</p>\n'
+        
+        # Thresholds
+        for cc in f.get('lifecycle', {}).get('close_conditions', []):
+            html += f'<p style="margin:2px 0;font-size:11px;color:#6b7280">→ {cc.get("label", "")}</p>\n'
+        
+        # Sources
+        news = f.get('attribution', {}).get('news', [])
+        sc = f.get('attribution', {}).get('supply_chain')
+        sources = []
+        for n in news[:2]:
+            sources.append(n.get('title', '')[:40])
+        if sc and sc.get('source'):
+            sources.append(sc['source'])
+        if sources:
+            html += f'<p style="margin:2px 0;font-size:10px;color:#94a3b8">來源: {" | ".join(sources)}</p>\n'
+        
+        html += '</div>\n'
+    
+    html += '</div>\n'
+    return html
+
+
 def inject_v2_into_v1(v1_html, findings_db, contradictions):
-    """Take a v1 article and inject v2 components at the right places."""
+    """Take a v1 article and inject v2 structured components.
+    
+    Injection points (5 sections from FINDING_SPEC):
+      S1: Settlement table → after <h1> title, before existing content
+      S2: Contradictions → after settlement, before story
+      S3: New findings list → after contradictions
+      S4: Scenario probability trace → inside existing scenario section
+      S5: SOP Finding ID links → inline in action items
+    """
     html = v1_html
     
     findings = findings_db.get('active', [])
     
-    # 1. Inject contradictions AFTER settlement, BEFORE story
+    # Section 1: Settlement table (state transitions)
+    settlement_html = render_settlement_section(findings_db)
+    
+    # Section 2: Contradictions
     contra_html = render_contradiction_badges(contradictions)
     
-    # Find the story section (after settlement SVG)
+    # Section 3: New findings list
+    findings_list_html = render_new_findings_section(findings)
+    
+    # Find the story section
     story_marker = '<h3>今天的故事</h3>'
-    if story_marker in html and contra_html:
-        html = html.replace(story_marker, contra_html + story_marker)
+    
+    # Insert Section 1 (settlement) + Section 2 (contradictions) + Section 3 (findings list)
+    # before the story, after the existing v1 settlement
+    combined_insert = ''
+    if settlement_html:
+        combined_insert += settlement_html
+    if contra_html:
+        combined_insert += contra_html
+    if findings_list_html:
+        combined_insert += findings_list_html
+    
+    if story_marker in html and combined_insert:
+        html = html.replace(story_marker, combined_insert + story_marker)
     
     # 2. Inject heatmap AFTER the story section's first paragraph
     heatmap = render_heatmap(findings)
