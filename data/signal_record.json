@@ -3410,12 +3410,21 @@
       "price": 207.66,
       "regime": "CAUTION",
       "confidence": 30
+    },
+    {
+      "date": "2027-01-02",
+      "symbol": "PEP",
+      "action": "SCALE_IN",
+      "score": 7,
+      "price": 139.26,
+      "regime": "CAUTION",
+      "confidence": 30
     }
   ],
   "metadata": {
     "created": "2026-09-04",
     "description": "每日訊號記錄（真實數據）",
-    "last_updated": "2027-01-01",
-    "total_entries": 379
+    "last_updated": "2027-01-02",
+    "total_entries": 380
   }
 }
