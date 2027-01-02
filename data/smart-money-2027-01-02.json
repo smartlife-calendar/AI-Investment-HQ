@@ -1,0 +1,26 @@
+{
+  "date": "2027-01-02",
+  "generated_at": "2027-01-02T08:41:26.936234+08:00",
+  "filter": "vol_ratio >= 2.0",
+  "count": 2,
+  "stocks": [
+    {
+      "symbol": "IONQ",
+      "name": "IonQ, Inc.",
+      "price": 32.49,
+      "change_pct": -4.22,
+      "vol_ratio": 3.6,
+      "volume": 101440819,
+      "avg_volume": 28178005
+    },
+    {
+      "symbol": "FCX",
+      "name": "Freeport-McMoRan, Inc.",
+      "price": 56.3,
+      "change_pct": 12.53,
+      "vol_ratio": 3.1,
+      "volume": 42490246,
+      "avg_volume": 13706530
+    }
+  ]
+}
